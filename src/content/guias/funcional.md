@@ -34,7 +34,7 @@ perguntas:
   - p: "Tem treino funcional em Barueri?"
     r: "Sim. Fora de Alphaville, a Academia Boa Forma, no Jardim Alberto, lista funcional, e em Santana de Parnaíba academias de bairro como Allp Fit, Meta Fit, Forth e Olympia têm funcional na grade. Veja as fichas para horário e plano."
   - p: "Tem treino funcional no domingo em Alphaville?"
-    r: "A 4Perform fecha no domingo. Entre as academias com funcional, SkyFit, VoiFit e Arena 18 abrem no domingo, e a Gaviões 24h aparece aberta 24 horas no Wellhub; confira se há aula de funcional nesse dia."
+    r: "A 4Perform fecha no domingo. Entre as academias com funcional, SkyFit e Arena 18 abrem no domingo; na VoiFit e na Gaviões 24h, o domingo está a confirmar, porque as fontes não batem. Confira também se há aula de funcional nesse dia."
   - p: "Treino funcional serve para iniciantes?"
     r: "Serve, desde que a intensidade e os exercícios sejam ajustados ao seu nível. Em turma grande, o professor tem menos tempo para corrigir cada aluno; em estúdio ou com personal, a correção é mais próxima. Se você tem dor ou lesão, procure orientação médica antes."
 video:

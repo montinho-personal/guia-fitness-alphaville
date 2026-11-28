@@ -36,6 +36,7 @@ export function rotuloBotao(o: Oferta): string {
   if (o.responsavel === 'montinho') return 'Agendar com o Montinho no WhatsApp';
   if (o.tipo === 'diaria') return o.destino.tipo === 'compra' ? 'Comprar diária' : 'Consultar diária';
   if (o.tipo === 'visita-guiada') return o.destino.tipo === 'reserva' ? 'Agendar visita com a academia' : 'Consultar visita';
+  if (o.tipo === 'treino-experimental' && /m[eê]s/i.test(o.nome)) return o.destino.tipo === 'reserva' ? 'Agendar com a academia' : 'Consultar o mês de teste';
   return o.destino.tipo === 'reserva' ? 'Agendar com a academia' : 'Consultar aula experimental';
 }
 

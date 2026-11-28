@@ -8,13 +8,13 @@ import { academias, REGIOES, MODALIDADES, TIPOS, e24h, abreDomingo, abreAntesDas
 const todas = await academias();
 const mods = [...new Set(todas.flatMap((a) => a.data.modalidades))];
 const ultima = new Date(Math.max(...todas.map((a) => a.data.atualizado_em.getTime())));
-const n24 = todas.filter((a) => e24h(a.data.horario)).length;
-const nDom = todas.filter((a) => abreDomingo(a.data.horario)).length;
+const n24 = todas.filter((a) => e24h(a.data.horario, a.data.horario_status)).length;
+const nDom = todas.filter((a) => abreDomingo(a.data.horario, a.data.horario_status)).length;
 const abs = (u: string) => new URL(u, Astro.site).href;
 const schema = [{ '@type': 'ItemList', name: 'Academias de Alphaville e região com ficha', numberOfItems: todas.length, itemListElement: todas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.nome, url: abs(urlAcademia(a)) })) }];
 const attrs = (a: (typeof todas)[number]) => ({
   'data-regiao': a.data.regiao, 'data-mods': a.data.modalidades.join(' '), 'data-tipo': a.data.tipo,
-  'data-h24': String(e24h(a.data.horario)), 'data-domingo': String(abreDomingo(a.data.horario)), 'data-cedo': String(abreAntesDas6(a.data.horario)),
+  'data-h24': String(e24h(a.data.horario, a.data.horario_status)), 'data-domingo': String(abreDomingo(a.data.horario, a.data.horario_status)), 'data-cedo': String(abreAntesDas6(a.data.horario)),
   'data-estacionamento': String(temComodidade(a, 'estacionamento')), 'data-wellhub': String(!!agregador(a, 'Wellhub')), 'data-totalpass': String(!!agregador(a, 'TotalPass')),
 });
 ---
@@ -65,7 +65,7 @@ const attrs = (a: (typeof todas)[number]) => ({
                 <th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a></th>
                 <td>{a.data.bairro}</td>
                 <td>{faixasDia(a.data.horario.seg)}</td>
-                <td>{abreDomingo(a.data.horario) ? faixasDia(a.data.horario.dom) : <span class="nao">não listado</span>}</td>
+                <td>{abreDomingo(a.data.horario, a.data.horario_status) ? faixasDia(a.data.horario.dom) : <span class="nao">não listado</span>}</td>
                 <td>{agregador(a, 'Wellhub')?.plano_minimo ?? <span class="nao">—</span>}</td>
                 <td>{agregador(a, 'TotalPass')?.plano_minimo ?? <span class="nao">—</span>}</td>
                 <td>{dataCurta(conferidoEm(a))}</td>

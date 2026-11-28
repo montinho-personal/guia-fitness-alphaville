@@ -25,7 +25,7 @@ const ac = (id: string) => todas.find((a) => a.id === id)!;
 const nitro = ac('nitrogym-tambore'), blue = ac('bluefit-tambore'), sfc = ac('smart-fit-carrefour-tambore'), sfs = ac('smart-fit-sodimac-alphaville');
 const ag = (a: Academia, n: 'Wellhub' | 'TotalPass') => agregador(a, n)?.plano_minimo;
 const academiasDeMusculacao = lista.filter((a) => a.data.modalidades.includes('musculacao'));
-const domingo = lista.filter((a) => abreDomingo(a.data.horario));
+const domingo = lista.filter((a) => abreDomingo(a.data.horario, a.data.horario_status));
 const abs = (u: string) => new URL(u, Astro.site).href;
 
 const titulo = 'Academia no Tamboré: Shopping Tamboré, Tucunaré e Tamboré III';

@@ -66,7 +66,7 @@
   "municipais_pendentes": [
     {
       "municipio": "Barueri",
-      "motivo": "O decreto de 2027 ainda não estava publicado no portal da prefeitura em 18/11/2026. Pelos decretos de 2016 e de 2026, Paixão (sexta-feira santa) e São João Batista (24/6) costumam ser feriado municipal; entram quando o decreto sair."
+      "motivo": "O decreto de 2027 ainda não estava publicado no portal da prefeitura em 18/11/2026. Pelos decretos de 2016 e de 2026, Paixão (sexta-feira santa), Corpus Christi e São João Batista (24/6) costumam ser feriado municipal; entram quando o decreto sair (em 2027, Corpus Christi cai em 27/5)."
     },
     {
       "municipio": "Santana de Parnaíba",
@@ -80,7 +80,7 @@
       "fonte": "Decreto municipal nº 10.264, de 3 de novembro de 2025 (dias sem expediente em 2026)",
       "url": "https://portal.barueri.sp.gov.br/cidadao/conheca-barueri/feriados-municipais-de-barueri",
       "conferido_em": "2026-11-18",
-      "nota": "Feriados municipais do decreto (Paixão em 3/4 e São João Batista em 24/6) já passaram; de 20/11/2026 ao fim do ano só há feriados nacionais. Pontos facultativos e dias sem expediente valem para as repartições, não para as academias."
+      "nota": "Feriados municipais do decreto (Paixão em 3/4, Corpus Christi em 4/6 e São João Batista em 24/6) já passaram; de 20/11/2026 ao fim do ano só há feriados nacionais. Pontos facultativos e dias sem expediente valem para as repartições, não para as academias."
     }
   ]
 }

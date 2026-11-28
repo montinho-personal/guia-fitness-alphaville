@@ -50,7 +50,9 @@ const abreAntes6 = U.filter((x) => !x.d24.length && uteis.every((d) => abreNoDia
 const fechaDepois22 = U.filter((x) => !x.d24.length && uteis.every((d) => abreNoDia(x, d) && Math.max(...x.horario[d].map((s) => faixaMin(s)[1])) > 1320));
 const maisTarde = domingo.filter((x) => !x.e24 && Math.max(...x.horario.dom.map((s) => faixaMin(s)[1])) > 900).slice(0, 3);
 const comPadraoFeriado = U.filter((x) => x.horario_feriados);
-const proximoFeriado = feriados.find((f) => f.data >= '2026-11-18');
+// Próximo feriado a partir do dia do build, no fuso de São Paulo (o site é reconstruído pelas rotinas diárias).
+const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+const proximoFeriado = feriados.find((f) => f.data >= hojeSP);
 const lista = (xs: Un[]) => xs.map((x) => x.nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const faixaDia = (x: Un, dia: string) => faixasTexto(x.horario[dia as 'dom'].map(faixaMin));
 const fechaDia = (x: Un, dia: string) => hora(Math.max(...x.horario[dia as 'dom'].map((s) => faixaMin(s)[1])));
@@ -174,6 +176,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     const agoraSP = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value])); return { data: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) }; };
     const somaDias = (d: string, n: number) => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd + n)).toISOString().slice(0, 10); };
     const proximo = (pred: (d: string) => boolean) => { let d = agoraSP().data; for (let i = 0; i < 400 && !pred(d); i++) d = somaDias(d, 1); return d; };
+    // Próximo dia que atende ao critério com o horário ainda pela frente (hoje só se a hora não passou).
+    const proximoComHora = (pred: (d: string) => boolean, hhmm: string) => { const a = agoraSP(); const d0 = pred(a.data) && a.min < min(hhmm) ? a.data : somaDias(a.data, 1); let d = d0; for (let i = 0; i < 400 && !pred(d); i++) d = somaDias(d, 1); return d; };
     const dataLonga = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
     let ids: string[] = [];
     const aberta = (fecha: number) => (fecha >= 2880 ? 'Aberta 24 horas.' : fecha > 1440 ? `Aberta até ${hora(fecha)} do dia seguinte.` : `Aberta até ${hora(fecha)}.`);
@@ -194,15 +198,17 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       return `<li><a href="${x.url}">${esc(x.nome)}</a> · ${esc(x.lugar)} · <span class="ab-pend-m">${esc(motivo)}</span>${x.telefone ? ` · <a href="tel:${x.telefone.replace(/\D/g, '')}">${esc(x.telefone)}</a>` : ''}</li>`;
     }
 
+    // Feriado municipal só vale para a região que tem academias daquele município (sem região: vale, com o aviso "só em").
+    const ferValeAqui = (x: any, reg: string) => x.abrangencia !== 'municipal' || !reg || U.some((u) => u.regiao === reg && u.municipio === x.municipio);
     function buscar(origem: string) {
       const data = el('data').value, horaV = el('hora').value, dur = Number(el('dur').value), reg = el('regiao').value;
       if (!data) { el('data').focus(); return; }
       let xs = U.filter((x) => !reg || x.regiao === reg);
       if (ids.length) xs = xs.filter((x) => ids.includes(x.id));
       const dia = diaDaSemana(data);
-      const fer = FER.find((x) => x.data === data);
+      const fer = FER.find((x) => x.data === data && ferValeAqui(x, reg));
       let ok: string[] = []; const okF: [number, string, number][] = [], pendentes: string[] = [], padrao: string[] = []; let fechadas = 0, incomp = 0;
-      const titDia = `${dataLonga(data)}${fer ? ` · ${fer.nome}` : ''}`;
+      const titDia = `${dataLonga(data)}${fer ? ` · ${fer.nome}${(fer as any).abrangencia === 'municipal' && !reg ? ` (só em ${(fer as any).municipio})` : ''}` : ''}`;
       if (!horaV) {
         for (const x of xs) {
           const s = situacaoNoDia(x, data, FER);
@@ -223,7 +229,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         }
         ok = okF.sort((a, b) => b[2] - a[2] || b[0] - a[0]).map((z) => z[1]);
         titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} às ${fimTxt}`;
-        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` Outras ${incomp} abrem nesse dia, mas não ficam abertas durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} às ${fimTxt}.`;
+        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} às ${fimTxt}.`;
       }
       lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button><button type="button" data-aj="curto">Treino de 45 min</button><button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';
@@ -241,10 +247,10 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       f.querySelectorAll<HTMLButtonElement>('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.atalho === v)));
       const hoje = agoraSP().data, util = (d: string) => !['sab', 'dom'].includes(diaDaSemana(d)) && !FER.some((x) => x.data === d);
       if (v === 'domingo') { el('data').value = proximo((d) => diaDaSemana(d) === 'dom'); el('hora').value = ''; }
-      if (v === 'cedo') { el('data').value = proximo(util); el('hora').value = '05:00'; el('dur').value = '60'; }
-      if (v === 'tarde') { el('data').value = proximo(util); el('hora').value = '22:00'; el('dur').value = '60'; }
-      if (v === 'h24') { el('data').value = proximo(util); el('hora').value = '02:00'; el('dur').value = '60'; }
-      if (v === 'feriado') { const p = FER.find((x) => x.data >= hoje); el('data').value = p ? p.data : hoje; el('hora').value = ''; }
+      if (v === 'cedo') { el('data').value = proximoComHora(util, '05:00'); el('hora').value = '05:00'; el('dur').value = '60'; }
+      if (v === 'tarde') { el('data').value = proximoComHora(util, '22:00'); el('hora').value = '22:00'; el('dur').value = '60'; }
+      if (v === 'h24') { el('data').value = proximoComHora(util, '02:00'); el('hora').value = '02:00'; el('dur').value = '60'; }
+      if (v === 'feriado') { const p = FER.find((x) => x.data >= hoje && ferValeAqui(x, el('regiao').value)); el('data').value = p ? p.data : hoje; el('hora').value = ''; }
       if (registrar) ev('abertas_atalho', { atalho: v });
       buscar('atalho:' + v);
     }
@@ -270,11 +276,15 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     ids = (p.get('ids') || ['a', 'b', 'c'].map((k) => p.get(k)).filter(Boolean).join(',')).split(',').filter((x) => U.some((u) => u.id === x));
     if (p.get('agora') === '1') {
       const a = agoraSP(); const m15 = Math.ceil(a.min / 15) * 15;
-      el('data').value = a.data; el('hora').value = m15 >= 1440 ? '23:45' : `${String((m15 / 60) | 0).padStart(2, '0')}:${String(m15 % 60).padStart(2, '0')}`;
+      el('data').value = a.data; if (m15 >= 1440) { el('data').value = somaDias(a.data, 1); el('hora').value = '00:00'; } else el('hora').value = `${String((m15 / 60) | 0).padStart(2, '0')}:${String(m15 % 60).padStart(2, '0')}`;
       f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
       buscar('link:agora');
     } else if (p.get('atalho')) atalho(p.get('atalho')!, false);
-    else if (p.get('data')) { el('data').value = p.get('data')!; if (p.get('hora')) el('hora').value = p.get('hora')!; if (p.get('dur')) el('dur').value = p.get('dur')!; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
+    else if (p.get('data')) {
+      // Data que já passou vira hoje; duração fora da lista volta para 60 min.
+      const dv = p.get('data')!; el('data').value = /^\d{4}-\d{2}-\d{2}$/.test(dv) && dv >= agoraSP().data ? dv : agoraSP().data;
+      if (p.get('hora')) el('hora').value = p.get('hora')!;
+      const dz = p.get('dur'); el('dur').value = dz && el('dur').querySelector(`option[value="${CSS.escape(dz)}"]`) ? dz : '60'; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
     else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
     else el('data').value = proximo((d) => diaDaSemana(d) === 'dom');
   </script>
@@ -286,11 +296,11 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-atalhos legend { width: 100%; margin-bottom: 8px; }
   .ab .ab-atalhos button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #111827; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .ab .ab-atalhos button[aria-pressed="true"] { background: #111827; color: #fff; }
-  .ab .ab-atalhos button:focus-visible, .ab .ab-ajustes button:focus-visible { outline: 3px solid #FF6A00; outline-offset: 2px; }
+  .ab .ab-atalhos button:focus-visible, .ab .ab-ajustes button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-campos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 760px) { .ab .ab-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .ab .ab-campos .campo { min-width: 0; }
-  .ab .ab-campos input, .ab .ab-campos select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #9aa3b2; border-radius: 10px; background: #fff; box-sizing: border-box; }
+  .ab .ab-campos input, .ab .ab-campos select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }
   .ab .ab-dica { font-size: 14px; color: var(--cinza, #4b5563); margin: 10px 0 14px; }
   .ab .ab-resumo { font-size: 16px; margin: 0 0 14px; }
   .ab .ab-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -298,7 +308,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-item { padding: 16px 18px; border: 1px solid var(--linha, #d8dee8); border-radius: 12px; background: #fff; }
   .ab .ab-topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .ab .ab-nome { font-weight: 700; font-size: 18px; }
-  .ab .ab-selo { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #FF6A00; color: #fff; padding: 3px 8px; border-radius: 6px; }
+  .ab .ab-selo { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #FF6A00; color: #151515; padding: 3px 8px; border-radius: 6px; }
   .ab .ab-selo-p { background: #fff; color: #C24E00; border: 1.5px solid #C24E00; }
   .ab .ab-local { margin: 4px 0 8px; color: var(--cinza, #4b5563); font-size: 15px; }
   .ab .ab-hor, .ab .ab-ok { margin: 4px 0; font-size: 16px; }

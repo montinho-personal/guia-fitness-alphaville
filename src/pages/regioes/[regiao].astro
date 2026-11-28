@@ -41,7 +41,7 @@ const end = (a?: Academia) => a ? a.data.endereco.split(' - ').slice(0, 2).join(
 const perguntasAlpha = (() => {
   if (regiao !== 'alphaville') return [];
   const out: { p: string; r: string }[] = [];
-  const h24 = xs.filter((a) => e24h(a.data.horario));
+  const h24 = xs.filter((a) => e24h(a.data.horario, a.data.horario_status));
   if (h24.length) out.push({ p: 'Qual academia de Alphaville abre 24 horas?', r: `${h24.map((a) => `${a.data.nome} (${end(a)})`).join(' e ')} ${h24.length > 1 ? 'são as academias' : 'é a academia'} do guia com horário publicado de 24 horas.` });
   const ib = ach('ironberg-alphaville');
   if (ib?.data.mensalidade) out.push({ p: 'Quanto custa a mensalidade da Ironberg Alphaville?', r: `${ib.data.mensalidade.resumo} Os planos publicados pela rede são: ${ib.data.mensalidade.planos.map((x) => `${x.nome}, ${x.preco}`).join('; ')}.` });
@@ -109,7 +109,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
     {regiao === 'alphaville' && (
       <>
         <div class="resposta"><span class="rotulo">Em resumo</span>
-          <p>Há {xs.length} lugares com ficha em Alphaville e Tamboré. {jurua.length + araguaia.length} deles ficam em apenas duas vias de Alphaville Industrial, a Av. Juruá e a Alameda Araguaia. {n((a) => e24h(a.data.horario)) === 1 ? 'Um funciona 24 horas' : `${n((a) => e24h(a.data.horario))} funcionam 24 horas`}, {n((a) => abreDomingo(a.data.horario))} abrem aos domingos e {boxes.length} são boxes de CrossFit ou cross training.</p>
+          <p>Há {xs.length} lugares com ficha em Alphaville e Tamboré. {jurua.length + araguaia.length} deles ficam em apenas duas vias de Alphaville Industrial, a Av. Juruá e a Alameda Araguaia. {n((a) => e24h(a.data.horario, a.data.horario_status)) === 1 ? 'Um funciona 24 horas' : `${n((a) => e24h(a.data.horario, a.data.horario_status))} funcionam 24 horas`}, {n((a) => abreDomingo(a.data.horario, a.data.horario_status))} abrem aos domingos e {boxes.length} são boxes de CrossFit ou cross training.</p>
         </div>
         <div class="prosa">
           <h2>Alphaville Industrial: duas vias concentram a oferta</h2>
@@ -147,7 +147,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
     {regiao === 'barueri' && (
       <>
         <div class="resposta"><span class="rotulo">Em resumo</span>
-          <p>Barueri tem {xs.length} academias com ficha, espalhadas por {bairros.length} bairros fora de Alphaville. {n((a) => a.data.rede === 'Smart Fit')} são unidades da Smart Fit, todas com preço publicado a partir de R$ 139,90 por mês (compare as unidades em <a href="/academias/smart-fit-barueri/">Smart Fit em Barueri</a>). {n((a) => abreDomingo(a.data.horario))} abrem aos domingos, e só uma tem piscina: a Boa Forma, no Jardim Alberto.</p>
+          <p>Barueri tem {xs.length} academias com ficha, espalhadas por {bairros.length} bairros fora de Alphaville. {n((a) => a.data.rede === 'Smart Fit')} são unidades da Smart Fit, todas com preço publicado a partir de R$ 139,90 por mês (compare as unidades em <a href="/academias/smart-fit-barueri/">Smart Fit em Barueri</a>). {n((a) => abreDomingo(a.data.horario, a.data.horario_status))} abrem aos domingos, e só uma tem piscina: a Boa Forma, no Jardim Alberto.</p>
         </div>
         <div class="prosa">
           <h2>Centro de Barueri</h2>
@@ -171,7 +171,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
     {regiao === 'santana-de-parnaiba' && (
       <>
         <div class="resposta"><span class="rotulo">Em resumo</span>
-          <p>Santana de Parnaíba tem {xs.length} academias com ficha, espalhadas por bairros como {bairros.map((b) => b.b).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Abrem aos domingos: {xs.filter((a) => abreDomingo(a.data.horario)).map((a) => a.data.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Em linha reta, a distância entre elas vai de {fmt(distMin)} a {fmt(distMax)} km, então a escolha aqui é, antes de tudo, pelo bairro.</p>
+          <p>Santana de Parnaíba tem {xs.length} academias com ficha, espalhadas por bairros como {bairros.map((b) => b.b).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Abrem aos domingos: {xs.filter((a) => abreDomingo(a.data.horario, a.data.horario_status)).map((a) => a.data.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Em linha reta, a distância entre elas vai de {fmt(distMin)} a {fmt(distMax)} km, então a escolha aqui é, antes de tudo, pelo bairro.</p>
         </div>
         <div class="prosa">
           <h2>Uma academia por bairro</h2>

@@ -4,7 +4,7 @@ regiao: alphaville
 bairro: Alphaville Industrial
 tipo: academia
 rede: Gaviões
-resumo: Unidade da rede Gaviões na Av. Juruá, listada com funcionamento 24 horas, todos os dias.
+resumo: Unidade da rede Gaviões na Av. Juruá, listada com funcionamento 24 horas de segunda a sábado; o domingo diverge entre as fontes.
 endereco: Av. Juruá, 253 - Alphaville Industrial, Barueri - SP, 06455-010
 geo:
   lat: -23.500589
@@ -139,7 +139,7 @@ perguntas:
 - p: Qual é a academia mais cara de Alphaville?
   r: Pelos valores conhecidos, é a SIX, no Empresarial 18 do Forte, com preços citados à imprensa bem acima das demais. Entre as que publicam tabela, Ironberg e NitroGym têm as mensalidades mais altas. A Gaviões não publica preço. Veja a tabela de preços do guia.
 analise:
-- 'É uma das duas academias do guia com horário publicado de 24 horas, de segunda a domingo; a outra é a Ironberg Alphaville, na Estrada da Aldeinha. Para quem trabalha em turnos ou só consegue treinar de madrugada, é o dado que mais importa. Vale confirmar com a unidade como funciona o atendimento fora do horário comercial: em academias 24 horas, é comum a madrugada ter equipe reduzida.'
+- 'É uma das duas academias do guia com horário publicado de 24 horas: de segunda a sábado, com o domingo a confirmar porque as fontes divergem. A outra é a Ironberg Alphaville, que publica 24 horas todos os dias, na Estrada da Aldeinha. Para quem trabalha em turnos ou só consegue treinar de madrugada, é o dado que mais importa. Vale confirmar com a unidade como funciona o atendimento fora do horário comercial: em academias 24 horas, é comum a madrugada ter equipe reduzida.'
 - O foco é musculação. A página da unidade no site da rede lista também artes marciais, dança, sala de bike, pilates, aulas aeróbicas e um rooftop com máquinas. No Wellhub, o acesso começa no plano Silver+; no TotalPass, no TP 3. A página do TotalPass lista ainda yoga, muay thai, boxe e GAP, estacionamento grátis e manobrista.
 - 'A Gaviões não publica preço no site: a página da unidade leva a uma plataforma de matrícula, e a mensalidade e a diária, as dúvidas mais frequentes nas buscas sobre a academia, ainda não foram confirmadas por este guia.'
 status: publicado

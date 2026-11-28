@@ -52,7 +52,7 @@ Quando quase toda academia oferece a mesma modalidade, os nomes dos aparelhos di
 No mapa do Google para "musculação alphaville", três academias aparecem primeiro. Os dados abaixo são das fichas do guia:
 
 - **[Ironberg Alphaville](/academias/ironberg-alphaville/)**, na Estrada da Aldeinha: centro de treinamento focado em musculação, aberto 24 horas todos os dias, com estacionamento gratuito. Publica preço: R$ 399 por mês no plano de 12 meses, mais matrícula de R$ 120. No TotalPass, a partir do TP 6.
-- **[Academia Gaviões 24h](/academias/gavioes-24h-alphaville/)**, na Av. Juruá, 253: também 24 horas, todos os dias. Não publica mensalidade; no Wellhub entra a partir do Silver+ e no TotalPass a partir do TP 3.
+- **[Academia Gaviões 24h](/academias/gavioes-24h-alphaville/)**, na Av. Juruá, 253: também 24 horas de segunda a sábado; no domingo, as fontes divergem. Não publica mensalidade; no Wellhub entra a partir do Silver+ e no TotalPass a partir do TP 3.
 - **[SkyFit Alphaville](/academias/skyfit-alphaville/)**, na Av. Juruá, 307: abre às 5h nos dias úteis e fecha às 23h (22h na sexta), com horário reduzido no fim de semana. No Wellhub, a partir do Silver; no TotalPass, a partir do TP 1+.
 
 Para quem quer musculação de padrão premium, a comparação [Ironberg ou NitroGym](/guias/ironberg-ou-nitrogym/) põe lado a lado preço, horário e estacionamento; para as de baixo custo, veja [Smart Fit ou SkyFit](/guias/smart-fit-ou-skyfit/) e [Smart Fit ou Gaviões](/guias/smart-fit-ou-gavioes/).

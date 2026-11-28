@@ -28,8 +28,8 @@ export async function GET() {
     const d = a.data;
     add({
       t: d.nome, u: `/academias/${a.id}/`, c: TIPOS[d.tipo] ?? 'Academia',
-      d: `${d.bairro} · ${REGIOES[d.regiao].nome} · ${e24h(d.horario) ? '24 horas' : `seg ${faixasDia(d.horario.seg)}`}${d.mensalidade ? ` · ${d.mensalidade.valor}` : ''}`,
-      k: [d.rede, d.bairro, REGIOES[d.regiao].titulo, d.endereco, ...d.modalidades.map((m) => MODALIDADES[m]), ...(d.atividades_listadas ?? []), ...d.agregadores.map((x) => x.nome), e24h(d.horario) ? '24h 24 horas madrugada' : '', abreDomingo(d.horario) ? 'domingo' : '', 'academia'].filter(Boolean).join(' '),
+      d: `${d.bairro} · ${REGIOES[d.regiao].nome} · ${e24h(d.horario, d.horario_status) ? '24 horas' : `seg ${faixasDia(d.horario.seg)}`}${d.mensalidade ? ` · ${d.mensalidade.valor}` : ''}`,
+      k: [d.rede, d.bairro, REGIOES[d.regiao].titulo, d.endereco, ...d.modalidades.map((m) => MODALIDADES[m]), ...(d.atividades_listadas ?? []), ...d.agregadores.map((x) => x.nome), e24h(d.horario, d.horario_status) ? '24h 24 horas madrugada' : '', abreDomingo(d.horario, d.horario_status) ? 'domingo' : '', 'academia'].filter(Boolean).join(' '),
     });
   }
   for (const g of await guias()) {
