@@ -85,7 +85,7 @@ const dataBR = (d: Date) => dataLonga(d);
         </div>
         <label class="av-check"><input type="checkbox" name="preco"> Só com preço confirmado</label>
       </form>
-      <p class="av-resumo" id="av-resumo" aria-live="polite">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
+      <p id="av-anuncio" class="so-leitor" aria-live="polite"></p><p class="av-resumo" id="av-resumo" aria-live="polite">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
       <ul class="av-lista" id="av-lista-diaria">
         {ordem(diariasMusc).map(({ a, o, k }) => {
           const m = mensalDe(a);
@@ -239,7 +239,8 @@ const dataBR = (d: Date) => dataLonga(d);
         history.replaceState(null, '', `?${q}`); }
       if (origem !== 'inicio') ev('acesso_diaria_busca', { regiao: reg || 'todas', com_hora: data && horaV ? 1 : 0, so_preco: soPreco ? 1 : 0, idas, resultados: n });
     }
-    f.addEventListener('change', () => aplicar());
+    const anuncio = document.getElementById('av-anuncio')!;
+    f.addEventListener('change', (e) => { aplicar(); if ((e.target as HTMLElement).getAttribute('name') === 'idas') anuncio.textContent = `Comparação refeita para ${el('idas').value} idas no mês.`; });
     f.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
     vazio.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-aj]')) { el('regiao').value = ''; (el('preco') as HTMLInputElement).checked = false; aplicar(); } });
 
@@ -248,6 +249,7 @@ const dataBR = (d: Date) => dataLonga(d);
     document.querySelectorAll<HTMLButtonElement>('[data-mod]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-mod]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       itensT.forEach((li) => { li.hidden = !!b.dataset.mod && li.dataset.musc !== '1'; });
+      const nT = itensT.filter((li) => !li.hidden).length; anuncio.textContent = `${nT} ${nT === 1 ? 'opção' : 'opções'} de teste${b.dataset.mod ? ' com musculação' : ''}.`;
       ev('acesso_teste_filtro', { modalidade: b.dataset.mod || 'todas' });
     }));
 
@@ -278,13 +280,14 @@ const dataBR = (d: Date) => dataLonga(d);
   .av .av-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 22px 0 6px; }
   .av .av-modos button, .av .av-filtro button { min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #111827; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   .av .av-modos button[aria-pressed="true"], .av .av-filtro button[aria-pressed="true"] { background: #111827; color: #fff; }
-  .av button:focus-visible, .av a:focus-visible, .av select:focus-visible, .av input:focus-visible { outline: 3px solid #FF6A00; outline-offset: 2px; }
+  .av button:focus-visible, .av a:focus-visible, .av select:focus-visible, .av input:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
+  .av .av-montinho :is(button, a, select, input):focus-visible { outline-color: #FF6A00; }
   .av .av-filtro { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
   .av .av-filtro button { min-height: 44px; font-weight: 600; }
   .av .av-form { margin: 10px 0 12px; padding: 16px; border: 1px solid var(--linha, #d8dee8); border-radius: 14px; background: #fff; }
   .av .av-campos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 760px) { .av .av-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .av .av-campos input, .av .av-campos select, .av .av-montinho select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #9aa3b2; border-radius: 10px; background: #fff; box-sizing: border-box; }
+  .av .av-campos input, .av .av-campos select, .av .av-montinho select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }
   .av .av-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; min-height: 32px; font-size: 16px; }
   .av .av-check input { width: 20px; height: 20px; }
   .av .av-resumo { font-size: 16px; }

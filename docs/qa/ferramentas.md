@@ -15,8 +15,8 @@ achados e o que foi corrigido.
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
-| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts` | — |
-| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts` | — |
+| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
+| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `tests/personal.test.ts` | — |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `tests/formato-personal.test.ts` | — |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | sem teste próprio | — |
@@ -136,3 +136,48 @@ A conta de distância, os grupos e os preços dos planos estavam certos.
 - ~~Forja e Forth listam "Fisiculturismo" no Wellhub, mas a página dizia "sem musculação".~~ Decidido pelo Renato em 27/11/2026: fisiculturismo conta como musculação. As duas fichas e o filtro foram corrigidos.
 - ~~O filtro de CrossFit conta "Cross Fight" e "Cross Funcional".~~ Decidido pelo Renato em 27/11/2026: não são CrossFit e não entram. Filtro corrigido e coberto por teste.
 - Com dois pontos e nada no raio, a mensagem só cita a academia mais próxima da origem.
+
+### Rodada 4 — 28/11/2026: academias abertas (domingo e 24h) e diária e aula experimental
+
+Especialistas:
+- QA funcional: Playwright com relógio simulado em domingo, madrugada, 23h59, Natal e dia útil.
+- Mobile e acessibilidade: Pixel 7 e iPhone 13.
+- Auditor de cálculos: um oráculo próprio, conferindo minuto a minuto, comparou os horários e as contas de diária contra mensalidade com os dados das fichas. Também conferiu os feriados de Barueri no portal da prefeitura, decreto 10.264/2025.
+
+O motor de horários e as contas de diária contra mensalidade estavam certos em todos os casos. Nenhuma ficha tem horário impossível.
+
+**Erros achados e corrigidos (academias abertas):**
+- O texto "próximo feriado" usava uma data fixa e mostrava 20/11 depois que ela tinha passado. Agora sai da data do build.
+- Os atalhos "Antes das 6h", "Depois das 22h" e "24 horas" mostravam um horário que já tinha passado no mesmo dia. Agora pulam para o próximo dia útil.
+- `?agora=1` perto da meia-noite voltava para 23h45. Agora vai para 0h do dia seguinte.
+- `dur` inválido no link zerava a duração e o erro passava adiante pela URL. Agora volta para 60 min.
+- Link com data passada travava o formulário. Agora a data passada vira hoje.
+- Feriado municipal aparecia para a região de outro município. Agora só vale para a região certa, ou leva o aviso "só em Barueri".
+- Textos corrigidos: "5h às meia-noite" virou "5h à meia-noite" e "Outras 1 abrem" virou "Outra abre".
+
+**Erros achados e corrigidos (diária e aula experimental):**
+- A comparação da Ironberg ignorava a matrícula de R$ 120. A causa era o ponto final da frase, lido como casa decimal.
+- Os filtros não iam para o endereço. Agora vão região, data, hora, idas e "só preço".
+- `?regiao=` inválida deixava o seletor em branco.
+- Depois da meia-noite, a data continuava no dia anterior.
+- O botão do "mês teste" da BlackSheep dizia "Consultar aula experimental".
+
+**Erros achados e corrigidos (dados e textos do site):**
+- **Resumo de horário das fichas:** o resumo, o selo "24 horas" e o "abre no domingo" ignoravam o domingo "a confirmar".
+  - A Gaviões aparecia como "24 horas, todos os dias" e a VoiFit com domingo aberto.
+  - A correção vale para as fichas, os cartões, a lista de academias, as regiões, o comparador e a busca.
+  - Os textos da Gaviões, da VoiFit e dos guias de musculação, funcional e emagrecer foram ajustados.
+- **Nota de feriados de Barueri:** passou a incluir Corpus Christi, que também é feriado pelo decreto.
+
+**Acessibilidade:**
+- Selo "24h todos os dias" com 2,87:1: o texto ficou escuro.
+- Contorno de foco com 2,55 a 2,87:1 nas duas páginas: trocado por uma cor mais escura, mantendo o laranja só no bloco escuro.
+- Borda dos campos de data e hora com 2,54:1: escurecida.
+- A troca de "Idas no mês" e o filtro do modo teste passaram a ser anunciados.
+
+**Testes:** 6 testes novos (limite de fechamento, feriados, diária contra mensalidade, "à meia-noite" e botão do mês de teste). O reteste nos dois aparelhos passou sem erro de JavaScript.
+
+**Pendente (decisão do Renato):**
+- A comparação da Ironberg usa o plano "Recorrência 12 meses" (R$ 599), e o texto o chama de plano mensal. O site da unidade tem também o "Global Mensal R$ 599,99 sem fidelidade". Decidir qual plano usar e qual nome mostrar.
+- O "Day Pass" da Ironberg vale até 23h59. Às 23h30, a página mostra "aberta 24 horas" sem avisar desse limite.
+- A pergunta "Tem academia com diária em Alphaville?" inclui 3 Smart Fit de Barueri fora de Alphaville.
