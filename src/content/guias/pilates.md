@@ -13,6 +13,8 @@ cta_texto: "O Montinho não dá aula de pilates. Ele é personal e trabalha for�
 cta_destino: /personal-trainer-alphaville
 lista_modalidades: [pilates]
 fontes:
+  - titulo: "Busca de pilates do Wellhub em Barueri (lida em 23/11/2026)"
+    url: "https://wellhub.com/pt-br/search/sp/barueri/pilates/?term=pilates"
   - titulo: "Fichas dos estúdios e academias do Guia Fitness Alphaville, com a fonte de cada dado"
     url: "https://guiafitnessalphaville.com.br/academias/"
 status: publicado
@@ -21,12 +23,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-11-18
+atualizado_em: 2026-11-28
 perguntas:
   - p: "Onde fazer pilates em Alphaville?"
     r: "Estúdios com ficha no guia: Studio Vitalle e Studio Physio Pilates, na Calçada das Violetas; Inspire Pilates, na Praça Flor de Linho; Pilates Gaviões, na Av. Juruá; Clínica Health Body e Spine Movi Pilates, na Alameda Grajaú; e Clínica de Fisioterapia Araguaia, na Alameda Araguaia. Academias como Bodytech Iguatemi, VoiFit, Scelta e SkyFit também listam pilates."
   - p: "Quanto custa 1 mês de pilates em Alphaville?"
     r: "Nenhum dos estúdios conferidos publica mensalidade nas fontes que o guia conseguiu ler. Pelos agregadores, a entrada vai do Silver do Wellhub, de R$ 149,99 por mês, no Inspire e no Pilates Gaviões, até o Platinum, de R$ 599,99, no Studio Vitalle."
+  - p: "Quanto custa uma aula de pilates em Barueri?"
+    r: "Os estúdios conferidos não publicam o preço da aula nem da mensalidade. Pelo Wellhub, a entrada nos estúdios de Barueri vai do Silver, de R$ 149,99 por mês (Pure Pilates, no centro e na Rua da Prata, e Voll Pilates, no Bethaville), ao Platinum, de R$ 599,99 (Studio Mahêla). Quem não quer pagar tem o pilates gratuito da Prefeitura, explicado na página de academia gratuita em Barueri."
   - p: "Tem pilates reformer em Alphaville?"
     r: "Entre os estúdios conferidos, o Studio Physio Pilates lista pilates reformer no Wellhub, além de aeropilates e power pilates."
   - p: "Tem pilates no sábado em Alphaville?"
@@ -69,6 +73,25 @@ O pilates de estúdio em Alphaville é um serviço de dia útil. Studio Vitalle,
 | Studio Vitalle | Platinum | não encontrado |
 
 A diferença entre o Silver e o Platinum é grande, e costuma refletir o preço da aula direta no estúdio. Compare com os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+
+## Pilates no resto de Barueri, pelo Wellhub
+
+Fora de Alphaville, a busca de pilates do Wellhub em Barueri, lida em 23/11/2026, mostra estúdios e academias que ainda não têm ficha no guia. Servem de ponto de partida para quem mora no centro e nos bairros:
+
+| Lugar | Bairro | Wellhub a partir de |
+|---|---|---|
+| Pure Pilates Barueri Centro | Centro (Av. 26 de Março) | Silver, R$ 149,99 |
+| Pure Pilates Rua da Prata | Jardim dos Camargos | Silver, R$ 149,99 |
+| Voll Pilates Bethaville | Bethaville | Silver, R$ 149,99 |
+| Studio de Pilates Inspire & Expire | Jardim dos Camargos | Silver+, R$ 199,99 |
+| Quali Studio Pilates | Jardim dos Camargos | Silver+, R$ 199,99 |
+| UP Physio Pilates e Acupuntura | Jardim Silveira | Silver+, R$ 199,99 |
+| Pilates Débora Borborema | Vila Militar | Silver+, R$ 199,99 |
+| Pilates Leoene Amorim | Centro | Gold, R$ 319,99 |
+| S & L Studio Pilates | Bethaville | Gold+, R$ 439,99 |
+| Studio Mahêla | Vila Engenho Novo | Platinum, R$ 599,99 |
+
+Academias com pilates na grade, como a Texfit e a Primax, no centro, também aparecem na mesma busca. O plano indicado é o de entrada de cada lugar; a aula de pilates pode exigir plano acima, e vários estúdios trabalham com turmas pequenas e horário marcado. Confira no aplicativo antes de ir.
 
 ## O que o guia ainda não conferiu
 

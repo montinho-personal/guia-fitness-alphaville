@@ -27,7 +27,16 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-11-28
+perguntas:
+  - p: "Quanto custa um personal trainer em casa no Tamboré?"
+    r: "Não há tabela oficial. A calculadora de preço de personal do guia mostra uma faixa de referência editorial para aula em casa no Tamboré, por aula e por mês, conforme quantas vezes você treina na semana. Pergunte se o deslocamento entra no preço e se o condomínio cobra alguma taxa para o profissional entrar."
+  - p: "Qual o valor de 1 hora de personal trainer?"
+    r: "Depende do formato e da frequência. A aula avulsa costuma custar mais que a aula dentro de um pacote mensal. A calculadora do guia mostra as duas faixas de referência para o Tamboré; use-as como ponto de partida para a conversa, não como preço fechado."
+  - p: "O treino em casa é eficaz?"
+    r: "Pode ser, se tiver progressão ao longo das semanas: mais carga, mais repetições ou exercícios mais difíceis. A falta de aparelhos limita cargas altas; quando isso pesar, dá para combinar a aula em casa com a sala do condomínio ou uma academia do bairro."
+  - p: "Personal pode dar aula dentro do condomínio no Tamboré?"
+    r: "Depende do regulamento de cada residencial. Antes da primeira aula, confirme com a portaria ou a administração como o profissional entra, se precisa de cadastro e se pode usar a academia do condomínio ou só a sua casa."
 ---
 
 > **Transparência.** O dono deste guia é o Montinho, personal chamado para treinar gente do Tamboré dentro de casa. A caixa com o nome dele, no rodapé, é propaganda que ele mesmo publica.
@@ -73,4 +82,4 @@ A rotina em casa garante constância. Para quem também gosta de máquinas e ani
 
 O guia não tem registro de como nenhuma das duas trata profissionais de fora. Consulte a unidade antes de aparecer com o seu.
 
-Indeciso sobre contratar alguém ou seguir por conta própria? Os prós e contras aparecem lado a lado na página [academia ou personal trainer](/guias/academia-ou-personal/). O panorama do bairro fica na [visão geral sobre personal no Tamboré](/guias/personal-trainer-tambore/).
+Indeciso sobre contratar alguém ou seguir por conta própria? Os prós e contras aparecem lado a lado na página [academia ou personal trainer](/guias/academia-ou-personal/). O panorama do bairro fica na [visão geral sobre personal no Tamboré](/guias/personal-trainer-tambore/). Para ter uma ideia de preço antes da conversa, a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/) mostra a faixa de referência para aula em casa no Tamboré, por aula e por mês. Na busca do Google, aparecem sobretudo perfis de personal da região e sites que reúnem profissionais; compare a experiência e como cada um conduz a aula, não só o valor. O Montinho, que mantém este guia, explica como atende em casa no bairro na página de [personal trainer a domicílio no Tamboré](https://www.montinhopersonal.com.br/personal-trainer-a-domicilio-tambore?utm_source=guiafitnessalphaville&utm_medium=referral&utm_campaign=texto&utm_content=personal-trainer-a-domicilio-tambore), no site dele.
