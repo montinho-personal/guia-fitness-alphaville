@@ -185,3 +185,14 @@ test('diária x mensal: contas da NitroGym e da Ironberg', () => {
   const i = compararDiaria(12000, 4, 59900, 12000);
   assert.deepEqual([i.diarias, i.primeiroMes, i.idasParaEmpatar, i.compensaDiaria], [48000, 71900, 5, true]);
 });
+
+test('horários: "à meia-noite" no singular', async () => {
+  const { faixasTexto } = await import('../src/lib/horarios.ts');
+  assert.equal(faixasTexto([[300, 1440]]), '5h à meia-noite');
+  assert.equal(faixasTexto([[360, 1320]]), '6h às 22h');
+});
+
+test('acesso: mês de teste não vira "aula experimental" no botão', async () => {
+  const { rotuloBotao } = await import('../src/lib/acesso.ts');
+  assert.equal(rotuloBotao({ tipo: 'treino-experimental', nome: 'Mês teste', destino: { tipo: 'consulta' } } as any), 'Consultar o mês de teste');
+});

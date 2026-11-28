@@ -140,4 +140,4 @@ export function hora(m: number): string {
   const t = ((m % 1440) + 1440) % 1440, h = Math.floor(t / 60), mm = t % 60;
   return mm ? `${h}h${String(mm).padStart(2, '0')}` : `${h}h`;
 }
-export const faixasTexto = (fx: [number, number][]) => fx.map(([a, b]) => (a <= 0 && b >= 1440 ? '24 horas' : `${hora(a)} às ${hora(b)}`)).join(' e ');
+export const faixasTexto = (fx: [number, number][]) => fx.map(([a, b]) => (a <= 0 && b >= 1440 ? '24 horas' : `${hora(a)} ${b % 1440 === 0 ? 'à' : 'às'} ${hora(b)}`)).join(' e ');

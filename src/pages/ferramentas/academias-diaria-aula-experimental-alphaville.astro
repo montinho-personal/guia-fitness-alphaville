@@ -22,7 +22,7 @@ const mensalDe = (a: Academia) => {
   const p = pl.find((x) => /^mensal$|recorr|sem fidelidade/i.test(x.nome)) ?? null;
   const c = p ? paraCentavos(p.preco.replace(/\/m[eê]s.*/i, '').replace(/[^\d,]/g, '')) : null;
   const tx = a.data.mensalidade?.resumo?.match(/matr[íi]cula de R\$ ?([\d.,]+)/i);
-  const t = tx ? paraCentavos(tx[1]) : 0;
+  const t = tx ? paraCentavos(tx[1].replace(/[.,]$/, '')) : 0; // "R$ 120." no fim da frase: o ponto final não é decimal
   return p && typeof c === 'number' ? { nome: p.nome, centavos: c, taxa: typeof t === 'number' ? t : 0 } : null;
 };
 
@@ -233,6 +233,10 @@ const dataBR = (d: Date) => dataLonga(d);
       }
       resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} em academia aberta nesse horário.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
       vazio.hidden = n > 0;
+      // Filtros no endereço, para recarregar ou compartilhar com o mesmo resultado.
+      { const q = new URLSearchParams(location.search); const set = (k: string, v: string) => { if (v) q.set(k, v); else q.delete(k); };
+        set('regiao', reg); set('data', data && data !== agoraSP().data ? data : ''); set('hora', horaV); set('idas', idas && idas !== 4 ? String(idas) : ''); set('preco', soPreco ? '1' : '');
+        history.replaceState(null, '', `?${q}`); }
       if (origem !== 'inicio') ev('acesso_diaria_busca', { regiao: reg || 'todas', com_hora: data && horaV ? 1 : 0, so_preco: soPreco ? 1 : 0, idas, resultados: n });
     }
     f.addEventListener('change', () => aplicar());
@@ -258,7 +262,13 @@ const dataBR = (d: Date) => dataLonga(d);
     // Estado inicial: hoje, sem hora; ?modo=teste abre o segundo caminho.
     const p = new URLSearchParams(location.search);
     el('data').value = agoraSP().data; el('data').min = agoraSP().data;
-    if (p.get('regiao')) el('regiao').value = p.get('regiao')!;
+    // Ao voltar para a aba (ou depois da meia-noite), "hoje" é recalculado.
+    el('hora').addEventListener('focus', () => { const h = agoraSP().data; el('data').min = h; if (el('data').value < h) el('data').value = h; });
+    if (p.get('regiao') && el('regiao').querySelector(`option[value="${CSS.escape(p.get('regiao')!)}"]`)) el('regiao').value = p.get('regiao')!;
+    { const dv = p.get('data'); if (dv && /^\d{4}-\d{2}-\d{2}$/.test(dv) && dv >= agoraSP().data) el('data').value = dv; }
+    if (p.get('hora') && /^\d{2}:\d{2}$/.test(p.get('hora')!)) el('hora').value = p.get('hora')!;
+    { const iv = p.get('idas'); if (iv && el('idas').querySelector(`option[value="${CSS.escape(iv)}"]`)) el('idas').value = iv; }
+    if (p.get('preco') === '1') (el('preco') as HTMLInputElement).checked = true;
     modo(p.get('modo') === 'teste' ? 'teste' : 'diaria', false);
     aplicar('inicio');
   </script>
