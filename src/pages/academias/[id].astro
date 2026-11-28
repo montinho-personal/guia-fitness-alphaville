@@ -57,7 +57,7 @@ const { a, todas } = Astro.props as { a: Academia; todas: Academia[] };
 const d = a.data;
 const regiao = REGIOES[d.regiao];
 const temPersonal = (await guias()).some((x) => x.id === `personal-trainer-${a.id}`);
-const guiasRel = [COMPARATIVOS[a.id] ?? (d.tipo === 'box' ? '/modalidades/crossfit/' : d.modalidades.includes('musculacao') ? '/modalidades/musculacao/' : null), personalDaRegiao(d.regiao, d.bairro), e24h(d.horario) ? '/ferramentas/academias-abertas-alphaville/' : null, abreDomingo(d.horario) ? '/ferramentas/academias-abertas-alphaville/' : null, d.mensalidade ? '/academias/precos/' : null, d.agregadores.length ? '/academias/wellhub-totalpass/' : null].filter((u): u is string => !!u && !!ARTIGOS[u]).slice(0, 4);
+const guiasRel = [COMPARATIVOS[a.id] ?? (d.tipo === 'box' ? '/modalidades/crossfit/' : d.modalidades.includes('musculacao') ? '/modalidades/musculacao/' : null), personalDaRegiao(d.regiao, d.bairro), e24h(d.horario, d.horario_status) ? '/ferramentas/academias-abertas-alphaville/' : null, abreDomingo(d.horario, d.horario_status) ? '/ferramentas/academias-abertas-alphaville/' : null, d.mensalidade ? '/academias/precos/' : null, d.agregadores.length ? '/academias/wellhub-totalpass/' : null].filter((u): u is string => !!u && !!ARTIGOS[u]).slice(0, 4);
 const vizinhas = todas.filter((o) => o.id !== a.id && o.data.regiao === d.regiao).sort((x, y) => Number(y.data.bairro === d.bairro) - Number(x.data.bairro === d.bairro)).slice(0, 5);
 const conf = conferidoEm(a);
 const nivel = nivelVerificacao(a);
@@ -91,7 +91,7 @@ const hojeIso = new Date().toISOString().slice(0, 10);
         <i data-dado="i" hidden></i>
         <div class="resposta">
           <span class="rotulo">Dados principais</span>
-          <p><strong>Endereço:</strong> {d.endereco}. <strong>Horário:</strong> {horarioResumo(d.horario)}. <strong>Mensalidade:</strong> {d.mensalidade ? d.mensalidade.valor : 'não confirmada com a academia'}.</p>
+          <p><strong>Endereço:</strong> {d.endereco}. <strong>Horário:</strong> {horarioResumo(d.horario, d.horario_status)}. <strong>Mensalidade:</strong> {d.mensalidade ? d.mensalidade.valor : 'não confirmada com a academia'}.</p>
         </div>
         <i data-dado="f" hidden></i>
 

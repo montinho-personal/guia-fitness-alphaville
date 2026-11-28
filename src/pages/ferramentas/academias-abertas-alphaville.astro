@@ -50,7 +50,9 @@ const abreAntes6 = U.filter((x) => !x.d24.length && uteis.every((d) => abreNoDia
 const fechaDepois22 = U.filter((x) => !x.d24.length && uteis.every((d) => abreNoDia(x, d) && Math.max(...x.horario[d].map((s) => faixaMin(s)[1])) > 1320));
 const maisTarde = domingo.filter((x) => !x.e24 && Math.max(...x.horario.dom.map((s) => faixaMin(s)[1])) > 900).slice(0, 3);
 const comPadraoFeriado = U.filter((x) => x.horario_feriados);
-const proximoFeriado = feriados.find((f) => f.data >= '2026-11-18');
+// Próximo feriado a partir do dia do build, no fuso de São Paulo (o site é reconstruído pelas rotinas diárias).
+const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+const proximoFeriado = feriados.find((f) => f.data >= hojeSP);
 const lista = (xs: Un[]) => xs.map((x) => x.nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const faixaDia = (x: Un, dia: string) => faixasTexto(x.horario[dia as 'dom'].map(faixaMin));
 const fechaDia = (x: Un, dia: string) => hora(Math.max(...x.horario[dia as 'dom'].map((s) => faixaMin(s)[1])));
@@ -223,7 +225,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         }
         ok = okF.sort((a, b) => b[2] - a[2] || b[0] - a[0]).map((z) => z[1]);
         titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} às ${fimTxt}`;
-        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` Outras ${incomp} abrem nesse dia, mas não ficam abertas durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} às ${fimTxt}.`;
+        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} às ${fimTxt}.`;
       }
       lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button><button type="button" data-aj="curto">Treino de 45 min</button><button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';

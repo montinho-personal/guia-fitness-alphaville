@@ -154,3 +154,34 @@ test('benefícios: "Fisiculturismo" no Wellhub conta como musculação (decisão
     assert.match(y, /atividades: \[[^\]]*Fisiculturismo[^\]]*\]\n(?:\s*#.*\n)?\s*musculacao: true/, f);
   }
 });
+
+// Rodada 4 (28/11/2026): academias abertas e diária/aula experimental.
+import { avaliar as avaliarH, situacaoNoDia, e24hTodos, type UnidadeHorario, type Feriado } from '../src/lib/horarios.ts';
+import { compararDiaria } from '../src/lib/acesso.ts';
+const FER = JSON.parse(readFileSync(new URL('../src/data/feriados.json', import.meta.url), 'utf8'));
+const vazioH = { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] };
+
+test('horários: limite do fechamento (sábado 7h-15h)', () => {
+  const u: UnidadeHorario = { horario: { ...vazioH, sab: ['07:00-15:00'] }, municipio: 'Barueri' };
+  assert.equal(avaliarH(u, '2026-11-28', 840, 60, []).tipo, 'compativel');
+  assert.equal(avaliarH(u, '2026-11-28', 899, 30, []).tipo, 'incompativel');
+  assert.equal(avaliarH(u, '2026-11-28', 900, 30, []).tipo, 'incompativel');
+});
+
+test('feriados.json: ordem, sem duplicata, nacionais de 2027; grade genérica de feriado fica a confirmar; domingo a confirmar não é 24h', () => {
+  const ds: string[] = FER.feriados.map((f: Feriado) => f.data);
+  assert.deepEqual(ds, [...ds].sort()); assert.equal(new Set(ds).size, ds.length);
+  for (const d of ['2026-12-25', '2027-01-01', '2027-04-21', '2027-05-01', '2027-07-09', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25']) assert.ok(ds.includes(d), d);
+  const h24 = ['00:00-23:59'];
+  const ib = { horario: { seg: h24, ter: h24, qua: h24, qui: h24, sex: h24, sab: h24, dom: h24 }, horario_feriados: { faixas: h24 }, municipio: 'Barueri' };
+  assert.equal(situacaoNoDia(ib as any, '2026-12-25', FER.feriados).tipo, 'a-confirmar');
+  assert.equal(e24hTodos({ ...ib, horario_status: { dom: 'a-confirmar' } } as any), false);
+});
+
+test('diária x mensal: contas da NitroGym e da Ironberg', () => {
+  const n = compararDiaria(9000, 7, 58900);
+  assert.deepEqual([n.diarias, n.compensaDiaria, n.idasParaEmpatar], [63000, false, 7]);
+  assert.equal(compararDiaria(9000, 6, 58900).compensaDiaria, true);
+  const i = compararDiaria(12000, 4, 59900, 12000);
+  assert.deepEqual([i.diarias, i.primeiroMes, i.idasParaEmpatar, i.compensaDiaria], [48000, 71900, 5, true]);
+});

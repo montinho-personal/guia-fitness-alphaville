@@ -94,8 +94,11 @@ export const faixa = (f: string) => { const [a, b] = f.split('-'); return a === 
 export const faixasDia = (fs: string[]) => (fs.length ? fs.map(faixa).join(' e ') : 'sem horário listado');
 
 /** Aberta 24 horas nos sete dias, segundo o horário publicado. */
-export const e24h = (h: Horario) => DIAS.every((d) => h[d].length === 1 && h[d][0] === '00:00-23:59');
-export const abreDomingo = (h: Horario) => h.dom.length > 0;
+// `st` é o horario_status da ficha: dia "a confirmar" não conta como aberto nem como 24 horas, mesmo com faixa.
+type StatusH = Partial<Record<string, 'fechado' | 'a-confirmar'>> | undefined;
+const confirmado = (st: StatusH, d: string) => !st || !st[d];
+export const e24h = (h: Horario, st?: StatusH) => DIAS.every((d) => confirmado(st, d) && h[d].length === 1 && h[d][0] === '00:00-23:59');
+export const abreDomingo = (h: Horario, st?: StatusH) => confirmado(st, 'dom') && h.dom.length > 0;
 export const abertura = (h: Horario) => (h.seg.length ? min(h.seg[0].split('-')[0]) : null);
 export const fechamento = (h: Horario) => (h.seg.length ? min(h.seg[h.seg.length - 1].split('-')[1]) : null);
 export const abreAntesDas6 = (h: Horario) => { const a = abertura(h); return a !== null && a < 360; };
@@ -104,11 +107,11 @@ export const fechaApos22 = (h: Horario) => { const f = fechamento(h); return f !
 export const horasSemana = (h: Horario) => Math.round(DIAS.reduce((t, d) => t + h[d].reduce((s, f) => { const [a, b] = f.split('-'); return s + (min(b) + (b === '23:59' ? 1 : 0) - min(a)); }, 0), 0) / 60);
 
 /** Resumo em uma linha: "Seg a sex, 6h às 23h · sáb, 9h às 17h · dom, 10h às 14h" */
-export function horarioResumo(h: Horario): string {
-  if (e24h(h)) return '24 horas, todos os dias';
+export function horarioResumo(h: Horario, st?: StatusH): string {
+  if (e24h(h, st)) return '24 horas, todos os dias';
   const grupos: { dias: string[]; texto: string }[] = [];
   for (const d of DIAS) {
-    const texto = faixasDia(h[d]);
+    const texto = st?.[d] === 'a-confirmar' ? 'a confirmar' : st?.[d] === 'fechado' ? 'fechado' : faixasDia(h[d]);
     const ultimo = grupos[grupos.length - 1];
     if (ultimo && ultimo.texto === texto) ultimo.dias.push(d);
     else grupos.push({ dias: [d], texto });
@@ -166,9 +169,9 @@ export function paraFerramentas(lista: Academia[]) {
     endereco: a.data.endereco,
     geo: a.data.geo,
     modalidades: a.data.modalidades,
-    horario: horarioResumo(a.data.horario),
-    h24: e24h(a.data.horario),
-    domingo: abreDomingo(a.data.horario),
+    horario: horarioResumo(a.data.horario, a.data.horario_status),
+    h24: e24h(a.data.horario, a.data.horario_status),
+    domingo: abreDomingo(a.data.horario, a.data.horario_status),
     cedo: abreAntesDas6(a.data.horario),
     tarde: fechaApos22(a.data.horario),
     horasSemana: horasSemana(a.data.horario),
