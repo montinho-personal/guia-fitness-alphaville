@@ -85,7 +85,7 @@ export function avaliar(r: Respostas): Resultado {
     const x = q.opcoes.find((y) => y.id === r[q.id]); if (!x) continue;
     if (q.id === 'orcamento' && semAutonomia) { orcamentoIgnorado = x.o > 0; continue; }
     p += x.p; o += x.o;
-    if (x.motivo) { if (x.p > x.o) pro.presencial.push(x.motivo); else if (x.o > x.p) pro.online.push(x.motivo); else { pro.presencial.push(x.motivo); } }
+    if (x.motivo) { if (x.p > x.o) pro.presencial.push(x.motivo); else if (x.o > x.p) pro.online.push(x.motivo); else { pro.presencial.push(x.motivo); pro.online.push(x.motivo); } }
   }
   const precisaPresenca = semAutonomia || r.dor === 'sim' || r.precisa === 'correcao' || r.video === 'nao';
   const rotinaContra = r.agenda === 'impossivel' || r.agenda === 'dificil' || r.local === 'fora';
@@ -98,12 +98,13 @@ export function avaliar(r: Respostas): Resultado {
   let tipo: TipoResultado;
   if (precisaPresenca && rotinaContra) tipo = 'hibrido';
   else if (p - o >= MARGEM) tipo = 'presencial';
-  else if (o - p >= MARGEM) tipo = 'online';
+  // Quem precisa de presença (iniciante, dor, correção na hora, não grava vídeo) não recebe "online" puro.
+  else if (o - p >= MARGEM) tipo = precisaPresenca ? 'hibrido' : 'online';
   else tipo = 'ambos';
   const resumo = {
     presencial: 'Pelas suas respostas, ter o profissional ao lado durante o treino resolve mais do que um plano a distância.',
     online: 'Pelas suas respostas, você tem autonomia para treinar e precisa mais de plano, progressão e ajustes do que de alguém ao lado.',
-    hibrido: 'Você precisa de presença em parte do treino, mas a sua rotina não sustenta horário fixo toda semana. Combine as duas coisas de forma explícita: quantas aulas presenciais, com que frequência e o que acontece entre elas.',
+    hibrido: `Você precisa de presença em parte do treino, mas ${!rotinaContra ? 'o resto das suas respostas aponta para o online' : r.local === 'fora' && r.agenda !== 'impossivel' && r.agenda !== 'dificil' ? 'você passa parte do mês fora da região' : 'a sua rotina não sustenta horário fixo toda semana'}. Combine as duas coisas de forma explícita: quantas aulas presenciais, com que frequência e o que acontece entre elas.`,
     ambos: 'Suas respostas não apontam com folga para um lado. Os dois formatos podem funcionar: decida pelo que cabe melhor na sua agenda e no seu bolso.',
   }[tipo];
   return { tipo, titulo: TITULOS[tipo], resumo, proPresencial: pro.presencial, proOnline: pro.online, conflitos, avisos, completo, orcamentoIgnorado };

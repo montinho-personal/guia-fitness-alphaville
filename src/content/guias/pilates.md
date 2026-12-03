@@ -91,7 +91,7 @@ Fora de Alphaville, a busca de pilates do Wellhub em Barueri, lida em 23/11/2026
 | S & L Studio Pilates | Bethaville | Gold+, R$ 439,99 |
 | Studio Mahêla | Vila Engenho Novo | Platinum, R$ 599,99 |
 
-Academias com pilates na grade, como a Texfit e a Primax, no centro, também aparecem na mesma busca. O plano indicado é o de entrada de cada lugar; a aula de pilates pode exigir plano acima, e vários estúdios trabalham com turmas pequenas e horário marcado. Confira no aplicativo antes de ir.
+Academias com pilates na grade, como a [Texfit](/academias/texfit-barueri-centro/) e a Primax, no centro, também aparecem na mesma busca. O plano indicado é o de entrada de cada lugar; a aula de pilates pode exigir plano acima, e vários estúdios trabalham com turmas pequenas e horário marcado. Confira no aplicativo antes de ir.
 
 ## O que o guia ainda não conferiu
 
