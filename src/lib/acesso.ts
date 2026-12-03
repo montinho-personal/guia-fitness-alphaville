@@ -7,7 +7,7 @@ export type TipoAcesso = 'diaria' | 'aula-experimental' | 'treino-experimental' 
 export interface Oferta {
   tipo: TipoAcesso; nome: string; modalidades: string[]; musculacao: boolean;
   preco: { situacao: 'gratis' | 'valor' | 'a-partir-de' | 'referencia-rede' | 'a-consultar'; valor?: string; centavos?: number };
-  regras: string[]; horario_acesso?: string; horario_acesso_confirmado: boolean;
+  regras: string[]; horario_acesso?: string; vale_ate?: string; horario_acesso_confirmado: boolean;
   destino: { tipo: 'compra' | 'reserva' | 'contato' | 'pagina'; url: string; canal?: string };
   situacao: 'confirmada' | 'a-confirmar'; pendencias: string[];
   /** 'montinho': atendimento do Montinho no local; o botão leva ao WhatsApp dele, não ao canal da academia. */
@@ -43,6 +43,7 @@ export function rotuloBotao(o: Oferta): string {
 export type Disponibilidade =
   | { tipo: 'ok'; fecha: number; termina: number }
   | { tipo: 'confirme-acesso'; fecha: number; termina: number }
+  | { tipo: 'diaria-vence'; fecha: number; valeAte: string }
   | { tipo: 'fechada'; motivo: string }
   | { tipo: 'a-confirmar'; motivo: string };
 
@@ -54,6 +55,8 @@ export function disponibilidade(u: UnidadeHorario, o: Oferta, data: string, inic
   const r = avaliar(u, data, inicio, duracao, feriados);
   if (r.tipo === 'a-confirmar') return { tipo: 'a-confirmar', motivo: r.motivo };
   if (r.tipo === 'incompativel') return { tipo: 'fechada', motivo: r.motivo };
+  // Entrada que vence no fim do dia (Day Pass até 23h59): o treino precisa caber antes do limite.
+  if (o.vale_ate) { const [h, m] = o.vale_ate.split(':').map(Number); if (inicio + duracao > h * 60 + m + 1) return { tipo: 'diaria-vence', fecha: r.fecha, valeAte: o.vale_ate }; }
   return o.horario_acesso_confirmado && o.situacao === 'confirmada' ? { tipo: 'ok', fecha: r.fecha, termina: r.termina } : { tipo: 'confirme-acesso', fecha: r.fecha, termina: r.termina };
 }
 

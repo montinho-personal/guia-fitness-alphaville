@@ -19,7 +19,7 @@ const nomeMod = (m: string) => MODALIDADES[m] ?? m;
 // Plano mensal sem fidelidade (o mesmo período de um mês) e a matrícula, quando publicados.
 const mensalDe = (a: Academia) => {
   const pl = a.data.mensalidade?.planos ?? [];
-  const p = pl.find((x) => /^mensal$|recorr|sem fidelidade/i.test(x.nome)) ?? null;
+  const p = pl.find((x) => /sem fidelidade/i.test(x.nome)) ?? pl.find((x) => /^mensal$/i.test(x.nome)) ?? pl.find((x) => /recorr/i.test(x.nome)) ?? null;
   const c = p ? paraCentavos(p.preco.replace(/\/m[eê]s.*/i, '').replace(/[^\d,]/g, '')) : null;
   const tx = a.data.mensalidade?.resumo?.match(/matr[íi]cula de R\$ ?([\d.,]+)/i);
   const t = tx ? paraCentavos(tx[1].replace(/[.,]$/, '')) : 0; // "R$ 120." no fim da frase: o ponto final não é decimal
@@ -42,10 +42,12 @@ const dados = {
   whats: WHATSAPP,
 };
 const confirmadas = diariasMusc.filter((x) => x.o.situacao === 'confirmada');
+const REG_ALPHA = ['alphaville', 'tambore'];
+const listaD = (xs: typeof confirmadas) => xs.map((x) => `${x.a.data.nome} (${precoTexto(x.o)})`).join('; ');
 const titulo = 'Academias com diária e aula experimental em Alphaville';
 const descricao = 'Onde fazer musculação pagando só uma diária e onde testar antes de contratar em Alphaville, Tamboré e Barueri: preço, regras, reserva e o canal de cada academia.';
 const perguntas = [
-  { p: 'Tem academia com diária em Alphaville?', r: `Sim. Com diária de musculação confirmada na fonte oficial: ${confirmadas.map((x) => `${x.a.data.nome} (${precoTexto(x.o)})`).join('; ')}.` },
+  { p: 'Tem academia com diária em Alphaville?', r: `Sim. Com diária de musculação confirmada na fonte oficial, em Alphaville e no Tamboré: ${listaD(confirmadas.filter((x) => REG_ALPHA.includes(x.a.data.regiao)))}.${confirmadas.some((x) => !REG_ALPHA.includes(x.a.data.regiao)) ? ` Fora de Alphaville e do Tamboré: ${listaD(confirmadas.filter((x) => !REG_ALPHA.includes(x.a.data.regiao)))}.` : ''}` },
   { p: 'Quanto custa a diária da NitroGym Tamboré?', r: 'R$ 90 pelo day use, com pagamento direto no local e acesso a todas as áreas da academia, segundo o site da NitroGym. O estacionamento do shopping fica incluso por até 3 horas.' },
   { p: 'A Ironberg Alphaville vende diária?', r: 'Vende. O site da unidade mostra o Day Pass a R$ 120: uma entrada válida até 23h59 do dia de uso, com musculação e, onde houver, aulas de Hyrox e Ironbike com check-in no app. Dá para usar em até 7 dias depois da compra; passado esse prazo, o valor não é devolvido.' },
   { p: 'Tem day use na Smart Fit?', r: 'Tem o passe diário, que vale o dia inteiro, com as aulas coletivas da data. A central de ajuda da rede fala em valores a partir de R$ 24,90 (outro artigo da mesma central diz a partir de R$ 29,90): o preço de cada unidade aparece no app ou no totem da recepção. A Smart Fit não faz aula experimental. Alunos Black e ex-alunos com pendência não podem comprar o passe.' },
@@ -222,7 +224,7 @@ const dataBR = (d: Date) => dataLonga(d);
         if (data && horaV) {
           const d = disponibilidade(u, o, data, min(horaV), 60, J.feriados);
           const ate = (f2: number) => (f2 >= 2880 ? 'aberta 24 horas' : f2 > 1440 ? `aberta até ${hora(f2)} do dia seguinte` : `aberta até ${hora(f2)}`);
-          q.textContent = d.tipo === 'ok' ? `Academia ${ate(d.fecha)}; diária válida nesse horário.` : d.tipo === 'confirme-acesso' ? `Academia ${ate(d.fecha)}. Confirme o acesso com a unidade.` : d.tipo === 'fechada' ? 'Fechada nesse horário ou fecha antes de 1 hora de treino.' : 'Horário desse dia a confirmar com a unidade.';
+          q.textContent = d.tipo === 'ok' ? `Academia ${ate(d.fecha)}; diária válida nesse horário.` : d.tipo === 'confirme-acesso' ? `Academia ${ate(d.fecha)}. Confirme o acesso com a unidade.` : d.tipo === 'diaria-vence' ? `Academia ${ate(d.fecha)}, mas a diária vale só até ${d.valeAte.replace(':', 'h')} do dia de uso: não cabe 1 hora de treino.` : d.tipo === 'fechada' ? 'Fechada nesse horário ou fecha antes de 1 hora de treino.' : 'Horário desse dia a confirmar com a unidade.';
           if (d.tipo === 'ok' || d.tipo === 'confirme-acesso') abertas++;
         } else q.textContent = o.horario_acesso_confirmado && o.horario_acesso ? o.horario_acesso : 'Dentro do horário da academia; confirme o acesso com a unidade.';
         const comp = li.querySelector<HTMLElement>('[data-comp]')!, cent = Number(li.dataset.cent), mensal = Number(li.dataset.mensal), taxa = Number(li.dataset.taxa || 0);

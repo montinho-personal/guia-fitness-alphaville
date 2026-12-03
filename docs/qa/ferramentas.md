@@ -206,3 +206,12 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Com dor ou muita dúvida, o teste pode dar "os dois formatos" (diferença abaixo de 3 pontos), enquanto a resposta direta da página diz "escolha o presencial se tem dor ou insegurança". Ajustar o peso ou o texto é decisão do Renato.
 - Menores, sem correção agora: chips com rolagem escondida (o 2º grupo corta "Aceita com condições" no celular); áreas de toque entre 24 e 35 px (passam o mínimo do AA); a URL não grava os filtros; não há chip de Tamboré (a busca acha).
 
+
+### Decisões do Renato — 03/12/2026 (pendências das rodadas 4 e 5)
+
+- **Panobianco:** passa a "aceita com condições" nas duas unidades (a rede manda verificar as regras na unidade).
+- **Presencial ou online:** quem está começando, tem dor ou muita dúvida na execução e não tem a rotina contra recebe "presencial", não "os dois", como diz a resposta direta da página. Teste em `tests/qa-ferramentas.test.ts`.
+- **Ironberg ("veja o melhor com bom senso"):**
+  - A comparação diária x mensalidade passa a usar o plano sem fidelidade do site da unidade, "Global Mensal sem fidelidade" (R$ 599,99), que é o equivalente de um mês avulso; o "Recorrência 12 meses" tem compromisso de 12 meses e não é comparável. A ficha lista os dois.
+  - O Day Pass ganhou `vale_ate: '23:59'`: se o treino de 1 hora passa da meia-noite, a ferramenta avisa que a diária vence e não conta a academia como opção naquele horário. Teste em `tests/qa-ferramentas.test.ts`.
+  - "Tem academia com diária em Alphaville?" lista primeiro Alphaville e Tamboré e, à parte, as 3 Smart Fit de Barueri.
