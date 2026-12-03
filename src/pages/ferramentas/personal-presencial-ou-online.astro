@@ -51,9 +51,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
 
     <form class="po-form nao-imprime" id="po-form" aria-label="Teste presencial ou online">
       {PERGUNTAS.map((q, i) => (
-        <fieldset class="po-q" data-q={q.id}>
+        <fieldset class="po-q" data-q={q.id} aria-describedby={q.ajuda ? `po-ajuda-${q.id}` : undefined}>
           <legend><span class="po-n">{i + 1}</span> {q.titulo}</legend>
-          {q.ajuda && <p class="po-ajuda">{q.ajuda}</p>}
+          {q.ajuda && <p class="po-ajuda" id={`po-ajuda-${q.id}`}>{q.ajuda}</p>}
           <div class="po-ops">{q.opcoes.map((o) => <label class="po-op"><input type="radio" name={q.id} value={o.id}><span>{o.rotulo}</span></label>)}</div>
         </fieldset>
       ))}
@@ -63,7 +63,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
       <noscript><p class="caixa">O teste precisa de JavaScript. A comparação abaixo usa os mesmos critérios.</p></noscript>
     </form>
 
-    <section class="po-res" id="po-res" tabindex="-1" aria-live="polite" aria-labelledby="po-res-t" hidden>
+    <section class="po-res" id="po-res" tabindex="-1" aria-labelledby="po-res-t" hidden>
       <span class="rotulo">Seu resultado</span>
       <h2 id="po-res-t"></h2>
       <p id="po-resumo"></p>
