@@ -149,7 +149,7 @@ revisor: null
 publicado_em: '2026-11-13'
 atualizado_em: '2026-11-16'
 personal_externo:
-  status: aceita
+  status: aceita-com-condicoes
   condicoes:
   - A rede pede para verificar as regras e os planos diretamente na unidade.
   taxa:

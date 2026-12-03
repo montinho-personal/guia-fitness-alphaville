@@ -49,6 +49,8 @@ const academias = defineCollection({
       preco: z.object({ situacao: z.enum(['gratis', 'valor', 'a-partir-de', 'referencia-rede', 'a-consultar']), valor: z.string().optional(), centavos: z.number().int().optional() }),
       regras: z.array(z.string()).default([]),
       horario_acesso: z.string().optional(),
+      // Hora-limite da entrada avulsa no dia de uso (ex.: Day Pass da Ironberg, até 23h59).
+      vale_ate: z.string().regex(/^\d\d:\d\d$/).optional(),
       horario_acesso_confirmado: z.boolean().default(false),
       destino: z.object({ tipo: z.enum(['compra', 'reserva', 'contato', 'pagina']), url: z.string().url(), canal: z.string().optional() }),
       // 'montinho': atendimento do Montinho Personal Trainer no local (publicidade da casa); o botão abre o WhatsApp dele.

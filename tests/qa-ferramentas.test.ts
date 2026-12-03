@@ -219,3 +219,18 @@ test('QA5: híbrido por viagem não fala de horário fixo', () => {
   assert.equal(r.tipo, 'hibrido');
   assert.doesNotMatch(r.resumo, /horário fixo/);
 });
+
+// Decisões do Renato em 03/12/2026
+import { disponibilidade as dispAV } from '../src/lib/acesso.ts';
+
+test('Decisão 03/12: com dor ou começando, sem rotina contra, o teste aponta presencial (não "os dois")', () => {
+  const r = avaliarFP({ experiencia: 'comecando', execucao: 'alguns', dor: 'sim', presenca: 'ajuda', video: 'talvez', agenda: 'as-vezes', local: 'academia', precisa: 'plano', orcamento: 'pesa' });
+  assert.equal(r.tipo, 'presencial');
+});
+
+test('Decisão 03/12: Day Pass que vale até 23h59 não serve para treino que passa da meia-noite', () => {
+  const un = { horario: { seg: ['00:00-23:59'], ter: ['00:00-23:59'], qua: ['00:00-23:59'], qui: ['00:00-23:59'], sex: ['00:00-23:59'], sab: ['00:00-23:59'], dom: ['00:00-23:59'] } } as any;
+  const o = { tipo: 'diaria', nome: 'Day Pass', modalidades: [], musculacao: true, preco: { situacao: 'valor' }, regras: [], horario_acesso_confirmado: true, destino: { tipo: 'compra', url: 'https://x.y/' }, situacao: 'confirmada', pendencias: [], vale_ate: '23:59' } as any;
+  assert.equal(dispAV(un, o, '2026-12-03', 23 * 60 + 30, 60, []).tipo, 'diaria-vence');
+  assert.notEqual(dispAV(un, o, '2026-12-03', 22 * 60, 60, []).tipo, 'diaria-vence');
+});
