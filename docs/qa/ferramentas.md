@@ -17,8 +17,8 @@ achados e o que foi corrigido.
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
-| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `tests/personal.test.ts` | — |
-| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `tests/formato-personal.test.ts` | — |
+| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
+| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | sem teste próprio | — |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | sem teste próprio | — |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | sem teste próprio | — |
@@ -181,3 +181,28 @@ O motor de horários e as contas de diária contra mensalidade estavam certos em
 - A comparação da Ironberg usa o plano "Recorrência 12 meses" (R$ 599), e o texto o chama de plano mensal. O site da unidade tem também o "Global Mensal R$ 599,99 sem fidelidade". Decidir qual plano usar e qual nome mostrar.
 - O "Day Pass" da Ironberg vale até 23h59. Às 23h30, a página mostra "aberta 24 horas" sem avisar desse limite.
 - A pergunta "Tem academia com diária em Alphaville?" inclui 3 Smart Fit de Barueri fora de Alphaville.
+
+### Rodada 5 — 03/12/2026: personal externo e presencial ou online
+
+As rotinas de 29/11 a 02/12 não rodaram (a sessão ficou parada); esta rodada cobre a fila uma vez só.
+
+Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões, 96 links internos; formulário, 4 resultados, WhatsApp), mobile e acessibilidade (Pixel 7 e iPhone 13, WCAG 2.2 AA, ~150 focos por página, contraste calculado) e auditor (contagens contra as 68 fichas; 41.472 combinações do teste refeitas em implementação independente, 0 divergências, e 7 casos à mão).
+
+**Erros achados e corrigidos:**
+- Personal externo: clicar em qualquer ponto de um cartão filtrava a lista pela região e situação dele e desmarcava os chips (o seletor `[data-reg]` pegava também os cartões). Agora só os botões.
+- Personal externo: o link "Consultar a unidade" da Panobianco Barueri Centro saía `tel:+55` (o canal da ficha é um e-mail). Nova função `linkCanal` em `src/lib/personal.ts`: site, `mailto:` ou telefone válido; se não der, mostra o texto sem link.
+- Personal externo: a pergunta "Pode treinar com personal na Smart Fit?" dizia que bastava cadastro na unidade; as fichas e as Normas de Utilização (item 4.3) dizem que a rede avalia o pedido e, se autorizar, o profissional se cadastra e assina contrato. Texto corrigido; "cadastro é a regra" virou "o pedido mais comum".
+- Presencial ou online: quem nunca treinou (ou tem muita dúvida, dor, quer correção na hora ou não grava vídeo) podia receber "Online combina mais com você", com o resumo "você tem autonomia" e, na mesma tela, o aviso de que sem autonomia o online tende a não ser usado. Agora esse caso vira híbrido, com resumo próprio.
+- Presencial ou online: o híbrido por viagem dizia "sua rotina não sustenta horário fixo" para quem respondeu que mantém horário fixo. O resumo agora cita o motivo certo.
+- Presencial ou online: o motivo "cobrança, que os dois formatos podem dar" aparecia só na coluna do presencial; agora nas duas.
+- Acessibilidade: o anel de foco dos chips era cortado pelo contêiner com rolagem (padding de 6 px compensado por margem negativa); o resultado do teste era lido duas vezes (saiu o `aria-live`, fica o foco com `aria-labelledby`); os textos de ajuda das perguntas de dor e vídeo passaram a ser lidos pelo `aria-describedby` do fieldset.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`): `linkCanal` com e-mail, telefone, site e texto; resultado não online para quem nunca treinou; híbrido por viagem sem "horário fixo". Os dois testes de lógica falham com o `formatoPersonal.ts` anterior. Total: 134 passando.
+
+**Reteste** (Playwright, Pixel 7): clique no cartão não muda a contagem e mantém os chips; `mailto:` da Panobianco e nenhum `tel:+55`; anel com 6 px livres em volta; o caso "nunca treinei + online" dá híbrido com o resumo novo; sem erro de console. `npm run verificar`: 0 erros, 23 avisos (a base).
+
+**Pendente (decisão do Renato ou fonte):**
+- Panobianco aparece como "aceita" sem condições, mas a ficha registra "a rede pede para verificar as regras diretamente na unidade". Reclassificar para "com condições" é decisão editorial.
+- Com dor ou muita dúvida, o teste pode dar "os dois formatos" (diferença abaixo de 3 pontos), enquanto a resposta direta da página diz "escolha o presencial se tem dor ou insegurança". Ajustar o peso ou o texto é decisão do Renato.
+- Menores, sem correção agora: chips com rolagem escondida (o 2º grupo corta "Aceita com condições" no celular); áreas de toque entre 24 e 35 px (passam o mínimo do AA); a URL não grava os filtros; não há chip de Tamboré (a busca acha).
+

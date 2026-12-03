@@ -1,0 +1,104 @@
+nome: Academia Texfit
+regiao: barueri
+bairro: Centro
+tipo: academia
+titulo_seo: 'Academia Texfit Barueri: horário, endereço e Wellhub'
+resumo: 'Academia de musculação no centro de Barueri, perto do Ginásio José Corrêa, com pilates, pole dance, bike e aulas de dança na grade e entrada pelo Wellhub a partir do Silver+.'
+endereco: 'R. João Acácio de Almeida, 153 - Centro, Barueri - SP, 06401-127'
+geo:
+  lat: -23.5088728
+  lng: -46.8674179
+horario:
+  seg:
+  - 05:00-22:00
+  ter:
+  - 05:00-22:00
+  qua:
+  - 05:00-22:00
+  qui:
+  - 05:00-22:00
+  sex:
+  - 05:00-22:00
+  sab:
+  - 08:00-16:00
+  dom:
+  - 10:00-14:00
+modalidades:
+- musculacao
+- pilates
+- danca
+- bike
+- funcional
+atividades_listadas:
+- Musculação
+- Fisiculturismo
+- Pilates
+- Pole dance
+- Fitness dance
+- Zumba
+- Jump
+- Estúdio de bike
+- Circuitos funcionais
+- Glúteos, abdômen e pernas
+- Corrida na esteira
+comodidades:
+- Ar-condicionado
+- Área infantil
+- Armários
+- Vestiário com chuveiro
+- Estacionamento
+- Estacionamento acessível
+- Nutricionista
+- Personal trainer
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Circuitos funcionais", "Corrida na esteira", "Estúdio de bike", "Fisiculturismo", "Fitness dance", "Glúteos, abdômen e pernas", "Jump", "Musculação", "Pernas", "Pilates", "Pole dance", "Zumba"]
+  musculacao: true
+  condicoes: ["Sem necessidade de agendamento, segundo o Wellhub."]
+  conferido_em: '2026-12-03'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/academia-texfit-centro/
+mensalidade: null
+site: https://linktr.ee/academiatexfit
+telefone: '(11) 94321-3876'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da academia no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-texfit-centro/
+  conferido_em: '2026-12-03'
+  nivel: fonte-publica
+divergencias: []
+pendencias:
+- Mensalidade direta, que não é publicada
+- Regra para personal externo
+- Se as aulas de pilates e pole dance exigem plano acima do Silver+ ou reserva
+- Horário em feriados (o Wellhub avisa que pode mudar)
+perguntas:
+- p: Onde fica a Academia Texfit em Barueri?
+  r: 'Na Rua João Acácio de Almeida, 153, no Centro de Barueri. A página da academia no Wellhub diz que ela fica a cerca de 350 metros do Ginásio José Corrêa.'
+- p: Qual o horário da Academia Texfit?
+  r: 'De segunda a sexta, das 5h às 22h; sábado, das 8h às 16h; domingo, das 10h às 14h, segundo o Wellhub. Em feriados o horário pode mudar.'
+- p: A Texfit aceita Wellhub?
+  r: 'Sim, a partir do plano Silver+ (R$ 199,99 por mês na tabela do Wellhub conferida em 03/12/2026), sem necessidade de agendamento.'
+- p: Tem pilates e pole dance na Texfit?
+  r: 'Os dois aparecem entre as atividades da academia no Wellhub, junto com musculação, bike, jump, zumba e fitness dance. Confirme na recepção a grade da semana e se a aula pede reserva.'
+analise:
+- 'Academia de bairro no centro de Barueri, a uma quadra do Ginásio José Corrêa e perto da Panobianco Barueri Centro. A página no Wellhub a descreve como focada em musculação, climatizada, e lista também pilates, pole dance, bike e aulas de dança.'
+- 'Abre às 5h nos dias úteis e funciona também no domingo, das 10h às 14h. No Wellhub entra a partir do Silver+, acima do Basic da Panobianco vizinha; a mensalidade direta não é publicada.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-03'
+atualizado_em: '2026-12-03'

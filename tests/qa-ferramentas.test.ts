@@ -196,3 +196,26 @@ test('acesso: mês de teste não vira "aula experimental" no botão', async () =
   const { rotuloBotao } = await import('../src/lib/acesso.ts');
   assert.equal(rotuloBotao({ tipo: 'treino-experimental', nome: 'Mês teste', destino: { tipo: 'consulta' } } as any), 'Consultar o mês de teste');
 });
+
+// Rodada 5 (03/12/2026): personal externo e presencial ou online
+import { linkCanal } from '../src/lib/personal.ts';
+import { avaliar as avaliarFP } from '../src/lib/formatoPersonal.ts';
+
+test('QA5: canal de e-mail vira mailto, não tel:+55 vazio', () => {
+  assert.equal(linkCanal('Barueri.centro@panobiancoacademia.com.br'), 'mailto:Barueri.centro@panobiancoacademia.com.br');
+  assert.equal(linkCanal('(11) 93419-1818'), 'tel:+5511934191818');
+  assert.equal(linkCanal('https://exemplo.com.br/'), 'https://exemplo.com.br/');
+  assert.equal(linkCanal('recepção'), '');
+});
+
+test('QA5: quem nunca treinou não recebe "online" com resumo de autonomia', () => {
+  const r = avaliarFP({ experiencia: 'nunca', execucao: 'segura', dor: 'nao', presenca: 'sozinho', video: 'sim', agenda: 'facil', local: 'casa', precisa: 'plano', orcamento: 'decisivo' });
+  assert.notEqual(r.tipo, 'online');
+  assert.doesNotMatch(r.resumo, /você tem autonomia/);
+});
+
+test('QA5: híbrido por viagem não fala de horário fixo', () => {
+  const r = avaliarFP({ experiencia: 'nunca', execucao: 'insegura', dor: 'sim', presenca: 'preciso', video: 'nao', agenda: 'facil', local: 'fora', precisa: 'correcao', orcamento: 'pouco' });
+  assert.equal(r.tipo, 'hibrido');
+  assert.doesNotMatch(r.resumo, /horário fixo/);
+});

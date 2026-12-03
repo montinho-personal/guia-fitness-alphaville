@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, dataCurta, linkMontinho, REGIOES, urlAcademia } from '../../lib/dados';
-import { politicaPE, respostasPE, STATUS_PE, type StatusPE } from '../../lib/personal';
+import { linkCanal, politicaPE, respostasPE, STATUS_PE, type StatusPE } from '../../lib/personal';
 
 const URL_PAG = '/ferramentas/academias-que-aceitam-personal-externo/';
 // Escopo: academias com sala de musculação. Boxes e estúdios trabalham em aula com professor próprio.
@@ -23,7 +23,6 @@ const nomes = (xs: typeof lista) => xs.map((x) => x.a.data.nome).join(', ').repl
 // Agrupa por rede: "Smart Fit (5 unidades), Bluefit (3 unidades) e Ironberg".
 const porRede = (xs: typeof lista) => { const m = new Map<string, number>(); xs.forEach((x) => { const r = x.a.data.rede || x.a.data.nome; m.set(r, (m.get(r) ?? 0) + 1); }); return [...m].sort((x, y) => y[1] - x[1]).map(([r, n]) => (n > 1 ? `${r} (${n} unidades)` : r)).join(', ').replace(/, ([^,]*)$/, ' e $1'); };
 const ultima = lista.map((x) => x.p.conferido).filter((d): d is Date => !!d).sort((a, b) => b.getTime() - a.getTime())[0];
-const tel = (t?: string) => (t ? `tel:+55${t.replace(/\D/g, '')}` : '');
 
 const titulo = 'Academias que aceitam personal externo em Alphaville';
 const descricao = 'Posso levar meu personal para a academia? Veja, unidade por unidade em Alphaville, Tamboré, Barueri e Santana, quem aceita, o cadastro e quem paga a taxa.';
@@ -31,8 +30,8 @@ const perguntas = [
   { p: 'Posso levar meu personal para a academia?', r: `Depende da academia. Não há uma regra única: cada rede ou unidade define se aceita personal de fora, se exige cadastro e se cobra taxa. Entre as academias conferidas pelo guia em Alphaville e região, ${aceitam.length ? `aceitam personal externo as unidades de ${porRede(aceitam)}` : 'nenhuma publicou a regra até agora'}. Nas demais, confirme na unidade antes de contratar.` },
   { p: 'Quem paga a taxa de personal externo?', r: 'Depende da academia. Em algumas, quem paga é o profissional, que repassa ou não esse custo no preço dele; em outras, a cobrança pode ser feita ao aluno. Pergunte à academia quem paga e pergunte ao personal se o valor dele já inclui a taxa, para não pagar duas vezes.' },
   { p: 'As academias podem cobrar do personal trainer?', r: 'Muitas cobram, e de formas diferentes: taxa mensal, por aula ou por ida, paga pelo profissional ou pelo aluno. A regra está no regulamento e no contrato de cada academia, por isso o guia mostra a fonte de cada unidade. Este guia não dá orientação jurídica; em caso de dúvida sobre seus direitos, procure o Procon ou um advogado.' },
-  { p: 'Pode treinar com personal na Smart Fit?', r: 'A rede diz, em página oficial, que o aluno pode levar o próprio personal, desde que o profissional faça cadastro na unidade. Veja abaixo como ficou cada unidade da Smart Fit da região e o que a fonte diz sobre taxa.' },
-  { p: 'O que o personal precisa fazer antes da primeira aula?', r: 'Nas academias da região que aceitam personal externo, o cadastro do profissional na unidade é a regra, com documentos e às vezes contrato com o aluno, antes da primeira sessão. Algumas limitam horários ou pedem agendamento. Cada cartão abaixo mostra o que a fonte da unidade informa.' },
+  { p: 'Pode treinar com personal na Smart Fit?', r: 'Pode, se a rede autorizar. Segundo as Normas de Utilização da Smart Fit (item 4.3), o pedido do personal é avaliado; se autorizado, o profissional se cadastra na rede e assina o contrato de uso das instalações. Veja abaixo como ficou cada unidade da Smart Fit da região e o que a fonte diz sobre taxa.' },
+  { p: 'O que o personal precisa fazer antes da primeira aula?', r: 'Nas academias da região que aceitam personal externo, o cadastro do profissional é o pedido mais comum, com documentos e às vezes contrato com o aluno, antes da primeira sessão. Algumas limitam horários ou pedem agendamento. Cada cartão abaixo mostra o que a fonte da unidade informa.' },
   { p: 'Academia pode proibir personal externo?', r: 'Pode definir regras no contrato e no regulamento, inclusive não permitir profissional de fora. Leia o contrato antes de assinar e, se você já tem personal, escolha uma academia que aceite.' },
   { p: 'E se a academia não aceitar meu personal?', r: 'Há outros caminhos: treinar com o personal em casa, no espaço fitness do condomínio ou em outra academia que aceite. A calculadora de custo compara essas opções com mensalidade, estacionamento e personal.' },
 ];
@@ -87,7 +86,8 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
               <p class="pe-acoes">
                 <a class="btn peq" href={`/ferramentas/custo-para-treinar-em-alphaville/?a=${a.id}&de=personal-externo&personal=1`} data-evento="clique_calculadora" data-ref="personal-externo">Simular meu custo nesta academia</a>
                 <a class="link-forte" href={urlAcademia(a)} data-evento="clique_academia" data-ref="personal-externo">Ver a ficha</a>
-                {pendente && canal && <a class="link-forte" href={canal.startsWith('http') ? canal : tel(canal)} rel="nofollow noopener" data-evento="consultar_unidade" data-ref={a.id}>Consultar a unidade{canal.startsWith('http') ? '' : `: ${canal}`}</a>}
+                {pendente && canal && linkCanal(canal) && <a class="link-forte" href={linkCanal(canal)} rel="nofollow noopener" data-evento="consultar_unidade" data-ref={a.id}>Consultar a unidade{canal.startsWith('http') ? '' : `: ${canal}`}</a>}
+                {pendente && canal && !linkCanal(canal) && <span>Consultar a unidade: {canal}</span>}
                 {pendente && !canal && d.site && <a class="link-forte" href={d.site} rel="nofollow noopener" target="_blank" data-evento="consultar_unidade" data-ref={a.id}>Consultar a unidade</a>}
               </p>
             </li>
@@ -147,8 +147,8 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
       vazio.hidden = n > 0;
     }
     function chips(attr: string, set: (v: string) => void) {
-      document.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
-        document.querySelectorAll(`[data-${attr}]`).forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll(`button[data-${attr}]`).forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); });
         set(b.dataset[attr === 'reg' ? 'reg' : 'st'] || ''); aplicar();
         ev('personal_externo_filtro', { filtro: attr === 'reg' ? 'regiao' : 'situacao' });
       }));
@@ -178,7 +178,7 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
   @media(min-width:900px){.pe-filtros{position:sticky;top:0;z-index:5}}
   .pe-busca input{width:100%;font:600 17px/1.2 var(--display);padding:13px 14px;border:1.5px solid #E3DDCF;border-radius:12px;background:#fff;color:var(--tinta)}
   .pe-busca input:focus{border-color:var(--alameda);box-shadow:0 0 0 3px rgba(27,79,156,.18);outline:none}
-  .pe-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .pe-chips{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:-6px;scrollbar-width:none}
   .pe-chips button{flex:none;border:1.5px solid #E3DDCF;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
   .pe-chips button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
   .pe-conta{margin:0;font:600 13px var(--display);color:var(--cinza)}

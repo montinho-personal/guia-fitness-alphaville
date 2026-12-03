@@ -49,3 +49,13 @@ export function prefillTaxa(p: PoliticaPE): { taxaExterno: 'nao' | 'valor' | 'pe
   }
   return { taxaExterno: 'pendente', nota: p.status === 'a-confirmar' ? 'A política de personal externo desta unidade ainda não foi confirmada.' : `A taxa ainda não foi confirmada${t.condicoes ? ` (${t.condicoes})` : ''}. Se você souber, informe o valor.` };
 }
+
+/** Link de contato de uma unidade a partir do canal da ficha: site, e-mail ou telefone. Vazio se não der para montar. */
+export function linkCanal(canal?: string): string {
+  if (!canal) return '';
+  const c = canal.trim();
+  if (/^https?:\/\//i.test(c)) return c;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return `mailto:${c}`;
+  const d = c.replace(/\D/g, '');
+  return d.length >= 10 && d.length <= 11 ? `tel:+55${d}` : '';
+}

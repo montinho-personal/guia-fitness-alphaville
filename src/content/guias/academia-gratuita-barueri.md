@@ -18,7 +18,13 @@ fontes:
     url: "https://portal.barueri.sp.gov.br/secretarias/secretaria-de-esportes/academias"
   - titulo: "Prefeitura de Barueri: Portal de Matrícula"
     url: "https://servicos.barueri.sp.gov.br/PortalMatricula/"
+  - titulo: "Parques municipais, Prefeitura de Barueri"
+    url: "https://portal.barueri.sp.gov.br/cidadao/assistencia-social-familiar/parques-municipais"
+  - titulo: "Parque da Juventude já funciona, Prefeitura de Barueri (21/10/2025)"
+    url: "https://portal.barueri.sp.gov.br/Noticia/21102025-parque-da-juventude-ja-funciona-em-grande-espaco-para-cultura-esporte-e-lazer"
 perguntas:
+  - p: "Tem academia ao ar livre em Barueri?"
+    r: "Sim. Segundo a Prefeitura, o Parque Taddeo Cananéia (Rua Chico Mendes, 237, Parque Imperial; todos os dias, das 6h às 18h) e o Parque da Juventude (todos os dias, das 6h às 18h) têm academia ao ar livre, e o Parque Linear, à margem do Tietê no Jardim dos Camargos, tem praças de ginástica e fica aberto 24 horas. O uso é livre e gratuito."
   - p: "Tem academia de graça em Barueri?"
     r: "Tem. Segundo a Prefeitura, a musculação é oferecida de graça a toda a população em duas academias próprias: a Academia de Força Mauro Corrêa, dentro do Ginásio José Corrêa, no Centro, e a Academia de Musculação do Complexo Esportivo do Jardim Silveira."
   - p: "Quais esportes são gratuitos em Barueri?"
@@ -37,7 +43,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-20
-atualizado_em: 2026-11-20
+atualizado_em: 2026-12-03
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer que atende em Barueri e região. O bloco dele, no fim da página, é publicidade da casa e está separado das informações da Prefeitura.
@@ -73,6 +79,19 @@ O agrupamento é do guia; a lista de modalidades é a da Prefeitura. Para compar
 1. Entre no [portal de matrícula da Prefeitura de Barueri](https://servicos.barueri.sp.gov.br/PortalMatricula/).
 2. Escolha a modalidade e o polo mais perto de você. As vagas, as idades e os documentos pedidos aparecem no portal.
 3. Se não houver vaga, volte no terceiro dia útil do mês seguinte: segundo a Prefeitura, as inscrições ficam abertas o ano todo e novas vagas são liberadas nessa data.
+
+## Academias ao ar livre nos parques
+
+Além das academias fechadas, a Prefeitura mantém aparelhos de ginástica ao ar livre em parques municipais. Não há matrícula: é chegar e usar, dentro do horário do parque. Segundo a página de parques municipais da Prefeitura:
+
+| Parque | Onde | Para treinar | Horário |
+|---|---|---|---|
+| Parque da Juventude Rubens Furlan Junior | Várzea do Rio Tietê, ligado ao Parque Linear | Academia ao ar livre com aparelhos de musculação, pista de corrida e caminhada emborrachada de 1,2 km, ciclovia, quadras | Todos os dias, das 6h às 18h |
+| Parque Taddeo Cananéia | Rua Chico Mendes, 237, Parque Imperial | Academia ao ar livre, pista de caminhada, quadras | Todos os dias, das 6h às 18h |
+| Parque Linear | Rua da Prata, Jardim dos Camargos, à margem do Tietê | Praças de ginástica, pista de caminhada, ciclovia | Aberto 24 horas |
+| Parque Municipal Dom José | Endereço não informado na página da Prefeitura | Pista de caminhada, quadras; aulas de ginástica, yoga e tai chi chuan para adultos | Segunda a sábado, das 6h às 21h; domingo e feriado, das 6h às 20h |
+
+A Prefeitura não informa quantos aparelhos há em cada parque nem se há orientação de professor nas academias ao ar livre. Elas servem bem para quem quer começar a se mexer ou complementar a caminhada; para progredir em carga, a sala de musculação das academias da Prefeitura ou de uma academia paga dá mais opções.
 
 ## Academia pública ou academia paga?
 
