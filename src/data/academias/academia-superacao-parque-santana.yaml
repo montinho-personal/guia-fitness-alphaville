@@ -83,6 +83,15 @@ divergencias:
 - 'Nome: no TotalPass aparece como Academia XSuperação.'
 pendencias:
 - Mensalidade direta
+perguntas:
+- p: Onde fica a Academia Superação em Santana de Parnaíba?
+  r: 'Na Rua Touro, 16, no Parque Santana, em Santana de Parnaíba, segundo o Wellhub e o TotalPass. No TotalPass ela aparece com o nome Academia XSuperação.'
+- p: Qual o horário da Academia Superação?
+  r: 'Das 5h às 22h de segunda a sexta e das 7h às 13h no sábado. O domingo não aparece nas fontes; confirme com a academia antes de ir.'
+- p: A Academia Superação aceita Wellhub e TotalPass?
+  r: 'Aceita os dois. No Wellhub, a partir do Basic+ (R$ 99,99 por mês); no TotalPass, a partir do TP 1+ (R$ 89,90 por mês), nos preços conferidos em 17/11/2026. No Wellhub não precisa de reserva.'
+- p: O que dá para treinar na Academia Superação?
+  r: 'Musculação e treino híbrido, segundo o Wellhub. A estrutura informada inclui armários, vestiário, bebedouro, estacionamento e Wi-Fi.'
 analise:
 - 'Fica no Parque Santana, mais perto do centro histórico do município do que da Fazendinha. Abre das 5h às 22h nos dias úteis e das 7h às 13h no sábado.'
 - 'Lista musculação e treino híbrido. Entra pelo Basic+ no Wellhub e pelo TP 1+ no TotalPass.'
@@ -92,4 +101,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-04'

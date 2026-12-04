@@ -34,6 +34,8 @@ const REG_DA_CIDADE: Record<string, RegiaoId | undefined> = { alphaville: 'alpha
 const cidadeDoSlug = Object.keys(CIDADES_PT).sort((x, y) => y.length - x.length).find((c) => g.id.endsWith(`-${c}`) || g.id === c);
 const ctxBase = { lugar: cidadeDoSlug ? CIDADES_PT[cidadeDoSlug].nome : undefined, regiao: cidadeDoSlug ? REG_DA_CIDADE[cidadeDoSlug] : undefined };
 const temaDoSlug = Object.keys(TEMAS_PT).find((t) => g.id.startsWith(`personal-trainer-${t}-`));
+const cidadeDoTema = temaDoSlug ? Object.keys(CIDADES_PT).find((c) => g.id === `personal-trainer-${temaDoSlug}-${c}`) : undefined;
+const temaOutrasCidades = temaDoSlug && cidadeDoTema ? Object.keys(CIDADES_PT).filter((c) => c !== cidadeDoTema && idsGuias.has(`personal-trainer-${temaDoSlug}-${c}`)) : [];
 const modDaPagina = d.lista_modalidades[0];
 const ctx: Contexto | null =
   acad ? { tipo: 'personal-academia', academia: { id: acad.id, nome: acad.data.nome }, regiao: acad.data.regiao as RegiaoId }
@@ -92,6 +94,13 @@ const schema = [...video, { '@type': 'Article', headline: d.h1, description: d.d
       <section class="bloco fino prosa" aria-labelledby="temas-t">
         <h2 id="temas-t">Mais sobre personal {CIDADES_PT[cidadeMae].em}</h2>
         <ul>{temasCidade.map((t) => <li><a href={urlTema(t, cidadeMae)}>{TEMAS_PT[t].nome} {CIDADES_PT[cidadeMae].em}</a>: {TEMAS_PT[t].resumo}</li>)}</ul>
+      </section>
+    )}
+    {temaDoSlug && cidadeDoTema && temaOutrasCidades.length > 0 && (
+      <section class="bloco fino prosa" aria-labelledby="tema-cid-t">
+        <h2 id="tema-cid-t">{TEMAS_PT[temaDoSlug].nome} em outras cidades da região</h2>
+        <ul>{temaOutrasCidades.map((c) => <li><a href={urlTema(temaDoSlug, c)}>{TEMAS_PT[temaDoSlug].nome} {CIDADES_PT[c].em}</a></li>)}</ul>
+        <p><a href={`/guias/personal-trainer-${cidadeDoTema}/`}>Tudo sobre personal trainer {CIDADES_PT[cidadeDoTema].em}</a></p>
       </section>
     )}
     {acad && vizinhasPersonal.length > 0 && (
