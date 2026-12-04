@@ -19,8 +19,8 @@ achados e o que foi corrigido.
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
-| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | sem teste próprio | — |
-| 12 | Comparador de academias | `/ferramentas/comparador/` | sem teste próprio | — |
+| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
+| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | sem teste próprio | — |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | sem teste próprio | — |
 | 15 | Preços das academias | `/academias/precos/` | sem teste próprio | — |
@@ -215,3 +215,34 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
   - A comparação diária x mensalidade passa a usar o plano sem fidelidade do site da unidade, "Global Mensal sem fidelidade" (R$ 599,99), que é o equivalente de um mês avulso; o "Recorrência 12 meses" tem compromisso de 12 meses e não é comparável. A ficha lista os dois.
   - O Day Pass ganhou `vale_ate: '23:59'`: se o treino de 1 hora passa da meia-noite, a ferramenta avisa que a diária vence e não conta a academia como opção naquele horário. Teste em `tests/qa-ferramentas.test.ts`.
   - "Tem academia com diária em Alphaville?" lista primeiro Alphaville e Tamboré e, à parte, as 3 Smart Fit de Barueri.
+
+### Rodada 6 — 04/12/2026: qual academia combina com você e comparador
+
+**Especialistas:**
+- **QA funcional** (Playwright, Chromium): as 3 regiões, as 15 modalidades, os 6 chips, os planos do Wellhub, nenhum e todos os critérios, valores estranhos na URL; no comparador, 1 a 3 academias, a mesma duas vezes, recarregar com a URL, voltar do navegador, "Copiar link", os botões de ação e as 6 comparações prontas; 96 links do teste e 47 do comparador (todos 200).
+- **Mobile e acessibilidade** (Pixel 7 e iPhone 13, axe-core): largura antes e depois do resultado, as 72 opções do seletor uma a uma, a tabela com 3 academias, área de toque, contraste, foco, rótulos e anúncio do resultado.
+- **Auditor de cálculos:** dados embutidos x YAML das 71 fichas (campo a campo), 10 casos do teste refeitos à mão a partir dos YAML, 5 casos de horas por semana, ordem e preço dos planos do Wellhub e do TotalPass.
+
+**Erros corrigidos:**
+- Comparador, celular: escolher academia de nome longo (31 de 72 no Pixel 7, 43 no iPhone 13) e a comparação pronta Ironberg, Scelta e Fábrica Premium estouravam a página (até 579 px numa tela de 390). Causa: item do grid `.campos` com `min-width:auto`. Correção global `.campos>*{min-width:0}`.
+- Comparador, celular: a tabela de 3 academias chegava a 1.057 px porque o nome no cabeçalho não quebrava. Agora quebra, e a coluna do critério fica fixa ao rolar (`table.tab-cmp`).
+- Teste: `?quando=%22` (aspas na URL) derrubava o script, o formulário recarregava a página sem resultado. O valor da URL agora é comparado com os valores aceitos, sem entrar no seletor CSS.
+- Teste: quem tem Wellhub Platinum ou Diamond não achava o próprio plano (a lista parava no Gold+); Estação, Jaco, Spine Movi e Studio Vitalle nunca passavam no critério. A lista vai até o plano mais alto exigido por alguma ficha.
+- Dados: "Loja de suplementos e acessórios" contava como item de acessibilidade (Fábrica Premium). A regra agora pede "acessível", "acessibilidade" ou "cadeira de rodas".
+- Dados: horas por semana somavam dia "a confirmar" (Gaviões 168 em vez de 144; Voifit 97 em vez de 93). Também nas páginas de comparação de academias.
+- Dados: "Antes das 6h" e "Depois das 22h" olhavam só a segunda-feira (CT Fuinha fecha às 21h30 na terça e na quinta). Agora valem em todos os dias úteis com horário confirmado.
+- Dados: valet passa a contar como estacionamento (Fábrica Premium, Six).
+- Dados: Diamond+ entrou na ordem dos planos, e plano fora da lista quebra o build em vez de virar "coberto até pelo Starter".
+- Textos: "as fichas ainda não têm mensalidade" (teste) e "Mensalidade direta não aparece" (comparador) estavam desatualizados (9 fichas têm mensalidade). A nota do resultado dizia "a ordem é só pelo número de critérios", logo abaixo do destaque da casa. "Estas são as 6 primeiras" com 7 cartões. "a todos os 1 critérios". Mensagem sem critério sem link para o guia.
+- Acessibilidade: o resultado do teste tinha `aria-live` e recebia o foco (anúncio duplicado); saiu o `aria-live` e entrou `aria-labelledby`.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, funções em `src/lib/fichaPura.ts`): "acessórios" não é acessibilidade; valet é estacionamento; Gaviões com domingo a confirmar dá 144 h; CT Fuinha não "fecha depois das 22h" e SkyFit Romeiros não "abre antes das 6h"; Platinum e Diamond oferecidos e plano desconhecido quebra. Todos falham com a lógica anterior. `npm run verificar`: 141 testes, 0 erros, 0 avisos.
+
+**Reteste** (Playwright): comparação pronta com 412 e 390 px de largura (igual à tela) e coluna fixa; Gaviões no 1º seletor sem estouro; `?quando=%22` sem erro e com resultado; "34 academias atendem ao critério marcado"; seletor do Wellhub até Diamond; Fábrica sem acessibilidade e com estacionamento; Gaviões 144 h; CT Fuinha sem "depois das 22h".
+
+**Pendente (decisão do Renato):**
+- A Arena 18 aparece em primeiro no teste mesmo quando não oferece a modalidade escolhida (com "0 de 1" e ✗). A regra de 21/11 tira o destaque das listas de modalidade quando ele não oferece a modalidade; vale também para o teste?
+- No comparador, a Arena 18 é a primeira opção dos seletores sem o selo de publicidade da casa.
+- "De madrugada" exige 24 horas nos 7 dias; a Gaviões (24h de segunda a sábado, domingo a confirmar) fica de fora para quem treina de madrugada em dia útil.
+
+**Menores, sem correção agora:** o teste não grava as respostas na URL e não lê `?wellhub=`; o comparador aceita a mesma academia duas vezes sem aviso; o `aria-live` do comparador relê a tabela inteira; botões pequenos do comparador com 35 a 37 px de altura e chips com 38 px (acima do mínimo AA de 24).

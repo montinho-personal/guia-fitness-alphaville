@@ -137,12 +137,19 @@ table.dados th,table.dados td{text-align:left;padding:11px 14px;border-bottom:1p
 table.dados thead th{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--tinta);color:var(--papel);white-space:nowrap}
 table.dados tbody th{font-family:var(--display);font-weight:700;font-size:16px}
 table.dados tbody tr:last-child td,table.dados tbody tr:last-child th{border-bottom:0}
+/* comparador: nome da academia quebra linha e a coluna do critério fica fixa ao rolar */
+table.tab-cmp{min-width:0}
+table.tab-cmp thead th{white-space:normal;min-width:9em}
+table.tab-cmp tbody th,table.tab-cmp thead th:first-child{position:sticky;left:0;z-index:1}
+table.tab-cmp tbody th{background:var(--cartao);min-width:8em}
 table.dados .sim{color:var(--alameda);font-family:var(--display);font-weight:700}
 table.dados .nao{color:var(--cinza)}
 
 /* formulários e filtros */
 .painel{background:var(--cartao);border:1.5px solid var(--tinta);border-radius:var(--raio);padding:18px;box-shadow:6px 6px 0 var(--tinta)}
 .campos{display:grid;gap:12px}
+/* item do grid não cresce além da coluna por causa de texto sem quebra (QA 04/12/2026: comparador estourava no celular) */
+.campos>*{min-width:0}
 label.campo{display:block}
 label.campo>span{display:block;margin-bottom:5px;color:var(--cinza)}
 select,input[type=text],input[type=search]{width:100%;font-family:var(--display);font-size:16px;font-weight:600;padding:12px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff;color:var(--tinta)}

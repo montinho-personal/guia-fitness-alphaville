@@ -35,7 +35,7 @@ const linhas: [string, string, string][] = [
   ['Segunda a sexta', hora(ib, 'seg'), hora(sf, 'seg')],
   ['Sábado', hora(ib, 'sab'), hora(sf, 'sab')],
   ['Domingo', hora(ib, 'dom'), hora(sf, 'dom')],
-  ['Horas abertas por semana', String(horasSemana(ib.data.horario)), String(horasSemana(sf.data.horario))],
+  ['Horas abertas por semana', String(horasSemana(ib.data.horario, ib.data.horario_status)), String(horasSemana(sf.data.horario, sf.data.horario_status))],
   ['Mensalidade', planos(ib).map((x) => `${x.nome}: ${x.preco}`).join('; '), planos(sf).map((x) => `${x.nome}: ${x.preco}`).join('; ')],
   ['Matrícula ou adesão', 'R$ 120, única', 'Grátis no Smart; R$ 9,90 no Black'],
   ['Diária', diaria(ib), diaria(sf)],
