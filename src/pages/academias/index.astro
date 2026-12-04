@@ -14,7 +14,7 @@ const abs = (u: string) => new URL(u, Astro.site).href;
 const schema = [{ '@type': 'ItemList', name: 'Academias de Alphaville e região com ficha', numberOfItems: todas.length, itemListElement: todas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.nome, url: abs(urlAcademia(a)) })) }];
 const attrs = (a: (typeof todas)[number]) => ({
   'data-regiao': a.data.regiao, 'data-mods': a.data.modalidades.join(' '), 'data-tipo': a.data.tipo,
-  'data-h24': String(e24h(a.data.horario, a.data.horario_status)), 'data-domingo': String(abreDomingo(a.data.horario, a.data.horario_status)), 'data-cedo': String(abreAntesDas6(a.data.horario)),
+  'data-h24': String(e24h(a.data.horario, a.data.horario_status)), 'data-domingo': String(abreDomingo(a.data.horario, a.data.horario_status)), 'data-cedo': String(abreAntesDas6(a.data.horario, a.data.horario_status)),
   'data-estacionamento': String(temComodidade(a, 'estacionamento')), 'data-wellhub': String(!!agregador(a, 'Wellhub')), 'data-totalpass': String(!!agregador(a, 'TotalPass')),
 });
 ---

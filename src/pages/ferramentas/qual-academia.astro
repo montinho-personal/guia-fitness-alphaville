@@ -3,10 +3,12 @@ import VideoMontinho from '../../components/VideoMontinho.astro';
 import Base from '../../layouts/Base.astro';
 import Mantem from '../../components/Mantem.astro';
 import { academias, paraFerramentas, MODALIDADES, REGIOES, ORDEM_WELLHUB } from '../../lib/dados';
+import { planosOferecidos } from '../../lib/fichaPura';
 const todas = await academias();
 const dados = paraFerramentas(todas);
 const mods = [...new Set(todas.flatMap((a) => a.data.modalidades))];
-const planosWh = ORDEM_WELLHUB.filter((p) => todas.some((a) => a.data.agregadores.some((g) => g.nome === 'Wellhub')) && ORDEM_WELLHUB.indexOf(p) <= ORDEM_WELLHUB.indexOf('Gold+'));
+// Todos os planos até o mais alto exigido por alguma ficha: quem tem Platinum ou Diamond precisa achar o próprio plano (QA 04/12/2026).
+const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
 ---
 <Base titulo="Qual academia de Alphaville combina com você? Teste" descricao="Responda cinco perguntas e veja quais academias de Alphaville, Barueri e Santana de Parnaíba atendem aos seus critérios, com a explicação de cada resultado." migalhas={[{ nome: 'Ferramentas', url: '/ferramentas/' }, { nome: 'Qual academia', url: '/ferramentas/qual-academia/' }]}>
   <div class="wrap">
@@ -35,11 +37,11 @@ const planosWh = ORDEM_WELLHUB.filter((p) => todas.some((a) => a.data.agregadore
       <p style="margin:12px 0 0;font-size:15px;color:var(--cinza)">Suas respostas não saem do seu aparelho.</p>
     </form>
 
-    <section class="bloco fino" id="resultado" aria-live="polite" tabindex="-1" hidden>
+    <section class="bloco fino" id="resultado" aria-labelledby="res-t" tabindex="-1" hidden>
       <div class="cab"><h2 id="res-t">Resultado</h2></div>
       <p id="res-resumo" class="contagem"></p>
       <div class="cartoes" id="res-lista"></div>
-      <p style="font-size:16px;color:var(--cinza);max-width:var(--leitura);margin-top:18px">A ordem é só pelo número de critérios atendidos; em caso de empate, alfabética. Nenhuma academia paga para aparecer. Critérios que você não marcou não contam.</p>
+      <p style="font-size:16px;color:var(--cinza);max-width:var(--leitura);margin-top:18px">A ordem é pelo número de critérios atendidos; em caso de empate, alfabética. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro, com o selo de publicidade da casa e a pontuação real. Nenhuma outra academia paga para aparecer. Critérios que você não marcou não contam.</p>
     </section>
     <noscript><p class="caixa">O teste precisa de JavaScript. Sem ele, os mesmos filtros estão no <a href="/academias/">guia de academias</a>.</p></noscript>
 
@@ -48,7 +50,7 @@ const planosWh = ORDEM_WELLHUB.filter((p) => todas.some((a) => a.data.agregadore
       <p>Quem pergunta qual academia escolher costuma resolver a dúvida com poucos critérios, e o teste usa os que dá para conferir nas fichas: a academia fica perto de casa ou do trabalho, abre no horário em que você treina, tem a modalidade que você quer, oferece estacionamento e aceita o seu Wellhub. O que o teste não mede, como limpeza, lotação e atenção dos professores, fica para a visita. O passo a passo completo está em <a href="/guias/como-escolher-academia/">como escolher uma academia</a>.</p>
       <h2>Como o resultado é calculado</h2>
       <p>Cada resposta vira um critério. Para cada academia, o teste confere se o dado da ficha atende ao critério e soma um ponto quando atende. Não há pesos escondidos. O Montinho Personal Trainer, que mantém o guia, não aparece entre os resultados. A Arena 18, onde ele dá aulas, aparece sempre em primeiro, marcada como destaque e publicidade da casa, com a sua pontuação real de critérios.</p>
-      <p>O teste usa só o que está nas fichas, e as fichas ainda não têm mensalidade nem lotação. Trate o resultado como uma lista curta para visitar, não como veredito. Leve o <a href="/ferramentas/checklist/">checklist</a>.</p>
+      <p>O teste usa só o que está nas fichas. Lotação não entra, e a mensalidade direta só existe em poucas fichas, por isso também não é critério. Trate o resultado como uma lista curta para visitar, não como veredito. Leve o <a href="/ferramentas/checklist/">checklist</a>.</p>
     </div>
     <VideoMontinho id="yndKE1GrnUQ" titulo="Toda transformação começa com uma decisão" pagina="quiz" />
     <section class="bloco fino"><Mantem pagina="quiz" compacta titulo="Precisa de ajuda para começar a treinar?" texto="Se a sua dúvida não é só onde, mas como treinar, o Montinho Personal Trainer atende presencialmente na região. Este bloco é publicidade da casa e não faz parte do resultado do teste." /></section>
@@ -65,7 +67,7 @@ const planosWh = ORDEM_WELLHUB.filter((p) => todas.some((a) => a.data.agregadore
         var p = new URLSearchParams(location.search);
         function sel(nome, v) { if (v && f.elements[nome] && Array.prototype.some.call(f.elements[nome].options, function (o) { return o.value === v; })) f.elements[nome].value = v; }
         sel('regiao', p.get('regiao')); sel('modalidade', p.get('modalidade'));
-        ['quando', 'precisa'].forEach(function (k) { (p.get(k) || '').split(',').forEach(function (v) { var el = f.querySelector('input[name="' + k + '"][value="' + v + '"]'); if (el) el.checked = true; }); });
+        ['quando', 'precisa'].forEach(function (k) { (p.get(k) || '').split(',').forEach(function (v) { Array.prototype.forEach.call(f.querySelectorAll('input[name="' + k + '"]'), function (el) { if (el.value === v) el.checked = true; }); }); });
       })();
       var ROT = { cedo: 'Abre antes das 6h', tarde: 'Fecha depois das 22h', h24: 'Funciona 24 horas', domingo: 'Abre aos domingos', estacionamento: 'Estacionamento informado', acessivel: 'Itens de acessibilidade informados' };
       f.addEventListener('submit', function (e) {
@@ -75,15 +77,15 @@ const planosWh = ORDEM_WELLHUB.filter((p) => todas.some((a) => a.data.agregadore
         if (m) crit.push(['Lista ' + M[m], function (d) { return d.modalidades.indexOf(m) > -1; }]);
         [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }]); });
         if (w !== '') crit.push(['Entra no seu plano do Wellhub', function (d) { return d.wellhubNivel !== null && d.wellhubNivel <= Number(w); }]);
-        if (!crit.length) { resumo.textContent = 'Você não marcou nenhum critério. Marque ao menos um, ou veja todas as academias no guia.'; lista.innerHTML = ''; sec.hidden = false; sec.focus(); return; }
+        if (!crit.length) { resumo.textContent = 'Você não marcou nenhum critério. Marque ao menos um, ou veja todas as academias no guia.'; lista.innerHTML = '<p><a class="link-forte" href="/academias/">Ver todas as academias no guia</a></p>'; sec.hidden = false; sec.focus(); return; }
         var xs = D.map(function (d) { var rs = crit.map(function (c) { return [c[0], c[1](d)]; }); return { d: d, rs: rs, n: rs.filter(function (x) { return x[1]; }).length }; })
           .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
         var dest = xs.filter(function (x) { return x.d.destaque; })[0];
         var todos = xs.filter(function (x) { return x.n === crit.length; });
         var mostra = (todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; })).slice(0, 6);
         resumo.textContent = todos.length
-          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + ' a todos os ' + crit.length + ' critérios' + (todos.length > 6 ? '. Estas são as 6 primeiras em ordem alfabética.' : '.')
-          : (mostra.length ? 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. Estas são as que chegam mais perto.' : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
+          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : '.')
+          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. Estas são as que chegam mais perto.') : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
         if (dest) mostra = [dest].concat(mostra.filter(function (x) { return x !== dest; }));
         lista.innerHTML = mostra.map(function (x) {
           return '<article class="cartao' + (x.d.destaque ? ' cartao-destaque' : '') + '">' + (x.d.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '<span class="rotulo cor-marca">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + '</span><h3><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a></h3>' +

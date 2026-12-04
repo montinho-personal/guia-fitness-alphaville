@@ -234,3 +234,43 @@ test('Decisão 03/12: Day Pass que vale até 23h59 não serve para treino que pa
   assert.equal(dispAV(un, o, '2026-12-03', 23 * 60 + 30, 60, []).tipo, 'diaria-vence');
   assert.notEqual(dispAV(un, o, '2026-12-03', 22 * 60, 60, []).tipo, 'diaria-vence');
 });
+
+// QA 04/12/2026: qual academia e comparador (casos do auditor de cálculos).
+import { abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, nivelWellhub, planosOferecidos } from '../src/lib/fichaPura.ts';
+const sem = (x: Partial<Record<string, string[]>>) => ({ seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [], ...x }) as any;
+
+test('QA6: "acessórios" não conta como item de acessibilidade', () => {
+  assert.equal(eAcessivel(['Loja de suplementos e acessórios']), false);
+  assert.equal(eAcessivel(['Estacionamento acessível']), true);
+  assert.equal(eAcessivel(['Portas adaptadas para cadeira de rodas']), true);
+  assert.equal(eAcessivel(['Itens de acessibilidade']), true);
+});
+
+test('QA6: valet conta como estacionamento', () => {
+  assert.equal(temEstacionamentoLista(['Valet gratuito para membros']), true);
+  assert.equal(temEstacionamentoLista(['Vestiário']), false);
+});
+
+test('QA6: horas por semana não somam dia a confirmar (Gaviões 24h, domingo a confirmar = 144)', () => {
+  const h = sem({ seg: ['00:00-23:59'], ter: ['00:00-23:59'], qua: ['00:00-23:59'], qui: ['00:00-23:59'], sex: ['00:00-23:59'], sab: ['00:00-23:59'], dom: ['00:00-23:59'] });
+  assert.equal(horasSemana(h), 168);
+  assert.equal(horasSemana(h, { dom: 'a-confirmar' }), 144);
+});
+
+test('QA6: antes das 6h e depois das 22h valem em todos os dias úteis, não só na segunda', () => {
+  const fuinha = sem({ seg: ['06:00-23:00'], ter: ['06:00-21:30'], qua: ['06:00-23:00'], qui: ['06:00-21:30'], sex: ['06:00-23:00'] });
+  assert.equal(fechaApos22(fuinha), false);
+  const romeiros = sem({ seg: ['05:00-23:00'], ter: ['05:00-23:00'], qua: ['05:00-23:00'], qui: ['06:00-23:00'], sex: ['05:00-23:00'] });
+  assert.equal(abreAntesDas6(romeiros), false);
+  const ok = sem({ seg: ['05:00-23:00'], ter: ['05:00-23:00'], qua: ['05:00-23:00'], qui: ['05:00-23:00'], sex: ['05:00-23:00'] });
+  assert.equal(abreAntesDas6(ok), true);
+  assert.equal(fechaApos22(ok), true);
+  assert.equal(abreAntesDas6(ok, { seg: 'a-confirmar', ter: 'a-confirmar', qua: 'a-confirmar', qui: 'a-confirmar', sex: 'a-confirmar' }), false);
+});
+
+test('QA6: o teste oferece Platinum e Diamond quando alguma ficha exige; plano desconhecido quebra o build', () => {
+  const planos = planosOferecidos([0, 6, nivelWellhub('Diamond'), null]);
+  assert.ok(planos.includes('Platinum') && planos.includes('Diamond'));
+  assert.equal(nivelWellhub('Diamond+'), 9);
+  assert.throws(() => nivelWellhub('Ouro'));
+});

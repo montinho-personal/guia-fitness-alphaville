@@ -28,7 +28,7 @@ const linhas: [string, string, string][] = [
   ['Segunda a sexta', hora(sf, 'seg'), hora(sk, 'seg') + (sk.data.horario.sex[0] !== sk.data.horario.seg[0] ? ' (sexta até 22h)' : '')],
   ['Sábado', hora(sf, 'sab'), hora(sk, 'sab')],
   ['Domingo', hora(sf, 'dom'), hora(sk, 'dom')],
-  ['Horas abertas por semana', String(horasSemana(sf.data.horario)), String(horasSemana(sk.data.horario))],
+  ['Horas abertas por semana', String(horasSemana(sf.data.horario, sf.data.horario_status)), String(horasSemana(sk.data.horario, sk.data.horario_status))],
   ['Mensalidade', sf.data.mensalidade ? `${sf.data.mensalidade.valor} (site oficial)` : 'não publicada', sk.data.mensalidade ? sk.data.mensalidade.valor : 'não publicada por unidade'],
   ['Modalidades', mods(sf), mods(sk)],
   ['Wellhub', ag(sf, 'Wellhub'), ag(sk, 'Wellhub')],

@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { confirmado, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
+export { abreAntesDas6, fechaApos22, horasSemana, eAcessivel, ORDEM_WELLHUB, nivelWellhub };
 
 export type Academia = CollectionEntry<'academias'>;
 export type Guia = CollectionEntry<'guias'>;
@@ -95,16 +97,10 @@ export const faixasDia = (fs: string[]) => (fs.length ? fs.map(faixa).join(' e '
 
 /** Aberta 24 horas nos sete dias, segundo o horário publicado. */
 // `st` é o horario_status da ficha: dia "a confirmar" não conta como aberto nem como 24 horas, mesmo com faixa.
-type StatusH = Partial<Record<string, 'fechado' | 'a-confirmar'>> | undefined;
-const confirmado = (st: StatusH, d: string) => !st || !st[d];
 export const e24h = (h: Horario, st?: StatusH) => DIAS.every((d) => confirmado(st, d) && h[d].length === 1 && h[d][0] === '00:00-23:59');
 export const abreDomingo = (h: Horario, st?: StatusH) => confirmado(st, 'dom') && h.dom.length > 0;
 export const abertura = (h: Horario) => (h.seg.length ? min(h.seg[0].split('-')[0]) : null);
 export const fechamento = (h: Horario) => (h.seg.length ? min(h.seg[h.seg.length - 1].split('-')[1]) : null);
-export const abreAntesDas6 = (h: Horario) => { const a = abertura(h); return a !== null && a < 360; };
-export const fechaApos22 = (h: Horario) => { const f = fechamento(h); return f !== null && f > 22 * 60; };
-/** Horas abertas por semana, somando todas as faixas. */
-export const horasSemana = (h: Horario) => Math.round(DIAS.reduce((t, d) => t + h[d].reduce((s, f) => { const [a, b] = f.split('-'); return s + (min(b) + (b === '23:59' ? 1 : 0) - min(a)); }, 0), 0) / 60);
 
 /** Resumo em uma linha: "Seg a sex, 6h às 23h · sáb, 9h às 17h · dom, 10h às 14h" */
 export function horarioResumo(h: Horario, st?: StatusH): string {
@@ -133,9 +129,9 @@ export const conferidoEm = (a: Academia) => new Date(Math.min(...a.data.provenie
 export const nivelVerificacao = (a: Academia) => (a.data.proveniencia.some((p) => p.nivel === 'visita') ? 'visita' : a.data.proveniencia.some((p) => p.nivel === 'confirmado-com-a-academia') ? 'confirmado-com-a-academia' : 'fonte-publica');
 export const fontesNomes = (a: Academia) => [...new Set(a.data.proveniencia.map((p) => p.fonte.replace('Página da unidade no ', '')))];
 export const temComodidade = (a: Academia, termo: string) => a.data.comodidades.some((c) => c.toLowerCase().includes(termo));
+/** Estacionamento inclui valet. */
+export const temEstacionamento = (a: Academia) => temEstacionamentoLista(a.data.comodidades);
 
-/** Ordem dos planos, do mais barato ao mais caro, para comparar exigências. */
-export const ORDEM_WELLHUB = ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold', 'Gold+', 'Platinum', 'Diamond'];
 export const agregador = (a: Academia, nome: 'Wellhub' | 'TotalPass') => a.data.agregadores.find((g) => g.nome === nome);
 
 export const urlAcademia = (a: Academia) => `/academias/${a.id}/`;
@@ -172,14 +168,14 @@ export function paraFerramentas(lista: Academia[]) {
     horario: horarioResumo(a.data.horario, a.data.horario_status),
     h24: e24h(a.data.horario, a.data.horario_status),
     domingo: abreDomingo(a.data.horario, a.data.horario_status),
-    cedo: abreAntesDas6(a.data.horario),
-    tarde: fechaApos22(a.data.horario),
-    horasSemana: horasSemana(a.data.horario),
-    estacionamento: temComodidade(a, 'estacionamento'),
-    acessivel: a.data.comodidades.some((c) => /acess|cadeira de rodas/i.test(c)),
+    cedo: abreAntesDas6(a.data.horario, a.data.horario_status),
+    tarde: fechaApos22(a.data.horario, a.data.horario_status),
+    horasSemana: horasSemana(a.data.horario, a.data.horario_status),
+    estacionamento: temEstacionamento(a),
+    acessivel: eAcessivel(a.data.comodidades),
     comodidades: a.data.comodidades,
     wellhub: agregador(a, 'Wellhub')?.plano_minimo ?? null,
-    wellhubNivel: agregador(a, 'Wellhub') ? ORDEM_WELLHUB.indexOf(agregador(a, 'Wellhub')!.plano_minimo) : null,
+    wellhubNivel: agregador(a, 'Wellhub') ? nivelWellhub(agregador(a, 'Wellhub')!.plano_minimo) : null,
     totalpass: agregador(a, 'TotalPass')?.plano_minimo ?? null,
     mensalidade: a.data.mensalidade?.valor ?? null,
     conferido: dataCurta(conferidoEm(a)),

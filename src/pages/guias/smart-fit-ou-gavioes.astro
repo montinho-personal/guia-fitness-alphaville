@@ -27,7 +27,7 @@ const ag = (a: typeof sf, n: 'Wellhub' | 'TotalPass') => agregador(a, n) ? `a pa
 const linhas: [string, string, string][] = [
   ['Onde fica', sf.data.endereco.split(' - ')[0], gv.data.endereco.split(' - ')[0]],
   ['Horário', 'Seg a sex, 6h às 23h · sáb e feriados, 8h às 17h · dom, 8h às 14h', '24 horas de segunda a sábado · domingo: as fontes divergem'],
-  ['Horas abertas por semana', String(horasSemana(sf.data.horario)), String(horasSemana(gv.data.horario))],
+  ['Horas abertas por semana', String(horasSemana(sf.data.horario, sf.data.horario_status)), String(horasSemana(gv.data.horario, gv.data.horario_status))],
   ['Mensalidade', sf.data.mensalidade ? `${sf.data.mensalidade.valor} (site oficial)` : 'não confirmada', gv.data.mensalidade ? gv.data.mensalidade.valor : 'não publicada'],
   ['Modalidades', sf.data.modalidades.map((m) => MODALIDADES[m]).join(', '), gv.data.modalidades.map((m) => MODALIDADES[m]).join(', ')],
   ['Estacionamento', temComodidade(sf, 'estacionamento') ? 'Informado' : 'Não informado', temComodidade(gv, 'estacionamento') ? 'Estacionamento acessível informado' : 'Não informado'],
@@ -66,7 +66,7 @@ const __todasDestaque = await __academias();
 
     <div class="prosa">
       <h2>Horário: a maior diferença</h2>
-      <p>A Gaviões aparece aberta 24 horas de segunda a sábado nas duas fontes do guia. No domingo, elas divergem: o Wellhub mostra 24 horas e o TotalPass diz que a unidade não abre; confirme antes de contar com o fim de semana. A Smart Fit da Sodimac abre {horasSemana(sf.data.horario)} horas e fecha às 23h nos dias úteis. Para quem trabalha em turnos, chega tarde de viagem ou só consegue treinar antes das 6h, a Gaviões é a única das duas que resolve.</p>
+      <p>A Gaviões aparece aberta 24 horas de segunda a sábado nas duas fontes do guia. No domingo, elas divergem: o Wellhub mostra 24 horas e o TotalPass diz que a unidade não abre; confirme antes de contar com o fim de semana. A Smart Fit da Sodimac abre {horasSemana(sf.data.horario, sf.data.horario_status)} horas e fecha às 23h nos dias úteis. Para quem trabalha em turnos, chega tarde de viagem ou só consegue treinar antes das 6h, a Gaviões é a única das duas que resolve.</p>
       <p>Um cuidado: o guia ainda não confirmou como a Gaviões funciona de madrugada. Em academias 24 horas é comum a equipe ser reduzida nesse período.</p>
 
       <h2>Preço: um lado conhecido, outro não</h2>

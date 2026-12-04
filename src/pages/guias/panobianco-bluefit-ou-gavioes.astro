@@ -35,7 +35,7 @@ const linhas: [string, ...string[]][] = [
   ['Sexta', ...T.map((a) => hora(a, 'sex'))],
   ['Sábado', ...T.map((a) => hora(a, 'sab'))],
   ['Domingo', ...T.map((a) => hora(a, 'dom'))],
-  ['Horas abertas por semana', ...T.map((a) => String(horasSemana(a.data.horario)))],
+  ['Horas abertas por semana', ...T.map((a) => String(horasSemana(a.data.horario, a.data.horario_status)))],
   ['Mensalidade', ...T.map((a) => (a.data.mensalidade ? a.data.mensalidade.valor : 'não publicada'))],
   ['Modalidades', ...T.map(mods)],
   ['Wellhub', ...T.map((a) => ag(a, 'Wellhub'))],
