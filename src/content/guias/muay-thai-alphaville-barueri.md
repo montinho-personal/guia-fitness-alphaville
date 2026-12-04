@@ -73,14 +73,14 @@ Quem quer treinar sem pagar tem o muay thai das Escolas de Esportes da Prefeitur
 
 ### Outros lugares de Barueri na busca do Wellhub
 
-A busca de muay thai do Wellhub em Barueri, lida em 23/11/2026, mostra mais centros de luta que ainda não têm ficha no guia. Ficam espalhados pelos bairros, o que ajuda quem procura aula perto de casa:
+A busca de muay thai do Wellhub em Barueri, lida em 23/11/2026, mostra mais centros de luta. WarLab e RFT já têm ficha; os demais ainda não. Ficam espalhados pelos bairros, o que ajuda quem procura aula perto de casa:
 
 | Lugar | Bairro | Wellhub a partir de |
 |---|---|---|
-| WarLab | Jardim São Pedro | Basic+, R$ 99,99 |
+| [WarLab](/academias/warlab-barueri/) | Jardim São Pedro | Basic+, R$ 99,99 |
 | CT Challenge School | Vila São Luiz (Valparaíso) | Basic+, R$ 99,99 |
 | Centro de Treinamento Cícero Costha | Jardim Regina Alice | Silver, R$ 149,99 |
-| Academia de Lutas RFT | Jardim Paraíso | Silver, R$ 149,99 |
+| [Academia de Lutas RFT](/academias/rft-barueri/) | Jardim Paraíso | Silver, R$ 149,99 |
 | Studio RR Lutas | Vila Universal | Silver, R$ 149,99 |
 | Studio Team Silverio | Jardim Mutinga | Basic, R$ 69,99 |
 | Academia Imperius Fitness | Parque Imperial | Basic, R$ 69,99 |
