@@ -114,6 +114,8 @@ Itens antigos da pauta que **já existem** e saíram desta lista: academia barat
 
 ## 4. Revisões pendentes (publicados sem pesquisa do Google, em ordem de publicação)
 
+**Prioridade (04/12/2026):** o Search Console listou como não indexadas ("Detectada" ou "Rastreada, mas não indexada") as linhas 40, 57 e 59, mais o guia de jiu-jítsu em Barueri. A revisão diária pega essas antes da linha 24. Os guias feminino e de executivos disputam tema com páginas iguais do site do Montinho; a decisão de manter ou tirar do índice é do Renato.
+
 Já revisados com pesquisa (prints ou SerpApi, 16/11): `/regioes/alphaville/`, `/regioes/barueri/`, `/regioes/santana-de-parnaiba/`, `/academias/precos/`, `/academias/domingo/`, `/academias/24-horas/`, `/academias/wellhub-totalpass/`, `/academias/smart-fit-barueri/`, `/modalidades/crossfit/`, `/modalidades/lutas/`, `/modalidades/pilates/`, `/modalidades/natacao/`, `/guias/jiu-jitsu-alphaville/`, `/guias/beach-tennis-futevolei-alphaville/`, personal trainer em Alphaville, Barueri, Tamboré, Santana de Parnaíba e Aldeia da Serra, personal feminino em Alphaville e personal em casa em Alphaville. Fichas de academia não entram nesta lista.
 
 | # | Publicado | Página | Título atual |
