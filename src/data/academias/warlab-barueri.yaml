@@ -1,0 +1,78 @@
+nome: WarLab
+regiao: barueri
+bairro: Jardim São Pedro
+tipo: estudio
+resumo: 'Centro de muay thai e boxe na Rua Abel, no Jardim São Pedro, com aulas só à noite nos dias úteis e entrada pelo Basic+ no Wellhub.'
+endereco: 'R. Abel, 161 - Jardim São Pedro, Barueri - SP, 06402-220'
+geo:
+  lat: -23.5090557
+  lng: -46.8816006
+horario:
+  seg:
+  - 19:00-22:30
+  ter:
+  - 18:00-22:30
+  qua:
+  - 19:00-22:30
+  qui:
+  - 18:00-22:30
+  sex:
+  - 19:00-22:30
+  sab: []
+  dom: []
+modalidades:
+- lutas
+atividades_listadas:
+- Muay Thai
+- Boxe
+comodidades:
+- Bebedouro
+- Estacionamento acessível
+- Itens de higiene pessoal
+- Portas adaptadas para cadeira de rodas
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Muay Thai", "Boxe"]
+  musculacao: false
+  conferido_em: '2026-12-04'
+  plano_minimo: Basic+
+  preco_plano: R$ 99,99
+  url: https://wellhub.com/pt-br/search/partners/warlab-jardim-sao-pedro/
+mensalidade: null
+site: https://www.instagram.com/academiawarlab/
+telefone: '(11) 99176-6855'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/warlab-jardim-sao-pedro/
+  conferido_em: '2026-12-04'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Horário de cada turma
+perguntas:
+- p: Onde fica a WarLab em Barueri?
+  r: 'Na Rua Abel, 161, no Jardim São Pedro, a poucas quadras do Centro de Lutas Double Dragon, segundo o Wellhub.'
+- p: Qual o horário da WarLab?
+  r: 'Só à noite: das 19h às 22h30 na segunda, na quarta e na sexta, e das 18h às 22h30 na terça e na quinta. Sábado e domingo fechado, segundo o Wellhub. O horário de cada turma não é publicado; confirme pelo telefone (11) 99176-6855.'
+- p: A WarLab aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic+ (R$ 99,99 por mês, preço conferido em 04/12/2026), para muay thai e boxe.'
+analise:
+- 'Funciona só no fim do dia, o que serve a quem treina depois do trabalho e não a quem quer aula de manhã. Lista muay thai e boxe, sem musculação.'
+- 'É das poucas escolas de luta de Barueri com acessibilidade informada: estacionamento acessível e portas adaptadas para cadeira de rodas.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-04'
+atualizado_em: '2026-12-04'

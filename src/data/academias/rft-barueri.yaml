@@ -1,0 +1,84 @@
+nome: Academia de Lutas RFT
+regiao: barueri
+bairro: Jardim Paraíso
+tipo: estudio
+resumo: 'Academia de lutas na Avenida Sargento José Siqueira, no Jardim Paraíso, com muay thai, judô, jiu-jítsu e boxe, aulas de manhã e à noite e entrada pelo Silver no Wellhub.'
+endereco: 'Av. Sargento José Siqueira, 185A, sobre loja - Jardim Paraíso, Barueri - SP, 06412-180'
+geo:
+  lat: -23.4965171
+  lng: -46.8777618
+horario:
+  seg:
+  - 07:40-10:30
+  - 19:00-21:00
+  ter:
+  - 17:15-22:00
+  qua:
+  - 07:40-10:30
+  - 19:00-21:00
+  qui:
+  - 17:15-22:00
+  sex:
+  - 07:40-09:00
+  - 18:00-19:00
+  sab: []
+  dom: []
+modalidades:
+- lutas
+atividades_listadas:
+- Muay Thai
+- Judô
+- Jiu-jitsu
+- Boxe
+comodidades:
+- Armários
+- Chuveiro
+- Personal trainer
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Muay Thai", "Judô", "Ju-jitsu", "Boxe"]
+  musculacao: false
+  conferido_em: '2026-12-04'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/academia-de-lutas-rft-jardim-paraiso/
+mensalidade: null
+site: https://instagram.com/renanfightteam
+telefone: '(11) 94670-5153'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-de-lutas-rft-jardim-paraiso/
+  conferido_em: '2026-12-04'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Qual luta em cada horário
+perguntas:
+- p: Onde fica a Academia de Lutas RFT em Barueri?
+  r: 'Na Avenida Sargento José Siqueira, 185A, no andar de cima de uma loja, no Jardim Paraíso, segundo o Wellhub.'
+- p: Quais lutas a RFT oferece?
+  r: 'Muay thai, judô, jiu-jítsu e boxe, segundo o Wellhub. A página não diz qual luta é dada em cada horário; pergunte pelo telefone (11) 94670-5153.'
+- p: Qual o horário da Academia de Lutas RFT?
+  r: 'Segunda e quarta, das 7h40 às 10h30 e das 19h às 21h; terça e quinta, das 17h15 às 22h; sexta, das 7h40 às 9h e das 18h às 19h. Fecha no fim de semana, segundo o Wellhub.'
+- p: A RFT aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, preço conferido em 04/12/2026).'
+analise:
+- 'Uma das poucas escolas de luta de Barueri com aula de manhã cedo, na segunda, na quarta e na sexta, além das turmas da noite. Reúne quatro lutas, entre elas judô, que pouquíssimas fichas de Barueri listam.'
+- 'Informa personal trainer na estrutura, além de chuveiro e armários.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-04'
+atualizado_em: '2026-12-04'

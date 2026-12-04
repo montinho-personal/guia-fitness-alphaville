@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-11-18
+atualizado_em: 2026-12-04
 perguntas:
   - p: "Onde tem jiu-jitsu em Barueri?"
     r: "Com ficha no guia: Team Cruz, na Estrada dos Pinheiros (Parque Viana); CT Guerreiros, na Rua Tiradentes (Jardim Belval); CT Fuinha, na Av. Zélia (Parque dos Camargos); Studio Cathéo Fight, na Av. Capitão Francisco César (Engenho Novo); e Bluefit Barueri, na Av. Trindade (Bethaville)."
@@ -75,6 +75,8 @@ Quem precisa treinar no fim de semana tem só o sábado de manhã, no CT Guerrei
 | CT Fuinha | Silver | não encontrado |
 | Studio Cathéo Fight | não encontrado | TP 2+ |
 | Bluefit Barueri | Silver+ | não consta na ficha |
+
+A [Academia de Lutas RFT](/academias/rft-barueri/), no Jardim Paraíso, também lista jiu-jítsu no Wellhub, a partir do Silver, ao lado de judô, muay thai e boxe. A página não diz em qual horário entra cada luta, então pergunte antes de ir.
 
 Várias páginas do Wellhub avisam que a aula exige agendamento. Os planos e preços estão em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
