@@ -1,6 +1,6 @@
 ---
-titulo: "Personal trainer feminino em Barueri: academias e prédios"
-descricao: "Personal para mulheres em Barueri: área infantil, acessibilidade e trem na escolha da academia, e o caminho para encontrar uma treinadora."
+titulo: "Personal trainer feminino em Barueri: onde achar e quanto custa"
+descricao: "Onde achar uma personal mulher em Barueri, academias com área infantil e quais aceitam personal de fora. E quanto custa?"
 h1: "Personal trainer feminino em Barueri"
 resposta: "Para achar uma personal mulher em Barueri, pergunte na recepção das academias que informam personal trainer, como a Panobianco e a Texfit, no Centro, e a Bluefit, no Bethaville, e na administração do seu condomínio. O guia não mantém lista de profissionais. Panobianco e Texfit informam área infantil; a Bluefit aceita personal de fora com cadastro na unidade."
 cluster: D
