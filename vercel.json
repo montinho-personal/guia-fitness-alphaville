@@ -45,6 +45,28 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ondetreinaralphaville.com.br"
+        }
+      ],
+      "destination": "https://guiafitnessalphaville.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "onde-treinar-alphaville.vercel.app"
+        }
+      ],
+      "destination": "https://guiafitnessalphaville.com.br/:path*",
+      "permanent": true
+    },
+    {
       "source": "/academias/domingo",
       "destination": "/ferramentas/academias-abertas-alphaville/",
       "permanent": true
