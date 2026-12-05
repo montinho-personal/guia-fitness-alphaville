@@ -1,0 +1,88 @@
+nome: Soul Warriors, Chute Boxe United Barueri
+regiao: barueri
+bairro: Vila Boa Vista
+tipo: estudio
+resumo: 'Equipe de luta no 1º andar do Posto BR da Rua Campos Sales, na Vila Boa Vista, com muay thai, MMA, jiu-jítsu e boxe, e entrada pelo Gold+ no Wellhub.'
+endereco: 'R. Campos Sales, 1385, 1º andar (dentro do Posto BR) - Vila Boa Vista, Barueri - SP, 06411-150'
+geo:
+  lat: -23.5006624
+  lng: -46.8778983
+horario:
+  seg:
+  - 07:00-08:00
+  - 12:00-13:00
+  - 15:00-22:00
+  ter:
+  - 07:00-10:00
+  - 15:00-22:00
+  qua:
+  - 07:00-08:00
+  - 12:00-13:00
+  - 15:00-22:00
+  qui:
+  - 07:00-10:00
+  - 15:00-22:00
+  sex:
+  - 15:00-22:00
+  sab: []
+  dom: []
+modalidades:
+- lutas
+atividades_listadas:
+- Muay Thai
+- MMA
+- Jiu-jitsu
+- Boxe
+- Personal trainer de luta
+comodidades:
+- Armários
+- Chuveiro
+- Estacionamento
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Muay Thai", "Ju-jitsu", "Artes marciais mistas (MMA)", "Boxe", "Artes marciais", "Personal trainer - Luta / Artes marciais"]
+  musculacao: false
+  conferido_em: '2026-12-05'
+  plano_minimo: Gold+
+  preco_plano: R$ 439,99
+  url: https://wellhub.com/pt-br/search/partners/soul-warriors-chute-boxe-united-barueri-vila-boa-vista/
+mensalidade: null
+site: https://instagram.com/chuteboxebarueri
+telefone: '(11) 93410-1017'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/soul-warriors-chute-boxe-united-barueri-vila-boa-vista/
+  conferido_em: '2026-12-05'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Qual luta em cada horário
+perguntas:
+- p: Onde fica o Soul Warriors Chute Boxe em Barueri?
+  r: 'No 1º andar do Posto BR da Rua Campos Sales, 1385, na Vila Boa Vista, segundo o Wellhub.'
+- p: Quais lutas o Soul Warriors oferece?
+  r: 'Muay thai, MMA, jiu-jítsu e boxe, além de personal trainer de luta, segundo o Wellhub. A página não diz qual luta entra em cada horário; confirme pelo telefone (11) 93410-1017.'
+- p: Qual o horário do Soul Warriors?
+  r: 'Das 15h às 22h de segunda a sexta, com turmas também de manhã: das 7h às 8h e do meio-dia às 13h na segunda e na quarta, e das 7h às 10h na terça e na quinta. Fecha no fim de semana, segundo o Wellhub.'
+- p: O Soul Warriors aceita Wellhub?
+  r: 'Aceita, mas só a partir do Gold+ (R$ 439,99 por mês, preço conferido em 05/12/2026), o plano mais alto exigido entre os centros de luta de Barueri com ficha no guia.'
+analise:
+- 'Reúne quatro lutas, muay thai, MMA, jiu-jítsu e boxe, e oferece personal de luta. É um dos poucos centros de Barueri com MMA na ficha.'
+- 'No Wellhub, entra só pelo Gold+, bem acima do Basic e do Basic+ da maioria dos centros de luta da cidade. Para quem tem plano mais baixo, outras escolas do bairro saem mais em conta.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-05'
+atualizado_em: '2026-12-05'
