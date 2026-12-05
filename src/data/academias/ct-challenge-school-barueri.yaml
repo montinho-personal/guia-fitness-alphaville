@@ -1,0 +1,83 @@
+nome: CT Challenge School Barueri
+regiao: barueri
+bairro: Vila São Luiz (Valparaíso)
+tipo: estudio
+resumo: 'Centro de treinamento de muay thai e funcional na Rua Bermudas, na Vila São Luiz (Valparaíso), aberto das 6h às 23h nos dias úteis e aceito no Wellhub a partir do Basic+.'
+endereco: 'R. Bermudas, 181 - Vila São Luiz (Valparaíso), Barueri - SP, 06413-770'
+geo:
+  lat: -23.4822465
+  lng: -46.8786231
+horario:
+  seg:
+  - 06:00-23:00
+  ter:
+  - 06:00-23:00
+  qua:
+  - 06:00-23:00
+  qui:
+  - 06:00-23:00
+  sex:
+  - 06:00-23:00
+  sab: []
+  dom: []
+modalidades:
+- lutas
+- funcional
+atividades_listadas:
+- Muay Thai
+- Funcional
+comodidades:
+- Área de alongamento
+- Área de treino funcional
+- Armários
+- Banheiro acessível
+- Banheiros de gênero neutro
+- Bebedouro
+- Chuveiro
+- Chuveiro acessível
+- Estacionamento acessível
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Muay Thai", "Funcional", "Treino funcional"]
+  musculacao: false
+  conferido_em: '2026-12-05'
+  plano_minimo: Basic+
+  preco_plano: R$ 99,99
+  url: https://wellhub.com/pt-br/search/partners/ct-challenge-school-barueri-vila-sao-luiz-valparaizo/
+mensalidade: null
+site: https://www.instagram.com/challengeschool_barueri
+telefone: '(11) 97073-7757'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/ct-challenge-school-barueri-vila-sao-luiz-valparaizo/
+  conferido_em: '2026-12-05'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Horário de cada turma
+perguntas:
+- p: Onde fica o CT Challenge School em Barueri?
+  r: 'Na Rua Bermudas, 181, na Vila São Luiz, também chamada de Valparaíso, segundo o Wellhub.'
+- p: Qual o horário do CT Challenge School?
+  r: 'Das 6h às 23h de segunda a sexta; sábado e domingo fechado, segundo o Wellhub. O horário de cada turma não é publicado; confirme pelo telefone (11) 97073-7757.'
+- p: O CT Challenge School aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic+ (R$ 99,99 por mês, preço conferido em 05/12/2026), para muay thai e funcional.'
+analise:
+- 'Junta muay thai e treino funcional, com um dos horários mais longos entre os centros de luta de Barueri nos dias úteis, das 6h às 23h. Não abre no fim de semana.'
+- 'A estrutura informada inclui banheiro e chuveiro acessíveis e estacionamento acessível.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-05'
+atualizado_em: '2026-12-05'
