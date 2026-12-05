@@ -9,9 +9,9 @@ const perguntas = [
 ];
 const grupos = [
   { t: 'Antes de sair de casa', itens: ['Vou no dia e no horário em que pretendo treinar', 'Conferi o horário de funcionamento de todos os dias da semana', 'Medi o tempo de deslocamento no horário real, com trânsito', 'Sei se meu plano do Wellhub ou TotalPass dá acesso, e em quais horários'] },
-  { t: 'Na recepção', itens: ['Pedi o valor da mensalidade em cada tipo de plano', 'Perguntei por matrícula, taxa de manutenção e anuidade', 'Perguntei pela multa de cancelamento e pela regra de reajuste', 'Pedi o contrato para ler antes de assinar', 'Perguntei se avaliação física e montagem do treino estão incluídas ou são cobradas à parte', 'Perguntei se posso fazer uma aula ou um dia de teste', 'Perguntei se há aula experimental ou passe de um dia', 'Perguntei como funciona em feriados', 'Perguntei se o estacionamento é pago e até que horas funciona'] },
+  { t: 'Na recepção', itens: ['Pedi o valor da mensalidade em cada tipo de plano', 'Perguntei por matrícula, taxa de manutenção e anuidade', 'Perguntei pela multa de cancelamento e pela regra de reajuste', 'Pedi o contrato para ler antes de assinar', 'Perguntei se avaliação física e montagem do treino estão incluídas ou são cobradas à parte', 'Perguntei se posso fazer uma aula ou um dia de teste', 'Perguntei se dá para trancar o plano em caso de viagem ou lesão, e por quanto tempo', 'Perguntei como funciona em feriados', 'Perguntei se o estacionamento é pago e até que horas funciona'] },
   { t: 'Na sala de treino', itens: ['Os aparelhos que mais uso estão livres ou com pouca fila', 'A área de pesos livres comporta o movimento deste horário', 'Há professores circulando na sala e eles se aproximam dos alunos', 'Esteiras e bicicletas funcionam sem folga, travamento ou barulho estranho', 'Os equipamentos estão conservados e a sala está limpa', 'A ventilação ou o ar-condicionado dão conta'] },
-  { t: 'Vestiário e estrutura', itens: ['Banheiros, chuveiros e vestiário estão limpos no horário da visita', 'O vestiário tem chuveiro e armários suficientes', 'A ventilação ou o ar-condicionado dá conta do movimento', 'Há bebedouro perto da sala de treino', 'O acesso serve para mim: escadas, elevador, vaga próxima'] },
+  { t: 'Vestiário e estrutura', itens: ['Banheiros, chuveiros e vestiário estão limpos no horário da visita', 'O vestiário tem chuveiro e armários suficientes', 'Sei o que preciso levar de casa: cadeado, toalha, garrafa', 'Há bebedouro perto da sala de treino', 'O acesso serve para mim: escadas, elevador, vaga próxima'] },
   { t: 'Se você pensa em treinar com personal', itens: ['Perguntei se a academia aceita personal trainer de fora', 'Perguntei qual taxa é cobrada, e de quem', 'Perguntei se há restrição de horário para atendimento com personal'] },
 ];
 let n = 0;
@@ -49,16 +49,18 @@ let n = 0;
   <script is:inline>
     (function () {
       var CH = 'ota-checklist', cs = [].slice.call(document.querySelectorAll('#ck input')), cont = document.getElementById('ck-cont'), ok = document.getElementById('ck-ok');
-      var salvo = {}; try { salvo = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
+      var salvo = {}; try { salvo = JSON.parse(localStorage.getItem(CH) || '{}') || {}; } catch (e) {} if (typeof salvo !== 'object') salvo = {};
       function atual() { var n = cs.filter(function (c) { return c.checked; }).length; cont.textContent = n + ' de ' + cs.length + ' conferidos'; }
       cs.forEach(function (c) { c.checked = !!salvo[c.id]; c.addEventListener('change', function () { salvo[c.id] = c.checked; try { localStorage.setItem(CH, JSON.stringify(salvo)); } catch (e) {} atual(); }); });
       atual();
+      var tAviso; function avisa(t) { ok.textContent = t; clearTimeout(tAviso); tAviso = setTimeout(function () { ok.textContent = ''; }, 6000); }
       document.getElementById('ck-imprimir').addEventListener('click', function () { window.print(); });
       document.getElementById('ck-limpar').addEventListener('click', function () { cs.forEach(function (c) { c.checked = false; }); salvo = {}; try { localStorage.removeItem(CH); } catch (e) {} atual(); });
       document.getElementById('ck-compartilhar').addEventListener('click', function () {
         var d = { title: document.title, url: location.href };
         if (navigator.share) navigator.share(d).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { ok.textContent = 'Link copiado'; });
+        else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { avisa('Link copiado'); }, function () { avisa('Não deu para copiar. O endereço é ' + location.href); });
+        else avisa('Para compartilhar, copie o endereço: ' + location.href);
         if (window.otaEvento) otaEvento('checklist_compartilhado');
       });
     })();
