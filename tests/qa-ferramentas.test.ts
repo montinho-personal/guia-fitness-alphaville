@@ -274,3 +274,49 @@ test('QA6: o teste oferece Platinum e Diamond quando alguma ficha exige; plano d
   assert.equal(nivelWellhub('Diamond+'), 9);
   assert.throws(() => nivelWellhub('Ouro'));
 });
+
+// QA 05/12/2026: Academia perto de... e Checklist
+import { fmtDistancia, resumoUteis, domingoTexto, geoAproximado } from '../src/lib/fichaPura.ts';
+test('QA7: distância de 975 a 999 m vira "1,0 km", não "1000 m"', () => {
+  assert.equal(fmtDistancia(0.9801), '1,0 km');
+  assert.equal(fmtDistancia(0.974), '950 m');
+  assert.equal(fmtDistancia(0.02), 'no mesmo endereço');
+  assert.equal(fmtDistancia(1.6319), '1,6 km');
+});
+test('QA7: dias úteis diferentes aparecem agrupados, não só a segunda', () => {
+  const yogar = { seg: ['07:00-20:30'], ter: ['06:30-19:30'], qua: ['07:00-20:30'], qui: ['06:30-19:30'], sex: [] };
+  assert.equal(resumoUteis(yogar), 'seg e qua 7h às 20h30, ter e qui 6h30 às 19h30, sex fechado');
+  const igual = { seg: ['06:00-23:00'], ter: ['06:00-23:00'], qua: ['06:00-23:00'], qui: ['06:00-23:00'], sex: ['06:00-23:00'] };
+  assert.equal(resumoUteis(igual), 'seg a sex 6h às 23h');
+  assert.equal(resumoUteis({ ...igual, sex: ['06:00-22:00'] }), 'seg a qui 6h às 23h, sex 6h às 22h');
+});
+test('QA7: domingo "a confirmar" não vira "sem domingo"', () => {
+  assert.equal(domingoTexto({ dom: ['10:00-14:00'] }, { dom: 'a-confirmar' }), 'domingo a confirmar');
+  assert.equal(domingoTexto({ dom: ['10:00-14:00'] }), 'abre no domingo');
+  assert.equal(domingoTexto({ dom: [] }), 'sem domingo');
+});
+test('QA7: posição aproximada vem da proveniência do campo geo', () => {
+  assert.equal(geoAproximado([{ campos: ['geo'], fonte: 'Localização aproximada: centro do bairro' }]), true);
+  assert.equal(geoAproximado([{ campos: ['endereco'], fonte: 'posição aproximada' }]), false);
+});
+test('QA7: página perto-de usa as funções testadas, mostra o selo e não usa ponto copiado de ficha', () => {
+  const src = readFileSync('src/pages/academias/perto-de.astro', 'utf8');
+  for (const f of ['fmtDistancia', 'resumoUteis', 'domingoTexto', 'geoAproximado', 'selo-destaque']) assert.ok(src.includes(f), f);
+  const ref = JSON.parse(readFileSync('src/data/referencias.json', 'utf8'));
+  const geos = readdirSync('src/data/academias').map((f) => readFileSync(`src/data/academias/${f}`, 'utf8'));
+  for (const p of ref.pontos) assert.ok(!geos.some((g) => g.includes(`lat: ${p.lat}`) && g.includes(`lng: ${p.lng}`)), `${p.id} copia a coordenada de uma ficha`);
+});
+test('QA7: checklist sem item repetido e com falha de cópia tratada', () => {
+  const src = readFileSync('src/pages/ferramentas/checklist.astro', 'utf8');
+  const itens = [...src.matchAll(/itens: \[([^\]]+)\]/g)].flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));
+  assert.equal(itens.length, 27);
+  assert.equal(new Set(itens).size, 27);
+  assert.equal(itens.filter((i) => /ventila/i.test(i)).length, 1);
+  assert.ok(/writeText\([^)]*\)\.then\(function \(\) \{[^}]*\}, function/.test(src));
+});
+test('QA7: rótulo do atalho com contraste e impressão sem o espaço da barra do WhatsApp', () => {
+  assert.ok(!readFileSync('src/components/FerramentasContexto.astro', 'utf8').includes('#C24E00'));
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  assert.ok(/@media print\{\s*body\{padding-bottom:0!important\}/.test(css));
+  assert.ok(/\.btn\.peq\{[^}]*min-height:44px/.test(css));
+});

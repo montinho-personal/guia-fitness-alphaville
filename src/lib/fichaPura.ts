@@ -25,3 +25,22 @@ export const ORDEM_WELLHUB = ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+',
 export const nivelWellhub = (plano: string) => { const i = ORDEM_WELLHUB.indexOf(plano); if (i < 0) throw new Error(`Plano do Wellhub fora de ORDEM_WELLHUB: ${plano}`); return i; };
 /** Planos que o teste oferece: todos até o mais alto exigido por alguma academia. */
 export const planosOferecidos = (niveis: (number | null)[]) => ORDEM_WELLHUB.slice(0, Math.max(-1, ...niveis.map((n) => n ?? -1)) + 1);
+
+// ---- Academia perto de (QA 05/12/2026) ----
+/** Distância em linha reta: "no mesmo endereço" abaixo de 30 m, múltiplos de 50 m abaixo de 1 km, depois km com uma casa. 975 m vira "1,0 km", não "1000 m". */
+export const fmtDistancia = (n: number) => { if (n < 0.03) return 'no mesmo endereço'; const m = Math.round((n * 1000) / 50) * 50; return m < 1000 ? `${m} m` : `${(Math.max(n, 1)).toFixed(1).replace('.', ',')} km`; };
+const hTxt = (hhmm: string) => (hhmm === '23:59' ? 'meia-noite' : (([h, m]) => (m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`))(hhmm.split(':').map(Number)));
+const faixaTxt = (f: string) => { const [a, b] = f.split('-'); return a === '00:00' && b === '23:59' ? '24 horas' : `${hTxt(a)} ${b === '23:59' ? 'à' : 'às'} ${hTxt(b)}`; };
+/** Dias úteis agrupados por horário igual: "seg a sex 6h às 23h", ou "seg e qua 7h às 20h30, ter e qui 6h30 às 19h30, sex fechado". Dia a confirmar aparece como tal. */
+export const resumoUteis = (h: HorarioSemana, st?: StatusH) => {
+  const txt = (d: (typeof UTEIS)[number]) => (st?.[d] === 'a-confirmar' ? 'a confirmar' : st?.[d] === 'fechado' || dia(h, d).length === 0 ? 'fechado' : dia(h, d).map(faixaTxt).join(' e '));
+  const grupos: { dias: string[]; t: string }[] = [];
+  for (const d of UTEIS) { const t = txt(d); const g = grupos.find((x) => x.t === t); if (g) g.dias.push(d); else grupos.push({ dias: [d], t }); }
+  const seq = (ds: string[]) => ds.every((d, i) => i === 0 || UTEIS.indexOf(d as never) === UTEIS.indexOf(ds[i - 1] as never) + 1);
+  const rot = (ds: string[]) => (ds.length === 1 ? ds[0] : ds.length > 2 && seq(ds) ? `${ds[0]} a ${ds[ds.length - 1]}` : `${ds.slice(0, -1).join(', ')} e ${ds[ds.length - 1]}`);
+  return grupos.map((g) => `${rot(g.dias)} ${g.t}`).join(', ');
+};
+/** Domingo: aberto, a confirmar ou sem domingo (dia a confirmar não vira "sem domingo"). */
+export const domingoTexto = (h: HorarioSemana, st?: StatusH) => (st?.dom === 'a-confirmar' ? 'domingo a confirmar' : confirmado(st, 'dom') && dia(h, 'dom').length > 0 ? 'abre no domingo' : 'sem domingo');
+/** A ficha avisa na proveniência que a posição no mapa é aproximada. */
+export const geoAproximado = (prov: { campos?: string[]; fonte?: string }[]) => prov.some((p) => !!p.campos?.includes('geo') && /aproximad/i.test(p.fonte ?? ''));
