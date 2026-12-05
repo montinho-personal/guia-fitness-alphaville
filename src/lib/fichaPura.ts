@@ -43,4 +43,4 @@ export const resumoUteis = (h: HorarioSemana, st?: StatusH) => {
 /** Domingo: aberto, a confirmar ou sem domingo (dia a confirmar não vira "sem domingo"). */
 export const domingoTexto = (h: HorarioSemana, st?: StatusH) => (st?.dom === 'a-confirmar' ? 'domingo a confirmar' : confirmado(st, 'dom') && dia(h, 'dom').length > 0 ? 'abre no domingo' : 'sem domingo');
 /** A ficha avisa na proveniência que a posição no mapa é aproximada. */
-export const geoAproximado = (prov: { campos: string[]; fonte: string }[]) => prov.some((p) => p.campos.includes('geo') && /aproximad/i.test(p.fonte));
+export const geoAproximado = (prov: { campos?: string[]; fonte?: string }[]) => prov.some((p) => !!p.campos?.includes('geo') && /aproximad/i.test(p.fonte ?? ''));

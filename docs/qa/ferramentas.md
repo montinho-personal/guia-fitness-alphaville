@@ -21,8 +21,8 @@ achados e o que foi corrigido.
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
-| 13 | Checklist de visita | `/ferramentas/checklist/` | sem teste próprio | — |
-| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | sem teste próprio | — |
+| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026 |
+| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026 |
 | 15 | Preços das academias | `/academias/precos/` | sem teste próprio | — |
 
 ## Registro das rodadas
@@ -246,3 +246,32 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - "De madrugada" exige 24 horas nos 7 dias; a Gaviões (24h de segunda a sábado, domingo a confirmar) fica de fora para quem treina de madrugada em dia útil.
 
 **Menores, sem correção agora:** o teste não grava as respostas na URL e não lê `?wellhub=`; o comparador aceita a mesma academia duas vezes sem aviso; o `aria-live` do comparador relê a tabela inteira; botões pequenos do comparador com 35 a 37 px de altura e chips com 38 px (acima do mínimo AA de 24).
+
+### Rodada 7 — 05/12/2026: checklist de visita e academia perto de...
+
+**Especialistas:**
+- **QA funcional** (Playwright, Chromium, 1280 e 390 px): os 27 itens do checklist (clique, teclado, recarregar, limpar, imprimir, compartilhar com e sem permissão, armazenamento adulterado); na perto-de, os 9 pontos, o "Ir para", os links com #, os 3 FAQs; 32 links no checklist e 77 na perto-de (todos 200).
+- **Mobile e acessibilidade** (Pixel 7 e iPhone 13, axe-core): largura, área de toque, foco e ordem de Tab, rótulos e fieldset, aria-live, impressão em A4.
+- **Auditor de cálculos:** haversine refeito em Python para as 54 distâncias exibidas (todas batem), ordem, corte, horários e domingo contra os YAML, coordenadas dos 9 pontos de referência, fatos e contagem do checklist.
+
+**Erros corrigidos:**
+- Perto-de: distância de 975 a 999 m saía "1000 m" (Double Dragon na estação Jardim Belval). Agora "1,0 km".
+- Perto-de: domingo "a confirmar" aparecia como "sem domingo" (Gaviões 24h e VoiFit). Agora "domingo a confirmar".
+- Perto-de: com dias úteis diferentes, o resumo mostrava só a segunda (Yogar, Boa Forma, WarLab, CT Guerreiros). Agora os dias úteis saem agrupados ("seg e qua 7h às 20h30, ter e qui 6h30 às 19h30, sex fechado").
+- Perto-de: 4 fichas com posição aproximada (SIX, Yogar, CT Guerreiros, Double Dragon) apareciam com distância sem aviso, e a nota citava a Fábrica Premium, que não aparece em nenhuma lista. Agora a linha leva "(posição aproximada)" e a nota explica.
+- Perto-de: "num raio de 2,5 km" sugeria a lista completa, mas cada ponto tem de 15 a 39 academias no raio e só 6 apareciam. A linha-fina diz "as mais perto", cada ponto informa quantas há no raio e aponta o mapa, e quem empata na distância exibida com a 6ª também entra (no Iguatemi, a Skyfit a 750 m ficava fora e a Smart Fit Sodimac a 750 m entrava).
+- Perto-de: a coordenada do Carrefour Hiper Tamboré era cópia da ficha da Smart Fit (TotalPass), apesar de a página citar o OpenStreetMap. Trocada pelo ponto do OpenStreetMap (nó 13895950479, -23.5011499, -46.8355892); a Smart Fit fica a 50 m. Teste novo impede ponto de referência com a coordenada de uma ficha.
+- Perto-de: a Arena 18 aparecia sem o selo "Destaque · publicidade da casa". Ganhou o selo e continua na posição pela distância (5ª no 18 do Forte).
+- Perto-de: "24 horas · abre no domingo" (redundante) virou "24 horas, todos os dias".
+- Checklist: dois pares repetidos (aula experimental e passe de um dia; ventilação na sala e no vestiário). Os repetidos viraram "trancar o plano em caso de viagem ou lesão" e "o que preciso levar de casa"; continuam 27 pontos.
+- Checklist: "Compartilhar" falhava calado sem permissão de cópia; agora avisa e mostra o endereço. O aviso some depois de 6 segundos. Armazenamento com `null` derrubava o script.
+- Acessibilidade: rótulo "Atalho" dos cartões de ferramenta com contraste 4,25:1 (#C24E00); agora #A84300 (5,37:1), em todas as páginas com o componente.
+- Impressão: depois de rolar, a barra do WhatsApp deixava um espaço que criava uma 3ª página em branco. `body{padding-bottom:0}` no print.
+- Botões pequenos (`.btn.peq`) com 37 px de altura passam a ter 44 px no site inteiro.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, funções em `src/lib/fichaPura.ts`): 1000 m vira 1,0 km; dias úteis agrupados; domingo a confirmar; posição aproximada pela proveniência; página usa as funções e o selo; ponto de referência não copia ficha; checklist com 27 itens distintos e falha de cópia tratada; contraste do atalho, print e altura dos botões. `npm run verificar`: 148 testes, 0 erros, 0 avisos.
+
+**Reteste** (Playwright, Pixel 7): sem `share` e com cópia negada aparece o aviso; armazenamento `null` não derruba (0 de 27); PDF depois de rolar com 2 páginas; botão Limpar com 44 px. Distâncias e textos conferidos no HTML gerado: nenhum "1000 m", 3 "domingo a confirmar", 9 marcas de posição aproximada, 1 selo.
+
+**Menores, sem correção agora:** "Limpar marcações" sem confirmação; o contador do checklist pode ser lido ao abrir a página; a linha-fina e o contador saem na impressão; o iframe do YouTube não tem anel de foco próprio.
+

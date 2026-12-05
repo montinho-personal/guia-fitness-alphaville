@@ -314,3 +314,9 @@ test('QA7: checklist sem item repetido e com falha de cópia tratada', () => {
   assert.equal(itens.filter((i) => /ventila/i.test(i)).length, 1);
   assert.ok(/writeText\([^)]*\)\.then\(function \(\) \{[^}]*\}, function/.test(src));
 });
+test('QA7: rótulo do atalho com contraste e impressão sem o espaço da barra do WhatsApp', () => {
+  assert.ok(!readFileSync('src/components/FerramentasContexto.astro', 'utf8').includes('#C24E00'));
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  assert.ok(/@media print\{\s*body\{padding-bottom:0!important\}/.test(css));
+  assert.ok(/\.btn\.peq\{[^}]*min-height:44px/.test(css));
+});
