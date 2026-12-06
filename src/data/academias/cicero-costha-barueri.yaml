@@ -1,0 +1,79 @@
+nome: CT Cícero Costha Barueri
+regiao: barueri
+bairro: Jardim Regina Alice
+tipo: estudio
+resumo: 'Centro de muay thai e boxe na Rua Mar Morto, no Jardim Regina Alice, aberto das 6h às 22h nos dias úteis, com entrada pelo Silver no Wellhub.'
+endereco: 'R. Mar Morto, 125 - Jardim Regina Alice, Barueri - SP, 06412-020'
+geo:
+  lat: -23.5031073
+  lng: -46.8793845
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 09:00-12:00
+  dom: []
+modalidades:
+- lutas
+atividades_listadas:
+- Muay Thai
+- Boxe
+comodidades:
+- Armários
+- Chuveiro
+- Estacionamento
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Muay Thai", "Boxe"]
+  musculacao: false
+  conferido_em: '2026-12-06'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/centro-de-treinamento-cicero-costha-barueri-jardim-regina-alice-barueri/
+mensalidade: null
+site: https://www.instagram.com/cicerocosthabarueri/
+telefone: '(11) 99691-8113'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/centro-de-treinamento-cicero-costha-barueri-jardim-regina-alice-barueri/
+  conferido_em: '2026-12-06'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Horário de cada turma
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica o CT Cícero Costha em Barueri?
+  r: 'Na Rua Mar Morto, 125, no Jardim Regina Alice, segundo o Wellhub. O CT Thunderfit aparece no Wellhub no mesmo endereço.'
+- p: Qual o horário do CT Cícero Costha Barueri?
+  r: 'De segunda a sexta, das 6h às 22h; no sábado, das 9h às 12h; domingo fechado, segundo o Wellhub. O horário de cada turma não é publicado; confirme pelo telefone (11) 99691-8113.'
+- p: O CT Cícero Costha aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, preço conferido em 06/12/2026), para muay thai e boxe.'
+analise:
+- 'Escola de luta, não academia de musculação: o Wellhub lista só muay thai e boxe. Abre cedo nos dias úteis, o que serve a quem quer treinar antes do trabalho.'
+- 'No Wellhub, pede o Silver: acima da WarLab e do CT Challenge School (Basic+), igual à RFT e abaixo do Soul Warriors (Gold+).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-06'
+atualizado_em: '2026-12-06'
