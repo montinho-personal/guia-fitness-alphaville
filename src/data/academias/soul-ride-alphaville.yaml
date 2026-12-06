@@ -1,0 +1,98 @@
+nome: Soul Ride Alphaville
+regiao: alphaville
+bairro: 18 do Forte
+tipo: estudio
+resumo: 'Estúdio de bike indoor na Av. Copacabana, no Empresarial 18 do Forte, que também tem funcional, boxe, muay thai e yoga na grade, aberto das 7h às 20h45 nos dias úteis.'
+endereco: 'Av. Copacabana, 325 - Empresarial 18 do Forte, Barueri - SP, 06472-001'
+geo:
+  lat: -23.4850093
+  lng: -46.8545822
+horario:
+  seg:
+  - 07:00-20:45
+  ter:
+  - 07:00-20:45
+  qua:
+  - 07:00-20:45
+  qui:
+  - 07:00-20:45
+  sex:
+  - 07:00-20:45
+  sab:
+  - 08:15-11:30
+  dom: []
+modalidades:
+- bike
+- funcional
+- lutas
+- yoga
+atividades_listadas:
+- Indoor bike
+- Power Bike
+- Funcional
+- Boxe
+- Muay Thai
+- Yoga
+comodidades:
+- Ar-condicionado
+- Armários
+- Bebedouro
+- Chuveiro
+- Chuveiro acessível
+- Elevador
+- Espaço de coworking
+- Estacionamento
+- Estacionamento acessível
+- Itens de higiene pessoal
+- Loja de artigos esportivos
+- Secador de cabelo
+- Tapete de yoga
+- Toalhas de banho e de treino
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Indoor bike", "Power Bike", "Funcional", "Boxe", "Muay Thai", "Yoga"]
+  musculacao: false
+  conferido_em: '2026-12-06'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/soul-ride-bike-and-body-experience-empresarial-18-do-forte/
+mensalidade: null
+site: https://www.instagram.com/eusoulride/
+telefone: '(11) 99789-8008'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/soul-ride-bike-and-body-experience-empresarial-18-do-forte/
+  conferido_em: '2026-12-06'
+  nivel: fonte-publica
+pendencias:
+- Preço da aula avulsa e dos pacotes direto com o estúdio (o site oficial não abriu na conferência)
+- Horário de cada aula de bike
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a Soul Ride em Alphaville?
+  r: 'Na Av. Copacabana, 325, no Empresarial 18 do Forte, em Barueri, segundo o Wellhub.'
+- p: Qual o horário da Soul Ride?
+  r: 'De segunda a sexta, das 7h às 20h45; no sábado, das 8h15 às 11h30; domingo fechada, segundo o Wellhub. É o horário do estúdio, não de cada aula: confira a grade antes de ir.'
+- p: A Soul Ride aceita Wellhub?
+  r: 'Aceita, a partir do plano Gold (R$ 319,99 por mês, preço conferido em 06/12/2026), com bike indoor, power bike, funcional, boxe, muay thai e yoga.'
+analise:
+- 'É o único estúdio do guia que tem a bike como atividade principal em Alphaville; nas academias, a bike é uma aula entre muitas.'
+- 'Não tem musculação: para quem quer pedalar e também treinar com peso, entra como complemento de uma academia.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-06'
+atualizado_em: '2026-12-06'
