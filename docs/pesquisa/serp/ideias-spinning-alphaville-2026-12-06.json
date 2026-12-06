@@ -1,0 +1,101 @@
+{
+ "busca": "spinning alphaville",
+ "data": "2026-12-06",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "motivo": "rodada de ideias de artigo novo pedida pelo Renato em 06/12",
+ "autocompletar": [
+  "spinning bike alphaville",
+  "aula spinning alphaville",
+  "spinning alpha",
+  "spinning barueri",
+  "spin alphaville"
+ ],
+ "perguntas": [
+  "Qual o valor de uma aula de spinning?",
+  "Quantas aulas de spinning devo fazer por semana?",
+  "Qual o valor da bike de spinning?",
+  "Quanto custa uma aula na Velocity?"
+ ],
+ "outras_pesquisas": [
+  "Velocity Alphaville",
+  "Soul Ride Alphaville",
+  "Spinning perto de mim",
+  "Velocity #spinning",
+  "Aula de spinning para iniciantes",
+  "Studio Velocity"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "A Soul Ride - Bike And Body Experience [Início do texto destacado] é um estúdio boutique em Alphaville, Barueri, focado em bike indoor, treinos funcionais, lutas e práticas de conexão corpo e mente em um ambiente vibrante e pet friendly [Fim do texto destacado] .",
+   "Clima e proposta",
+   "A academia aposta em aulas com música forte, iluminação e energia de estúdio para tirar o treino do automático. O espaço também promove aulas temáticas — como Soul do Funk e Neon Soul Night — e eventos especiais como o Touch The Sky, além de contar com aplicativo próprio para reservar e gerenciar treinos.",
+   "Veja como é a energia das aulas temáticas e a experiência da comunidade da academia:",
+   "Modalidades e serviços",
+   "Quer saber mais sobre os planos e convênios, as modalidades de bike e luta, ou conferir aulas temáticas e promoções recentes?"
+  ],
+  "fontes": [
+   "SoulRide",
+   "Instagram",
+   "Instagram",
+   "Facebook",
+   "Apple",
+   "Gurupass",
+   "Wellhub",
+   "TotalPass"
+  ]
+ },
+ "mapa": [],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Velocity e Kore São Paulo - Alphaville (@velocity.kore.sp.alphaville) · Barueri, SP",
+   "endereco": "https://www.instagram.com/velocity.kore.sp.alphaville/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Studio Velocity | Muito Mais Que Uma Aula De Bike",
+   "endereco": "https://studiovelocity.com.br/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "SoulRide: Pedaladas Que Conectam Alma e Natureza",
+   "endereco": "https://soulride.com.br/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Spin'n Soul",
+   "endereco": "https://www.spinsoul.com.br/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Unidade - Alphaville",
+   "endereco": "https://voifit.com.br/alphaville.html?unit_id=kyd9cwre"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Soul Ride (@eusoulride) · Barueri, SP",
+   "endereco": "https://www.instagram.com/eusoulride/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Bike Afeto em Barueri",
+   "endereco": "https://www.sympla.com.br/evento/bike-afeto/3522805"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Soul Ride - Alphaville - Barueri",
+   "endereco": "https://www.gurupass.com.br/detalhes-da-academia/soul-ride/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Academias em Barueri, São Paulo, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--alphaville/indoor-bike/?term=indoor-bike"
+  },
+  {
+   "posicao": 10,
+   "titulo": "Studio Velocity - Alphaville: Read Reviews and Book Classes on ClassPass",
+   "endereco": "https://classpass.com/studios/studio-velocity-alphaville-barueri"
+  }
+ ]
+}

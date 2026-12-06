@@ -1,0 +1,97 @@
+{
+ "busca": "academia barueri",
+ "data": "2026-12-06",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "motivo": "rodada de ideias de artigo novo pedida pelo Renato em 06/12",
+ "autocompletar": [
+  "academia barueri centro",
+  "academia barueri perto de mim",
+  "academia barueri sp",
+  "academia barueri fotos",
+  "academia barueri 24h",
+  "academia barueri parque viana",
+  "academia barueri alphaville",
+  "academia barueri cruz preta",
+  "academia barueri belval",
+  "academia panobianco barueri",
+  "panobianco academia barueri centro",
+  "academia gavioes barueri",
+  "panobianco academia barueri centro fotos",
+  "academia impacto barueri",
+  "academia bluefit barueri"
+ ],
+ "perguntas": [
+  "Quanto custa 1 mês na Smart Fit?",
+  "Existe alguma academia na Aldeia de Barueri?",
+  "Qual é o valor da mensalidade da Panobianco em Barueri?",
+  "Pode ir 2x por dia na academia?"
+ ],
+ "outras_pesquisas": [
+  "Academia Barueri perto de mim",
+  "Academia em Barueri Centro",
+  "Academia em Barueri Jardim Silveira",
+  "Academia Barueri Smart Fit",
+  "Panobianco Academia Barueri centro",
+  "Academia Panobianco Barueri",
+  "Imagens de panobianco academia barueri centro",
+  "SkyFit academia barueri",
+  "Bluefit Barueri",
+  "Avaliações sobre panobianco academia barueri centro",
+  "Smart Fit Barueri Centro",
+  "Primax Academia Barueri"
+ ],
+ "visao_de_ia": "veio só em duas etapas; segunda etapa não pedida para poupar cota",
+ "mapa": [
+  "Panobianco Academia - Barueri Centro",
+  "ON FORCE Academia - BARUERI",
+  "Academia Primax"
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "UNIDADE BARUERI CENTRO",
+   "endereco": "https://www.panobiancoacademia.com.br/academias/barueri-centro"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia Smart Fit Barueri Centro",
+   "endereco": "https://www.smartfit.com.br/academias/barueri-centro"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academias - Prefeitura de Barueri",
+   "endereco": "https://portal.barueri.sp.gov.br/secretarias/secretaria-de-esportes/academias"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Panobianco Barueri Centro (@panobiancobaruericentro)",
+   "endereco": "https://www.instagram.com/panobiancobaruericentro/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academias em Barueri, São Paulo, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--centro/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Unidade Barueri",
+   "endereco": "https://www.bluefit.com.br/unidade/barueri"
+  },
+  {
+   "posicao": 7,
+   "titulo": "On Force Academia – #VemPraOnForce | Barueri",
+   "endereco": "https://www.onforceacademia.com.br/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academias em Barueri, SP",
+   "endereco": "https://www.gurupass.com.br/buscar-academias/sp/barueri/?type=city"
+  },
+  {
+   "posicao": 9,
+   "titulo": "PANOBIANCO BARUERI CENTRO na TotalPass",
+   "endereco": "https://totalpass.com/br/academias/panobianco-barueri-centro/"
+  }
+ ]
+}
