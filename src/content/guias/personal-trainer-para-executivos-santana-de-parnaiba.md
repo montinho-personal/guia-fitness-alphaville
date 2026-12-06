@@ -1,5 +1,5 @@
 ---
-titulo: "Personal trainer para executivos em Santana de Parnaíba"
+titulo: "Personal trainer para executivos em Santana de Parnaíba e quanto custa"
 descricao: "Onde treinar com personal em Santana de Parnaíba com agenda cheia: academia que abre às 4h, a que fecha à meia-noite e as que abrem domingo. E quanto custa?"
 h1: "Personal trainer para executivos em Santana de Parnaíba: horário e distância"
 resposta: "Em Santana de Parnaíba, quem tem agenda cheia treina com personal em casa, no condomínio ou numa academia que já esteja no trajeto, sempre no mesmo horário. Para cedo, a Mattos Fitness, na Fazendinha, abre às 4h; para tarde, a Forth, no Jardim São Luís, vai até meia-noite; para quem precisa do domingo, a Allp Fit e a Fábrica Premium abrem de manhã. Nenhuma academia da cidade com ficha no guia funciona 24 horas."
