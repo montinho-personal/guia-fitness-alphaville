@@ -334,3 +334,41 @@ test('24 horas em parte da semana entra em "De madrugada" com os dias escritos',
   const src = readFileSync('src/pages/ferramentas/qual-academia.astro', 'utf8');
   assert.ok(src.includes('d.h24dias') && src.includes('só em alguns'));
 });
+
+// QA8 (06/12/2026): Preços e Custo para treinar.
+import { planoRegular, limitePasso } from '../src/lib/custo.ts';
+test('QA8: faixa de mensalidade ignora plano só de fim de semana', () => {
+  const ps = planosMensais([{ nome: 'Anual', preco: 'R$ 389/mês', condicoes: '' }, { nome: 'Fim de semana', preco: 'R$ 289/mês', condicoes: '' }]);
+  assert.equal(ps.length, 2); // o plano continua escolhível na calculadora
+  assert.deepEqual(ps.filter(planoRegular).map((p) => p.centavos), [38900]);
+  const src = readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8');
+  assert.ok(src.includes('a.planos.filter(planoRegular)'));
+  assert.ok(!src.includes('com fidelidade quando a rede exige'));
+});
+test('QA8: botão + da frequência trava no teto (14 por semana, 62 por mês)', () => {
+  assert.equal(limitePasso({ freqPeriodo: 'semana', personalAulasPeriodo: 'mes' }, 'freqValor'), 14);
+  assert.equal(limitePasso({ freqPeriodo: 'mes', personalAulasPeriodo: 'semana' }, 'personalAulas'), 14);
+  assert.equal(limitePasso({ freqPeriodo: 'mes', personalAulasPeriodo: 'mes' }, 'freqValor'), 62);
+  const r = calcular(cen({ acessoValor: '100', freqValor: '15', freqPeriodo: 'semana' }));
+  assert.ok(r.erros.some((e) => e.campo === 'freqValor'));
+  assert.ok(readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8').includes('Math.min(limitePasso(it.c, k)'));
+});
+test('QA8: página de preços calcula a faixa do Wellhub, separa Gold das que publicam preço e usa a data do TotalPass', () => {
+  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.ok(!src.includes('R$ 39,99 a R$ 439,99'));
+  assert.ok(src.includes('const gold = semPreco.filter'));
+  assert.ok(src.includes('dataLonga(confTP)'));
+  assert.ok(!src.includes('nenhuma academia publica preço abaixo da Smart Fit'));
+  assert.ok(/eDestaque\(x\) \? -1 : 1/.test(src) && src.includes('selo-destaque'));
+});
+test('QA8: calculadora acessível (Tab no 1º passo, erro na descrição, tabela sem quebrar valor)', () => {
+  const src = readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8');
+  assert.ok(src.includes(`[role="radio"][aria-checked="true"]`));
+  assert.equal((src.match(/c\$\{i\}-\$\{k\}-e"><\/small>/g) || []).length, 2);
+  assert.ok(!src.includes('role="alert"'));
+  assert.equal((src.match(/aria-describedby="\$\{dica \? `c\$\{i\}-\$\{k\}-d ` : ''\}c\$\{i\}-\$\{k\}-e"/g) || []).length, 2);
+  assert.ok(!/tab-cmp\{[^}]*table-layout:fixed/.test(src) && src.includes('.calc .tab-cmp td{white-space:nowrap}'));
+  assert.ok(src.includes('id="resumo-tab" class="rolagem"'));
+  assert.ok(src.includes('grid-template-columns:minmax(0,1fr) auto'));
+  assert.ok(!src.includes(`: ''}</th>`));
+});

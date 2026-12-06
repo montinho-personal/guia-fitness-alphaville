@@ -9,7 +9,7 @@ achados e o que foi corrigido.
 
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
-| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
+| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
@@ -23,7 +23,7 @@ achados e o que foi corrigido.
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026 |
-| 15 | Preços das academias | `/academias/precos/` | sem teste próprio | — |
+| 15 | Preços das academias | `/academias/precos/` | `tests/qa-ferramentas.test.ts` (QA8) | 06/12/2026 |
 
 ## Registro das rodadas
 
@@ -277,3 +277,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 
 **Menores, sem correção agora:** "Limpar marcações" sem confirmação; o contador do checklist pode ser lido ao abrir a página; a linha-fina e o contador saem na impressão; o iframe do YouTube não tem anel de foco próprio.
 
+
+### Rodada 8 — 06/12/2026: preços das academias e custo para treinar
+
+**Especialistas:**
+- **QA funcional** (Playwright, Chromium): campos de mensalidade, frequência, à vista e extras com valores válidos e inválidos; até 3 cartões; parâmetros da URL (`?a=`, `personal`, `beneficio`, `exemplo`, ids falsos, aspas); escape de HTML; 103 links na página de preços e 36 na calculadora (todos 200).
+- **Mobile e acessibilidade** (Pixel 7 e iPhone 13, axe-core): largura antes e depois de usar, ordem de Tab, aria nos campos com erro, regiões ao vivo, tabelas, área de toque.
+- **Auditor de cálculos:** faixas, mais barata, lista de Gold, datas e preços conferidos contra os YAML e o `planos-agregadores.json`.
+
+**Erros corrigidos:**
+- Preços: a faixa do plano mínimo do Wellhub estava fixa no texto ("R$ 39,99 a R$ 439,99"). Agora sai dos dados: R$ 39,99 a R$ 699,99 (Diamond da Estação Alphaville).
+- Preços: a lista "sem preço publicado... só entram a partir do Gold" incluía a BlackSheep, que publica R$ 480. Agora só as academias sem preço.
+- Preços: a fonte e a legenda do TotalPass mostravam a data do Wellhub (16/11); a do TotalPass é 17/11/2026.
+- Preços: a Arena 18 estava na 43ª linha da tabela sem preço e sem o selo. Agora em 1º, com "Destaque · publicidade da casa".
+- Preços: "Em Alphaville, nenhuma academia publica preço abaixo da Smart Fit" não considerava a Bluefit, cujo site anuncia "a partir de R$ 119,90" sem tabela por unidade (fonte já registrada nas 3 fichas). A Bluefit continua fora da comparação, por não ter tabela da unidade, e a página agora diz isso; a frase virou "a de entrada mais barata com tabela publicada".
+- Preços: `atualizado` passou para 06/12/2026 (dado corrigido).
+- Custo: a faixa "Academia grande ou premium" começava em R$ 289, o plano só de fim de semana da NitroGym. Agora R$ 389,00 a R$ 599,99; o plano continua escolhível na calculadora. O texto "com fidelidade quando a rede exige" era inexato (a faixa inclui planos sem fidelidade) e foi corrigido.
+- Custo: o botão "+" da frequência passava de 14 para 15 e mostrava erro. Agora trava no teto (14 por semana, 62 por mês), também nas aulas com personal.
+- Custo (acessibilidade): nenhum botão do primeiro passo ("Onde você vai treinar") recebia Tab; agora o primeiro do grupo recebe quando nada está marcado.
+- Custo (acessibilidade): a mensagem de erro não estava no `aria-describedby` do campo e tinha `role="alert"` além do anúncio geral (duas leituras). Agora está na descrição e o anúncio é um só.
+- Custo (mobile): a tabela "Ver todos os números lado a lado" quebrava valores ao meio ("R$ 240,0 / 0"). Agora rola dentro de uma região com nome, sem quebrar.
+- Custo (mobile): nome de academia longo sem espaço estourava a largura (498 px num aparelho de 412). Agora quebra.
+- Custo (acessibilidade): na tabela "Planos publicados", o cabeçalho de linha ficava vazio a partir do 2º plano (16 casos no axe). Agora repete o nome para o leitor de tela.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA8; funções `planoRegular` e `limitePasso` em `src/lib/custo.ts`): faixa sem plano de fim de semana; teto do "+"; faixa do Wellhub calculada, Gold sem quem publica preço, data do TotalPass e selo; Tab no primeiro passo, erro na descrição, tabela sem quebra. Antes das correções o arquivo de testes falhava. `npm run verificar`: 153 testes, 0 erros, 26 avisos (mesma base).
+
+**Menores, sem correção agora:** o estado da URL não guarda plano escolhido, valores nem frequência; `?exemplo=1` acrescenta `personal=1`; um erro na frequência deixa o "Por mês" pendente, mesmo sem depender dela; o aviso "uma opção inclui personal" aparece com a opção pendente; a busca de academia não é combobox; `inputmode` decimal no campo de treinos; botões de 29 a 43 px (acima de 24, abaixo dos 44 ideais); contorno de foco dos campos de valor mais fraco que o do resto do site. Arredondamento de 1 centavo, matrícula desconhecida tratada como zero (NitroGym, BlackSheep) e frases genéricas ("cerca de dez vezes", "estúdios costumam pedir a partir do Gold") ficam para a próxima rodada desta ferramenta.
