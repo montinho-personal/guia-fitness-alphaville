@@ -73,18 +73,18 @@ Quem quer treinar sem pagar tem o muay thai das Escolas de Esportes da Prefeitur
 
 ### Outros lugares de Barueri na busca do Wellhub
 
-A busca de muay thai do Wellhub em Barueri, lida em 23/11/2026, mostra mais centros de luta. WarLab, RFT, CT Challenge School e Soul Warriors já têm ficha; os demais ainda não. Ficam espalhados pelos bairros, o que ajuda quem procura aula perto de casa:
+A busca de muay thai do Wellhub em Barueri, lida em 23/11/2026, mostra mais centros de luta. WarLab, RFT, CT Challenge School, Soul Warriors, Cícero Costha e Seven Life já têm ficha; os demais ainda não. Ficam espalhados pelos bairros, o que ajuda quem procura aula perto de casa:
 
 | Lugar | Bairro | Wellhub a partir de |
 |---|---|---|
 | [WarLab](/academias/warlab-barueri/) | Jardim São Pedro | Basic+, R$ 99,99 |
 | [CT Challenge School](/academias/ct-challenge-school-barueri/) | Vila São Luiz (Valparaíso) | Basic+, R$ 99,99 |
-| Centro de Treinamento Cícero Costha | Jardim Regina Alice | Silver, R$ 149,99 |
+| [Centro de Treinamento Cícero Costha](/academias/cicero-costha-barueri/) | Jardim Regina Alice | Silver, R$ 149,99 |
 | [Academia de Lutas RFT](/academias/rft-barueri/) | Jardim Paraíso | Silver, R$ 149,99 |
 | Studio RR Lutas | Vila Universal | Silver, R$ 149,99 |
 | Studio Team Silverio | Jardim Mutinga | Basic, R$ 69,99 |
 | Academia Imperius Fitness | Parque Imperial | Basic, R$ 69,99 |
-| Academia Seven Life | Vila Militar | Basic, R$ 69,99 |
+| [Academia Seven Life](/academias/seven-life-barueri/) | Vila Militar | Basic, R$ 69,99 |
 | The Bravus Academia | Jardim Paulista | Basic, R$ 69,99 |
 | [Soul Warriors, Chute Boxe United Barueri](/academias/soul-warriors-barueri/) | Vila Boa Vista | Gold+, R$ 439,99 |
 
