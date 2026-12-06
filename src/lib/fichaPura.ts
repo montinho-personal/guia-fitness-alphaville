@@ -44,3 +44,16 @@ export const resumoUteis = (h: HorarioSemana, st?: StatusH) => {
 export const domingoTexto = (h: HorarioSemana, st?: StatusH) => (st?.dom === 'a-confirmar' ? 'domingo a confirmar' : confirmado(st, 'dom') && dia(h, 'dom').length > 0 ? 'abre no domingo' : 'sem domingo');
 /** A ficha avisa na proveniência que a posição no mapa é aproximada. */
 export const geoAproximado = (prov: { campos?: string[]; fonte?: string }[]) => prov.some((p) => !!p.campos?.includes('geo') && /aproximad/i.test(p.fonte ?? ''));
+
+// ---- 24 horas em parte da semana (decisão do Renato, 06/12/2026) ----
+const ABR: Record<string, string> = { seg: 'seg', ter: 'ter', qua: 'qua', qui: 'qui', sex: 'sex', sab: 'sáb', dom: 'dom' };
+/** Dias com 24 horas confirmadas (faixa 00:00-23:59 e dia sem "a confirmar"). */
+export const dias24h = (h: HorarioSemana, st?: StatusH) => DIAS7.filter((d) => confirmado(st, d) && dia(h, d).length === 1 && dia(h, d)[0] === '00:00-23:59');
+/** "todos os dias", "seg a sáb", "seg, qua e sex"; acrescenta o dia a confirmar quando a fonte tem 24h nele. */
+export const texto24h = (h: HorarioSemana, st?: StatusH) => {
+  const ds = dias24h(h, st); if (!ds.length) return '';
+  const idx = ds.map((d) => DIAS7.indexOf(d)); const seguido = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  const base = ds.length === 7 ? 'todos os dias' : ds.length === 1 ? ABR[ds[0]] : seguido && ds.length > 2 ? `${ABR[ds[0]]} a ${ABR[ds[ds.length - 1]]}` : `${ds.slice(0, -1).map((d) => ABR[d]).join(', ')} e ${ABR[ds[ds.length - 1]]}`;
+  const pend = DIAS7.filter((d) => st?.[d] === 'a-confirmar' && dia(h, d)[0] === '00:00-23:59');
+  return pend.length ? `${base}; ${pend.map((d) => ABR[d]).join(', ')} a confirmar` : base;
+};

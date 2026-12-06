@@ -240,7 +240,9 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 
 **Reteste** (Playwright): comparação pronta com 412 e 390 px de largura (igual à tela) e coluna fixa; Gaviões no 1º seletor sem estouro; `?quando=%22` sem erro e com resultado; "34 academias atendem ao critério marcado"; seletor do Wellhub até Diamond; Fábrica sem acessibilidade e com estacionamento; Gaviões 144 h; CT Fuinha sem "depois das 22h".
 
-**Pendente (decisão do Renato):**
+**Decidido pelo Renato em 06/12/2026:** (1) sim, a Arena 18 continua em primeiro no teste mesmo sem a modalidade, com o selo e o ✗ do critério; (2) o comparador não precisa do selo nos seletores; (3) "De madrugada" passa a aceitar academia 24 horas em alguns dias ou em todos, e o resultado diz quais ("Funciona 24 horas (seg a sáb; dom a confirmar)"). Feito no mesmo dia: `dias24h` e `texto24h` em `src/lib/fichaPura.ts`, campo `h24dias`, nota sob a pergunta 3 e teste. Gaviões entra com seg a sáb; Ironberg com todos os dias.
+
+**Era pendente:**
 - A Arena 18 aparece em primeiro no teste mesmo quando não oferece a modalidade escolhida (com "0 de 1" e ✗). A regra de 21/11 tira o destaque das listas de modalidade quando ele não oferece a modalidade; vale também para o teste?
 - No comparador, a Arena 18 é a primeira opção dos seletores sem o selo de publicidade da casa.
 - "De madrugada" exige 24 horas nos 7 dias; a Gaviões (24h de segunda a sábado, domingo a confirmar) fica de fora para quem treina de madrugada em dia útil.

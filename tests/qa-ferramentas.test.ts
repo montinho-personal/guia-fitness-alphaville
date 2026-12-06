@@ -320,3 +320,17 @@ test('QA7: rótulo do atalho com contraste e impressão sem o espaço da barra d
   assert.ok(/@media print\{\s*body\{padding-bottom:0!important\}/.test(css));
   assert.ok(/\.btn\.peq\{[^}]*min-height:44px/.test(css));
 });
+
+// Decisão do Renato (06/12/2026): "De madrugada" aceita 24 horas em parte da semana, dizendo os dias.
+import { dias24h, texto24h } from '../src/lib/fichaPura.ts';
+test('24 horas em parte da semana entra em "De madrugada" com os dias escritos', () => {
+  const t = ['00:00-23:59'];
+  const gavioes = { seg: t, ter: t, qua: t, qui: t, sex: t, sab: t, dom: t };
+  assert.equal(dias24h(gavioes, { dom: 'a-confirmar' }).length, 6);
+  assert.equal(texto24h(gavioes, { dom: 'a-confirmar' }), 'seg a sáb; dom a confirmar');
+  assert.equal(texto24h(gavioes), 'todos os dias');
+  assert.equal(texto24h({ seg: t, ter: ['06:00-23:00'], qua: t, qui: ['06:00-23:00'], sex: t }), 'seg, qua e sex');
+  assert.equal(texto24h({ seg: ['06:00-23:00'] }), '');
+  const src = readFileSync('src/pages/ferramentas/qual-academia.astro', 'utf8');
+  assert.ok(src.includes('d.h24dias') && src.includes('só em alguns'));
+});
