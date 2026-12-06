@@ -1,0 +1,86 @@
+nome: Studio Cardiobike
+regiao: santana-de-parnaiba
+bairro: Fazendinha
+tipo: estudio
+resumo: 'Estúdio de bike indoor no 3º andar da Av. Tenente Marques, na Fazendinha, com aulas cedo e à noite nos dias úteis e também cardio boxing, jump, step e ritmos.'
+endereco: 'Av. Ten. Marques, 7014B, 3º andar - Jardim do Luar (Fazendinha), Santana de Parnaíba - SP, 06525-001'
+geo:
+  lat: -23.4073288
+  lng: -46.8903944
+horario:
+  seg:
+  - 07:00-08:00
+  - 18:00-21:00
+  ter:
+  - 07:00-08:00
+  - 18:00-21:00
+  qua:
+  - 07:00-08:00
+  - 19:00-21:00
+  qui:
+  - 06:00-08:00
+  - 18:00-20:30
+  sex:
+  - 07:00-08:00
+  - 18:00-21:00
+  sab: []
+  dom: []
+modalidades:
+- bike
+- funcional
+- danca
+atividades_listadas:
+- Indoor bike
+- Cardio boxing
+- Jump
+- Step dance
+- Ritmos
+- Treino funcional
+comodidades:
+- Armários
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Indoor bike", "Cardio boxing", "Jump", "Step dance", "Ritmos", "Treino funcional"]
+  musculacao: false
+  conferido_em: '2026-12-06'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/studio-cardiobike-jardim-do-luar-fazendinha/
+mensalidade: null
+site: https://www.instagram.com/studiocardiobike/
+telefone: '(11) 91592-2191'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-cardiobike-jardim-do-luar-fazendinha/
+  conferido_em: '2026-12-06'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade e aula avulsa direto com o estúdio
+- Horário de cada aula de bike
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica o Studio Cardiobike?
+  r: 'Na Av. Tenente Marques, 7014B, 3º andar, no Jardim do Luar, na Fazendinha, em Santana de Parnaíba, segundo o Wellhub.'
+- p: Qual o horário do Studio Cardiobike?
+  r: 'Só cedo e à noite nos dias úteis: das 7h às 8h (na quinta, desde as 6h) e das 18h às 21h, com variações na quarta e na quinta. Fecha no sábado e no domingo, segundo o Wellhub.'
+- p: O Studio Cardiobike aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, preço conferido em 06/12/2026), com bike indoor, cardio boxing, jump, step, ritmos e funcional.'
+analise:
+- 'A grade é toda antes e depois do expediente, o que serve a quem trabalha fora o dia inteiro, mas não a quem só tem a hora do almoço ou o fim de semana.'
+- 'Fica na Fazendinha, longe de Alphaville: é opção para quem mora em Santana de Parnaíba, não para quem trabalha no 18 do Forte.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-06'
+atualizado_em: '2026-12-06'
