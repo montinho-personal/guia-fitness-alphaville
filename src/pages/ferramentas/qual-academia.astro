@@ -26,6 +26,7 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
           <select name="modalidade"><option value="">Ainda não sei</option>{mods.map((m) => <option value={m}>{MODALIDADES[m]}</option>)}</select></label>
         <fieldset class="chips"><legend class="rotulo">3. Quando você treina? Marque o que for indispensável</legend>
           {[['cedo', 'Antes das 6h'], ['tarde', 'Depois das 22h'], ['h24', 'De madrugada'], ['domingo', 'Aos domingos']].map(([v, t]) => <label class="chip"><input type="checkbox" name="quando" value={v}><span>{t}</span></label>)}
+          <p style="flex-basis:100%;margin:4px 0 0;font-size:15px;color:var(--cinza)">"De madrugada" inclui academias 24 horas em todos os dias ou só em alguns; o resultado diz em quais.</p>
         </fieldset>
         <fieldset class="chips"><legend class="rotulo">4. Do que você precisa?</legend>
           {[['estacionamento', 'Estacionamento'], ['acessivel', 'Itens de acessibilidade']].map(([v, t]) => <label class="chip"><input type="checkbox" name="precisa" value={v}><span>{t}</span></label>)}
@@ -75,10 +76,10 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
         var crit = [], r = f.elements.regiao.value, m = f.elements.modalidade.value, w = f.elements.wellhub.value;
         if (r) crit.push(['Fica na região escolhida', function (d) { return d.regiao === r; }]);
         if (m) crit.push(['Lista ' + M[m], function (d) { return d.modalidades.indexOf(m) > -1; }]);
-        [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }]); });
+        [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }, k === 'h24' ? function (d) { return d.h24dias ? ROT.h24 + ' (' + d.h24dias + ')' : ''; } : null]); });
         if (w !== '') crit.push(['Entra no seu plano do Wellhub', function (d) { return d.wellhubNivel !== null && d.wellhubNivel <= Number(w); }]);
         if (!crit.length) { resumo.textContent = 'Você não marcou nenhum critério. Marque ao menos um, ou veja todas as academias no guia.'; lista.innerHTML = '<p><a class="link-forte" href="/academias/">Ver todas as academias no guia</a></p>'; sec.hidden = false; sec.focus(); return; }
-        var xs = D.map(function (d) { var rs = crit.map(function (c) { return [c[0], c[1](d)]; }); return { d: d, rs: rs, n: rs.filter(function (x) { return x[1]; }).length }; })
+        var xs = D.map(function (d) { var rs = crit.map(function (c) { return [(c[2] && c[2](d)) || c[0], c[1](d)]; }); return { d: d, rs: rs, n: rs.filter(function (x) { return x[1]; }).length }; })
           .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
         var dest = xs.filter(function (x) { return x.d.destaque; })[0];
         var todos = xs.filter(function (x) { return x.n === crit.length; });

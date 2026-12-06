@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { confirmado, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
+import { confirmado, dias24h, texto24h, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
 export { abreAntesDas6, fechaApos22, horasSemana, eAcessivel, ORDEM_WELLHUB, nivelWellhub };
 
 export type Academia = CollectionEntry<'academias'>;
@@ -166,7 +166,9 @@ export function paraFerramentas(lista: Academia[]) {
     geo: a.data.geo,
     modalidades: a.data.modalidades,
     horario: horarioResumo(a.data.horario, a.data.horario_status),
-    h24: e24h(a.data.horario, a.data.horario_status),
+    // Decisão do Renato (06/12/2026): "De madrugada" aceita 24 horas em alguns dias ou em todos, dizendo quais.
+    h24: dias24h(a.data.horario, a.data.horario_status).length > 0,
+    h24dias: texto24h(a.data.horario, a.data.horario_status),
     domingo: abreDomingo(a.data.horario, a.data.horario_status),
     cedo: abreAntesDas6(a.data.horario, a.data.horario_status),
     tarde: fechaApos22(a.data.horario, a.data.horario_status),
