@@ -9,9 +9,9 @@ import LeiaTambem from '../../components/LeiaTambem.astro';
 import Mantem from '../../components/Mantem.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import planos from '../../data/planos-agregadores.json';
-import { academias, agregador, ORDEM_WELLHUB, urlAcademia, REGIOES, TIPOS, dataLonga, dataCurta, dataIso, type Academia } from '../../lib/dados';
+import { academias, agregador, ORDEM_WELLHUB, urlAcademia, REGIOES, TIPOS, dataLonga, dataCurta, dataIso, eDestaque, type Academia } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-11-16') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-06') };
 const todas = await academias();
 const reais = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
 // Menor preço mensal regular: ignora aula avulsa, diária, pacotes, mês de teste e planos só de fim de semana.
@@ -19,6 +19,7 @@ const mensais = (a: Academia) => a.data.mensalidade!.planos.filter((p) => !/aula
 const menor = (a: Academia) => Math.min(...mensais(a).map((p) => reais(p.preco)));
 const comPreco = todas.filter((a) => a.data.mensalidade).sort((x, y) => menor(x) - menor(y) || x.data.nome.localeCompare(y.data.nome));
 const semPreco = todas.filter((a) => !a.data.mensalidade).sort((x, y) => {
+  if (eDestaque(x) !== eDestaque(y)) return eDestaque(x) ? -1 : 1;
   const wx = agregador(x, 'Wellhub'), wy = agregador(y, 'Wellhub');
   return (wx ? ORDEM_WELLHUB.indexOf(wx.plano_minimo) : 99) - (wy ? ORDEM_WELLHUB.indexOf(wy.plano_minimo) : 99) || x.data.nome.localeCompare(y.data.nome);
 });
@@ -31,8 +32,13 @@ const empatadas = maisBarataUnidade ? academiasComPreco.filter((a) => a.data.men
 const EXAME = 'https://exame.com/negocios/como-e-treinar-na-academia-mais-cara-do-brasil-onde-a-mensalidade-chega-a-r-5-400/';
 const brl = (v: number) => `R$ ${v.toFixed(2).replace('.', ',')}`;
 const precoPlano = (p: string) => planos.wellhub.planos.find(([n]) => n === p)?.[1];
-const gold = todas.filter((a) => { const w = agregador(a, 'Wellhub'); return w && ['Gold', 'Gold+'].includes(w.plano_minimo); });
+const gold = semPreco.filter((a) => { const w = agregador(a, 'Wellhub'); return w && ['Gold', 'Gold+'].includes(w.plano_minimo); });
 const conf = new Date(planos.conferido_em);
+const confTP = new Date(planos.totalpass.conferido_em ?? planos.conferido_em);
+// Faixa do plano mínimo do Wellhub nas academias sem preço publicado, calculada dos dados (não fixa no texto).
+const whSem = semPreco.map((a) => agregador(a, 'Wellhub')).filter((w) => !!w).map((w) => ({ p: w!.plano_minimo, v: reais(precoPlano(w!.plano_minimo) ?? w!.preco_plano ?? '') })).filter((x) => x.v > 0);
+const whMin = Math.min(...whSem.map((x) => x.v)), whMax = Math.max(...whSem.map((x) => x.v));
+const bluefit = todas.filter((a) => a.data.rede === 'Bluefit' && !a.data.mensalidade);
 const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Quanto custa academia em Alphaville e Barueri: mensalidades';
 const descricao = 'Quanto custa academia em Alphaville e Barueri: mensalidades publicadas da Ironberg, NitroGym, Smart Fit e outras, com fonte e data, e o plano de Wellhub ou TotalPass.';
@@ -67,7 +73,7 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <p>
         Das {todas.length} academias do guia, {comPreco.length} publicam preço no site oficial. Entre as academias de musculação, a mensalidade de entrada vai de {brl(menor(academiasComPreco[0]))} a {brl(menor(academiasComPreco[academiasComPreco.length - 1]))} por mês, em planos com fidelidade.
         {box && <> O box de CrossFit e cross training com preço publicado cobra {brl(menor(box))} pelo plano ilimitado.</>}
-        As demais academias não divulgam valores; nelas, o plano mínimo do Wellhub vai de R$ 39,99 a R$ 439,99 por mês.
+        As demais academias não divulgam valores; nelas, o plano mínimo do Wellhub vai de {brl(whMin)} a {brl(whMax)} por mês.
       </p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
@@ -100,10 +106,10 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
     </div>
     <div class="rolagem" tabindex="0" role="region" aria-label="Academias sem preço publicado" style="margin:8px 0 28px">
       <table class="dados">
-        <caption>Plano mínimo e preço do plano conforme as páginas do Wellhub e do TotalPass em {dataLonga(conf)}. O preço é o do agregador, não o da academia.</caption>
+        <caption>Plano mínimo e preço do plano conforme as páginas do Wellhub, em {dataLonga(conf)}, e do TotalPass, em {dataLonga(confTP)}. O preço é o do agregador, não o da academia.</caption>
         <thead><tr><th scope="col">Academia</th><th scope="col">Tipo</th><th scope="col">Região</th><th scope="col">Wellhub a partir de</th><th scope="col">TotalPass a partir de</th></tr></thead>
         <tbody>{semPreco.map((a) => { const w = agregador(a, 'Wellhub'), t = agregador(a, 'TotalPass'); return (
-          <tr><th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a></th><td>{TIPOS[a.data.tipo]}</td><td>{REGIOES[a.data.regiao].nome}</td><td>{w ? `${w.plano_minimo} (${w.preco_plano})` : <span class="nao">—</span>}</td><td>{t ? `${t.plano_minimo} (${t.preco_plano})` : <span class="nao">—</span>}</td></tr>
+          <tr><th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a>{eDestaque(a) && <> <span class="selo-destaque">Destaque · publicidade da casa</span></>}</th><td>{TIPOS[a.data.tipo]}</td><td>{REGIOES[a.data.regiao].nome}</td><td>{w ? `${w.plano_minimo} (${w.preco_plano})` : <span class="nao">—</span>}</td><td>{t ? `${t.plano_minimo} (${t.preco_plano})` : <span class="nao">—</span>}</td></tr>
         ); })}</tbody>
       </table>
     </div>
@@ -112,7 +118,8 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <h2>Qual a academia mais barata de Alphaville e Barueri?</h2>
       <p>Pelos preços publicados, a mensalidade de entrada mais baixa é a da <a href={urlAcademia(maisBarata)}>{maisBarata.data.nome}</a>: {brl(menor(maisBarata))} por mês, com fidelidade.{maisBarata.data.mensalidade!.abrangencia === 'rede' && <> É o preço anunciado pela rede para todas as unidades; o guia ainda não confirmou se esta unidade cobra o mesmo.</>}</p>
       {maisBarataUnidade && maisBarataUnidade.id !== maisBarata.id && <p>Com preço publicado especificamente para a unidade, {empatadas.length > 1 ? <>as mais baratas são {empatadas.map((a, i) => <>{i > 0 && (i === empatadas.length - 1 ? ' e ' : ', ')}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}, todas</> : <>a mais barata é a <a href={urlAcademia(maisBarataUnidade)}>{maisBarataUnidade.data.nome}</a>,</>} a {brl(menor(maisBarataUnidade))} por mês.</p>}
-      <p>Em Alphaville, nenhuma academia publica preço abaixo da Smart Fit. Muitas academias de bairro de Barueri e Santana de Parnaíba não divulgam valores e podem cobrar menos; nelas, o plano mínimo do agregador, na tabela acima, é a melhor pista.</p>
+      {bluefit.length > 0 && <p>A rede Bluefit, com {bluefit.length} unidades no guia, anuncia no site planos a partir de R$ 119,90 por mês, mas sem a tabela de cada unidade; por isso ela não entra nesta comparação. Confira o valor da unidade na página de matrícula.</p>}
+      <p>Entre as academias de Alphaville com tabela publicada, a de entrada mais barata é a {alpha[0]?.data.nome ?? 'Smart Fit'}. Muitas academias de bairro de Barueri e Santana de Parnaíba não divulgam valores e podem cobrar menos; nelas, o plano mínimo do agregador, na tabela acima, é a melhor pista.</p>
 
       <h2>Qual a academia mais cara de Alphaville?</h2>
       <p>Pelos valores conhecidos, é a <a href="/academias/six-alphaville/">SIX Alphaville</a>, no 23º andar do Empresarial 18 do Forte. Ela não publica preço no site, mas, em reportagem da Exame de agosto de 2026, o cofundador citou o plano semestral de Alphaville em seis parcelas de R$ 3.900, mais adesão de R$ 600. É um valor dado à imprensa antes da inauguração, e não uma tabela oficial, mas é cerca de dez vezes o preço das academias mais caras que publicam tabela.</p>
@@ -147,7 +154,7 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       ...comPreco.map((a) => ({ titulo: `${a.data.mensalidade!.fonte} — ${a.data.nome}`, url: a.data.mensalidade!.url, data: dataLonga(a.data.mensalidade!.conferido_em) })),
       { titulo: 'Exame — Como é treinar na academia mais cara do Brasil (17 de agosto de 2026), sobre os preços da SIX', url: EXAME },
       { titulo: planos.wellhub.fonte, url: planos.wellhub.url, data: dataLonga(conf) },
-      { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(conf) },
+      { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(confTP) },
     ]} /></div>
   </div>
 </Base>

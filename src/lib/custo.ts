@@ -134,7 +134,7 @@ export function calcular(c: Cenario): Resultado {
   };
 
   // Frequência
-  const fv = numero('freqValor', c.freqValor, 'Frequência', c.freqPeriodo === 'semana' ? 14 : 62);
+  const fv = numero('freqValor', c.freqValor, 'Frequência', limitePasso(c, 'freqValor'));
   const idasMes = fv === null ? null : porMes(fv, c.freqPeriodo);
   const premissaIdas = fv === null ? 'Informe quantas vezes vai treinar.'
     : c.freqPeriodo === 'semana' ? `${fmtNum(fv)} por semana × 52 semanas ÷ 12 meses ≈ ${fmtNum(idasMes!)} idas por mês`
@@ -203,7 +203,7 @@ export function calcular(c: Cenario): Resultado {
   let aulasMes: number | null = null;
   const usaAulas = c.personalModo === 'aula' || c.taxaExternoModo === 'aula';
   if (c.personal !== 'nao' && usaAulas && String(c.personalAulas ?? '').trim()) {
-    const a = numero('personalAulas', c.personalAulas, 'Aulas com personal', c.personalAulasPeriodo === 'semana' ? 14 : 62);
+    const a = numero('personalAulas', c.personalAulas, 'Aulas com personal', limitePasso(c, 'personalAulas'));
     if (a !== null) aulasMes = porMes(a, c.personalAulasPeriodo);
   }
   extra(c.personal, 'personal', 'Personal', () => {
@@ -276,6 +276,16 @@ export function maisBarato(rs: Resultado[], criterio: Criterio): { indices: numb
 // ---------- Planos publicados nas fichas ----------
 
 export interface PlanoFicha { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean }
+
+/** Teto dos campos de contagem: 14 por semana ou 62 por mês. Também trava o botão "+" da calculadora. */
+export function limitePasso(c: { freqPeriodo: string; personalAulasPeriodo: string }, k: string): number {
+  if (k === 'freqValor') return c.freqPeriodo === 'semana' ? 14 : 62;
+  if (k === 'personalAulas') return c.personalAulasPeriodo === 'semana' ? 14 : 62;
+  return Infinity;
+}
+
+/** Plano de acesso regular: plano só de fim de semana não entra em faixa de preço de mensalidade. */
+export const planoRegular = (p: { nome: string }) => !/fim de semana|fds/i.test(p.nome);
 
 /** Lê os planos mensais de uma ficha. Só entram planos cobrados por mês; diária, pacote e aula avulsa ficam de fora. */
 export function planosMensais(planos: { nome: string; preco: string; condicoes: string }[]): PlanoFicha[] {

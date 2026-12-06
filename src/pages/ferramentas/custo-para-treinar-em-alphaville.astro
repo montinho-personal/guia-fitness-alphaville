@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, conferidoEm, dataCurta, dataLonga, linkMontinho, linkWhatsapp, urlAcademia, WHATSAPP, REGIOES } from '../../lib/dados';
-import { calcular, cenarioVazio, planosMensais, reais, type Cenario } from '../../lib/custo';
+import { calcular, cenarioVazio, planosMensais, planoRegular, reais, type Cenario } from '../../lib/custo';
 import { politicaPE, prefillTaxa, STATUS_PE } from '../../lib/personal';
 
 const URL_PAG = '/ferramentas/custo-para-treinar-em-alphaville/';
@@ -30,7 +30,7 @@ const comPreco = lista.filter((a) => a.planos.length);
 const precos = comPreco.flatMap((a) => a.planos.map((p) => p.centavos));
 const menor = Math.min(...precos), maior = Math.max(...precos);
 // Faixas por tipo de academia, só com planos mensais publicados nas fichas.
-const faixa = (ids: string[]) => { const ps = comPreco.filter((a) => ids.some((i) => a.id.startsWith(i))).flatMap((a) => a.planos.map((p) => p.centavos)); return ps.length ? { min: Math.min(...ps), max: Math.max(...ps), nomes: [...new Set(comPreco.filter((a) => ids.some((i) => a.id.startsWith(i))).map((a) => a.nome.replace(/ (Sodimac|Carrefour|Barueri|Parque|Centro|Av\.).*$/, '')))] } : null; };
+const faixa = (ids: string[]) => { const ps = comPreco.filter((a) => ids.some((i) => a.id.startsWith(i))).flatMap((a) => a.planos.filter(planoRegular).map((p) => p.centavos)); return ps.length ? { min: Math.min(...ps), max: Math.max(...ps), nomes: [...new Set(comPreco.filter((a) => ids.some((i) => a.id.startsWith(i))).map((a) => a.nome.replace(/ (Sodimac|Carrefour|Barueri|Parque|Centro|Av\.).*$/, '')))] } : null; };
 const TIPOS = [
   { t: 'Academia de rede, de baixo custo', f: faixa(['smart-fit-', 'panobianco-']), obs: 'Musculação e aulas curtas; plano de uma unidade ou da rede toda.' },
   { t: 'Academia grande ou premium', f: faixa(['ironberg-', 'nitrogym-']), obs: 'Área maior, mais horário e serviços; preço sobe sem fidelidade.' },
@@ -96,7 +96,7 @@ const perguntas = [
           </div>
           <div id="barras" class="barras"></div>
           <p id="resumo-nota" class="nota-pq"></p>
-          <details class="resumo-tab"><summary>Ver todos os números lado a lado</summary><div id="resumo-tab"></div></details>
+          <details class="resumo-tab"><summary>Ver todos os números lado a lado</summary><div id="resumo-tab" class="rolagem" tabindex="0" role="region" aria-label="Todos os números lado a lado"></div></details>
         </section>
         <aside id="cta" class="cta-calc" hidden aria-label="Atendimento com personal">
           <span class="rotulo">Quem mantém este guia · publicidade da casa</span>
@@ -130,7 +130,7 @@ const perguntas = [
       </ul>
 
       <h2>Quanto custa academia em Alphaville, por tipo</h2>
-      <p>Faixas dos planos mensais publicados nas fichas do guia, com fidelidade quando a rede exige. Não incluem matrícula, estacionamento nem personal; para isso serve a calculadora acima.</p>
+      <p>Faixas dos planos mensais publicados nas fichas do guia, do mais barato ao mais caro, com e sem fidelidade. Planos só de fim de semana ficam de fora. Não incluem matrícula, estacionamento nem personal; para isso serve a calculadora acima.</p>
       <ul>
         {TIPOS.filter((x) => x.f).map((x) => <li><strong>{x.t}:</strong> {x.f!.min === x.f!.max ? reais(x.f!.min) : `de ${reais(x.f!.min)} a ${reais(x.f!.max)}`} por mês ({x.f!.nomes.join(', ')}). {x.obs}</li>)}
         <li><strong>Wellness club e estúdios:</strong> SIX, estúdios de pilates, yoga e funcional não publicam mensalidade nas fontes conferidas. Nos agregadores, os estúdios costumam pedir planos a partir do Gold do Wellhub ou do TP 4 do TotalPass; veja <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</li>
@@ -163,7 +163,7 @@ const perguntas = [
         <tbody>
           {comPreco.flatMap((a) => a.planos.map((p, i) => (
             <tr>
-              <th scope="row">{i === 0 ? <a href={a.url}>{a.nome}</a> : ''}</th>
+              <th scope="row">{i === 0 ? <a href={a.url}>{a.nome}</a> : <span class="so-leitor">{a.nome}</span>}</th>
               <td>{p.nome}</td><td>{reais(p.centavos)}/mês</td><td>{p.condicoes}</td>
               <td>{i === 0 ? <><a href={a.fonteUrl!} rel="nofollow noopener" target="_blank">{a.fonte}</a>, {a.conferido}{a.abrangencia === 'rede' ? ' (preço da rede)' : ''}</> : ''}</td>
             </tr>
@@ -182,7 +182,7 @@ const perguntas = [
 
   <script type="application/json" id="calc-dados" set:html={JSON.stringify(lista)}></script>
   <script>
-    import { calcular, cenarioVazio, maisBarato, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
+    import { calcular, cenarioVazio, maisBarato, limitePasso, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
 
     type Plano = { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean };
     type Acad = { id: string; nome: string; bairro: string; regiaoNome: string; url: string; planos: Plano[]; fonte: string | null; fonteUrl: string | null; conferido: string; abrangencia: string | null; estacionamento: string[]; ags: { nome: string; plano_minimo: string; preco_plano: string }[]; pe: { status: string; taxaExterno: 'nao' | 'valor' | 'pendente'; taxaExternoModo?: 'mes' | 'aula' | 'ida'; taxaExternoValor?: string; nota: string; conferido: string | null } };
@@ -236,9 +236,9 @@ const perguntas = [
     const seg = (k: string, opts: [string, string][], v: string, rot: string, i: number) =>
       `<div class="seg" role="radiogroup" aria-label="${rot}">${opts.map(([val, t]) => `<button type="button" role="radio" data-k="${k}" data-v="${val}" aria-checked="${val === v}" id="c${i}-${k}-${val}">${t}</button>`).join('')}</div>`;
     const dinheiro = (k: string, v: string, rot: string, i: number, dica = '') =>
-      `<label class="campo-v" data-campo="${k}"><span class="rot" id="c${i}-${k}-r">${rot}</span><span class="moeda"><span aria-hidden="true">R$</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-k="${k}" id="c${i}-${k}" aria-labelledby="c${i}-${k}-r" value="${esc(v)}"${dica ? ` aria-describedby="c${i}-${k}-d"` : ''}></span>${dica ? `<small class="dica" id="c${i}-${k}-d">${dica}</small>` : ''}<small class="erro" id="c${i}-${k}-e" role="alert"></small></label>`;
+      `<label class="campo-v" data-campo="${k}"><span class="rot" id="c${i}-${k}-r">${rot}</span><span class="moeda"><span aria-hidden="true">R$</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-k="${k}" id="c${i}-${k}" aria-labelledby="c${i}-${k}-r" value="${esc(v)}" aria-describedby="${dica ? `c${i}-${k}-d ` : ''}c${i}-${k}-e"></span>${dica ? `<small class="dica" id="c${i}-${k}-d">${dica}</small>` : ''}<small class="erro" id="c${i}-${k}-e"></small></label>`;
     const numero = (k: string, v: string, rot: string, i: number, dica = '') =>
-      `<div class="campo-v" data-campo="${k}"><label class="rot" id="c${i}-${k}-r" for="c${i}-${k}">${rot}</label><span class="contador"><button type="button" data-passo="${k}" data-d="-1" aria-label="Menos: ${rot}">−</button><input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" id="c${i}-${k}" aria-labelledby="c${i}-${k}-r" value="${esc(v)}"${dica ? ` aria-describedby="c${i}-${k}-d"` : ''}><button type="button" data-passo="${k}" data-d="1" aria-label="Mais: ${rot}">+</button></span>${dica ? `<small class="dica" id="c${i}-${k}-d">${dica}</small>` : ''}<small class="erro" id="c${i}-${k}-e" role="alert"></small></div>`;
+      `<div class="campo-v" data-campo="${k}"><label class="rot" id="c${i}-${k}-r" for="c${i}-${k}">${rot}</label><span class="contador"><button type="button" data-passo="${k}" data-d="-1" aria-label="Menos: ${rot}">−</button><input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" id="c${i}-${k}" aria-labelledby="c${i}-${k}-r" value="${esc(v)}" aria-describedby="${dica ? `c${i}-${k}-d ` : ''}c${i}-${k}-e"><button type="button" data-passo="${k}" data-d="1" aria-label="Mais: ${rot}">+</button></span>${dica ? `<small class="dica" id="c${i}-${k}-d">${dica}</small>` : ''}<small class="erro" id="c${i}-${k}-e"></small></div>`;
 
     const EXTRAS: { k: 'inicial' | 'transporte' | 'personal' | 'anual'; t: string }[] = [
       { k: 'transporte', t: 'Estacionamento' }, { k: 'personal', t: 'Personal' }, { k: 'inicial', t: 'Matrícula' }, { k: 'anual', t: 'Taxa anual' },
@@ -379,7 +379,7 @@ const perguntas = [
       const benAtivo = itens.find((it) => it.beneficio)?.beneficio; if (benAtivo) q.set('beneficio', benAtivo);
       history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
       // Grupos de rádio: só a opção marcada entra no Tab; as setas trocam a opção.
-      raiz.querySelectorAll('[role="radiogroup"]').forEach((g) => g.querySelectorAll<HTMLElement>('[role="radio"]').forEach((r) => { r.tabIndex = r.getAttribute('aria-checked') === 'true' ? 0 : -1; }));
+      raiz.querySelectorAll('[role="radiogroup"]').forEach((g) => { g.querySelectorAll<HTMLElement>('[role="radio"]').forEach((r) => { r.tabIndex = r.getAttribute('aria-checked') === 'true' ? 0 : -1; }); if (!g.querySelector('[role="radio"][aria-checked="true"]')) { const p = g.querySelector<HTMLElement>('[role="radio"]'); if (p) p.tabIndex = 0; } });
       // Anúncio único para leitor de tela (o cartão é redesenhado e perderia a região ao vivo).
       clearTimeout(tAnuncio);
       tAnuncio = window.setTimeout(() => {
@@ -427,7 +427,7 @@ const perguntas = [
       if (b.dataset.extraSai) { (it.c as any)[b.dataset.extraSai] = 'nao'; desenhar(i, `c${i}-chip-${b.dataset.extraSai}`); return; }
       if (b.dataset.passo) {
         const k = b.dataset.passo; const atual = parseFloat(String((it.c as any)[k] || '0').replace(',', '.')) || 0;
-        (it.c as any)[k] = String(Math.max(0, atual + Number(b.dataset.d))).replace('.', ','); const inp = el.querySelector<HTMLInputElement>(`#c${i}-${k}`); if (inp) inp.value = (it.c as any)[k];
+        (it.c as any)[k] = String(Math.min(limitePasso(it.c, k), Math.max(0, atual + Number(b.dataset.d)))).replace('.', ','); const inp = el.querySelector<HTMLInputElement>(`#c${i}-${k}`); if (inp) inp.value = (it.c as any)[k];
         atualizar(); return;
       }
       if (b.dataset.k && b.dataset.v !== undefined) { (it.c as any)[b.dataset.k] = b.dataset.v; desenhar(i, b.id); return; }
@@ -573,8 +573,9 @@ const perguntas = [
   .calc .seg-crit{flex:1 1 300px;max-width:420px}
   .calc .seg-crit button{font-size:13px;min-height:38px}
   .calc .barras{display:flex;flex-direction:column;gap:14px}
-  .calc .barra{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+  .calc .barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
   .calc .barra-rot{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 15px var(--display)}
+  .calc .barra-rot strong{overflow-wrap:anywhere;min-width:0}
   .calc .barra-trilho{height:14px;background:var(--c-suave);border-radius:4px;overflow:hidden}
   .calc .barra-f{display:block;height:100%;background:var(--alameda);border-radius:0 4px 4px 0}
   .calc .barra-v{font:800 17px var(--display);min-width:92px;text-align:right}
@@ -584,8 +585,9 @@ const perguntas = [
   .calc .nota-pq{font-size:13.5px;color:var(--cinza);margin:12px 0 0}
   .calc .resumo-tab{margin-top:12px}
   .calc .resumo-tab summary{cursor:pointer;font:700 14px var(--display);color:var(--alameda)}
-  .calc .tab-cmp{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;font-size:14px}
-  .calc .tab-cmp th,.calc .tab-cmp td{padding:8px 6px;border-bottom:1px solid var(--c-borda);text-align:left;overflow-wrap:anywhere;font-family:var(--display)}
+  .calc .tab-cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  .calc .tab-cmp th,.calc .tab-cmp td{padding:8px 6px;border-bottom:1px solid var(--c-borda);text-align:left;font-family:var(--display)}
+  .calc .tab-cmp td{white-space:nowrap}
   .calc .tab-cmp thead th{font-size:12.5px;color:var(--cinza)}
   /* CTA */
   .calc .cta-calc{margin-top:18px;border-radius:16px;padding:18px;background:var(--musgo);border:1px solid #C5D4EA}
