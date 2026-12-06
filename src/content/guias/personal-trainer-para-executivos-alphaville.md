@@ -1,5 +1,5 @@
 ---
-titulo: "Personal trainer para executivos em Alphaville: treino na agenda"
+titulo: "Personal trainer para executivos em Alphaville: horário, lugar e custo"
 descricao: "Antes do expediente, no almoço ou à noite: academias de Alphaville que abrem cedo, ficam nos polos empresariais ou funcionam 24 horas."
 h1: "Personal trainer para executivos em Alphaville: como encaixar o treino na agenda"
 resposta: "Executivo em Alphaville costuma treinar com personal numa janela fixa da agenda: antes das 7h, no almoço perto do escritório ou à noite. O lugar decide o resto: academia no próprio polo empresarial (Arena 18 no Melville, Scelta no Empresarial, VoiFit e SIX no 18 do Forte), o condomínio ou a casa. Para madrugada, Ironberg e Gaviões funcionam 24 horas."
