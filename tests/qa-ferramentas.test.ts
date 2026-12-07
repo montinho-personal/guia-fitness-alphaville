@@ -45,7 +45,8 @@ test('preço de personal: limites de frequência e invariantes em todos os locai
     for (const f of [1, 2, 3, 4, 5]) {
       const r = calcPP(D, l.id, 'domicilio', f);
       assert.equal(r.sessoes, Math.round(f * 52 / 12));
-      assert.deepEqual(r.mes, [arredonda(b.aula_pacote[0] * r.sessoes), arredonda(b.aula_pacote[1] * r.sessoes)]);
+      const n = f === 2 || f === 3 ? 11 : r.sessoes; // 2 a 3×: pacote de referência (aula × 11), como no Personal por Perto
+      assert.deepEqual(r.mes, [arredonda(b.aula_pacote[0] * n), arredonda(b.aula_pacote[1] * n)]);
       assert.deepEqual(calcPP(D, l.id, 'online', f).mes, b.online);
     }
   }

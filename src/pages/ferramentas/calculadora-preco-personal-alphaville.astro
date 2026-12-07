@@ -24,8 +24,8 @@ const revisado = new Date(`${D0.registrado_em}T12:00:00Z`);
 const titulo = 'Calculadora de preço de personal trainer em Alphaville';
 const descricao = 'Calcule a faixa de preço de personal trainer em Alphaville, Tamboré, Barueri e Santana de Parnaíba por aula e por mês, no condomínio, na academia, em casa ou online.';
 const perguntas = [
-  { p: 'Quanto custa treinar com personal em Alphaville?', r: `Pela referência editorial usada nesta calculadora, a aula dentro de um pacote vai de ${faixaTxt(ex.aulaPacote!)}, e a aula avulsa, de ${faixaTxt(ex.avulsa!)}. Treinando 3 vezes por semana, isso dá de ${faixaTxt(ex.mes)} por mês. É uma ordem de grandeza, não uma pesquisa de preços: o valor real depende do profissional, do local e do que está incluído.` },
-  { p: 'Quanto custa um personal trainer 3 vezes por semana?', r: `Três vezes por semana dão cerca de ${sessoesMes(3)} sessões no mês (3 × 52 ÷ 12). Em Alphaville, com a aula no pacote de ${faixaTxt(ex.aulaPacote!)}, a faixa de referência é de ${faixaTxt(ex.mes)} por mês. No Centro de Barueri e em Santana de Parnaíba, de ${faixaTxt(calcular(D, 'barueri-centro', 'academia', 3).mes)}.` },
+  { p: 'Quanto custa treinar com personal em Alphaville?', r: `Pela referência editorial usada nesta calculadora, a aula com personal vai de ${faixaTxt(ex.avulsa!)}. Para quem treina 2 ou 3 vezes por semana, o pacote mensal de referência vai de ${faixaTxt(ex.mes)}. É uma ordem de grandeza, não uma pesquisa de preços: o valor real depende do profissional, do local e do que está incluído.` },
+  { p: 'Quanto custa um personal trainer 3 vezes por semana?', r: `Três vezes por semana dão cerca de ${sessoesMes(3)} sessões no mês (3 × 52 ÷ 12). A referência traz um pacote mensal para quem treina 2 ou 3 vezes por semana: em Alphaville, de ${faixaTxt(ex.mes)} por mês. No Centro de Barueri e em Santana de Parnaíba, de ${faixaTxt(calcular(D, 'barueri-centro', 'academia', 3).mes)}.` },
   { p: 'Personal trainer no condomínio custa mais caro?', r: 'A referência não separa condomínio de academia. O que muda é a conta em volta: no condomínio você não paga mensalidade de academia nem taxa de personal externo, mas o prédio pode exigir cadastro do profissional e ter regra de uso da sala. Confirme na administração antes de fechar.' },
   { p: 'A academia cobra taxa do meu personal?', r: `Depende da academia. ${taxas.map((x, i) => `${i ? 'a' : 'A'} ${x.a.data.nome} cobra ${x.t.valor} por mês, pagos pelo profissional`).join('; ')}. A taxa é do profissional, mas pode entrar no preço da aula: pergunte. A lista completa está na página de academias que aceitam personal externo.` },
   { p: 'Personal online é mais barato que presencial?', r: `Costuma ser, e a cobrança é mensal, não por aula: ${faixaTxt(D.bases.alphaville.online)} por mês na referência de Alphaville. Não é o mesmo serviço: o presencial acompanha cada treino; o online entrega planejamento, ajustes e acompanhamento a distância. O teste presencial ou online do guia ajuda a escolher.` },
@@ -64,7 +64,7 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <h2 id="pp-res-t" class="pp-res-t">{ex.local.nome}, {FORMATOS[ex.formato].toLowerCase()}, {ex.freq}× por semana</h2>
       <p class="pp-fonte" id="pp-origem">Referência editorial de {ex.base.nome}. Não é preço médio nem pesquisa de campo.</p>
       <div class="pp-cartoes">
-        <div class="pp-cartao"><span class="rotulo">Por mês</span><strong id="pp-mes">{faixaTxt(ex.mes)}</strong><span id="pp-mes-n">cerca de {ex.sessoes} sessões no mês</span></div>
+        <div class="pp-cartao"><span class="rotulo">Por mês</span><strong id="pp-mes">{faixaTxt(ex.mes)}</strong><span id="pp-mes-n">cerca de {ex.sessoes} sessões; pacote de referência para 2 a 3× por semana</span></div>
         <div class="pp-cartao" id="pp-c-aula"><span class="rotulo">Por aula no pacote</span><strong id="pp-aula">{faixaTxt(ex.aulaPacote!)}</strong><span>dentro do pacote mensal</span></div>
         <div class="pp-cartao" id="pp-c-avulsa"><span class="rotulo">Aula avulsa</span><strong id="pp-avulsa">{faixaTxt(ex.avulsa!)}</strong><span>sem pacote</span></div>
       </div>
@@ -82,9 +82,9 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <h2>Faixas de referência por local</h2>
       <div class="rolagem" tabindex="0" role="region" aria-label="Faixas de referência por local">
         <table class="dados pp-t">
-          <caption>Referência editorial registrada em {dataLonga(revisado)}. O total do mês é a aula no pacote multiplicada pelas sessões.</caption>
+          <caption>Referência editorial conferida em {dataLonga(revisado)}. A aula no pacote é o pacote mensal de 2 a 3 vezes por semana dividido por 11 sessões.</caption>
           <thead><tr><th scope="col">Local</th><th scope="col">Aula avulsa</th><th scope="col">Aula no pacote</th><th scope="col">Online por mês</th><th scope="col">Faixa usada</th></tr></thead>
-          <tbody>{D.locais.map((l) => { const b = D.bases[l.base]; return <tr><th scope="row">{l.nome}</th><td>{faixaTxt(b.avulsa)}</td><td>{faixaTxt(b.aula_pacote)}</td><td>{faixaTxt(b.online)}</td><td>{l.motivo ? `Referência de ${b.nome}: ${l.motivo}` : `Própria (${b.nome})`}</td></tr>; })}</tbody>
+          <tbody>{D.locais.map((l) => { const b = D.bases[l.base]; return <tr><th scope="row">{l.nome}</th><td>{faixaTxt(b.avulsa)}</td><td>{faixaTxt(b.aula_pacote)}</td><td>{faixaTxt(b.online)}</td><td>{l.motivo ? `Referência de ${b.nome}: ${l.motivo}` : `Própria`}</td></tr>; })}</tbody>
         </table>
       </div>
 
@@ -92,7 +92,7 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <div class="rolagem" tabindex="0" role="region" aria-label="Faixa mensal por frequência em Alphaville">
         <table class="dados pp-t">
           <thead><tr><th scope="col">Frequência</th><th scope="col">Sessões no mês</th><th scope="col">Faixa por mês</th><th scope="col">Como foi calculado</th></tr></thead>
-          <tbody>{freqs.map((f) => { const r = calcular(D, 'alphaville', 'academia', f); return <tr><th scope="row">{f}× por semana</th><td>cerca de {r.sessoes}</td><td>{faixaTxt(r.mes)}</td><td>{faixaTxt(r.aulaPacote!)} × {r.sessoes}</td></tr>; })}</tbody>
+          <tbody>{freqs.map((f) => { const r = calcular(D, 'alphaville', 'academia', f); return <tr><th scope="row">{f}× por semana</th><td>cerca de {r.sessoes}</td><td>{faixaTxt(r.mes)}</td><td>{f === 2 || f === 3 ? 'pacote mensal da referência (2 a 3× por semana)' : `${faixaTxt(r.aulaPacote!)} × ${r.sessoes}`}</td></tr>; })}</tbody>
         </table>
       </div>
       <p>Frequência alta multiplica a conta depressa. Antes de fechar 5 vezes por semana, veja se a sua agenda sustenta: pagar por 22 sessões e ir a 10 é o pior negócio.</p>
@@ -115,8 +115,8 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <p>Compare o total do mês, não o preço da aula. Pergunte a duração da sessão, se há avaliação, o que acontece quando você falta, se a taxa da academia está incluída e se há ajuste do treino entre as aulas. Duas propostas com o mesmo valor podem entregar coisas bem diferentes.</p>
 
       <h2>De onde vêm as faixas</h2>
-      <p>As faixas desta calculadora <strong>não são pesquisa de preços praticados</strong>. São estimativas editoriais por perfil de cidade, com base nas do portal <a href={D0.url} rel="noopener">Personal por Perto</a>, registradas aqui em {dataLonga(revisado)}. A faixa da aula dentro do pacote, o teto da aula avulsa (R$ 300) e o piso do online (R$ 110 por mês) foram informados pelo Montinho Personal Trainer, que mantém este guia e atende na região. No Centro de Barueri, a aula avulsa e o online ficaram com a faixa original. Não existe amostra, por isso a ferramenta não fala em "preço médio" e nunca dá valor exato. O guia ainda não coletou preços reais de profissionais da região; quando coletar, esta seção dirá quantos são, de quando e de que fonte.</p>
-      <p>A conta é aberta: sessões por mês = vezes por semana × 52 ÷ 12, arredondado; total do mês = aula dentro do pacote × sessões; o arredondamento é para a dezena até R$ 1.000 e para a cinquentena acima disso. Tamboré e Aldeia da Serra não têm faixa própria e partem da referência de Barueri, com os limites informados pelo Montinho e aviso na tela. A referência não distingue aula de 30 e de 60 minutos, aula em dupla nem experiência do profissional, e por isso a faixa é larga.</p>
+      <p>As faixas desta calculadora <strong>não são pesquisa de preços praticados</strong>. São estimativas editoriais por perfil de cidade, com base nas do portal <a href={D0.url} rel="noopener">Personal por Perto</a>, conferidas lá e copiadas aqui em {dataLonga(revisado)}. Alphaville, Tamboré, Aldeia da Serra, Barueri e Santana de Parnaíba têm faixa própria na referência. Não existe amostra, por isso a ferramenta não fala em "preço médio" e nunca dá valor exato. O guia ainda não coletou preços reais de profissionais da região; quando coletar, esta seção dirá quantos são, de quando e de que fonte.</p>
+      <p>A conta é aberta: sessões por mês = vezes por semana × 52 ÷ 12, arredondado; para 2 ou 3 vezes por semana, o total do mês é o pacote mensal da referência; para 1, 4 ou 5 vezes, é proporcional (pacote ÷ 11 sessões × as sessões do mês), como na calculadora do Personal por Perto; o arredondamento é para a dezena até R$ 1.000 e para a cinquentena acima disso. A referência não distingue aula de 30 e de 60 minutos, aula em dupla nem experiência do profissional, e por isso a faixa é larga.</p>
       <p>Mora em outra cidade? Use a <a href={D0.url} rel="noopener">calculadora do Personal por Perto</a>, que cobre o resto do país.</p>
     </div>
 
@@ -147,7 +147,7 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       $('pp-res-t').textContent = formato === 'online' ? `${r.local.nome}, online` : `${r.local.nome}, ${FORMATOS[formato].toLowerCase()}, ${r.freq}× por semana`;
       $('pp-origem').textContent = (r.fallback ? `Referência de ${r.base.nome}: ${r.local.motivo}.` : `Referência editorial de ${r.base.nome}.`) + ' Não é preço médio nem pesquisa de campo.';
       $('pp-mes').textContent = faixaTxt(r.mes);
-      $('pp-mes-n').textContent = formato === 'online' ? 'mensalidade do acompanhamento' : `cerca de ${r.sessoes} sessões no mês`;
+      $('pp-mes-n').textContent = formato === 'online' ? 'mensalidade do acompanhamento' : r.freq === 2 || r.freq === 3 ? `cerca de ${r.sessoes} sessões; pacote de referência para 2 a 3× por semana` : `cerca de ${r.sessoes} sessões no mês`;
       ($('pp-c-aula') as HTMLElement).hidden = !r.aulaPacote; ($('pp-c-avulsa') as HTMLElement).hidden = !r.avulsa;
       if (r.aulaPacote) $('pp-aula').textContent = faixaTxt(r.aulaPacote);
       if (r.avulsa) $('pp-avulsa').textContent = faixaTxt(r.avulsa);

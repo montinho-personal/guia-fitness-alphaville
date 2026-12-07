@@ -7,10 +7,8 @@ No mesmo espírito da calculadora do Personal por Perto, escrita para Alphaville
 
 | Número | Origem | Como aparece |
 |---|---|---|
-| Faixas de Alphaville, Barueri e Santana de Parnaíba (avulsa, pacote mensal, online) | Estimativas editoriais por perfil de cidade do Personal por Perto, informadas pelo Renato em 18/11/2026. **Não há amostra.** | "Referência editorial"; nunca "preço médio", nunca valor exato |
-| Teto da aula avulsa (R$ 300) e piso do online (R$ 110 por mês) em Alphaville, Tamboré, Aldeia da Serra e Santana de Parnaíba; Centro de Barueri com a faixa original | Ajuste informado pelo Montinho em 18/11/2026 | Dentro da mesma "referência editorial"; a página diz que os dois limites vieram dele |
-| Aula dentro do pacote: R$ 50 a R$ 300 (Alphaville, Tamboré, Aldeia da Serra) e R$ 40 a R$ 250 (Barueri, Santana de Parnaíba) | Informado pelo Montinho em 18/11/2026. Passou a ser o dado-base: total do mês = aula no pacote × sessões (antes era a faixa mensal do Personal por Perto) | "Referência editorial"; a página diz que veio dele |
-| Tamboré e Aldeia da Serra | Sem faixa própria: usam a referência de Barueri | Aviso na tela ("Referência de Barueri: …") |
+| Faixas de Alphaville, Tamboré, Aldeia da Serra, Barueri e Santana de Parnaíba (avulsa, pacote mensal de 2 a 3×, online) | Estimativas editoriais por perfil de cidade do Personal por Perto, conferidas na página de lá em 07/12/2026 e alinhadas por decisão do Renato (07/12/2026). Até então valiam os ajustes do Montinho de 18/11 (avulsa a partir de R$ 100 em Alphaville; Centro de Barueri com avulsa de R$ 90 a R$ 220 e online de R$ 200 a R$ 500; Tamboré e Aldeia pela referência de Barueri). **Não há amostra.** | "Referência editorial", nunca "preço médio" |
+| Aula dentro do pacote | Pacote mensal da referência (2 a 3×) ÷ 11 sessões, a mesma divisão da calculadora de lá: R$ 50 a R$ 300 (Alphaville, Tamboré, Aldeia) e R$ 40 a R$ 250 (Barueri, Santana) | Tabela e memória de cálculo |
 | Taxa de personal externo (Ironberg R$ 1.000/mês, Arena 18 R$ 400/mês, pagas pelo profissional) | Campo `personal_externo` das fichas, com a fonte de cada uma | Texto e pergunta frequente; não entra na faixa |
 | Preços reais de personais da região | O guia não tem nenhum coletado | A seção "De onde vêm as faixas" diz isso |
 
@@ -18,14 +16,14 @@ Ficou de fora por falta de fonte: taxa de condomínio para personal, preço de p
 
 ## Onde atualizar
 
-- **Faixas e locais:** `src/data/preco-personal.json`. Para dar faixa própria ao Tamboré ou à Aldeia, crie a base e aponte o local para ela, tirando o `motivo`.
+- **Faixas e locais:** `src/data/preco-personal.json`, copiadas da calculadora do Personal por Perto (campos `a`, `m` e `o` de cada cidade no HTML da página). Ao conferir de novo, o teste "faixas iguais às da calculadora do Personal por Perto" precisa ser atualizado junto.
 - **Conta e arredondamento:** `src/lib/precoPersonal.ts`, com testes em `tests/preco-personal.test.ts`.
 - **Quando houver preços reais:** troque a base, diga na página quantos são, de quando e a fonte, e passe a usar "mediana" no lugar de "faixa de referência".
 
 ## Regras da conta
 
 - Sessões por mês = vezes por semana × 52 ÷ 12, arredondado (1× ≈ 4, 2× ≈ 9, 3× ≈ 13, 4× ≈ 17, 5× ≈ 22).
-- Total do mês = aula dentro do pacote × sessões, para qualquer frequência (desde o ajuste de 18/11; não há mais extrapolação).
+- Total do mês: para 2 ou 3× por semana, o pacote mensal da referência (aula no pacote × 11); para 1, 4 ou 5×, aula no pacote × sessões do mês, com aviso de que é proporcional. Igual à calculadora do Personal por Perto (alinhado em 07/12/2026).
 - Arredondamento único: dezena até R$ 1.000; cinquentena acima.
 - Online é mensal e não muda com a frequência.
 - A referência não distingue condomínio, academia e domicílio. O formato muda os avisos sobre custos em volta, não a faixa.
