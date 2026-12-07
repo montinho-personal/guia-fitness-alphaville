@@ -24,6 +24,8 @@ export const GET: APIRoute = async ({ site }) => {
 - [Gaviões 24h ou Ironberg](${u('/guias/gavioes-ou-ironberg/')})
 - [Academia perto de você](${u('/academias/perto-de/')})
 - [Smart Fit em Barueri](${u('/academias/smart-fit-barueri/')})
+- [Academia no Centro de Barueri](${u('/guias/academia-centro-barueri/')})
+- [Academia na Fazendinha, em Santana de Parnaíba](${u('/guias/academia-fazendinha-santana-de-parnaiba/')})
 - [Pilates em Alphaville](${u('/modalidades/pilates/')})
 - [Yoga em Alphaville e Barueri](${u('/modalidades/yoga/')})
 - [Spinning e bike indoor em Alphaville e Barueri](${u('/modalidades/bike/')})

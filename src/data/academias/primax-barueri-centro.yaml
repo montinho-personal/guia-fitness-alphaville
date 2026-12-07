@@ -1,0 +1,106 @@
+nome: Primax Academia
+regiao: barueri
+bairro: Centro
+tipo: academia
+resumo: 'Academia na Av. Vinte e Seis de Março, no Centro de Barueri, com musculação, pilates e aulas de dança; aceita Wellhub e TotalPass.'
+endereco: 'Av. Vinte e Seis de Março, 1337 - Centro, Barueri - SP, 06401-050'
+geo:
+  lat: -23.5098273
+  lng: -46.88781
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- musculacao
+- pilates
+- danca
+- funcional
+- hiit
+atividades_listadas:
+- Musculação
+- Pilates
+- Funcional
+- HIIT
+- Jump
+- Zumba
+- Strong by Zumba
+- Ritmos
+- Dança forró
+- Axé
+- Treino localizado
+- Mobilidade
+comodidades:
+- Ar-condicionado
+- Área de cardio
+- Área de musculação
+- Área de pesos livres
+- Área de treino funcional
+- Armários
+- Bebedouro
+- Chuveiro
+- Loja de artigos esportivos
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Musculação", "Pilates", "Funcional", "HIIT", "Jump", "Zumba", "Strong by Zumba", "Ritmos", "Dança forró", "Axé", "Fitness dance", "Treino localizado", "Mobilidade", "Meditação"]
+  musculacao: true
+  conferido_em: '2026-12-07'
+  plano_minimo: Basic+
+  preco_plano: R$ 99,99
+  url: https://wellhub.com/pt-br/search/partners/primax-academia-centro-barueri/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Musculação", "Pilates", "Terapia"]
+  musculacao: true
+  conferido_em: '2026-12-07'
+  plano_minimo: TP 2
+  preco_plano: R$ 119,90
+  url: https://totalpass.com/br/academias/primax-academia/
+mensalidade: null
+telefone: '(11) 4198-7145'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da academia no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/primax-academia-centro-barueri/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+- campos:
+  - endereco
+  - horario
+  - agregadores
+  fonte: Página da academia no TotalPass
+  url: https://totalpass.com/br/academias/primax-academia/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Vinte e Seis de Março, no Centro de Barueri, a mesma avenida da Smart Fit Barueri Centro. A grade mistura musculação com pilates e aulas de ritmo, como zumba, forró e axé.'
+- 'Abre das 6h às 22h de segunda a sexta e das 7h às 13h no sábado; não abre no domingo, segundo o Wellhub e o TotalPass, que dão o mesmo horário. Entra pelo Basic+ no Wellhub e pelo TP 2 no TotalPass.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'

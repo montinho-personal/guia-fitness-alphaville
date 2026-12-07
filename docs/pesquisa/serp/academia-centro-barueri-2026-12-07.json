@@ -1,0 +1,128 @@
+{
+ "busca": "academia centro barueri",
+ "data": "2026-12-07",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/academia-centro-barueri/",
+ "autocompletar_busca": "academia centro barueri",
+ "autocompletar": [
+  "panobianco academia centro barueri",
+  "panobianco academia barueri centro fotos",
+  "academia smart fit centro barueri",
+  "panobianco academia barueri centro avaliações",
+  "academia smart fit barueri centro fotos",
+  "academia smart fit barueri centro avaliações",
+  "panobianco academia barueri centro barueri sp",
+  "panobianco academia barueri centro photos",
+  "panobianco academia barueri centro reviews"
+ ],
+ "perguntas": [
+  "Qual é o valor da mensalidade da Panobianco em Barueri?",
+  "Quanto é o Gympass por mês?",
+  "Existe uma academia Smart Fit 24 horas em Barueri?",
+  "Pode ir 2x por dia na academia?"
+ ],
+ "outras_pesquisas": [
+  "Academia Barueri",
+  "Panobianco Academia Barueri centro",
+  "Smart Fit Barueri Centro",
+  "Academia Panobianco Barueri",
+  "Panobianco academia barueri centro fotos",
+  "Academia Primax Barueri",
+  "Academia em Barueri Jardim Silveira",
+  "Academia Smart Fit Barueri",
+  "Academia Panobianco cruz preta Barueri",
+  "Academia Barueri perto de mim",
+  "Avaliações sobre panobianco academia barueri centro",
+  "Panobianco barueri centro telefone"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "Academia Primax concentra musculação, pilates, dança e aulas coletivas em um espaço de foco mais tradicional, enquanto Panobianco Academia - Barueri Centro se destaca pelo funcionamento até mais tarde e pela grade com lutas, spinning e espaço kids , e Academia Texfit combina musculação e aulas coletivas com pilates, pole dance e serviços extras como estética e nutrição .",
+   "Deseja comparar planos e preços, verificar aceitação de gympass ou wellhub, ou filtrar por modalidades específicas como lutas e pilates?"
+  ],
+  "fontes": [
+   {
+    "titulo": "Panobianco Barueri Centro (@panobiancobaruericentro) • Instagram photos and videos",
+    "endereco": "https://www.instagram.com/panobiancobaruericentro/"
+   },
+   {
+    "titulo": "️‍♀️ Bem-vindo à TexFit, o espaço onde sua transformação começa! 💪✨ Desde 2022, estamos no coração de Barueri oferecendo estrutura moderna e completa para todos os objetivos",
+    "endereco": "https://www.instagram.com/reel/DE5MRVpuci8/"
+   },
+   {
+    "titulo": "UNIDADE BARUERI CENTRO - Panobianco",
+    "endereco": "https://www.panobiancoacademia.com.br/academias/barueri-centro"
+   },
+   {
+    "titulo": "Academia Primax (ficha do Google)",
+    "endereco": null
+   }
+  ]
+ },
+ "mapa": [
+  {
+   "posicao": 2,
+   "nome": "Academia Texfit",
+   "nota": 4.5,
+   "avaliacoes": 69,
+   "endereco": "R. Joao Acacio de Almeida, 153"
+  },
+  {
+   "posicao": 3,
+   "nome": "Panobianco Academia - Barueri Centro",
+   "nota": 4,
+   "avaliacoes": 90,
+   "endereco": "R. Jose Maria Balieiro, 267"
+  },
+  {
+   "posicao": 4,
+   "nome": "Academia Primax",
+   "nota": 4.6,
+   "avaliacoes": 396,
+   "endereco": "Av. Vinte e Seis de Março, 1331"
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "UNIDADE BARUERI CENTRO",
+   "endereco": "https://www.panobiancoacademia.com.br/academias/barueri-centro"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia Smart Fit Barueri Centro",
+   "endereco": "https://www.smartfit.com.br/academias/barueri-centro"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academia Primax - Centro - Barueri",
+   "endereco": "https://www.gurupass.com.br/detalhes-da-academia/academia-primax/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Academias em Barueri, São Paulo, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--centro/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academias - Prefeitura de Barueri",
+   "endereco": "https://portal.barueri.sp.gov.br/secretarias/secretaria-de-esportes/academias"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Panobianco Barueri Centro (@panobiancobaruericentro)",
+   "endereco": "https://www.instagram.com/panobiancobaruericentro/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Unidade Barueri",
+   "endereco": "https://www.bluefit.com.br/unidade/barueri"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academias no Centro, Barueri: preços e avaliações",
+   "endereco": "https://academiasgru.com.br/academias/sp/barueri/centro"
+  }
+ ]
+}

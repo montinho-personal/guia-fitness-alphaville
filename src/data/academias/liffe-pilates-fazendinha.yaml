@@ -1,0 +1,80 @@
+nome: Liffe Pilates
+regiao: santana-de-parnaiba
+bairro: Fazendinha
+tipo: estudio
+resumo: 'Estúdio de pilates e funcional na Estrada Tenente Marques, 4321, na Fazendinha, com estacionamento e acessibilidade; Gold no Wellhub.'
+endereco: 'Estr. Ten. Marques, 4321 - Vila Poupança (Fazendinha), Santana de Parnaíba - SP, 06516-050'
+geo:
+  lat: -23.4128482
+  lng: -46.8931283
+horario:
+  seg:
+  - 07:00-11:00
+  - 13:00-20:00
+  ter:
+  - 07:00-11:00
+  - 13:00-20:00
+  qua:
+  - 07:00-11:00
+  - 13:00-20:00
+  qui:
+  - 07:00-11:00
+  - 13:00-20:00
+  sex:
+  - 07:00-11:00
+  - 13:00-20:00
+  sab: []
+  dom: []
+modalidades:
+- pilates
+- funcional
+atividades_listadas:
+- Pilates
+- Funcional
+- Treino funcional
+- Musculação
+comodidades:
+- Ar-condicionado
+- Balança de bioimpedância
+- Banheiro acessível
+- Elevador
+- Espaço adaptado para cadeira de rodas
+- Estacionamento
+- Estacionamento acessível
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Funcional", "Treino funcional", "Musculação"]
+  musculacao: true
+  conferido_em: '2026-12-07'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/liffe-pilates-jardim-nina-fazendinha/
+mensalidade: null
+telefone: '(11) 99894-7489'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/liffe-pilates-jardim-nina-fazendinha/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Estrada Tenente Marques, 4321, na altura da Vila Poupança. Abre de segunda a sexta, com pausa das 11h às 13h.'
+- 'Junta pilates e treino funcional, e o Wellhub lista musculação. É o estúdio da Fazendinha com mais itens de acessibilidade na página do agregador: elevador, banheiro acessível e estacionamento acessível. Entra pelo Gold.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'
