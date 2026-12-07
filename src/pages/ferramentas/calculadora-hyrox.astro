@@ -52,7 +52,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <p>O Hyrox tem 8 corridas de 1 km, cada uma seguida de uma estação. No Open masculino, os trenós pesam {om.push} (empurrar) e {om.pull} (puxar), o Farmers Carry usa {om.farmers}, o saco pesa {om.lunges} e a bola {om.wall}. No Open feminino: {of.push}, {of.pull}, {of.farmers}, {of.lunges} e {of.wall}. Para o tempo, a conta é corrida mais estações: a 6:00 por km, a corrida leva {porExtenso(ex.corridaTotal)}, e uma meta de 1h30min deixa {relogio(ex.mediaEstacao)} em média por estação.</p>
     </div>
 
-    <form class="hx-form nao-imprime" id="hx-form" aria-label="Calculadora do Hyrox" novalidate>
+    <form class="hx-form nao-imprime" id="hx-form" aria-label="Calculadora do Hyrox" novalidate autocomplete="off">
       <fieldset class="hx-bloco">
         <legend><span class="hx-n">1</span> Sua categoria</legend>
         <div class="hx-ops" role="radiogroup" aria-label="Formato">
@@ -71,9 +71,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <legend><span class="hx-n">2</span> Seu plano de prova</legend>
         <div class="campos c2">
           <label class="campo"><span class="rotulo">Meta de tempo final</span>
-            <input id="hx-meta" name="meta" type="text" inputmode="decimal" autocomplete="off" value="1:30:00" aria-describedby="hx-meta-a"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
+            <input id="hx-meta" name="meta" type="text" autocomplete="off" value="1:30:00" aria-describedby="hx-meta-a"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
           <label class="campo"><span class="rotulo">Ritmo de corrida, por km</span>
-            <input id="hx-ritmo" name="ritmo" type="text" inputmode="decimal" autocomplete="off" value="6:00" aria-describedby="hx-ritmo-a"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
+            <input id="hx-ritmo" name="ritmo" type="text" autocomplete="off" value="6:00" aria-describedby="hx-ritmo-a"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
         </div>
         <div class="hx-atalhos" aria-label="Metas comuns">
           <span class="rotulo">Metas comuns</span>
@@ -83,9 +83,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <details class="hx-det">
           <summary>Ajustar transições e o tempo de cada estação</summary>
           <label class="campo hx-campo"><span class="rotulo">Transições, no total (opcional)</span>
-            <input id="hx-trans" name="trans" type="text" inputmode="decimal" autocomplete="off" placeholder="0:00" aria-describedby="hx-trans-a"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
+            <input id="hx-trans" name="trans" type="text" autocomplete="off" placeholder="0:00" aria-describedby="hx-trans-a"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
           <p class="hx-dica">Já sabe quanto leva em alguma estação? Preencha só as que souber: as outras dividem o tempo que sobrar.</p>
-          <div class="hx-ests">{E.map((e, i) => <label class="campo"><span class="rotulo">{i + 1}. {e.nome.replace(/ \(.*\)/, '')}</span><input class="hx-e" type="text" data-i={i} inputmode="decimal" autocomplete="off" placeholder="min:seg" aria-label={`Tempo no ${e.nome}, em minutos e segundos`}></label>)}</div>
+          <div class="hx-ests">{E.map((e, i) => <label class="campo"><span class="rotulo">{i + 1}. {e.nome.replace(/ \(.*\)/, '')}</span><input class="hx-e" type="text" data-i={i} autocomplete="off" placeholder="min:seg" aria-label={`Tempo no ${e.nome}, em minutos e segundos`}></label>)}</div>
         </details>
         <p class="hx-erro" id="hx-erro" role="alert" hidden></p>
         <button class="btn" type="submit">Montar meu plano <i aria-hidden="true"></i></button>
@@ -172,12 +172,15 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const divisao = () => J.divisoes.find((d) => d.id === sel.value)!;
     const wa = (d: Divisao | null, m?: number, r?: number) => `https://wa.me/${J.whats}?text=${encodeURIComponent(mensagemHyrox(d, m, r))}`;
-    let ultimo: { p: Plano; ritmo: number; meta: number } | null = null, iniciou = false;
+    type Calc = { p: Plano; ritmo: number; meta: number; txt: { meta: string; ritmo: string; trans: string; ests: string[] } };
+    let ultimo: Calc | null = null, iniciou = false, sincronizando = false;
     // Endereço do plano: categoria, meta, ritmo, transições e os tempos por estação que a pessoa informou.
     const salvaUrl = () => {
-      const q = new URLSearchParams({ cat: sel.value, meta: meta.value.trim(), ritmo: ritmo.value.trim() });
-      if (trans.value.trim()) q.set('trans', trans.value.trim());
-      ests.forEach((i, k) => { if (i.value.trim()) q.set(`e${k + 1}`, i.value.trim()); });
+      // Grava o que foi calculado (retrato em ultimo.txt), não o que está digitado agora nos campos.
+      if (!ultimo) return;
+      const t = ultimo.txt, q = new URLSearchParams({ cat: sel.value, meta: t.meta, ritmo: t.ritmo });
+      if (t.trans) q.set('trans', t.trans);
+      t.ests.forEach((v, k) => { if (v) q.set(`e${k + 1}`, v); });
       history.replaceState(null, '', `${location.pathname}?${q}`);
     };
     const inicio = () => { if (!iniciou) { iniciou = true; ev('hyrox_inicio'); } };
@@ -195,7 +198,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       $<HTMLAnchorElement>('hx-wa2').href = wa(d);
       if (ultimo) { render(); salvaUrl(); $('hx-anuncio').textContent = `Plano atualizado: ${$('hx-res-t').textContent}`; }
     }
-    function ler(): { p: Plano; ritmo: number; meta: number } | null {
+    function ler(): Calc | null {
       const m = paraSegundos(meta.value, 'prova'), r = paraSegundos(ritmo.value, 'ritmo');
       const t = trans.value.trim() ? paraSegundos(trans.value, 'ritmo') : 0;
       const es = ests.map((i) => (i.value.trim() ? paraSegundos(i.value, 'ritmo') : null));
@@ -203,12 +206,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       if (ruim) { mostraErro('Não entendi esse tempo. Use o formato minutos:segundos, como 6:00, ou horas:minutos:segundos na meta, como 1:30:00.', ruim); return null; }
       const p = plano({ metaSeg: m!, ritmoSeg: r!, transSeg: t!, estacoesSeg: es }, J.estacoes);
       if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
-      return { p, ritmo: r!, meta: m! };
+      return { p, ritmo: r!, meta: m!, txt: { meta: meta.value.trim(), ritmo: ritmo.value.trim(), trans: trans.value.trim(), ests: ests.map((i) => i.value.trim()) } };
     }
     function mostraErro(t: string, campo: HTMLElement) {
       erro.textContent = t; erro.hidden = false; res.hidden = true;
       [meta, ritmo, trans, ...ests].forEach((i) => { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', (i.getAttribute('aria-describedby') ?? '').replace(/\s*hx-erro/, '').trim()); });
       campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', `${campo.getAttribute('aria-describedby') ?? ''} hx-erro`.trim());
+      const det = campo.closest('details'); if (det) det.open = true; // campo dentro de "detalhes" fechado não recebe foco
       campo.focus();
     }
     function render() {
@@ -220,6 +224,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       let l = `Correndo a ${relogio(r)} por km, a corrida ocupa ${pc}% da prova.`;
       if (p.transTotal) l += ` Você reservou ${porExtenso(p.transTotal)} para as transições, divididos pelas 8 estações na coluna do relógio.`;
       if (p.personalizado && p.diferenca !== 0) l += p.diferenca > 0 ? ` Com os tempos que você informou, o total passa ${porExtenso(p.diferenca)} da meta de ${porExtenso(m)}.` : ` Com os tempos que você informou, sobram ${porExtenso(-p.diferenca)} em relação à meta de ${porExtenso(m)}.`;
+      else if (p.personalizado) l += ` Para fechar em ${porExtenso(m)}, as estações que você deixou em branco precisam sair em ${relogio(p.mediaLivres)}, em média.`;
       else l += ` Para fechar em ${porExtenso(m)}, cada estação precisa sair em ${relogio(p.mediaEstacao)}, em média.`;
       $('hx-leitura').textContent = l;
       $('hx-tb').innerHTML = p.segmentos.map((s) => { const e = J.estacoes[s.n - 1]; return s.tipo === 'corrida'
@@ -229,7 +234,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     }
     f.addEventListener('input', inicio);
     f.querySelectorAll<HTMLInputElement>('input[name="formato"]').forEach((i) => i.addEventListener('change', () => { formato(i.value); ev('hyrox_categoria', { categoria: sel.value }); }));
-    sel.addEventListener('change', () => { inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });
+    sel.addEventListener('change', () => { if (sincronizando) return; inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });
     document.querySelectorAll<HTMLButtonElement>('.hx-chip').forEach((b) => b.addEventListener('click', () => { meta.value = b.dataset.meta!; inicio(); f.requestSubmit(); }));
     f.addEventListener('submit', (e) => {
       e.preventDefault(); erro.hidden = true;
@@ -255,6 +260,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     ests.forEach((i, k) => { const v = p0.get(`e${k + 1}`); if (v && paraSegundos(v, 'ritmo') !== null) i.value = v; });
     if (p0.get('trans') || ests.some((i) => i.value)) { const det = trans.closest('details'); if (det) det.open = true; }
     if (p0.get('meta') && p0.get('ritmo')) { const x = ler(); if (x) { ultimo = x; render(); res.hidden = false; } }
+    // Voltar pelo navegador (bfcache) pode restaurar o rádio de formato sem a lista de divisões combinando: ressincroniza.
+
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      const r = f.querySelector<HTMLInputElement>('input[name="formato"]:checked');
+      if (r) { formato(r.value, true); sincronizando = true; sel.dispatchEvent(new Event('change')); sincronizando = false; }
+    });
   </script>
 </Base>
 
@@ -268,7 +280,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx .hx-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .hx .hx-op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #9aa3b2; background: #fff; font-size: 16px; font-weight: 600; }
   .hx .hx-op input:checked + span { border-color: #111827; background: #111827; color: #fff; }
-  .hx .hx-op input:focus-visible + span, .hx .hx-chip:focus-visible, .hx .hx-bt:focus-visible, .hx .hx-det summary:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
+  .hx .hx-op input:focus-visible + span, .hx .hx-chip:focus-visible, .hx .hx-det summary:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
+  .hx .hx-bt:focus-visible { outline: 3px solid #FF8A33; outline-offset: 2px; }
   .hx .hx-campo { max-width: 420px; }
   .hx .campo input, .hx .campo select { min-height: 48px; font-size: 17px; }
   .hx .campo small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--cinza, #4b5563); }

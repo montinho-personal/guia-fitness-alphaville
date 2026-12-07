@@ -372,3 +372,46 @@ test('QA8: calculadora acessível (Tab no 1º passo, erro na descrição, tabela
   assert.ok(src.includes('grid-template-columns:minmax(0,1fr) auto'));
   assert.ok(!src.includes(`: ''}</th>`));
 });
+
+// QA9 (07/12/2026): preço de personal e Hyrox.
+import { plano as planoHx } from '../src/lib/hyrox.ts';
+const HX = JSON.parse(readFileSync(new URL('../src/data/hyrox.json', import.meta.url), 'utf8'));
+test('QA9: Hyrox com parte das estações preenchida diz a média das livres (5:12), não a das 8 (5:15)', () => {
+  const p = planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [240, null, null, null, 240, null, null, 480] }, HX.estacoes);
+  assert.equal(p.mediaLivres, 312);
+  assert.equal(p.mediaEstacao, 315);
+  assert.ok(readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8').includes('relogio(p.mediaLivres)'));
+});
+test('QA9: erro de ritmo lento diz "em até" o ritmo-limite, que é aceito', () => {
+  const p = planoHx({ metaSeg: 3600, ritmoSeg: 421 }, HX.estacoes);
+  assert.equal(p.ok, false);
+  assert.match(p.erro!, /em até 7:00 por km/);
+  assert.equal(planoHx({ metaSeg: 3600, ritmoSeg: 420 }, HX.estacoes).ok, true);
+});
+test('QA9: contorno de foco legível no resultado escuro e campos de tempo do Hyrox sem teclado decimal', () => {
+  const pp = readFileSync('src/pages/ferramentas/calculadora-preco-personal-alphaville.astro', 'utf8');
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(/\.pp-res a:focus-visible[^{]*\{ outline: 3px solid #FF8A33/.test(pp));
+  assert.ok(/\.hx-bt:focus-visible \{ outline: 3px solid #FF8A33/.test(hx));
+  assert.ok(!hx.includes('inputmode="decimal"'));
+});
+test('QA9: perguntas do preço de personal sem "entre ... a ..." e sem maiúscula depois de ponto e vírgula', () => {
+  const pp = readFileSync('src/pages/ferramentas/calculadora-preco-personal-alphaville.astro', 'utf8');
+  assert.ok(!/entre \$\{faixaTxt/.test(pp));
+  assert.ok(pp.includes("${i ? 'a' : 'A'} ${x.a.data.nome}"));
+});
+test('QA9: transições que comem a meta inteira culpam as transições, não pedem ritmo "0:00"', () => {
+  const p = planoHx({ metaSeg: 3600, ritmoSeg: 450, transSeg: 3600 }, HX.estacoes);
+  assert.equal(p.ok, false);
+  assert.match(p.erro!, /transições/);
+  assert.ok(!/0:00|-\d/.test(p.erro!));
+});
+test('QA9: Hyrox ressincroniza a divisão ao voltar, grava o plano calculado e abre os detalhes no erro', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(/id="hx-form"[^>]*autocomplete="off"/.test(hx));
+  assert.ok(/addEventListener\('pageshow'[\s\S]{0,200}formato\(r\.value, true\)/.test(hx));
+  const salva = hx.slice(hx.indexOf('const salvaUrl'), hx.indexOf('const inicio'));
+  assert.ok(!/meta\.value|ritmo\.value|trans\.value/.test(salva) && /ultimo\.txt/.test(salva));
+  const erro = hx.slice(hx.indexOf('function mostraErro'), hx.indexOf('function render'));
+  assert.ok(/closest\('details'\)[\s\S]*\.open = true[\s\S]*campo\.focus\(\)/.test(erro));
+});
