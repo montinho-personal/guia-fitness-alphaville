@@ -1,0 +1,83 @@
+nome: Imperius Fitness Academia
+regiao: barueri
+bairro: Parque Imperial
+tipo: academia
+resumo: 'Academia na Rua Duarte da Costa, no Parque Imperial, com musculação, muay thai e treino híbrido, aberta das 6h às 22h nos dias úteis e no sábado de manhã.'
+endereco: 'R. Duarte da Costa, 693 - Parque Imperial, Barueri - SP, 06462-120'
+geo:
+  lat: -23.4881866
+  lng: -46.8096596
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 08:00-13:00
+  dom: []
+modalidades:
+- musculacao
+- lutas
+atividades_listadas:
+- Musculação
+- Muay Thai
+- Treino híbrido
+- Caiaque
+comodidades:
+- Espaço adaptado para cadeira de rodas
+- Estacionamento
+- Loja de artigos esportivos
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Musculação", "Muay Thai", "Treino Híbrido", "Caiaque"]
+  musculacao: true
+  conferido_em: '2026-12-07'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/academia-imperius-fitness-a563b222-dccb-4db0-846e-cda135b95298/
+mensalidade: null
+site: https://facebook.com/ImperiusFitnessAcademia
+telefone: '(11) 2680-7977'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da academia no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-imperius-fitness-a563b222-dccb-4db0-846e-cda135b95298/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Horário das aulas de muay thai
+- Onde e como acontece a atividade de caiaque listada no Wellhub
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a Imperius Fitness em Barueri?
+  r: 'Na Rua Duarte da Costa, 693, no Parque Imperial, em Barueri, segundo o Wellhub.'
+- p: Qual o horário da Imperius Fitness?
+  r: 'De segunda a sexta, das 6h às 22h; no sábado, das 8h às 13h; domingo fechada, segundo o Wellhub.'
+- p: A Imperius Fitness aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic (R$ 69,99 por mês, preço conferido em 07/12/2026), com musculação, muay thai e treino híbrido.'
+analise:
+- 'Academia de bairro com musculação e muay thai no mesmo plano, no Parque Imperial, no leste de Barueri.'
+- 'O Wellhub também lista caiaque, o que não é comum em academia; pergunte onde e quando acontece antes de contar com isso.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'

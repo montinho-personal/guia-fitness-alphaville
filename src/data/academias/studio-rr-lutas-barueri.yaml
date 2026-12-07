@@ -1,0 +1,83 @@
+nome: Studio RR Lutas
+regiao: barueri
+bairro: Vila Universal
+tipo: estudio
+resumo: 'Estúdio de lutas na Estrada Dr. Cícero Borges de Morais, na Vila Universal, com jiu-jitsu, muay thai, boxe, defesa pessoal e funcional, aberto das 6h às 22h de segunda a sábado.'
+endereco: 'Estr. Dr. Cícero Borges de Morais, 1838 - Vila Universal, Barueri - SP, 06407-000'
+geo:
+  lat: -23.5025059
+  lng: -46.8953554
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 06:00-22:00
+  dom: []
+modalidades:
+- lutas
+- funcional
+atividades_listadas:
+- Jiu-jitsu
+- Muay Thai
+- Boxe
+- Defesa pessoal
+- Funcional
+comodidades:
+- Chuveiro
+- Itens de higiene pessoal
+- Loja de artigos esportivos
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Jiu-jitsu", "Muay Thai", "Boxe", "Defesa pessoal", "Funcional"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/studio-rr-lutas-jardim-regina-alice-barueri/
+mensalidade: null
+site: https://www.instagram.com/teamribeiro.lutas/
+telefone: '(11) 94016-9402'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-rr-lutas-jardim-regina-alice-barueri/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Horário de cada luta
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica o Studio RR Lutas?
+  r: 'Na Estrada Dr. Cícero Borges de Morais, 1838, na Vila Universal, em Barueri, segundo o Wellhub.'
+- p: Qual o horário do Studio RR Lutas?
+  r: 'Das 6h às 22h de segunda a sábado; domingo fechado, segundo o Wellhub. A página não diz em que horário entra cada luta; confirme pelo telefone (11) 94016-9402.'
+- p: O Studio RR Lutas aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, preço conferido em 07/12/2026), com jiu-jitsu, muay thai, boxe, defesa pessoal e funcional.'
+analise:
+- 'Junta jiu-jitsu, muay thai e boxe no mesmo lugar, o que ajuda quem quer alternar luta de chão e de trocação com um plano só.'
+- 'É um dos poucos lugares de luta de Barueri com horário publicado também no sábado o dia inteiro.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'
