@@ -400,3 +400,18 @@ test('QA9: perguntas do preço de personal sem "entre ... a ..." e sem maiúscul
   assert.ok(!/entre \$\{faixaTxt/.test(pp));
   assert.ok(pp.includes("${i ? 'a' : 'A'} ${x.a.data.nome}"));
 });
+test('QA9: transições que comem a meta inteira culpam as transições, não pedem ritmo "0:00"', () => {
+  const p = planoHx({ metaSeg: 3600, ritmoSeg: 450, transSeg: 3600 }, HX.estacoes);
+  assert.equal(p.ok, false);
+  assert.match(p.erro!, /transições/);
+  assert.ok(!/0:00|-\d/.test(p.erro!));
+});
+test('QA9: Hyrox ressincroniza a divisão ao voltar, grava o plano calculado e abre os detalhes no erro', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(/id="hx-form"[^>]*autocomplete="off"/.test(hx));
+  assert.ok(/addEventListener\('pageshow'[\s\S]{0,200}formato\(r\.value, true\)/.test(hx));
+  const salva = hx.slice(hx.indexOf('const salvaUrl'), hx.indexOf('const inicio'));
+  assert.ok(!/meta\.value|ritmo\.value|trans\.value/.test(salva) && /ultimo\.txt/.test(salva));
+  const erro = hx.slice(hx.indexOf('function mostraErro'), hx.indexOf('function render'));
+  assert.ok(/closest\('details'\)[\s\S]*\.open = true[\s\S]*campo\.focus\(\)/.test(erro));
+});

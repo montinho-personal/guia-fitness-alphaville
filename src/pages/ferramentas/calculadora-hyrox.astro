@@ -52,7 +52,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <p>O Hyrox tem 8 corridas de 1 km, cada uma seguida de uma estação. No Open masculino, os trenós pesam {om.push} (empurrar) e {om.pull} (puxar), o Farmers Carry usa {om.farmers}, o saco pesa {om.lunges} e a bola {om.wall}. No Open feminino: {of.push}, {of.pull}, {of.farmers}, {of.lunges} e {of.wall}. Para o tempo, a conta é corrida mais estações: a 6:00 por km, a corrida leva {porExtenso(ex.corridaTotal)}, e uma meta de 1h30min deixa {relogio(ex.mediaEstacao)} em média por estação.</p>
     </div>
 
-    <form class="hx-form nao-imprime" id="hx-form" aria-label="Calculadora do Hyrox" novalidate>
+    <form class="hx-form nao-imprime" id="hx-form" aria-label="Calculadora do Hyrox" novalidate autocomplete="off">
       <fieldset class="hx-bloco">
         <legend><span class="hx-n">1</span> Sua categoria</legend>
         <div class="hx-ops" role="radiogroup" aria-label="Formato">
@@ -172,12 +172,15 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const divisao = () => J.divisoes.find((d) => d.id === sel.value)!;
     const wa = (d: Divisao | null, m?: number, r?: number) => `https://wa.me/${J.whats}?text=${encodeURIComponent(mensagemHyrox(d, m, r))}`;
-    let ultimo: { p: Plano; ritmo: number; meta: number } | null = null, iniciou = false;
+    type Calc = { p: Plano; ritmo: number; meta: number; txt: { meta: string; ritmo: string; trans: string; ests: string[] } };
+    let ultimo: Calc | null = null, iniciou = false, sincronizando = false;
     // Endereço do plano: categoria, meta, ritmo, transições e os tempos por estação que a pessoa informou.
     const salvaUrl = () => {
-      const q = new URLSearchParams({ cat: sel.value, meta: meta.value.trim(), ritmo: ritmo.value.trim() });
-      if (trans.value.trim()) q.set('trans', trans.value.trim());
-      ests.forEach((i, k) => { if (i.value.trim()) q.set(`e${k + 1}`, i.value.trim()); });
+      // Grava o que foi calculado (retrato em ultimo.txt), não o que está digitado agora nos campos.
+      if (!ultimo) return;
+      const t = ultimo.txt, q = new URLSearchParams({ cat: sel.value, meta: t.meta, ritmo: t.ritmo });
+      if (t.trans) q.set('trans', t.trans);
+      t.ests.forEach((v, k) => { if (v) q.set(`e${k + 1}`, v); });
       history.replaceState(null, '', `${location.pathname}?${q}`);
     };
     const inicio = () => { if (!iniciou) { iniciou = true; ev('hyrox_inicio'); } };
@@ -195,7 +198,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       $<HTMLAnchorElement>('hx-wa2').href = wa(d);
       if (ultimo) { render(); salvaUrl(); $('hx-anuncio').textContent = `Plano atualizado: ${$('hx-res-t').textContent}`; }
     }
-    function ler(): { p: Plano; ritmo: number; meta: number } | null {
+    function ler(): Calc | null {
       const m = paraSegundos(meta.value, 'prova'), r = paraSegundos(ritmo.value, 'ritmo');
       const t = trans.value.trim() ? paraSegundos(trans.value, 'ritmo') : 0;
       const es = ests.map((i) => (i.value.trim() ? paraSegundos(i.value, 'ritmo') : null));
@@ -203,12 +206,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       if (ruim) { mostraErro('Não entendi esse tempo. Use o formato minutos:segundos, como 6:00, ou horas:minutos:segundos na meta, como 1:30:00.', ruim); return null; }
       const p = plano({ metaSeg: m!, ritmoSeg: r!, transSeg: t!, estacoesSeg: es }, J.estacoes);
       if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
-      return { p, ritmo: r!, meta: m! };
+      return { p, ritmo: r!, meta: m!, txt: { meta: meta.value.trim(), ritmo: ritmo.value.trim(), trans: trans.value.trim(), ests: ests.map((i) => i.value.trim()) } };
     }
     function mostraErro(t: string, campo: HTMLElement) {
       erro.textContent = t; erro.hidden = false; res.hidden = true;
       [meta, ritmo, trans, ...ests].forEach((i) => { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', (i.getAttribute('aria-describedby') ?? '').replace(/\s*hx-erro/, '').trim()); });
       campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', `${campo.getAttribute('aria-describedby') ?? ''} hx-erro`.trim());
+      const det = campo.closest('details'); if (det) det.open = true; // campo dentro de "detalhes" fechado não recebe foco
       campo.focus();
     }
     function render() {
@@ -230,7 +234,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     }
     f.addEventListener('input', inicio);
     f.querySelectorAll<HTMLInputElement>('input[name="formato"]').forEach((i) => i.addEventListener('change', () => { formato(i.value); ev('hyrox_categoria', { categoria: sel.value }); }));
-    sel.addEventListener('change', () => { inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });
+    sel.addEventListener('change', () => { if (sincronizando) return; inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });
     document.querySelectorAll<HTMLButtonElement>('.hx-chip').forEach((b) => b.addEventListener('click', () => { meta.value = b.dataset.meta!; inicio(); f.requestSubmit(); }));
     f.addEventListener('submit', (e) => {
       e.preventDefault(); erro.hidden = true;
@@ -256,6 +260,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     ests.forEach((i, k) => { const v = p0.get(`e${k + 1}`); if (v && paraSegundos(v, 'ritmo') !== null) i.value = v; });
     if (p0.get('trans') || ests.some((i) => i.value)) { const det = trans.closest('details'); if (det) det.open = true; }
     if (p0.get('meta') && p0.get('ritmo')) { const x = ler(); if (x) { ultimo = x; render(); res.hidden = false; } }
+    // Voltar pelo navegador (bfcache) pode restaurar o rádio de formato sem a lista de divisões combinando: ressincroniza.
+
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      const r = f.querySelector<HTMLInputElement>('input[name="formato"]:checked');
+      if (r) { formato(r.value, true); sincronizando = true; sel.dispatchEvent(new Event('change')); sincronizando = false; }
+    });
   </script>
 </Base>
 

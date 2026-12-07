@@ -10,8 +10,8 @@ achados e o que foi corrigido.
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026 |
-| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
-| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
+| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
+| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
@@ -303,3 +303,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 **Testes novos** (`tests/qa-ferramentas.test.ts`, QA8; funções `planoRegular` e `limitePasso` em `src/lib/custo.ts`): faixa sem plano de fim de semana; teto do "+"; faixa do Wellhub calculada, Gold sem quem publica preço, data do TotalPass e selo; Tab no primeiro passo, erro na descrição, tabela sem quebra. Antes das correções o arquivo de testes falhava. `npm run verificar`: 153 testes, 0 erros, 26 avisos (mesma base).
 
 **Menores, sem correção agora:** o estado da URL não guarda plano escolhido, valores nem frequência; `?exemplo=1` acrescenta `personal=1`; um erro na frequência deixa o "Por mês" pendente, mesmo sem depender dela; o aviso "uma opção inclui personal" aparece com a opção pendente; a busca de academia não é combobox; `inputmode` decimal no campo de treinos; botões de 29 a 43 px (acima de 24, abaixo dos 44 ideais); contorno de foco dos campos de valor mais fraco que o do resto do site. Arredondamento de 1 centavo, matrícula desconhecida tratada como zero (NitroGym, BlackSheep) e frases genéricas ("cerca de dez vezes", "estúdios costumam pedir a partir do Gold") ficam para a próxima rodada desta ferramenta.
+
+### Rodada 9 — 07/12/2026: preço de personal e calculadora Hyrox
+
+**Especialistas:**
+- **QA funcional** (Playwright, Chromium): campos com valores válidos e inválidos, formatos de tempo, parâmetros da URL, voltar pelo navegador, troca de formato e divisão com o plano na tela, mensagens de erro.
+- **Mobile e acessibilidade** (Pixel 7 e iPhone 13, axe-core): foco visível, teclado dos campos, ordem de Tab, regiões ao vivo, área de toque.
+- **Auditor de cálculos:** faixas e textos do preço de personal contra `precoPersonal.ts`; corrida, estações, transições e médias do Hyrox contra `hyrox.ts` e `hyrox.json`.
+
+**Erros corrigidos:**
+- Preço (acessibilidade): o contorno de foco dos links e do resumo no resultado escuro era #A84300, quase invisível no fundo; agora #FF8A33.
+- Preço: perguntas frequentes com "entre R$ X a R$ Y" (agora "vai de R$ X a R$ Y") e com maiúscula depois de ponto e vírgula na lista de taxas das academias.
+- Hyrox (mobile): os campos de tempo usavam `inputmode="decimal"`, teclado sem ":"; agora o teclado padrão, que tem os dois-pontos.
+- Hyrox (acessibilidade): contorno de foco legível nos botões do resultado escuro.
+- Hyrox: com parte das estações preenchida, a leitura dava a média das 8 estações (5:15) em vez da média das que ficaram em branco (5:12). Novo campo `mediaLivres`.
+- Hyrox: o erro de ritmo lento dizia "abaixo de 7:00", mas 7:00 é aceito; agora "em até 7:00 por km".
+- Hyrox: com transições maiores que a meta, o erro pedia ritmo "0:00" ou negativo; agora diz que as transições não deixam tempo.
+- Hyrox: voltar pelo navegador podia restaurar o formato (dupla, revezamento) com a divisão de outro formato; agora o formulário não é restaurado pelo navegador e a lista é ressincronizada ao voltar.
+- Hyrox: trocar a divisão depois do cálculo gravava na URL a meta digitada (ainda não calculada); agora grava a do plano que está na tela.
+- Hyrox (acessibilidade): erro em transições ou estações com "detalhes" fechado punha o foco num campo escondido; agora abre os detalhes antes.
+- `tests/hyrox.test.ts`: um `assert.match` estava dentro de um comentário e não rodava.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA9): média das estações livres, "em até" no erro de ritmo, contorno de foco e teclado, gramática das perguntas, erro das transições sem "0:00", e a verificação de voltar, URL e detalhes no código da página. Antes das correções falhavam. `npm run verificar`: 159 testes, 0 erros, 26 avisos (mesma base).
+
+**Pendente, decisão do Renato:** as faixas de preço de personal da calculadora diferem da referência atual do Personal por Perto (os valores foram ajustados em 18/11). Não mexi: ele decide se alinha com a referência atual ou mantém os ajustes de 18/11.
+
+**Menores, sem correção agora:** preço: parâmetros UTM somem ao recalcular e `freq` fica na URL no modo online. Hyrox: meta decimal lida como minutos e "40:00" como horas; estação "0:00" tratada como vazia; parâmetros inválidos ignorados sem aviso; foco no erro ao carregar pela URL; aviso ao vivo verboso; alvos de toque entre 24 e 43 px; tabelas sem legenda; borda dos campos com contraste 2,54:1; "(arredondado)" e "pagos pelo profissional" fixos no texto; conta de 4 contra 4,33 sessões por mês; afirmação sobre condomínio sem fonte. Não conferido: cargas, trenós de 2 × 25 m e regras do Pro (hyrox.com bloqueado neste ambiente).

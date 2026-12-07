@@ -80,7 +80,7 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   if (livres > 0 && restante < livres * 30) {
     return { ...vazio, corridaTotal, ritmoMaximo, personalizado, erro: personalizado
       ? 'Com esses tempos, não sobra tempo para as estações que ficaram em branco. Aumente a meta ou ajuste os tempos.'
-      : trans > 0 && e.metaSeg - corridaTotal >= livres * 30
+      : trans > 0 && (e.metaSeg - corridaTotal >= livres * 30 || ritmoMaximo < LIMITES.ritmoMin)
         ? `As transições que você reservou (${porExtenso(trans)}) não deixam tempo para as estações. Diminua as transições ou aumente a meta.`
       : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
   }
