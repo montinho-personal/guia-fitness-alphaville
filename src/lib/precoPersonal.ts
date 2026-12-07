@@ -10,6 +10,8 @@ export type Formato = 'condominio' | 'academia' | 'domicilio' | 'online';
 export const FORMATOS: Record<Formato, string> = { condominio: 'No condomínio', academia: 'Na academia', domicilio: 'A domicílio', online: 'Online' };
 
 /** Sessões por mês = vezes por semana × 52 ÷ 12, arredondado (2× ≈ 9, 3× ≈ 13). */
+/** Sessões que a referência usa para dividir o pacote mensal de 2 a 3× por semana: 2,5 × 52 ÷ 12, arredondado. */
+export const SESSOES_REF = 11;
 export const sessoesMes = (freq: number) => Math.round((freq * 52) / 12);
 /** Arredondamento único: até R$ 1.000, para a dezena; acima, para a cinquentena. */
 export const arredonda = (v: number) => (v <= 1000 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50);
@@ -39,10 +41,17 @@ export function calcular(d: Dados, localId: string, formato: Formato, freq: numb
     return { local, base, fallback, formato, freq: f, sessoes, avulsa: null, aulaPacote: null, mes: base.online, memoria };
   }
   const ap = base.aula_pacote;
-  const mes: Faixa = [arredonda(ap[0] * sessoes), arredonda(ap[1] * sessoes)];
   memoria.push(`Sessões por mês: ${f} × 52 ÷ 12 = ${((f * 52) / 12).toFixed(1).replace('.', ',')}, arredondado para ${sessoes}.`);
-  memoria.push(`Aula dentro do pacote: ${faixaTxt(ap)} (dado da referência).`);
-  memoria.push(`Total do mês: ${brl(ap[0])} × ${sessoes} e ${brl(ap[1])} × ${sessoes} = ${faixaTxt(mes)} (arredondado).`);
+  memoria.push(`Aula dentro do pacote: ${faixaTxt(ap)} (pacote mensal da referência ÷ ${SESSOES_REF} sessões).`);
+  let mes: Faixa;
+  if (f === 2 || f === 3) {
+    // Como na calculadora do Personal por Perto: o pacote mensal de referência vale para 2 a 3× por semana.
+    mes = [arredonda(ap[0] * SESSOES_REF), arredonda(ap[1] * SESSOES_REF)];
+    memoria.push(`Total do mês: pacote mensal de referência para 2 a 3× por semana, ${faixaTxt(mes)} (${brl(ap[0])} e ${brl(ap[1])} × ${SESSOES_REF} sessões).`);
+  } else {
+    mes = [arredonda(ap[0] * sessoes), arredonda(ap[1] * sessoes)];
+    memoria.push(`Total do mês: ${brl(ap[0])} × ${sessoes} e ${brl(ap[1])} × ${sessoes} = ${faixaTxt(mes)} (arredondado). A referência cobre 2 a 3× por semana; para ${f}×, a faixa é proporcional: trate como ordem de grandeza.`);
+  }
   memoria.push(`Aula avulsa, sem pacote: ${faixaTxt(base.avulsa)} (dado da referência).`);
   memoria.push('Arredondamento: até R$ 1.000, para a dezena; acima, para a cinquentena.');
   memoria.push('A referência não distingue condomínio, academia e domicílio: o formato muda os custos em volta (taxa da academia, deslocamento), listados abaixo do resultado.');
