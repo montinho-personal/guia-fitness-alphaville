@@ -1,0 +1,73 @@
+nome: AR Pilates Studio
+regiao: santana-de-parnaiba
+bairro: Fazendinha
+tipo: estudio
+resumo: 'Estúdio de pilates na Rua Gabriel Jorge Salomão, na Chácara do Solar I (Fazendinha), com pilates pré-natal e reformer; Gold no Wellhub.'
+endereco: 'R. Gabriel Jorge Salomão, 330, sala 5 - Chácara do Solar I (Fazendinha), Santana de Parnaíba - SP, 06530-005'
+geo:
+  lat: -23.4092978
+  lng: -46.8878862
+horario:
+  seg:
+  - 08:00-12:00
+  - 15:00-19:00
+  ter:
+  - 07:00-11:00
+  - 16:00-20:00
+  qua:
+  - 08:00-12:00
+  - 15:00-19:00
+  qui:
+  - 07:00-11:00
+  - 16:00-20:00
+  sex:
+  - 08:00-12:00
+  sab: []
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- Pilates
+- Pilates reformer
+- Pilates personalizado
+- Pilates pré-natal
+- Fit Pilates
+comodidades:
+- Fisioterapeuta
+- Itens de higiene pessoal
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Pilates reformer", "Pilates personalizado", "Pilates pré-natal", "Fit Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/ar-pilates-studio-chacara-do-solar-i-fazendinha/
+mensalidade: null
+telefone: '(11) 96936-5920'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/ar-pilates-studio-chacara-do-solar-i-fazendinha/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica numa rua transversal à Av. Tenente Marques, na Chácara do Solar I. Funciona em dois turnos, com horários que mudam conforme o dia, e na sexta só de manhã; não abre no fim de semana.'
+- 'É o único estúdio da Fazendinha no guia que lista pilates pré-natal, e o Wellhub informa fisioterapeuta no local. Entra pelo Gold.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'

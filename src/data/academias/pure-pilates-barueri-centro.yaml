@@ -1,0 +1,72 @@
+nome: Pure Pilates Barueri Centro
+regiao: barueri
+bairro: Centro
+tipo: estudio
+rede: Pure Pilates
+resumo: 'Estúdio da rede Pure Pilates na Av. Vinte e Seis de Março, no Centro de Barueri, aberto até as 22h e no sábado; Silver no Wellhub.'
+endereco: 'Av. Vinte e Seis de Março, 1211 - Centro, Barueri - SP'
+geo:
+  lat: -23.5097631
+  lng: -46.8866024
+horario:
+  seg:
+  - 07:00-22:00
+  ter:
+  - 07:00-22:00
+  qua:
+  - 07:00-22:00
+  qui:
+  - 07:00-22:00
+  sex:
+  - 07:00-22:00
+  sab:
+  - 07:00-18:00
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- Pilates
+- Pilates Abs
+comodidades:
+- Ar-condicionado
+- Espaço adaptado para cadeira de rodas
+- Estacionamento
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Pilates Abs"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-barueri-centro-jardim-bartolomeu-grotta-limeira/
+mensalidade: null
+telefone: '(11) 94064-2010'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-barueri-centro-jardim-bartolomeu-grotta-limeira/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+divergencias:
+- 'CEP: o Wellhub informa 08562-140, que não é de Barueri. A ficha omite o CEP; a rua, o número e o ponto no mapa batem com o Centro.'
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Vinte e Seis de Março, perto da Primax e da Smart Fit Barueri Centro. É o estúdio de pilates do Centro com o horário mais longo nos agregadores: das 7h às 22h nos dias úteis e das 7h às 18h no sábado.'
+- 'Faz parte da rede Pure Pilates, que tem outras unidades em Barueri, Alphaville e na Fazendinha. No Wellhub, entra pelo Silver.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'

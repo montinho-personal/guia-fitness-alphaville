@@ -1,0 +1,93 @@
+nome: Pilates Leoene Amorim
+regiao: barueri
+bairro: Centro
+tipo: estudio
+resumo: 'Estúdio de pilates na Av. Henriqueta Mendes Guerra, no Centro de Barueri, aberto cedo nos dias úteis; aceito no Wellhub e no TotalPass.'
+endereco: 'Av. Henriqueta Mendes Guerra, 1330, 1º andar - Centro, Barueri - SP, 06401-160'
+geo:
+  lat: -23.5091301
+  lng: -46.8875705
+horario:
+  seg:
+  - 06:00-11:00
+  - 13:30-21:20
+  ter:
+  - 06:00-11:00
+  - 13:30-21:20
+  qua:
+  - 06:00-11:00
+  - 13:30-21:20
+  qui:
+  - 06:00-11:00
+  - 13:30-21:20
+  sex:
+  - 06:00-11:00
+  - 13:30-20:20
+  sab: []
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- Pilates
+- Power Pilates
+- Pilates funcional
+- Pilates clínico
+comodidades:
+- Ar-condicionado
+- Elevador
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Power Pilates", "Personal trainer - Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/pilates-leoene-amorim-centro/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 4", "TP 5"]
+  atividades: ["Pilates Funcional", "Pilates Clínico", "Pilates Studio", "Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: TP 4
+  preco_plano: R$ 299,90
+  url: https://totalpass.com/br/academias/pilates-leoene-amorim/
+mensalidade: null
+telefone: '(11) 96413-0821'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/pilates-leoene-amorim-centro/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+- campos:
+  - endereco
+  - horario
+  - modalidades
+  - agregadores
+  fonte: Página do estúdio no TotalPass
+  url: https://totalpass.com/br/academias/pilates-leoene-amorim/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o Wellhub informa pausa das 11h às 13h30 e fechamento às 21h20 (20h20 na sexta); o TotalPass, das 6h às 21h30 sem pausa (20h30 na sexta). A ficha usa o horário menor.'
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica num prédio da Av. Henriqueta Mendes Guerra, no Centro de Barueri, no 1º andar (salas 127 e 128, segundo o TotalPass). Abre às 6h de segunda a sexta e não abre no fim de semana.'
+- 'Nos agregadores, é um dos estúdios mais caros do Centro: Gold no Wellhub e TP 4 no TotalPass. O Wellhub lista pilates com acompanhamento individual.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'

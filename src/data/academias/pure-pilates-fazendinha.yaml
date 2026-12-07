@@ -1,0 +1,69 @@
+nome: Pure Pilates Santana de Parnaíba
+regiao: santana-de-parnaiba
+bairro: Fazendinha
+tipo: estudio
+rede: Pure Pilates
+resumo: 'Estúdio da rede Pure Pilates na Av. Tenente Marques, 5751, na Fazendinha, aberto das 6h30 às 21h30 nos dias úteis; Silver no Wellhub.'
+endereco: 'Av. Ten. Marques, 5751 - Jardim do Luar (Fazendinha), Santana de Parnaíba - SP, 06530-001'
+geo:
+  lat: -23.4048897
+  lng: -46.8838167
+horario:
+  seg:
+  - 06:30-21:30
+  ter:
+  - 06:30-21:30
+  qua:
+  - 06:30-21:30
+  qui:
+  - 06:30-21:30
+  sex:
+  - 06:30-21:30
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- Pilates
+comodidades:
+- Ar-condicionado
+- Bebedouro
+- Estacionamento
+- Estacionamento acessível
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-santana-de-parnaiba-fazendinha-jardim-do-luar-fazendinha/
+mensalidade: null
+telefone: '(11) 96587-4101'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-santana-de-parnaiba-fazendinha-jardim-do-luar-fazendinha/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica no mesmo endereço da Allp Fit, na Av. Tenente Marques, 5751, na Fazendinha. Abre das 6h30 às 21h30 de segunda a sexta e das 7h às 13h no sábado.'
+- 'Faz parte da rede Pure Pilates; no Wellhub, entra pelo Silver, o mais barato entre os estúdios de pilates da Fazendinha conferidos pelo guia. O Wellhub lista estacionamento.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'
