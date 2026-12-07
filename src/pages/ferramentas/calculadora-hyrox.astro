@@ -220,6 +220,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       let l = `Correndo a ${relogio(r)} por km, a corrida ocupa ${pc}% da prova.`;
       if (p.transTotal) l += ` Você reservou ${porExtenso(p.transTotal)} para as transições, divididos pelas 8 estações na coluna do relógio.`;
       if (p.personalizado && p.diferenca !== 0) l += p.diferenca > 0 ? ` Com os tempos que você informou, o total passa ${porExtenso(p.diferenca)} da meta de ${porExtenso(m)}.` : ` Com os tempos que você informou, sobram ${porExtenso(-p.diferenca)} em relação à meta de ${porExtenso(m)}.`;
+      else if (p.personalizado) l += ` Para fechar em ${porExtenso(m)}, as estações que você deixou em branco precisam sair em ${relogio(p.mediaLivres)}, em média.`;
       else l += ` Para fechar em ${porExtenso(m)}, cada estação precisa sair em ${relogio(p.mediaEstacao)}, em média.`;
       $('hx-leitura').textContent = l;
       $('hx-tb').innerHTML = p.segmentos.map((s) => { const e = J.estacoes[s.n - 1]; return s.tipo === 'corrida'

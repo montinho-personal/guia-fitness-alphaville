@@ -50,6 +50,8 @@ export interface Segmento { tipo: 'corrida' | 'estacao'; n: number; nome: string
 export interface Plano {
   ok: boolean; erro?: string;
   corridaTotal: number; transTotal: number; estacoesTotal: number; mediaEstacao: number;
+  /** Média só das estações deixadas em branco (as que a calculadora preenche). */
+  mediaLivres: number;
   total: number; diferenca: number; /** total − meta; negativo = sobra */
   ritmoMaximo: number; /** ritmo que, sozinho, já consumiria a meta inteira */
   personalizado: boolean; segmentos: Segmento[];
@@ -64,7 +66,7 @@ export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, rit
  */
 export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   const trans = Math.max(0, e.transSeg ?? 0);
-  const vazio: Plano = { ok: false, corridaTotal: 0, transTotal: trans, estacoesTotal: 0, mediaEstacao: 0, total: 0, diferenca: 0, ritmoMaximo: 0, personalizado: false, segmentos: [] };
+  const vazio: Plano = { ok: false, corridaTotal: 0, transTotal: trans, estacoesTotal: 0, mediaEstacao: 0, mediaLivres: 0, total: 0, diferenca: 0, ritmoMaximo: 0, personalizado: false, segmentos: [] };
   if (!Number.isFinite(e.metaSeg) || e.metaSeg < LIMITES.metaMin || e.metaSeg > LIMITES.metaMax) return { ...vazio, erro: 'Informe uma meta entre 40 minutos e 4 horas.' };
   if (!Number.isFinite(e.ritmoSeg) || e.ritmoSeg < LIMITES.ritmoMin || e.ritmoSeg > LIMITES.ritmoMax) return { ...vazio, erro: 'Informe um ritmo de corrida entre 2:30 e 15:00 por km.' };
   const corridaTotal = N * e.ritmoSeg;
@@ -80,7 +82,7 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
       ? 'Com esses tempos, não sobra tempo para as estações que ficaram em branco. Aumente a meta ou ajuste os tempos.'
       : trans > 0 && e.metaSeg - corridaTotal >= livres * 30
         ? `As transições que você reservou (${porExtenso(trans)}) não deixam tempo para as estações. Diminua as transições ou aumente a meta.`
-      : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar bem abaixo de ${relogio(ritmoMaximo)} por km.` };
+      : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
   }
   const media = livres > 0 ? restante / livres : 0;
   // Durações inteiras que fecham com o total: o resto do arredondamento vai, segundo a segundo, para as primeiras estações livres.
@@ -96,7 +98,7 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
     acum += transI[i] + durs[i]; segmentos.push({ tipo: 'estacao', n: i + 1, nome: est.nome, dur: Math.round(durs[i]), acum: Math.round(acum) });
   });
   const total = Math.round(acum);
-  return { ok: true, corridaTotal, transTotal: trans, estacoesTotal: Math.round(estacoesTotal), mediaEstacao: Math.round(estacoesTotal / N), total, diferenca: total - e.metaSeg, ritmoMaximo, personalizado, segmentos };
+  return { ok: true, corridaTotal, transTotal: trans, estacoesTotal: Math.round(estacoesTotal), mediaEstacao: Math.round(estacoesTotal / N), mediaLivres: Math.round(media), total, diferenca: total - e.metaSeg, ritmoMaximo, personalizado, segmentos };
 }
 
 /** "Individual, Open masculino"; dupla e revezamento já trazem o formato no nome. */
