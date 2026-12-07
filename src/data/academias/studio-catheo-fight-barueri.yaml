@@ -2,11 +2,11 @@ nome: Studio Cathéo Fight
 regiao: barueri
 bairro: Engenho Novo
 tipo: estudio
-resumo: Estúdio de lutas no Engenho Novo, em Barueri, com jiu-jitsu, judô, muay thai, boxe e MMA, aceito no TotalPass.
+resumo: Estúdio de lutas no Engenho Novo, em Barueri, com jiu-jitsu, judô, muay thai, boxe e MMA, aceito no Wellhub e no TotalPass.
 endereco: Av. Capitão Francisco César, 840 - Engenho Novo, Barueri - SP, 06415-000
 geo:
-  lat: -23.490292
-  lng: -46.887353
+  lat: -23.4898703
+  lng: -46.8878131
 horario:
   seg:
   - 06:00-22:00
@@ -29,11 +29,22 @@ atividades_listadas:
 - Boxe
 - MMA
 comodidades:
+- Área de treino funcional
+- Armários
 - Bebedouro
 - Banheiro
+- Estacionamento
 - Loja
 - Wi-Fi
 agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Jiu-jitsu brasileiro", "Muay Thai", "Boxe", "Artes marciais mistas (MMA)"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Basic+
+  preco_plano: R$ 99,99
+  url: https://wellhub.com/pt-br/search/partners/studio-catheo-fight-vila-pindorama/
 - nome: TotalPass
   situacao: confirmada
   planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7", "TP 2+"]
@@ -59,21 +70,22 @@ proveniencia:
   nivel: fonte-publica
 - campos:
   - geo
-  fonte: OpenStreetMap, trecho da Rua Capitão Francisco César no Engenho Novo (posição aproximada pela rua)
-  url: https://www.openstreetmap.org/
-  conferido_em: '2026-11-16'
+  - agregadores
+  - comodidades
+  fonte: Página do estúdio no Wellhub (o Wellhub dá o bairro como Vila Pindorama, no mesmo número da avenida)
+  url: https://wellhub.com/pt-br/search/partners/studio-catheo-fight-vila-pindorama/
+  conferido_em: '2026-12-07'
   nivel: fonte-publica
 pendencias:
 - Mensalidade direta
 - Grade de turmas
-- Presença no Wellhub
 analise:
-- 'É a única escola de luta do guia que lista judô, ao lado de jiu-jitsu, muay thai, boxe e MMA. Fica no Engenho Novo, no norte de Barueri.'
-- 'Abre das 6h às 22h de segunda a quinta e fecha às 17h na sexta; no fim de semana não funciona. Entra no TotalPass a partir do TP 2+; o guia não encontrou a unidade no Wellhub.'
+- 'Lista judô ao lado de jiu-jitsu, muay thai, boxe e MMA; em Barueri, só ele e a Academia de Lutas RFT têm judô na ficha. Fica no Engenho Novo, no norte da cidade.'
+- 'Abre das 6h às 22h de segunda a quinta e fecha às 17h na sexta; no fim de semana não funciona. Entra no Wellhub pelo Basic+ e no TotalPass pelo TP 2+. O Wellhub não lista o judô; confirme a turma antes de ir.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-07'

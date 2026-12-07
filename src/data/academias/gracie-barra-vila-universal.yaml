@@ -1,0 +1,80 @@
+nome: Gracie Barra Vila Universal
+regiao: barueri
+bairro: Vila Universal
+tipo: estudio
+resumo: 'Escola de jiu-jitsu da equipe Gracie Barra na Rua Maria Eliza, na Vila Universal, com turma infantil e defesa pessoal, aberta das 7h às 21h nos dias úteis.'
+endereco: 'R. Maria Eliza, 167, casa 4 - Vila Universal, Barueri - SP, 06407-090'
+geo:
+  lat: -23.4996635
+  lng: -46.889007
+horario:
+  seg:
+  - 07:00-21:00
+  ter:
+  - 07:00-21:00
+  qua:
+  - 07:00-21:00
+  qui:
+  - 07:00-21:00
+  sex:
+  - 07:00-20:00
+  sab: []
+  dom: []
+modalidades:
+- lutas
+atividades_listadas:
+- Jiu-jitsu
+- Jiu-jitsu infantil
+- Luta de submissão
+- Defesa pessoal
+comodidades:
+- Armários
+- Bebedouro
+- Chuveiro
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Jiu-jitsu", "Jiu-jitsu brasileiro", "Jiu-jitsu infantil", "Luta de submissão", "Defesa pessoal", "Artes marciais"]
+  musculacao: false
+  conferido_em: '2026-12-07'
+  plano_minimo: Basic+
+  preco_plano: R$ 99,99
+  url: https://wellhub.com/pt-br/search/partners/gracie-barra-vila-universal-vila-universal/
+mensalidade: null
+site: https://www.instagram.com/gbvilauniversal/
+telefone: '(11) 98420-9709'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da escola no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/gracie-barra-vila-universal-vila-universal/
+  conferido_em: '2026-12-07'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Grade de turmas por faixa e da turma infantil
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a Gracie Barra em Barueri?
+  r: 'A unidade com ficha no guia fica na Rua Maria Eliza, 167, casa 4, na Vila Universal, segundo o Wellhub.'
+- p: Qual o horário da Gracie Barra Vila Universal?
+  r: 'O Wellhub informa das 7h às 21h de segunda a quinta e das 7h às 20h na sexta, sem funcionamento no fim de semana. É o horário da escola, não de cada turma; confirme a grade da sua faixa pelo telefone (11) 98420-9709.'
+- p: A Gracie Barra Vila Universal aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic+ (R$ 99,99 por mês, preço conferido em 07/12/2026), com jiu-jitsu, jiu-jitsu infantil, luta de submissão e defesa pessoal.'
+analise:
+- 'É escola só de jiu-jitsu, de uma equipe com unidades em vários lugares, e lista turma infantil no Wellhub.'
+- 'No Wellhub, entra pelo Basic+, um dos planos mais baratos entre as escolas de jiu-jitsu de Barueri. Não abre no fim de semana.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-07'
+atualizado_em: '2026-12-07'
