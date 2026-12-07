@@ -71,9 +71,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <legend><span class="hx-n">2</span> Seu plano de prova</legend>
         <div class="campos c2">
           <label class="campo"><span class="rotulo">Meta de tempo final</span>
-            <input id="hx-meta" name="meta" type="text" inputmode="decimal" autocomplete="off" value="1:30:00" aria-describedby="hx-meta-a"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
+            <input id="hx-meta" name="meta" type="text" autocomplete="off" value="1:30:00" aria-describedby="hx-meta-a"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
           <label class="campo"><span class="rotulo">Ritmo de corrida, por km</span>
-            <input id="hx-ritmo" name="ritmo" type="text" inputmode="decimal" autocomplete="off" value="6:00" aria-describedby="hx-ritmo-a"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
+            <input id="hx-ritmo" name="ritmo" type="text" autocomplete="off" value="6:00" aria-describedby="hx-ritmo-a"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
         </div>
         <div class="hx-atalhos" aria-label="Metas comuns">
           <span class="rotulo">Metas comuns</span>
@@ -83,9 +83,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <details class="hx-det">
           <summary>Ajustar transições e o tempo de cada estação</summary>
           <label class="campo hx-campo"><span class="rotulo">Transições, no total (opcional)</span>
-            <input id="hx-trans" name="trans" type="text" inputmode="decimal" autocomplete="off" placeholder="0:00" aria-describedby="hx-trans-a"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
+            <input id="hx-trans" name="trans" type="text" autocomplete="off" placeholder="0:00" aria-describedby="hx-trans-a"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
           <p class="hx-dica">Já sabe quanto leva em alguma estação? Preencha só as que souber: as outras dividem o tempo que sobrar.</p>
-          <div class="hx-ests">{E.map((e, i) => <label class="campo"><span class="rotulo">{i + 1}. {e.nome.replace(/ \(.*\)/, '')}</span><input class="hx-e" type="text" data-i={i} inputmode="decimal" autocomplete="off" placeholder="min:seg" aria-label={`Tempo no ${e.nome}, em minutos e segundos`}></label>)}</div>
+          <div class="hx-ests">{E.map((e, i) => <label class="campo"><span class="rotulo">{i + 1}. {e.nome.replace(/ \(.*\)/, '')}</span><input class="hx-e" type="text" data-i={i} autocomplete="off" placeholder="min:seg" aria-label={`Tempo no ${e.nome}, em minutos e segundos`}></label>)}</div>
         </details>
         <p class="hx-erro" id="hx-erro" role="alert" hidden></p>
         <button class="btn" type="submit">Montar meu plano <i aria-hidden="true"></i></button>
@@ -268,7 +268,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx .hx-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .hx .hx-op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #9aa3b2; background: #fff; font-size: 16px; font-weight: 600; }
   .hx .hx-op input:checked + span { border-color: #111827; background: #111827; color: #fff; }
-  .hx .hx-op input:focus-visible + span, .hx .hx-chip:focus-visible, .hx .hx-bt:focus-visible, .hx .hx-det summary:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
+  .hx .hx-op input:focus-visible + span, .hx .hx-chip:focus-visible, .hx .hx-det summary:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
+  .hx .hx-bt:focus-visible { outline: 3px solid #FF8A33; outline-offset: 2px; }
   .hx .hx-campo { max-width: 420px; }
   .hx .campo input, .hx .campo select { min-height: 48px; font-size: 17px; }
   .hx .campo small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--cinza, #4b5563); }
