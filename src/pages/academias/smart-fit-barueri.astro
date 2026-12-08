@@ -11,28 +11,28 @@ import VideoMontinho from '../../components/VideoMontinho.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, agregador, urlAcademia, faixasDia, dataLonga, dataIso } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-16'), atualizado: new Date('2026-11-16') };
-const ids = ['smart-fit-barueri-centro', 'smart-fit-parque-shopping-barueri', 'smart-fit-barueri-av-zelia', 'smart-fit-sodimac-alphaville', 'smart-fit-carrefour-tambore'];
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-16'), atualizado: new Date('2026-12-08') };
+const ids = ['smart-fit-barueri-centro', 'smart-fit-parque-shopping-barueri', 'smart-fit-barueri-av-zelia', 'smart-fit-estrada-das-pitas', 'smart-fit-sodimac-alphaville', 'smart-fit-carrefour-tambore'];
 const todas = await academias();
 const sf = ids.map((id) => todas.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a);
-const [centro, parque, zelia, sodimac, carrefour] = sf;
+const [centro, parque, zelia, pitas, sodimac, carrefour] = sf;
 const semana = (a: (typeof sf)[number]) => faixasDia(a.data.horario.seg);
 const entrada = (a: (typeof sf)[number]) => a.data.mensalidade?.planos[0];
 const tp = (a: (typeof sf)[number]) => agregador(a, 'TotalPass');
 const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Smart Fit em Barueri e Alphaville: unidades, horário e preço';
-const descricao = 'As 5 unidades da Smart Fit em Barueri e Alphaville: Centro, Parque Shopping, Av. Zélia, Sodimac e Carrefour Tamboré, com horário, preço e TotalPass.';
+const descricao = 'As 6 unidades da Smart Fit em Barueri e Alphaville: Centro, Parque Shopping, Av. Zélia, Estrada das Pitas, Sodimac e Carrefour Tamboré, com horário e preço.';
 const perguntas = [
-  { p: 'Quantas unidades da Smart Fit existem em Barueri?', r: `O guia tem ficha de 5 unidades no município de Barueri: ${sf.map((a) => `${a.data.nome} (${a.data.endereco.split(' - ')[0].split(',').slice(0, 2).join(',')})`).join('; ')}. As unidades da Sodimac e do Carrefour Hiper Tamboré ficam em Alphaville, que pertence a Barueri.` },
-  { p: 'Qual é o horário da Smart Fit em Barueri?', r: `De segunda a sexta: Centro e Parque Shopping, ${semana(centro)}; Av. Zélia, ${semana(zelia)}; Sodimac e Carrefour Hiper Tamboré, ${semana(sodimac)}. Aos sábados, todas abrem das 8h às 17h. No domingo, todas abrem das 8h às 14h.` },
-  { p: 'A Smart Fit de Barueri abre domingo e feriado?', r: 'Sim. No domingo, as cinco unidades abrem das 8h às 14h. Nos feriados, o site oficial informa das 8h às 14h no Centro e no Parque Shopping, e das 8h às 17h na Av. Zélia, na Sodimac e no Carrefour Hiper Tamboré.' },
-  { p: 'Quanto custa a Smart Fit em Barueri?', r: `No Centro, no Parque Shopping e na Av. Zélia, o plano mais barato é o Fit, a ${entrada(centro)?.preco.replace('/mês', '')} por mês com fidelidade, com acesso só à unidade escolhida. No Carrefour Hiper Tamboré, o Fit sai mais barato, a ${entrada(carrefour)?.preco.replace('/mês', '')}, mas com adesão de R$ 29,90. Na Sodimac Alphaville não há Plano Fit: a entrada é o Smart, a ${entrada(sodimac)?.preco.replace('/mês', '')}. O Plano Black, que dá acesso a toda a rede, custa R$ 159,90 por mês. Valores promocionais do site oficial, conferidos em 13 e 16 de novembro de 2026.` },
+  { p: 'Quantas unidades da Smart Fit existem em Barueri?', r: `O guia tem ficha de 6 unidades no município de Barueri: ${sf.map((a) => `${a.data.nome} (${a.data.endereco.split(' - ')[0].split(',').slice(0, 2).join(',')})`).join('; ')}. As unidades da Sodimac e do Carrefour Hiper Tamboré ficam em Alphaville, que pertence a Barueri.` },
+  { p: 'Qual é o horário da Smart Fit em Barueri?', r: `De segunda a sexta: Centro e Parque Shopping, ${semana(centro)}; Av. Zélia, ${semana(zelia)}; Estrada das Pitas, ${semana(pitas)}; Sodimac e Carrefour Hiper Tamboré, ${semana(sodimac)}. Aos sábados, todas abrem das 8h às 17h. No domingo, todas abrem das 8h às 14h.` },
+  { p: 'A Smart Fit de Barueri abre domingo e feriado?', r: 'Sim. No domingo, as seis unidades abrem das 8h às 14h. Nos feriados, o site oficial informa das 8h às 14h no Centro, no Parque Shopping e na Estrada das Pitas, e das 8h às 17h na Av. Zélia, na Sodimac e no Carrefour Hiper Tamboré.' },
+  { p: 'Quanto custa a Smart Fit em Barueri?', r: `No Centro, no Parque Shopping, na Av. Zélia e na Estrada das Pitas, o plano mais barato é o Fit, a ${entrada(centro)?.preco.replace('/mês', '')} por mês com fidelidade, com acesso só à unidade escolhida. No Carrefour Hiper Tamboré, o Fit sai mais barato, a ${entrada(carrefour)?.preco.replace('/mês', '')}, mas com adesão de R$ 29,90. Na Sodimac Alphaville não há Plano Fit: a entrada é o Smart, a ${entrada(sodimac)?.preco.replace('/mês', '')}. O Plano Black, que dá acesso a toda a rede, custa R$ 159,90 por mês. Valores promocionais do site oficial, conferidos em 13 e 16 de novembro e 8 de dezembro de 2026.` },
   { p: 'A Smart Fit vende diária em Barueri?', r: 'Vende o passe diário, que vale o dia todo, com as aulas coletivas da data. A central de ajuda da rede fala em valores a partir de R$ 24,90 (outro artigo diz a partir de R$ 29,90); o preço de cada unidade aparece no app ou no totem da recepção. A rede não faz aula experimental.' },
   { p: 'Posso treinar duas vezes no mesmo dia na Smart Fit?', r: 'Os planos Fit, Smart e Black listam check-in ilimitado na unidade, e o site não menciona limite de entradas por dia. Se tiver dúvida sobre a sua unidade, confirme na recepção.' },
-  { p: 'Qual Smart Fit de Barueri aceita TotalPass?', r: `Pelas páginas do TotalPass conferidas pelo guia, a Smart Fit Barueri Centro aparece a partir do ${tp(centro)?.plano_minimo ?? '-'}, a Sodimac Alphaville (no TotalPass, Smart Fit Alphaville II) a partir do ${tp(sodimac)?.plano_minimo ?? '-'} e a do Carrefour Hiper Tamboré a partir do ${tp(carrefour)?.plano_minimo ?? '-'}. O guia não encontrou página das unidades Parque Shopping e Av. Zélia no TotalPass.` },
+  { p: 'Qual Smart Fit de Barueri aceita TotalPass?', r: `Pelas páginas do TotalPass conferidas pelo guia, a Smart Fit Barueri Centro aparece a partir do ${tp(centro)?.plano_minimo ?? '-'}, a Av. Zélia a partir do ${tp(zelia)?.plano_minimo ?? '-'}, a Sodimac Alphaville (no TotalPass, Smart Fit Alphaville II) a partir do ${tp(sodimac)?.plano_minimo ?? '-'} e a do Carrefour Hiper Tamboré a partir do ${tp(carrefour)?.plano_minimo ?? '-'}. O guia não encontrou página das unidades Parque Shopping e Estrada das Pitas no TotalPass.` },
   { p: 'A Smart Fit é dona do TotalPass?', r: 'O site da Smart Fit leva o link de planos corporativos para o TotalPass, e o TotalPass lista a Smart Fit como parceira exclusiva. Nas páginas oficiais lidas pelo guia, o TotalPass aparece com razão social e CNPJ próprios, e o guia não encontrou nelas uma declaração sobre quem é o dono.' },
   { p: 'Tem Smart Fit no Tamboré?', r: 'A unidade chamada Carrefour Hiper Tamboré fica na Alameda Araguaia, 2751, endereço que o site oficial registra como Alphaville Industrial. Abre das 6h às 23h nos dias úteis. Dentro do Shopping Tamboré, a academia com ficha no guia é a NitroGym.' },
-  { p: 'Qual o telefone da Smart Fit em Barueri?', r: 'As páginas oficiais das cinco unidades, conferidas em 16 de novembro de 2026, não publicam telefone. Endereço, horário e lotação em tempo real ficam na página de cada unidade no site da Smart Fit.' },
+  { p: 'Qual o telefone da Smart Fit em Barueri?', r: 'As páginas oficiais das seis unidades, conferidas em novembro e dezembro de 2026, não publicam telefone. Endereço, horário e lotação em tempo real ficam na página de cada unidade no site da Smart Fit.' },
 ];
 const schema = [{ '@type': 'Article', headline: titulo, description: descricao, inLanguage: 'pt-BR', datePublished: dataIso(gov.publicado), dateModified: dataIso(gov.atualizado), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') } }];
 const ferramentas = ferramentasPara({ tipo: 'rede', academia: { id: 'smart-fit-barueri-centro', nome: 'Smart Fit' }, regiao: 'barueri', lugar: 'Barueri' });
@@ -42,14 +42,14 @@ const __todasDestaque = await __academias();
   <div class="wrap">
     <header class="cab-pag">
       <span class="rotulo cor-marca">Guia de academias · rede</span>
-      <h1>Smart Fit em Barueri e Alphaville: as 5 unidades lado a lado</h1>
-      <p class="linha-fina">Centro, Parque Shopping, Av. Zélia, Sodimac e Carrefour Hiper Tamboré. Mesmo nome, mas horário, plano de entrada e TotalPass mudam de uma para outra.</p>
+      <h1>Smart Fit em Barueri e Alphaville: as 6 unidades lado a lado</h1>
+      <p class="linha-fina">Centro, Parque Shopping, Av. Zélia, Estrada das Pitas, Sodimac e Carrefour Hiper Tamboré. Mesmo nome, mas horário, plano de entrada e TotalPass mudam de uma para outra.</p>
       <Assinatura {...gov} />
     </header>
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Barueri, incluindo Alphaville, tem 5 unidades da Smart Fit com ficha no guia. Centro e Parque Shopping ficam abertas até a meia-noite nos dias úteis; a Av. Zélia fecha às 23h, e Sodimac e Carrefour Hiper Tamboré abrem às 6h e fecham às 23h. Todas abrem no domingo, das 8h às 14h. O Plano Fit custa {entrada(centro)?.preco.replace('/mês', '')} por mês com fidelidade nas três de Barueri e {entrada(carrefour)?.preco.replace('/mês', '')} no Carrefour, com adesão; na Sodimac, a entrada é o Smart.</p>
+      <p>Barueri, incluindo Alphaville, tem 6 unidades da Smart Fit com ficha no guia. Centro e Parque Shopping ficam abertas até a meia-noite nos dias úteis; a Av. Zélia e a Estrada das Pitas fecham às 23h (a Estrada das Pitas abre às 5h30), e Sodimac e Carrefour Hiper Tamboré abrem às 6h e fecham às 23h. Todas abrem no domingo, das 8h às 14h. O Plano Fit custa {entrada(centro)?.preco.replace('/mês', '')} por mês com fidelidade nas quatro de Barueri e {entrada(carrefour)?.preco.replace('/mês', '')} no Carrefour, com adesão; na Sodimac, a entrada é o Smart.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -64,18 +64,19 @@ const __todasDestaque = await __academias();
     <div class="prosa">
       <h2>Qual unidade escolher</h2>
       <ul>
-        <li><strong>Mora ou trabalha no centro, perto da estação Barueri da CPTM:</strong> <a href={urlAcademia(centro)}>Barueri Centro</a>, na Av. Vinte e Seis de Março. É a única das quatro que lista bike e ginástica além da musculação.</li>
+        <li><strong>Mora ou trabalha no centro, perto da estação Barueri da CPTM:</strong> <a href={urlAcademia(centro)}>Barueri Centro</a>, na Av. Vinte e Seis de Março. É a única das seis que lista indoor bike entre as atividades.</li>
         <li><strong>Passa pelo Parque Shopping:</strong> <a href={urlAcademia(parque)}>Parque Shopping Barueri</a>, no Nova Aldeinha, entre o centro e Alphaville, com balança de bioimpedância entre as comodidades.</li>
         <li><strong>Mora na região sul de Barueri:</strong> <a href={urlAcademia(zelia)}>Av. Zélia</a>, no Parque dos Camargos. Nos feriados fica aberta até as 17h.</li>
+        <li><strong>Mora no Parque Viana, também na região sul:</strong> <a href={urlAcademia(pitas)}>Estrada das Pitas</a>, a cerca de 2 km da Av. Zélia, segundo o site da rede. Abre às 5h30 e lista estacionamento entre as comodidades.</li>
         <li><strong>Trabalha no Alphaville Industrial:</strong> <a href={urlAcademia(sodimac)}>Sodimac Alphaville</a>, no 2º pavimento do estacionamento da Sodimac, na Alameda Araguaia. Lista aulas de HIIT e abdominais, mas não tem o Plano Fit.</li>
         <li><strong>Quer o Plano Fit mais barato da região:</strong> <a href={urlAcademia(carrefour)}>Carrefour Hiper Tamboré</a>, a cerca de 800 metros da Sodimac, na mesma alameda. Lembre da adesão de R$ 29,90.</li>
       </ul>
 
       <h2>Fit, Smart ou Black</h2>
-      <p>Nas unidades de Barueri, o Plano Fit dá acesso só à unidade escolhida. No Carrefour Hiper Tamboré, o Fit custa R$ 129,90, com adesão de R$ 29,90. Nas unidades do Centro, do Parque Shopping e da Av. Zélia, o Smart custa R$ 159,90, R$ 20 a mais que o Fit; na Sodimac Alphaville, onde é o plano de entrada, sai por R$ 149,90. O Black, a R$ 159,90 por mês, libera todas as unidades da rede, o que faz sentido para quem alterna entre a academia perto de casa e a perto do trabalho. Sem fidelidade, Fit e Smart custam R$ 20 a mais por mês. O site avisa que os valores são promocionais. Compare com as outras academias da cidade na <a href="/academias/precos/">tabela de preços</a>.</p>
+      <p>Nas unidades de Barueri, o Plano Fit dá acesso só à unidade escolhida. No Carrefour Hiper Tamboré, o Fit custa R$ 129,90, com adesão de R$ 29,90. Nas unidades do Centro, do Parque Shopping, da Av. Zélia e da Estrada das Pitas, o Smart custa R$ 159,90, R$ 20 a mais que o Fit; na Sodimac Alphaville, onde é o plano de entrada, sai por R$ 149,90. O Black, a R$ 159,90 por mês, libera todas as unidades da rede, o que faz sentido para quem alterna entre a academia perto de casa e a perto do trabalho. Sem fidelidade, Fit e Smart custam R$ 20 a mais por mês. O site avisa que os valores são promocionais. Compare com as outras academias da cidade na <a href="/academias/precos/">tabela de preços</a>.</p>
 
       <h2>Domingo e feriado</h2>
-      <p>No domingo, as cinco seguem o padrão da rede: das 8h às 14h. Depois disso, só outras academias. A lista completa está em <a href="/ferramentas/academias-abertas-alphaville/">academias abertas no domingo</a>. Para a madrugada, nenhuma Smart Fit da região serve; veja <a href="/ferramentas/academias-abertas-alphaville/">academias 24 horas</a>.</p>
+      <p>No domingo, as seis seguem o padrão da rede: das 8h às 14h. Depois disso, só outras academias. A lista completa está em <a href="/ferramentas/academias-abertas-alphaville/">academias abertas no domingo</a>. Para a madrugada, nenhuma Smart Fit da região serve; veja <a href="/ferramentas/academias-abertas-alphaville/">academias 24 horas</a>.</p>
 
       <h2>E as outras academias de Barueri?</h2>
       <p>No centro, a Panobianco Barueri Centro tem preço publicado parecido e mais aulas coletivas. O comparativo <a href="/guias/smart-fit-ou-gavioes/">Smart Fit ou Gaviões</a> ajuda quem precisa de horário estendido. A página <a href="/regioes/barueri/">academias em Barueri</a> reúne todas as fichas da cidade, e quem quer acompanhamento pode ler <a href="/guias/personal-trainer-barueri/">personal trainer em Barueri</a>.</p>
@@ -86,7 +87,7 @@ const __todasDestaque = await __academias();
     <Perguntas itens={perguntas} titulo="Perguntas sobre a Smart Fit em Barueri" />
 
     <section class="bloco fino" aria-labelledby="fichas-t">
-      <div class="cab"><h2 id="fichas-t">As 5 fichas</h2><a class="link-forte" href="/regioes/barueri/">Academias em Barueri</a></div>
+      <div class="cab"><h2 id="fichas-t">As 6 fichas</h2><a class="link-forte" href="/regioes/barueri/">Academias em Barueri</a></div>
       <div class="cartoes">{__comDestaque(sf, __todasDestaque).map((a) => <CartaoAcademia a={a} />)}</div>
     </section>
 

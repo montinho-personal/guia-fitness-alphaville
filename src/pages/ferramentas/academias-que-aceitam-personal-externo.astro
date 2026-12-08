@@ -20,7 +20,7 @@ const lista = (await academias())
 const conta = (s: StatusPE) => lista.filter((x) => x.p.status === s).length;
 const aceitam = lista.filter((x) => x.p.status === 'aceita' || x.p.status === 'aceita-com-condicoes');
 const nomes = (xs: typeof lista) => xs.map((x) => x.a.data.nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
-// Agrupa por rede: "Smart Fit (5 unidades), Bluefit (3 unidades) e Ironberg".
+// Agrupa por rede: "Smart Fit (6 unidades), Bluefit (3 unidades) e Ironberg".
 const porRede = (xs: typeof lista) => { const m = new Map<string, number>(); xs.forEach((x) => { const r = x.a.data.rede || x.a.data.nome; m.set(r, (m.get(r) ?? 0) + 1); }); return [...m].sort((x, y) => y[1] - x[1]).map(([r, n]) => (n > 1 ? `${r} (${n} unidades)` : r)).join(', ').replace(/, ([^,]*)$/, ' e $1'); };
 const ultima = lista.map((x) => x.p.conferido).filter((d): d is Date => !!d).sort((a, b) => b.getTime() - a.getTime())[0];
 
