@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-07
-atualizado_em: 2026-12-07
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Qual é o valor da mensalidade da Panobianco em Barueri?"
     r: "No site, a rede anuncia o Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses e sem adesão, e o Platinum a R$ 139,90, sem fidelidade. A própria Panobianco pede para confirmar a disponibilidade dos planos em cada unidade; o guia não confirmou o valor praticado na Barueri Centro. Conferido em 13/11/2026."
@@ -103,4 +103,4 @@ Segundo a Prefeitura, a Academia de Força Mauro Corrêa, dentro do Ginásio Jos
 2. **Pergunte o preço da unidade.** A Panobianco anuncia o preço da rede e pede para confirmar na unidade; nas outras, o valor só sai na recepção.
 3. **Leia a regra de cancelamento** do plano com fidelidade antes de assinar.
 
-Fora do Centro, perto da Prefeitura, a [Academia Xandu](/academias/xandu-barueri/), no Jardim Florida, é a única do guia que entra no plano mais barato do Wellhub, o Starter (R$ 39,99). As academias dos outros bairros, como Bethaville e Parque dos Camargos, estão na página de [Barueri](/regioes/barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.
+Fora do Centro, perto da Prefeitura, a [Academia Xandu](/academias/xandu-barueri/), no Jardim Florida, entra no plano mais barato do Wellhub, o Starter (R$ 39,99), assim como três academias do [Jardim Belval e arredores](/guias/academia-jardim-belval-barueri/). As academias dos outros bairros, como Bethaville e Parque dos Camargos, estão na página de [Barueri](/regioes/barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.

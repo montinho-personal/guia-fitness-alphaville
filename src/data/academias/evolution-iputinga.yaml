@@ -1,0 +1,93 @@
+nome: 'Academia Evolution'
+regiao: barueri
+bairro: 'Iputinga'
+tipo: academia
+resumo: 'Academia na Rua Salgueiro, 78, no Iputinga, vizinho do Jardim Belval, aberta das 6h às 22h, com funcional infantil; Starter no Wellhub.'
+endereco: 'R. Salgueiro, 78 - Iputinga, Barueri - SP, 06420-180'
+geo:
+  lat: -23.5081682
+  lng: -46.8947092
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 08:00-14:00
+  dom: []
+modalidades:
+- musculacao
+- funcional
+atividades_listadas:
+- 'Fisiculturismo'
+- 'Funcional infantil'
+- 'Musculação'
+- 'Treino Híbrido'
+comodidades:
+- 'Armários'
+- 'Chuveiro'
+- 'Estacionamento'
+- 'Loja de artigos esportivos'
+- 'Toalhas de treino'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Fisiculturismo", "Funcional infantil", "Musculação", "Treino Híbrido"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Starter
+  preco_plano: R$ 39,99
+  url: https://wellhub.com/pt-br/search/partners/academia-evolution-896c6f9a-d4a5-42e5-93b8-42bb6738b291/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP GO", "TP 1", "TP 1+", "TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: []
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: TP GO
+  preco_plano: R$ 39,90
+  url: https://totalpass.com/br/academias/academia-evolution-0edce8c2-9f57-430e-949f-5e9bf1d861ef/
+mensalidade: null
+site: https://www.instagram.com/academia.evolution/
+telefone: '(11) 4163-2536'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-evolution-896c6f9a-d4a5-42e5-93b8-42bb6738b291/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+- campos:
+  - agregadores
+  fonte: Página da academia no TotalPass
+  url: https://totalpass.com/br/academias/academia-evolution-0edce8c2-9f57-430e-949f-5e9bf1d861ef/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+divergencias:
+- 'Bairro: o Wellhub põe a academia no Iputinga; o TotalPass, no Jardim Belval. O endereço é o mesmo (Rua Salgueiro, 78).'
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Salgueiro, 78, no Iputinga. Abre das 6h às 22h de segunda a sexta e das 8h às 14h no sábado; no domingo, fecha.'
+- 'Lista musculação, treino híbrido e funcional infantil, com estacionamento e loja. Entra pelo Starter do Wellhub (R$ 39,99) e pelo TP GO do TotalPass (R$ 39,90), os planos mais baratos dos dois agregadores.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

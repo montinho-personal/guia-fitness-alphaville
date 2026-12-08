@@ -1,0 +1,75 @@
+nome: 'New Power Fitness'
+regiao: barueri
+bairro: 'Parque Ribeiro de Lima'
+tipo: academia
+resumo: 'Academia na sala 2 da Rua Mar do Caribe, 51, no Parque Ribeiro de Lima, com musculação e zumba, aberta das 6h às 22h; Starter no Wellhub.'
+endereco: 'R. Mar do Caribe, 51 - sala 2 - Parque Ribeiro de Lima, Barueri - SP, 06405-030'
+geo:
+  lat: -23.5020253
+  lng: -46.8966088
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 07:00-12:00
+  dom: []
+modalidades:
+- musculacao
+- danca
+atividades_listadas:
+- 'Condicionamento corporal'
+- 'Fitness dance'
+- 'Musculação'
+- 'Nutrição'
+- 'Zumba'
+comodidades:
+- 'Armários'
+- 'Itens de higiene pessoal'
+- 'Nutricionista'
+- 'Personal trainer'
+- 'Vestiário'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Condicionamento corporal", "Fitness dance", "Musculação", "Nutrição", "Zumba"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Starter
+  preco_plano: R$ 39,99
+  url: https://wellhub.com/pt-br/search/partners/new-power-fitness-parque-ribeiro-de-lima/
+mensalidade: null
+site: https://www.instagram.com/newpowerfitnessacademia/
+telefone: '(11) 98480-7966'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/new-power-fitness-parque-ribeiro-de-lima/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na sala 2 da Rua Mar do Caribe, 51, no Parque Ribeiro de Lima. Abre das 6h às 22h de segunda a sexta e das 7h ao meio-dia no sábado.'
+- 'O Wellhub lista musculação, condicionamento, fitness dance e zumba, e registra nutricionista e personal trainer no local. Entra pelo Starter (R$ 39,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'
