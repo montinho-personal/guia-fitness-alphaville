@@ -173,11 +173,24 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       return { data: d, ini, texto: `${tipo === 'util' ? 'dia útil' : NOME_DIA[tipo]}, às ${hora(ini)}` };
     }
 
-    function buscar(rolar: boolean) {
+    // Erro ao lado do campo culpado: visível junto com o foco e ligado ao controle (aria-describedby, aria-invalid).
+    const alvo = (sel: HTMLSelectElement) => ((sel as any)._selBtn as HTMLElement | undefined) ?? sel;
+    function limparErro() {
       erro.hidden = true;
+      for (const sel of [selA, selB]) { const c = alvo(sel); c.removeAttribute('aria-invalid'); if (c.getAttribute('aria-describedby') === 'cm-erro') c.removeAttribute('aria-describedby'); }
+    }
+    function falha(msg: string, sel: HTMLSelectElement) {
+      const c = alvo(sel);
+      sel.closest('.campo')!.append(erro);
+      erro.textContent = msg; erro.hidden = false; res.hidden = true;
+      c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', 'cm-erro');
+      c.focus(); erro.scrollIntoView({ block: 'nearest' });
+    }
+    function buscar(rolar: boolean) {
+      limparErro();
       const A = ponto(selA.value), B = ponto(selB.value);
-      if (!A) { erro.textContent = 'Escolha de onde você sai, ou use a sua localização.'; erro.hidden = false; res.hidden = true; selA.focus(); return; }
-      if (B && B.id === A.id) { erro.textContent = 'Os dois pontos são iguais. Troque o segundo ou deixe em branco.'; erro.hidden = false; res.hidden = true; history.replaceState(null, '', location.pathname); selB.focus(); return; }
+      if (!A) { falha('Escolha de onde você sai, ou use a sua localização.', selA); return; }
+      if (B && B.id === A.id) { history.replaceState(null, '', location.pathname); falha('Os dois pontos são iguais. Troque o segundo ou deixe em branco.', selB); return; }
       const raio = Number($<HTMLSelectElement>('cm-r').value), q = quando($<HTMLSelectElement>('cm-q').value), ben = $<HTMLInputElement>('cm-ben').checked, musc = $<HTMLInputElement>('cm-musc').checked, soPreco = $<HTMLInputElement>('cm-preco').checked;
       const fechadas: Un[] = [];
       const status = new Map<string, string>();
@@ -263,7 +276,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
   .cm .cm-geo:hover { background: #111827; color: #fff; }
   .cm .cm-geo:focus-visible, .cm .cm-check input:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .cm .cm-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
-  .cm .cm-check input { width: 22px; height: 22px; accent-color: #C24E00; }
+  .cm .cm-check input { width: 22px; height: 22px; flex-shrink: 0; accent-color: #C24E00; }
   .cm .cm-erro { color: #a11; font-weight: 700; margin: 0; }
   .cm .cm-nota { font-size: 14px; color: var(--cinza, #4b5563); margin: 0; }
   .cm .cm-res { margin: 10px 0 20px; scroll-margin-top: 12px; }
