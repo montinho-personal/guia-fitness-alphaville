@@ -60,3 +60,11 @@ export function mensagemCaminho(casa: string, trabalho: string): string {
   const onde = casa && trabalho ? `Moro perto de ${casa} e trabalho perto de ${trabalho}.` : casa ? `Fico perto de ${casa}.` : trabalho ? `Trabalho perto de ${trabalho}.` : '';
   return `Olá, Montinho! Usei a busca de academia perto de casa ou do trabalho no Guia Fitness Alphaville. ${onde} Quero treinar com personal: como funciona o seu atendimento?`.replace(/\s+/g, ' ');
 }
+
+/** Dica quando a busca não acha nada: só manda aumentar a distância se a mais próxima couber no maior raio. */
+export function dicaSemResultado(dMaisProxima: number, raio: number, temFiltro: boolean): string {
+  const max = RAIOS[RAIOS.length - 1];
+  if (raio < max && dMaisProxima <= max) return 'Aumente a distância para vê-la.';
+  if (temFiltro) return `${raio >= max ? 'Já está na maior distância: t' : 'Mesmo na maior distância, ela fica de fora. T'}ire um dos filtros (horário, benefício ou mensalidade) para ver mais opções.`;
+  return `Fica além de ${distTexto(max)}, a maior distância desta ferramenta.`;
+}

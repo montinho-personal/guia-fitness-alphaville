@@ -416,3 +416,26 @@ test('QA9: Hyrox ressincroniza a divisão ao voltar, grava o plano calculado e a
   const erro = hx.slice(hx.indexOf('function mostraErro'), hx.indexOf('function render'));
   assert.ok(/closest\('details'\)[\s\S]*\.open = true[\s\S]*campo\.focus\(\)/.test(erro));
 });
+
+// QA10 (08/12/2026): condomínio e academia perto de casa ou do trabalho.
+test('QA10: sem resultado, só manda aumentar a distância quando a academia cabe no maior raio', async () => {
+  const { dicaSemResultado } = await import('../src/lib/caminho.ts');
+  assert.equal(dicaSemResultado(2.1, 0.4, false), 'Aumente a distância para vê-la.');
+  assert.match(dicaSemResultado(9.8, 0.4, true), /Mesmo na maior distância[\s\S]*Tire um dos filtros/);
+  assert.match(dicaSemResultado(9.8, 0.4, false), /Fica além de 5,0 km|Fica além de 5 km/);
+  assert.match(dicaSemResultado(4, 5, true), /^Já está na maior distância: tire um dos filtros/);
+  assert.doesNotMatch(dicaSemResultado(5.5, 3, false), /Aumente/);
+});
+
+test('QA10: caminho limpa a URL no erro e com localização; os dois resultados acompanham o formulário', () => {
+  const cm = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
+  const falha = cm.slice(cm.indexOf('function falha'), cm.indexOf('function buscar'));
+  assert.ok(/replaceState\(null, '', location\.pathname\)/.test(falha), 'erro limpa a busca anterior do endereço');
+  assert.ok(/aria-invalid[\s\S]*aria-describedby', 'cm-erro'/.test(falha) && /closest\('\.campo'\)!\.append\(erro\)/.test(falha));
+  assert.ok(/A\.id === 'geo' \? location\.pathname/.test(cm), 'com localização, não grava ?b= sozinho');
+  assert.ok(/addEventListener\('change', \(\) => \{ if \(!res\.hidden\) buscar\(false\)/.test(cm));
+  assert.ok(/\.cm-check input \{[^}]*flex-shrink: 0/.test(cm));
+  const tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(/addEventListener\('change'[^\n]*if \(!res\.hidden\) calcular\(false\)/.test(tc));
+  assert.ok(/\.tc-res \.tc-bt:focus-visible \{ outline-color: #FF8A33/.test(tc));
+});

@@ -146,7 +146,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
     const TREINA = Object.fromEntries(PADROES.map((p) => [p.id, p.treina])) as Record<PadraoId, string>;
     const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
     let iniciou = false;
-    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('treino_condominio_inicio'); } });
+    // Resultado na tela acompanha o formulário: mudou um campo, recalcula (sem rolar nem mover o foco).
+    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('treino_condominio_inicio'); } if (!res.hidden) calcular(false); });
 
     function calcular(rolar: boolean) {
       const fd = new FormData(f), eq = fd.getAll('eq').map(String) as EquipId[], dias = Number(fd.get('dias')), exp = String(fd.get('exp')) as 'comecando' | 'treina';
