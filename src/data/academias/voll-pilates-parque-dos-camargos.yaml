@@ -1,0 +1,83 @@
+nome: 'Voll Pilates Studios Jardim Silveira'
+regiao: barueri
+bairro: 'Parque dos Camargos'
+tipo: estudio
+rede: 'Voll Pilates'
+resumo: 'Estúdio da rede Voll Pilates na Av. Zélia, 930, no Parque dos Camargos, aberto das 6h às 22h nos dias úteis e no sábado à tarde; Silver no Wellhub.'
+endereco: 'Av. Zélia, 930 - Parque dos Camargos, Barueri - SP, 06436-000'
+geo:
+  lat: -23.5391999
+  lng: -46.88725549999999
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 08:00-16:00
+  dom: []
+modalidades:
+- pilates
+- funcional
+atividades_listadas:
+- 'Funcional'
+- 'Mat Pilates'
+- 'Musculação'
+- 'Pilates'
+- 'Treino funcional'
+comodidades:
+- 'Ar condicionado'
+- 'Área de alongamento'
+- 'Área de treino funcional'
+- 'Armários'
+- 'Bebedouro'
+- 'Itens de higiene pessoal'
+- 'Massagem corporal'
+- 'Personal trainer'
+- 'Spa'
+- 'Tapete de ioga'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Funcional", "Mat Pilates", "Musculação", "Pilates", "Treino funcional"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/voll-pilates-studios-jardim-silveira-parque-dos-camargos/
+mensalidade: null
+site: https://www.instagram.com/vollstudiosbaruerijs/
+telefone: '(11) 96596-4447'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/voll-pilates-studios-jardim-silveira-parque-dos-camargos/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Zélia, 930, no Parque dos Camargos; a Red Fitness fica no número 902 da mesma avenida. Abre das 6h às 22h de segunda a sexta e das 8h às 16h no sábado, segundo o Wellhub.'
+- 'Lista pilates, mat pilates e funcional, com ar-condicionado e personal trainer no local. Entra pelo Silver (R$ 149,99). A rede Voll tem outro estúdio em Bethaville.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

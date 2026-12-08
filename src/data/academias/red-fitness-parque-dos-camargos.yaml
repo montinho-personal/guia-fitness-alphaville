@@ -1,0 +1,82 @@
+nome: 'Red Fitness'
+regiao: barueri
+bairro: 'Parque dos Camargos'
+tipo: academia
+resumo: 'Academia na Av. Zélia, 902, no Parque dos Camargos, aberta das 6h às 23h nos dias úteis e também no domingo de manhã; Basic no Wellhub.'
+endereco: 'Av. Zélia, 902 - Parque dos Camargos, Barueri - SP, 06436-000'
+geo:
+  lat: -23.5389523
+  lng: -46.8873503
+horario:
+  seg:
+  - 06:00-23:00
+  ter:
+  - 06:00-23:00
+  qua:
+  - 06:00-23:00
+  qui:
+  - 06:00-23:00
+  sex:
+  - 06:00-23:00
+  sab:
+  - 07:00-13:00
+  dom:
+  - 08:00-12:00
+modalidades:
+- musculacao
+- funcional
+- pilates
+- danca
+atividades_listadas:
+- 'Bounce training'
+- 'Fisiculturismo'
+- 'Funcional'
+- 'Musculação'
+- 'Pilates'
+- 'Treino funcional'
+- 'Zumba'
+comodidades:
+- 'Armários'
+- 'Chuveiro'
+- 'Mini bar'
+- 'Nutricionista'
+- 'Personal trainer'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Bounce training", "Fisiculturismo", "Funcional", "Musculação", "Pilates", "Treino funcional", "Zumba"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/red-fitness-parque-dos-camargos-barueri/
+mensalidade: null
+site: https://www.instagram.com/redfitness_academia/
+telefone: '(11) 93337-2220'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/red-fitness-parque-dos-camargos-barueri/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Zélia, 902, no Parque dos Camargos. Abre das 6h às 23h de segunda a sexta, das 7h às 13h no sábado e das 8h ao meio-dia no domingo, segundo o Wellhub.'
+- 'Além da musculação, o Wellhub lista funcional, pilates, zumba e bounce training, e registra nutricionista e personal trainer no local. Entra pelo Basic (R$ 69,99). A rede tem uma segunda unidade na Rua Célia, no mesmo bairro.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

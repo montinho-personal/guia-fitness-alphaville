@@ -1,0 +1,89 @@
+nome: 'MaxFit Academia'
+regiao: barueri
+bairro: 'Parque dos Camargos'
+tipo: academia
+resumo: 'Academia no 1º e 2º andares da Av. Zélia, 1285, no Parque dos Camargos, com musculação, pilates, jump e zumba; Basic no Wellhub.'
+endereco: 'Av. Zélia, 1285 - 1o e 2o andares - Parque dos Camargos, Barueri - SP, 06436-000'
+geo:
+  lat: -23.5413345
+  lng: -46.8849627
+horario:
+  seg:
+  - 07:00-12:00
+  - 14:00-22:00
+  ter:
+  - 07:00-12:00
+  - 12:00-22:00
+  qua:
+  - 07:00-12:00
+  - 14:00-22:00
+  qui:
+  - 07:00-12:00
+  - 14:00-22:00
+  sex:
+  - 07:00-12:00
+  - 14:00-22:00
+  sab:
+  - 10:00-14:00
+  dom: []
+modalidades:
+- musculacao
+- funcional
+- pilates
+- danca
+atividades_listadas:
+- 'Abdominal'
+- 'Circuitos'
+- 'Funcional'
+- 'Glúteos, abdômen e pernas'
+- 'Jump'
+- 'Musculação'
+- 'Pilates'
+- 'Ritmos'
+- 'Step aerobics'
+- 'Treino localizado'
+- 'Zumba'
+comodidades:
+- 'Ar condicionado'
+- 'Armários'
+- 'Loja de artigos esportivos'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Abdominal", "Circuitos", "Funcional", "Glúteos, abdômen e pernas", "Jump", "Musculação", "Pilates", "Ritmos", "Step aerobics", "Treino localizado", "Zumba"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/maxfit-academia-parque-dos-camargos-barueri/
+mensalidade: null
+telefone: '(11) 94736-3774'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/maxfit-academia-parque-dos-camargos-barueri/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o Wellhub mostra os horários com minutos quebrados (7h01, 14h01, 22h01); o guia arredondou para a hora cheia. Na terça, a página não mostra a pausa do almoço.'
+pendencias:
+- Mensalidade direta
+analise:
+- 'Ocupa o 1º e o 2º andares da Av. Zélia, 1285, no Parque dos Camargos. Pelo Wellhub, abre das 7h ao meio-dia e das 14h às 22h nos dias úteis, e das 10h às 14h no sábado; no domingo, fecha.'
+- 'A grade do Wellhub tem musculação, pilates, jump, step, zumba, ritmos, funcional e treino localizado, e a página registra ar-condicionado. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

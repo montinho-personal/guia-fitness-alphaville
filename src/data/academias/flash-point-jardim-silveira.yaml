@@ -1,0 +1,73 @@
+nome: 'Flash Point Academia'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: academia
+resumo: 'Academia na Av. Brigadeiro Manoel Rodrigues Jordão, 551, no Jardim Silveira, aberta às 5h30 nos dias úteis; Basic no Wellhub.'
+endereco: 'Av. Brg. Manoel Rodrigues Jordão, 551 - Jardim Silveira, Barueri - SP, 06434-070'
+geo:
+  lat: -23.5258469
+  lng: -46.8898535
+horario:
+  seg:
+  - 05:30-22:00
+  ter:
+  - 05:30-22:00
+  qua:
+  - 05:30-22:00
+  qui:
+  - 05:30-22:00
+  sex:
+  - 05:30-22:00
+  sab:
+  - 09:00-14:00
+  dom: []
+modalidades:
+- musculacao
+- danca
+atividades_listadas:
+- 'Condicionamento corporal'
+- 'Fisiculturismo'
+- 'Musculação'
+- 'Queima de gordura'
+- 'Ritmos'
+- 'Zumba'
+comodidades:
+- 'Armários'
+- 'Vestiário'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Condicionamento corporal", "Fisiculturismo", "Musculação", "Queima de gordura", "Ritmos", "Zumba"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/flash-point-academia-jardim-silveira-barueri/
+mensalidade: null
+site: https://www.instagram.com/flash.point.academia/
+telefone: '(11) 4382-5603'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/flash-point-academia-jardim-silveira-barueri/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Brigadeiro Manoel Rodrigues Jordão, 551, no Jardim Silveira. Abre das 5h30 às 22h de segunda a sexta e das 9h às 14h no sábado; no domingo, fecha.'
+- 'O Wellhub lista musculação, condicionamento, ritmos e zumba. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

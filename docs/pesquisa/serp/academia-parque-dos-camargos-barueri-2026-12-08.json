@@ -1,0 +1,91 @@
+{
+ "busca": "academia parque dos camargos barueri",
+ "data": "2026-12-08",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/academia-parque-dos-camargos-barueri/",
+ "autocompletar_busca": "academia parque dos camargos barueri",
+ "autocompletar": [
+  "academia parque dos camargos barueri",
+  "academia camargo novo",
+  "academia camargo jacarei",
+  "academia jardim dos camargos barueri",
+  "academia camargo"
+ ],
+ "perguntas": [
+  "Quanto custa o Gympass por mês?",
+  "Qual é a academia mais cara de Alphaville?",
+  "Qual é o valor mensal de uma academia?",
+  "Qual o valor da mensalidade da academia do Sesc?"
+ ],
+ "outras_pesquisas": [],
+ "visao_de_ia": null,
+ "mapa": [
+  {
+   "posicao": 2,
+   "nome": "Academia - Barueri",
+   "tipo": "Personal Trainer para mulheres",
+   "endereco": "Av. Zélia, 902",
+   "nota": 4.5,
+   "avaliacoes": 201
+  },
+  {
+   "posicao": 3,
+   "nome": "Mister Big Academia",
+   "tipo": "Academia",
+   "endereco": "Av. Cidade de Itu, 140",
+   "nota": 4.7,
+   "avaliacoes": 157
+  },
+  {
+   "posicao": 4,
+   "nome": "Flash Point Academia",
+   "tipo": "Sala de fitness",
+   "endereco": "Av. Brg. Manoel Rodrigues Jordão, 552",
+   "nota": 4.7,
+   "avaliacoes": 106
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Academias em Rua Pinheiros, Barueri, SP, 06419-120, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--pinheiros/hiit/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academias em Rua Pinheiros, Barueri, SP, 06419-120, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--pinheiros/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academia LIFE | Barueri SP",
+   "endereco": "https://www.facebook.com/LIFESPORTACADEMIABARUERI/?locale=pt_BR"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Academias em Barueri, São Paulo, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--vila-sao-joao/grit/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academias em Barueri, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--melville-empresarial-ii/treinamento-funcional-na-praia/?term=treinamento-funcional-na-praia"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academia Smart Fit - Barueri Av. Zélia in Região Imediata de São Paulo, Brazil",
+   "endereco": "https://wanderboat.ai/local-businesses/brazil/regi%C3%A3o-imediata-de-s%C3%A3o-paulo/academia-smart-fit---barueri-av.-z%C3%A9lia/uw49bAA6QGWKDxYpQw3eAw"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Barueri ganhou reforço de peso! Agora a parte alta da Avenida Zélia tem uma Smart Fit ...",
+   "endereco": "https://www.instagram.com/reel/DPrxZX6gEsq/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Vídeos sobre Academias em Barueri - Trecho",
+   "endereco": "https://www.trecho.online/pt/barueri/academias/barueri-shopping-7788afa0"
+  }
+ ]
+}

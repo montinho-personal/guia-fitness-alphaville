@@ -1,0 +1,77 @@
+nome: 'Voll Pilates Bethaville'
+regiao: barueri
+bairro: 'Bethaville'
+tipo: estudio
+rede: 'Voll Pilates'
+resumo: 'Estúdio da rede Voll Pilates na Rua Adelino Cardana, 293, em Bethaville, com aulas de manhã e à noite nos dias úteis; Silver no Wellhub.'
+endereco: 'R. Adelino Cardana, 293 - Bethaville I, Barueri - SP, 06404-301'
+geo:
+  lat: -23.5070107
+  lng: -46.8687316
+horario:
+  seg:
+  - 06:00-11:00
+  - 17:00-21:00
+  ter:
+  - 06:00-11:00
+  - 17:00-21:00
+  qua:
+  - 06:00-11:00
+  - 17:00-21:00
+  qui:
+  - 06:00-11:00
+  - 17:00-21:00
+  sex:
+  - 06:00-11:00
+  - 17:00-21:00
+  sab: []
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Pilates'
+comodidades:
+- 'Ar condicionado'
+- 'Armários'
+- 'Elevador'
+- 'Estacionamento'
+- 'Fisioterapeuta'
+- 'Itens de higiene pessoal'
+- 'Personal trainer'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/voll-pilates-bethaville/
+mensalidade: null
+telefone: '(11) 96596-4447'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/voll-pilates-bethaville/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Adelino Cardana, 293, em Bethaville. Abre das 6h às 11h e das 17h às 21h de segunda a sexta; no fim de semana, fecha.'
+- 'O Wellhub lista pilates, com fisioterapeuta, elevador e estacionamento. Entra pelo Silver (R$ 149,99). A rede tem outro estúdio na Av. Zélia, no Parque dos Camargos.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

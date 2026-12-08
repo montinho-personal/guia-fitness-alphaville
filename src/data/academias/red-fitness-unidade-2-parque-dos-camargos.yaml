@@ -1,0 +1,71 @@
+nome: 'Red Fitness Unidade 2'
+regiao: barueri
+bairro: 'Parque dos Camargos'
+tipo: academia
+resumo: 'Segunda unidade da Red Fitness, na Rua Célia, 14, no Parque dos Camargos, com musculação das 6h às 22h nos dias úteis; Basic no Wellhub.'
+endereco: 'R. Célia, 14 - Parque dos Camargos, Barueri - SP, 06436-420'
+geo:
+  lat: -23.5327489
+  lng: -46.89133460000001
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- musculacao
+atividades_listadas:
+- 'Fisiculturismo'
+- 'Musculação'
+- 'Treino Híbrido'
+comodidades:
+- 'Armários'
+- 'Chuveiro'
+- 'Nutricionista'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Fisiculturismo", "Musculação", "Treino Híbrido"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/red-fitness-unidade-2/
+mensalidade: null
+telefone: '(11) 91850-0014'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/red-fitness-unidade-2/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Célia, 14, no Parque dos Camargos, a segunda unidade da Red Fitness no bairro. Abre das 6h às 22h de segunda a sexta e das 7h às 13h no sábado; no domingo, fecha.'
+- 'O Wellhub lista só musculação, fisiculturismo e treino híbrido, sem as aulas da unidade da Av. Zélia. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

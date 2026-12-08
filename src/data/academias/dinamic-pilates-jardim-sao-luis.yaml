@@ -1,0 +1,76 @@
+nome: 'Dinamic Pilates'
+regiao: santana-de-parnaiba
+bairro: 'Jardim São Luís'
+tipo: estudio
+resumo: 'Estúdio de pilates na Rua Itália, 162, no Jardim São Luís, com reformer e pilates pré-natal, aberto de manhã e à tarde; Gold no Wellhub.'
+endereco: 'R. Itália, 162 - Jardim São Luís, Santana de Parnaíba - SP, 06502-275'
+geo:
+  lat: -23.4407724
+  lng: -46.9302072
+horario:
+  seg:
+  - 07:00-11:00
+  - 14:00-20:00
+  ter:
+  - 07:00-11:00
+  - 14:00-20:00
+  qua:
+  - 07:00-11:00
+  - 14:00-20:00
+  qui:
+  - 07:00-12:00
+  - 14:00-20:00
+  sex:
+  - 07:00-11:00
+  - 14:00-19:00
+  sab: []
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Mat Pilates'
+- 'Pilates'
+- 'Pilates com bola'
+- 'Pilates pré-natal'
+- 'Pilates reformer'
+comodidades:
+- 'Bebedouro'
+- 'Cães de serviço são permitidos'
+- 'Fisioterapeuta'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Mat Pilates", "Pilates", "Pilates com bola", "Pilates pré-natal", "Pilates reformer"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/dinamic-pilates-jardim-sao-luis/
+mensalidade: null
+telefone: '(11) 93619-6740'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/dinamic-pilates-jardim-sao-luis/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Itália, 162, no Jardim São Luís, em Santana de Parnaíba. Abre das 7h às 11h e das 14h às 20h de segunda a sexta, com pequenas variações por dia; no fim de semana, fecha.'
+- 'Lista pilates reformer, mat pilates, pilates com bola e pilates pré-natal, com fisioterapeuta. Entra pelo Gold (R$ 319,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

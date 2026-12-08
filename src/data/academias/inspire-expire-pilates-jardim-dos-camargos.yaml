@@ -1,0 +1,98 @@
+nome: 'Inspire & Expire Pilates'
+regiao: barueri
+bairro: 'Jardim dos Camargos'
+tipo: estudio
+resumo: 'Estúdio de pilates na Rua Ametista, 142, no Jardim dos Camargos, com pilates aéreo e pré-natal, aberto das 7h às 21h; Silver+ no Wellhub.'
+endereco: 'R. Ametista, 142 - 1º piso - Jardim dos Camargos, Barueri - SP, 06410-220'
+geo:
+  lat: -23.5012991
+  lng: -46.8628145
+horario:
+  seg:
+  - 07:00-21:00
+  ter:
+  - 07:00-21:00
+  qua:
+  - 07:00-21:00
+  qui:
+  - 07:00-21:00
+  sex:
+  - 07:00-21:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- pilates
+- funcional
+atividades_listadas:
+- 'Aeróbica'
+- 'Bumbum e abdômen'
+- 'Fit Pilates'
+- 'Pilates'
+- 'Pilates aéreo'
+- 'Pilates pré-natal'
+- 'Treino de recuperação'
+- 'Treino de resistência'
+- 'Treino funcional'
+comodidades:
+- 'Aquecedor'
+- 'Área de alongamento'
+- 'Área de musculação'
+- 'Área de pesos livres'
+- 'Área de treino funcional'
+- 'Área infantil'
+- 'Armários'
+- 'Banheiro acessível'
+- 'Bebedouro'
+- 'Cafeteria'
+- 'Estacionamento'
+- 'Estacionamento acessível'
+- 'Fisioterapeuta'
+- 'Itens de higiene pessoal'
+- 'Loja de artigos esportivos'
+- 'Massagem corporal'
+- 'Meias antiderrapantes'
+- 'Personal trainer'
+- 'Piso tátil'
+- 'Tapete de ioga'
+- 'Toalhas de banho'
+- 'Toalhas de treino'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Aeróbica", "Bumbum e abdômen", "Fit Pilates", "Pilates", "Pilates aéreo", "Pilates pré-natal", "Treino de recuperação", "Treino de resistência", "Treino funcional"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/studio-de-pilates-inspire-expire-em-barueri-jardim-dos-camargos/
+mensalidade: null
+site: https://www.instagram.com/inspireexpirepilates/
+telefone: '(11) 97241-1431'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-de-pilates-inspire-expire-em-barueri-jardim-dos-camargos/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica no 1º piso da Rua Ametista, 142, no Jardim dos Camargos. Abre das 7h às 21h de segunda a sexta e das 7h às 13h no sábado.'
+- 'Entre os estúdios do Jardim dos Camargos conferidos pelo guia, é o de grade mais variada no Wellhub: pilates aéreo, pilates pré-natal, fit pilates, funcional e treino de recuperação. A página registra área infantil e estacionamento. Entra pelo Silver+ (R$ 199,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'
