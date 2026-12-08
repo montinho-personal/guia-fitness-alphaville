@@ -1,0 +1,78 @@
+nome: 'Studio Pilates Vivian Zansavio'
+regiao: santana-de-parnaiba
+bairro: 'Votuparim'
+tipo: estudio
+resumo: 'Estúdio de pilates na Estrada do Votuparim, 974, com barre, treino suspenso e funcional, aberto também no sábado; Silver+ no Wellhub.'
+endereco: 'Estr. Do Votuparim, 974 - Votuparim, Santana de Parnaíba - SP, 06513-030'
+geo:
+  lat: -23.4569802
+  lng: -46.9247489
+horario:
+  seg:
+  - 07:00-20:40
+  ter:
+  - 07:00-20:40
+  qua:
+  - 07:00-20:40
+  qui:
+  - 07:00-20:40
+  sex:
+  - 07:00-20:40
+  sab:
+  - 07:00-20:40
+  dom: []
+modalidades:
+- pilates
+- funcional
+atividades_listadas:
+- 'Barre Cardio'
+- 'Cardio'
+- 'Condicionamento corporal'
+- 'Flex'
+- 'Funcional'
+- 'Mat Pilates'
+- 'Pilates'
+- 'Suspensão'
+- 'Treino suspenso'
+comodidades:
+- 'Área infantil'
+- 'Chuveiro'
+- 'Itens de higiene pessoal'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Barre Cardio", "Cardio", "Condicionamento corporal", "Flex", "Funcional", "Mat Pilates", "Pilates", "Suspensão", "Treino suspenso"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/studio-pilates-vivian-zansavio/
+mensalidade: null
+site: https://www.instagram.com/vzstudiopilates/
+telefone: '(11) 94322-7609'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-pilates-vivian-zansavio/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Estrada do Votuparim, 974, em Santana de Parnaíba. Pelo Wellhub, abre das 7h às 20h40 de segunda a sábado.'
+- 'A grade tem pilates, mat pilates, barre cardio, treino suspenso e funcional, e a página registra área infantil. Entra pelo Silver+ (R$ 199,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

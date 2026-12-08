@@ -1,0 +1,88 @@
+nome: 'Quali Studio Pilates'
+regiao: barueri
+bairro: 'Jardim dos Camargos'
+tipo: estudio
+resumo: 'Estúdio de pilates na Rua da Prata, 942, no Jardim dos Camargos, com aulas de manhã e no fim da tarde; Silver+ no Wellhub.'
+endereco: 'R. da Prata, 942 - Jardim dos Camargos, Barueri - SP, 06410-000'
+geo:
+  lat: -23.4997117
+  lng: -46.8647329
+horario:
+  seg:
+  - 07:00-10:00
+  - 15:30-21:30
+  ter:
+  - 07:00-11:00
+  - 15:30-21:00
+  qua:
+  - 15:30-21:30
+  qui:
+  - 07:00-11:00
+  - 15:30-21:00
+  sex:
+  - 06:00-09:00
+  - 16:30-19:30
+  sab:
+  - 08:00-11:00
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Personal trainer - Pilates'
+comodidades:
+- 'Ar condicionado'
+- 'Área de alongamento'
+- 'Área de pesos livres'
+- 'Área de treino funcional'
+- 'Armários'
+- 'Banheiros de gênero neutro'
+- 'Bebedouro'
+- 'Cães de serviço são permitidos'
+- 'Cafeteria'
+- 'Chuveiro'
+- 'Estacionamento'
+- 'Fisioterapeuta'
+- 'Itens de higiene pessoal'
+- 'Massagem corporal'
+- 'Nutricionista'
+- 'Personal trainer'
+- 'Piso tátil'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Personal trainer - Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/quali-studio-pilates-96488c6c-6234-4da2-9d3b-0544dae8283d/
+mensalidade: null
+site: https://www.instagram.com/qualistudiopilates/
+telefone: '(11) 98025-2058'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/quali-studio-pilates-96488c6c-6234-4da2-9d3b-0544dae8283d/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua da Prata, 942, no Jardim dos Camargos. O horário muda a cada dia: em geral das 7h às 10h ou 11h e das 15h30 às 21h30, com sábado das 8h às 11h, segundo o Wellhub.'
+- 'No Wellhub, a atividade aparece como pilates com personal trainer, e a página registra fisioterapeuta e nutricionista. Entra pelo Silver+ (R$ 199,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

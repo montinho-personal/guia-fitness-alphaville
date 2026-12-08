@@ -1,0 +1,86 @@
+nome: 'Capoeira Luanda Barueri'
+regiao: barueri
+bairro: 'Jardim dos Camargos'
+tipo: estudio
+resumo: 'Grupo de capoeira na Av. Mário Sadanori Doi, 243, no Jardim dos Camargos, com aulas à noite três dias por semana e no sábado; Silver no Wellhub.'
+endereco: 'Av. Mário Sadanori Doi, 243 - Jardim dos Camargos, Barueri - SP, 06410-010'
+geo:
+  lat: -23.5041162
+  lng: -46.8681037
+horario:
+  seg: []
+  ter:
+  - 19:00-21:30
+  qua:
+  - 20:30-22:00
+  qui:
+  - 19:00-21:30
+  sex: []
+  sab:
+  - 10:00-13:00
+  dom: []
+modalidades:
+- lutas
+- funcional
+- hiit
+- danca
+atividades_listadas:
+- 'Aeróbica'
+- 'Capoeira'
+- 'Capoeira adulto'
+- 'Circuitos'
+- 'Dança africana'
+- 'Personal trainer - Luta / Artes marciais'
+- 'Personal trainer - Treino funcional'
+- 'Treino em circuito'
+- 'Treino funcional'
+- 'Treino HIIT'
+comodidades:
+- 'Área de alongamento'
+- 'Área de treino funcional'
+- 'Área infantil'
+- 'Banheiro acessível'
+- 'Cafeteria'
+- 'Chuveiro'
+- 'Chuveiro acessível'
+- 'Espaços de coworking'
+- 'Itens de higiene pessoal'
+- 'Personal trainer'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Aeróbica", "Capoeira", "Capoeira adulto", "Circuitos", "Dança africana", "Personal trainer - Luta / Artes marciais", "Personal trainer - Treino funcional", "Treino em circuito", "Treino funcional", "Treino HIIT"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/capoeira-luanda-barueri-jardim-dos-camargos/
+mensalidade: null
+telefone: '(11) 99797-1804'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/capoeira-luanda-barueri-jardim-dos-camargos/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Mário Sadanori Doi, 243, no Jardim dos Camargos. As aulas são à noite, na terça e na quinta (19h às 21h30) e na quarta (20h30 às 22h), e no sábado das 10h às 13h.'
+- 'Além da capoeira, o Wellhub lista dança africana, circuito, funcional e HIIT, e registra área infantil. Entra pelo Silver (R$ 149,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

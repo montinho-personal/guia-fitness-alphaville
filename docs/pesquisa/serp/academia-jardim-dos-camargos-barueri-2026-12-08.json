@@ -1,0 +1,90 @@
+{
+ "busca": "academia jardim dos camargos barueri",
+ "data": "2026-12-08",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/academia-bethaville-jardim-dos-camargos-barueri/",
+ "autocompletar": null,
+ "autocompletar_obs": "não consultado (busca secundária, para economizar cota)",
+ "perguntas": [
+  "Como se chama academia de rua?",
+  "Onde fazer volei em Barueri?",
+  "Qual é o preço mensal de uma academia?",
+  "Qual é melhor, academia de bairro ou de rede?"
+ ],
+ "outras_pesquisas": [],
+ "visao_de_ia": null,
+ "mapa": [
+  {
+   "posicao": 2,
+   "nome": "Academia Dekster",
+   "tipo": "Sala de fitness",
+   "endereco": "R. da Prata, 632",
+   "nota": 3.4,
+   "avaliacoes": 80
+  },
+  {
+   "posicao": 3,
+   "nome": "UNIKA CF BARUERI",
+   "tipo": "Sala de fitness",
+   "endereco": "R. da Prata, 102",
+   "nota": 4.8,
+   "avaliacoes": 76
+  },
+  {
+   "posicao": 4,
+   "nome": "Team Cruz Centro de Treinamento",
+   "tipo": "Sala de fitness",
+   "endereco": "R. Min. Rafael de Barros Monteiro, 117",
+   "nota": 4.8,
+   "avaliacoes": 147
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Academias em Rua Pinheiros, Barueri, SP, 06419-120, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--pinheiros/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia LIFE",
+   "endereco": "https://www.instagram.com/explore/locations/384967084/academia-life/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academias em Rua Sargento José de Paula, Barueri, SP, 06404-010, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri--vila-sargento-jose-de-paula/grit/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Vídeos sobre Academias em Barueri - Trecho",
+   "endereco": "https://www.trecho.online/barueri/academias/barueri-shopping-dff52d7c"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academia LIFE | Barueri SP",
+   "endereco": "https://www.facebook.com/LIFESPORTACADEMIABARUERI/?locale=pt_BR"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academias em Barueri, SP, Brasil",
+   "endereco": "https://wellhub.com/pt-br/search/sp/barueri/grit/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "MAXFIT ACADEMIA & SPA em Barueri - SP | Akademias.com.br",
+   "endereco": "https://www.akademias.com.br/sobre/maxfit-academia-spa-barueri-sp"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Corpore Academia Barueri",
+   "endereco": "https://www.facebook.com/oliveiracorporeacademia/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "FÔLEGO FITNESS em Barueri - SP | Akademias.com.br - Academias",
+   "endereco": "https://www.akademias.com.br/sobre/folego-fitness-barueri-sp"
+  }
+ ]
+}

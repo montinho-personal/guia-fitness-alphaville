@@ -1,0 +1,72 @@
+nome: 'Academia Mister Big'
+regiao: barueri
+bairro: 'Jardim Itaparica'
+tipo: academia
+resumo: 'Academia na Av. Cidade de Itu, 140, no Jardim Itaparica, perto da Av. Zélia, aberta das 6h às 23h nos dias úteis e no domingo de manhã; Basic no Wellhub.'
+endereco: 'Av. Cidade de Itu, 140 - Jardim Itaparica, Barueri - SP, 06447-020'
+geo:
+  lat: -23.5415005
+  lng: -46.8829314
+horario:
+  seg:
+  - 06:00-23:00
+  ter:
+  - 06:00-23:00
+  qua:
+  - 06:00-23:00
+  qui:
+  - 06:00-23:00
+  sex:
+  - 06:00-23:00
+  sab:
+  - 08:00-13:00
+  dom:
+  - 09:00-13:00
+modalidades:
+- musculacao
+- danca
+atividades_listadas:
+- 'Fisiculturismo'
+- 'Musculação'
+- 'Ritmos'
+comodidades:
+- 'Armários'
+- 'Chuveiro'
+- 'Itens de higiene pessoal'
+- 'Vestiário'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Fisiculturismo", "Musculação", "Ritmos"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/academia-mister-big/
+mensalidade: null
+telefone: '(11) 4201-3978'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-mister-big/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Cidade de Itu, 140, no Jardim Itaparica. Abre das 6h às 23h de segunda a sexta, das 8h às 13h no sábado e das 9h às 13h no domingo, segundo o Wellhub.'
+- 'O Wellhub lista musculação, fisiculturismo e ritmos. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

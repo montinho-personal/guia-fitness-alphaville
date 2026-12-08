@@ -74,6 +74,8 @@ proveniencia:
   url: https://wellhub.com/pt-br/search/partners/forth-academia-jardim-sao-luis/
   conferido_em: '2026-11-13'
   nivel: fonte-publica
+divergencias:
+- 'O Wellhub tem duas páginas da Forth no mesmo endereço: esta, pelo Basic+, e outra (wellhub.com/pt-br/search/partners/forth/), com bairro Jardim Frediani, que pede o Silver e lista cross training. Conferido em 08/12/2026.'
 pendencias:
 - Mensalidade direta da academia
 analise:
@@ -85,4 +87,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-08'

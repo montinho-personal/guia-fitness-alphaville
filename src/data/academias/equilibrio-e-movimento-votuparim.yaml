@@ -1,0 +1,75 @@
+nome: 'Pilates Equilíbrio e Movimento'
+regiao: santana-de-parnaiba
+bairro: 'Votuparim'
+tipo: estudio
+resumo: 'Estúdio de pilates na sobreloja da Estrada do Votuparim, 974, com funcional e musculação, aberto de manhã e à tarde; Gold no Wellhub.'
+endereco: 'Est. do Votuparim, 974 - sobreloja - Votuparim, Santana de Parnaíba - SP, 06513-030'
+geo:
+  lat: -23.4569802
+  lng: -46.9247489
+horario:
+  seg:
+  - 06:00-10:00
+  - 14:00-21:00
+  ter:
+  - 06:00-11:00
+  - 14:00-21:00
+  qua:
+  - 06:00-10:00
+  - 14:00-21:00
+  qui:
+  - 06:00-11:00
+  - 14:00-21:00
+  sex:
+  - 06:00-10:00
+  - 18:00-19:49
+  sab: []
+  dom: []
+modalidades:
+- pilates
+- funcional
+- musculacao
+atividades_listadas:
+- 'Funcional'
+- 'Mat Pilates'
+- 'Musculação'
+- 'Pilates'
+- 'Treino funcional'
+comodidades:
+- 'Bebedouro'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Funcional", "Mat Pilates", "Musculação", "Pilates", "Treino funcional"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/studio-de-pilates-equilibrio-e-movimento-votuparim/
+mensalidade: null
+telefone: '(11) 97401-5447'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-de-pilates-equilibrio-e-movimento-votuparim/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na sobreloja da Estrada do Votuparim, 974, em Santana de Parnaíba. Abre das 6h às 10h ou 11h e das 14h às 21h de segunda a quinta; na sexta, a tarde é mais curta.'
+- 'Lista pilates, mat pilates, funcional e musculação. Entra pelo Gold (R$ 319,99). No mesmo número da estrada fica o Studio Pilates Vivian Zansavio.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

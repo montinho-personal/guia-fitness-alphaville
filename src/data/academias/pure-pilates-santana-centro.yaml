@@ -1,0 +1,67 @@
+nome: 'Pure Pilates Santana Centro'
+regiao: santana-de-parnaiba
+bairro: 'Jardim Professor Benoá'
+tipo: estudio
+rede: 'Pure Pilates'
+resumo: 'Estúdio da rede Pure Pilates na Rua Prof. Antônio Olegário Cardoso Filho, 147, perto do Centro de Santana de Parnaíba, aberto das 7h às 22h; Silver no Wellhub.'
+endereco: 'R. Prof. Antônio Olegário Cardoso Filho, 147 - Jardim Prof. Benoa, Santana de Parnaíba - SP, 06502-045'
+geo:
+  lat: -23.4476678
+  lng: -46.9213651
+horario:
+  seg:
+  - 07:00-22:00
+  ter:
+  - 07:00-22:00
+  qua:
+  - 07:00-22:00
+  qui:
+  - 07:00-22:00
+  sex:
+  - 07:00-22:00
+  sab: []
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Pilates'
+- 'Pilates em circuito'
+comodidades:
+- 'Ar condicionado'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Pilates em circuito"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-santana-de-parnaiba-centro-jardim-professor-benoa/
+mensalidade: null
+telefone: '(11) 93228-2473'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-santana-de-parnaiba-centro-jardim-professor-benoa/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Prof. Antônio Olegário Cardoso Filho, 147, no Jardim Professor Benoá. Abre das 7h às 22h de segunda a sexta; no fim de semana, fecha.'
+- 'Entre os estúdios de pilates perto do Centro conferidos pelo guia, é o que pede o plano mais barato do Wellhub: entra pelo Silver (R$ 149,99). A rede Pure Pilates tem outra unidade na cidade, na Fazendinha.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

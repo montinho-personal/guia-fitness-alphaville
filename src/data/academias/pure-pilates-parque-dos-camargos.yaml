@@ -1,0 +1,71 @@
+nome: 'Pure Pilates Barueri Jardim Silveira'
+regiao: barueri
+bairro: 'Parque dos Camargos'
+tipo: estudio
+rede: 'Pure Pilates'
+resumo: 'Estúdio da rede Pure Pilates na Av. Zélia, 658, no Parque dos Camargos, aberto das 6h às 22h nos dias úteis e com estacionamento; Silver no Wellhub.'
+endereco: 'Av. Zélia, 658 - Parque dos Camargos, Barueri - SP, 06436-000'
+geo:
+  lat: -23.5371578
+  lng: -46.8881215
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Pilates'
+- 'Pilates com bola'
+comodidades:
+- 'Ar condicionado'
+- 'Bebedouro'
+- 'Estacionamento'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Pilates com bola"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-barueri-jardim-silveira/
+mensalidade: null
+telefone: '(11) 94064-2010'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/pure-pilates-barueri-jardim-silveira/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Apesar do nome Jardim Silveira, o endereço no Wellhub é a Av. Zélia, 658, no Parque dos Camargos. Abre das 6h às 22h de segunda a sexta e das 7h às 13h no sábado.'
+- 'Faz parte da rede Pure Pilates, que tem outras duas unidades em Barueri, no Centro e na Rua da Prata. O Wellhub registra estacionamento e ar-condicionado. Entra pelo Silver (R$ 149,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

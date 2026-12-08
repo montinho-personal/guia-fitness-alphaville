@@ -1,0 +1,88 @@
+nome: 'S & L Studio Pilates'
+regiao: barueri
+bairro: 'Bethaville'
+tipo: estudio
+resumo: 'Estúdio de pilates na sala 1310 da Av. Anápolis, 100, em Bethaville, com funcional e musculação, aberto das 7h às 21h; Gold+ no Wellhub.'
+endereco: 'Av. Anápolis, 100 - Sala 1310 - Bethaville I, Barueri - SP, 06404-250'
+geo:
+  lat: -23.5057889
+  lng: -46.8696127
+horario:
+  seg:
+  - 07:00-21:00
+  ter:
+  - 07:00-21:00
+  qua:
+  - 07:00-21:00
+  qui:
+  - 07:00-21:00
+  sex:
+  - 07:00-20:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- pilates
+- funcional
+- musculacao
+atividades_listadas:
+- 'Funcional'
+- 'Mat Pilates'
+- 'Musculação'
+- 'Pilates'
+comodidades:
+- 'Aquecedor'
+- 'Ar condicionado'
+- 'Área de alongamento'
+- 'Área de treino funcional'
+- 'Armários'
+- 'Assistência a pessoas com deficiência'
+- 'Banheiro acessível'
+- 'Bebedouro'
+- 'Cafeteria'
+- 'Elevador'
+- 'Espaço adaptado para cadeira de rodas'
+- 'Estacionamento'
+- 'Estacionamento acessível'
+- 'Fisioterapeuta'
+- 'Nutricionista'
+- 'Portas adaptadas para cadeiras de rodas'
+- 'Tapete de ioga'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Funcional", "Mat Pilates", "Musculação", "Pilates"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Gold+
+  preco_plano: R$ 439,99
+  url: https://wellhub.com/pt-br/search/partners/s-l-studio-pilates-bethaville-i/
+mensalidade: null
+telefone: '(11) 4163-7044'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/s-l-studio-pilates-bethaville-i/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na sala 1310 da Av. Anápolis, 100, em Bethaville. Abre das 7h às 21h de segunda a quinta, até as 20h na sexta e das 7h às 13h no sábado, segundo o Wellhub.'
+- 'Lista pilates, mat pilates, funcional e musculação, com fisioterapeuta, nutricionista, estacionamento e itens de acessibilidade. Entre os estúdios de Bethaville conferidos pelo guia, é o que pede o plano mais caro do Wellhub: entra pelo Gold+ (R$ 439,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'
