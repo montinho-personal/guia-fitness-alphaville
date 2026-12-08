@@ -165,9 +165,13 @@ export function avaliar(equip: EquipId[], dias: number, experiencia: 'comecando'
       : `Com o que você marcou, não há exercício para ${nomes(faltam)}. O resto dá para treinar; veja abaixo o que resolveria a falta.`;
   const avisos: string[] = [];
   const pernaComCarga = eq.has('maquinas-perna') || (eq.has('barra') && eq.has('rack'));
-  if (!pernaComCarga && (eq.has('halteres') || eq.has('kettlebell'))) avisos.push(experiencia === 'treina'
-    ? 'Pernas costumam ser o primeiro limite: o halter fica leve antes para o agachamento do que para os braços. Exercícios com uma perna de cada vez ajudam a esticar esse prazo.'
-    : 'Para as pernas, os halteres dão conta no começo. Com o tempo eles ficam leves, e exercícios com uma perna de cada vez ajudam a continuar progredindo.');
+  if (!pernaComCarga && (eq.has('halteres') || eq.has('kettlebell'))) {
+    // Cita o peso que a pessoa marcou (halteres, kettlebell ou os dois).
+    const ambos = eq.has('halteres') && eq.has('kettlebell'), soKb = !eq.has('halteres');
+    avisos.push(experiencia === 'treina'
+      ? `Pernas costumam ser o primeiro limite: ${ambos ? 'halter e kettlebell ficam leves' : soKb ? 'o kettlebell fica leve' : 'o halter fica leve'} antes para o agachamento do que para os braços. Exercícios com uma perna de cada vez ajudam a esticar esse prazo.`
+      : `Para as pernas, ${ambos ? 'halteres e kettlebell dão' : soKb ? 'o kettlebell dá' : 'os halteres dão'} conta no começo. Com o tempo ${soKb && !ambos ? 'ele fica leve' : 'eles ficam leves'}, e exercícios com uma perna de cada vez ajudam a continuar progredindo.`);
+  }
   if (!eq.size) avisos.push('Sem equipamento, o treino fica no peso do corpo. Dá para começar, mas não há como treinar o movimento de puxar.');
   if (experiencia === 'comecando') avisos.push('Se você está começando, peça a alguém habilitado para conferir a execução nas primeiras semanas. Com dor, lesão ou problema de saúde, fale com o médico antes.');
   return { veredito, titulo, resumo, cobertura: c, bons, faltam, adaptados, avisos, ajuda: oQueMaisAjuda(eq), semana: semana(eq, dias) };

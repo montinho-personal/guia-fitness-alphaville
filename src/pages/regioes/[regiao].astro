@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 const { regiao } = Astro.params as { regiao: RegiaoId };
 const { xs } = Astro.props as { xs: Academia[] };
 const r = REGIOES[regiao];
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-11-13') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-08') };
 
 const bairros = [...new Set(xs.map((a) => a.data.bairro))].map((b) => ({ b, as: xs.filter((a) => a.data.bairro === b) })).sort((x, y) => y.as.length - x.as.length);
 const rua = (a: Academia) => a.data.endereco.split(',')[0];
@@ -162,7 +162,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
           <h2>Academia de graça em Barueri</h2>
           <p>A Prefeitura oferece musculação gratuita em duas academias próprias, no Ginásio José Corrêa, no Centro, e no Complexo Esportivo do Jardim Silveira, além de outras 22 modalidades pelas Escolas de Esportes, como pilates, zumba e muay thai. Endereços, lista completa e como se inscrever estão em <a href="/guias/academia-gratuita-barueri/">academia gratuita em Barueri</a>. Para comparar as redes com unidade na cidade, veja <a href="/guias/panobianco-bluefit-ou-gavioes/">Panobianco, Bluefit ou Gaviões</a>.</p>
           <h2>Barueri ou Alphaville?</h2>
-          <p>Para quem mora em Barueri e trabalha em Alphaville, as mesmas redes estão nos dois lugares. Na Smart Fit, o Plano Fit custa R$ 139,90 nas unidades de Barueri e R$ 129,90 no Carrefour Hiper Tamboré, com adesão; na unidade da Sodimac, o plano de entrada é o Smart, a R$ 149,90. Nos agregadores, as academias de Barueri também tendem a pedir planos mais baratos: a Panobianco entra no Wellhub pelo Basic, a Xandu pelo Starter, enquanto as redes de <a href="/regioes/alphaville/">Alphaville</a> pedem Silver ou Silver+. Compare tudo em <a href="/academias/precos/">quanto custa academia</a>.</p>
+          <p>Para quem mora em Barueri e trabalha em Alphaville, as mesmas redes estão nos dois lugares. Na Smart Fit, o Plano Fit custa R$ 139,90 nas unidades de Barueri e R$ 129,90 no Carrefour Hiper Tamboré, com adesão, e na unidade da Sodimac, sem adesão. Nos agregadores, as academias de Barueri também tendem a pedir planos mais baratos: a Panobianco entra no Wellhub pelo Basic, a Xandu pelo Starter, enquanto as redes de <a href="/regioes/alphaville/">Alphaville</a> pedem Silver ou Silver+. Compare tudo em <a href="/academias/precos/">quanto custa academia</a>.</p>
           <p>Os boxes de CrossFit mais próximos ficam em Alphaville Industrial. Um deles se chama CrossFit Barueri, mas o endereço é na Av. Juruá. Veja em <a href="/modalidades/crossfit/">CrossFit e cross training</a>.</p>
         </div>
       </>

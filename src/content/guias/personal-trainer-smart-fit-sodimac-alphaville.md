@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Smart Fit Sodimac Alphaville: o que saber"
 descricao: "Treino com personal na Smart Fit do estacionamento da Sodimac, em Alphaville Industrial: o que perguntar, horários, Plano Smart, Black e TotalPass."
 h1: "Personal trainer na Smart Fit Sodimac Alphaville"
-resposta: "A Smart Fit Sodimac Alphaville segue a regra da rede para personal externo: a Smart Fit avalia o pedido e, se autorizar, o profissional se cadastra e assina contrato de uso das instalações; o custo não é publicado. A unidade fica no 2º pavimento do estacionamento da Sodimac, na Alameda Araguaia, e não vende o Plano Fit: o plano mais barato ali é o Smart, a R$ 149,90 por mês com fidelidade."
+resposta: "A Smart Fit Sodimac Alphaville segue a regra da rede para personal externo: a Smart Fit avalia o pedido e, se autorizar, o profissional se cadastra e assina contrato de uso das instalações; o custo não é publicado. A unidade fica no 2º pavimento do estacionamento da Sodimac, na Alameda Araguaia, e, desde dezembro de 2026, vende o Plano Fit, a R$ 129,90 por mês com fidelidade."
 cluster: D
 secao: guias
 palavra_chave: personal trainer smart fit sodimac alphaville
@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** Quem responde por este guia é o Montinho; ele trabalha como personal em Alphaville. O quadro com o nome dele, no rodapé, é anúncio.
@@ -64,7 +64,7 @@ Entre segunda e sexta, as portas ficam abertas das 6h às 23h. No sábado e em f
 
 ## Plano Smart, Plano Black ou TotalPass
 
-Aqui não existe o Plano Fit, o mais barato da rede. O degrau inicial é o Plano Smart: R$ 149,90 por mês com fidelidade, R$ 20 a mais sem ela, adesão grátis. O Plano Black sai por R$ 159,90 com fidelidade, tem adesão de R$ 9,90 e libera todas as unidades da marca; o site fala em primeiro mês gratuito. Pelo TotalPass, o plano mínimo é o TP 2, de R$ 119,90. A Smart Fit avisa que os valores exibidos são promocionais.
+Desde dezembro de 2026, a unidade tem o Plano Fit, o mais barato da rede: R$ 129,90 por mês com fidelidade, R$ 20 a mais sem ela, adesão grátis, com acesso só a esta academia. O Smart custa R$ 149,90, nas mesmas condições. O Plano Black, que libera todas as unidades da marca, está em promoção a R$ 139,90 por 12 meses, depois R$ 159,90, com adesão grátis. Pelo TotalPass, o plano mínimo é o TP 2, de R$ 119,90. A Smart Fit avisa que os valores exibidos são promocionais.
 
 Na conta do mês, entram a mensalidade, o que você paga ao personal e uma eventual taxa de profissional externo, se a unidade cobrar. Os números lado a lado estão na [tabela de preços](/academias/precos/); para os agregadores, veja [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
