@@ -1,0 +1,120 @@
+nome: Smart Fit Estrada das Pitas
+regiao: barueri
+bairro: Parque Viana
+tipo: academia
+rede: Smart Fit
+resumo: Unidade da Smart Fit na Estrada das Pitas, no Parque Viana, na região sul de Barueri, aberta todos os dias, com estacionamento listado no site oficial.
+endereco: Estrada das Pitas, 899 - Parque Viana, Barueri - SP, 06449-300
+geo:
+  lat: -23.547466
+  lng: -46.870900
+horario:
+  seg:
+  - 05:30-23:00
+  ter:
+  - 05:30-23:00
+  qua:
+  - 05:30-23:00
+  qui:
+  - 05:30-23:00
+  sex:
+  - 05:30-23:00
+  sab:
+  - 08:00-17:00
+  dom:
+  - 08:00-14:00
+modalidades:
+- musculacao
+atividades_listadas:
+- Musculação
+- Peso livre
+- Sala de ginástica
+comodidades:
+- Ar-condicionado
+- Armário rotativo
+- Ducha aquecida
+- Estacionamento
+- Professores formados
+- Balança de bioimpedância
+- Cadeira de massagem
+agregadores: []
+mensalidade:
+  valor: a partir de R$ 139,90
+  resumo: Plano Fit a R$ 139,90 por mês com fidelidade, sem taxa de adesão.
+  planos:
+  - nome: Plano Fit
+    preco: R$ 139,90/mês
+    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
+  - nome: Plano Smart
+    preco: R$ 159,90/mês
+    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis.
+  - nome: Plano Black
+    preco: R$ 159,90/mês
+    condicoes: Com fidelidade. Adesão grátis, segundo a página da unidade. Acesso a todas as unidades da rede.
+  abrangencia: unidade
+  fonte: Site oficial da Smart Fit (página da unidade)
+  url: https://www.smartfit.com.br/academias/estrada-das-pitas
+  conferido_em: '2026-12-08'
+  aviso: O site informa que os valores exibidos são promocionais.
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - mensalidade
+  fonte: Site oficial da Smart Fit (página da unidade)
+  url: https://www.smartfit.com.br/academias/estrada-das-pitas
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Grade de aulas coletivas
+- 'Estacionamento: a página lista o item, mas não diz se é gratuito nem quantas vagas há'
+- 'Wellhub e TotalPass: o guia não encontrou página da unidade em nenhum dos dois (conferido em 8/12/2026)'
+analise:
+- Fica na Estrada das Pitas, no Parque Viana, na região sul de Barueri. A própria Smart Fit coloca a unidade da Av. Zélia como a mais próxima, a cerca de 2 km. Abre às 5h30 nos dias úteis, meia hora depois das outras unidades de Barueri, e fecha às 23h; no sábado funciona das 8h às 17h e no domingo e em feriados, das 8h às 14h.
+- O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade, o mesmo preço das unidades do Centro, do Parque Shopping e da Av. Zélia. Na conferência de 8 de dezembro de 2026, a página informava adesão grátis também no Plano Black, a R$ 159,90. A página lista estacionamento entre as comodidades, como a da Sodimac Alphaville; nas fichas do Centro, do Parque Shopping e da Av. Zélia o item não aparece.
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'
+personal_externo:
+  status: aceita-com-condicoes
+  condicoes:
+  - A Smart Fit avalia o pedido do personal; se autorizado, ele se cadastra na rede e assina o contrato de uso das instalações.
+  - O profissional só pode atender alunos matriculados na Smart Fit.
+  - Ex-funcionários seguem regras próprias de carência, segundo a rede.
+  taxa:
+    situacao: pendente
+    condicoes: o contrato do profissional é de uso das instalações; a rede não publica valor nem quem paga
+  abrangencia: rede
+  fonte: Normas de Utilização da Smart Fit (item 4.3) e formulário prévio ao Contrato Personal
+  url: https://www.smartfit.com.br/files/store/0675ce6c1b7f8c722cd91f29a31e12c06cfb4c78f8d85e60831103d96815.pdf
+  conferido_em: 2026-11-17
+  nota: Regra das Normas de Utilização, que valem para as unidades da rede. A página desta unidade não traz regra própria.
+horario_fonte:
+  fonte: 'Site oficial da Smart Fit (página da unidade)'
+  url: https://www.smartfit.com.br/academias/estrada-das-pitas
+  conferido_em: '2026-12-08'
+horario_feriados:
+  faixas: ['08:00-14:00']
+  fonte: 'Site oficial da Smart Fit (página da unidade) — "Dom/Feriados 8h - 14h"'
+  url: https://www.smartfit.com.br/academias/estrada-das-pitas
+  conferido_em: '2026-12-08'
+acesso_avulso:
+- tipo: diaria
+  nome: Passe diário
+  modalidades: [musculacao]
+  musculacao: true
+  preco: { situacao: a-partir-de, valor: 'R$ 24,90', centavos: 2490 }
+  regras: ['Treino por um dia inteiro, com as aulas coletivas disponíveis na data.', 'Compra pelo app da Smart Fit (opção Passe Diário) ou nos totens da recepção.', 'Vale para não alunos e para alunos dos planos Smart ou Fit; alunos Black e ex-alunos com pendência financeira não podem comprar.', 'A central de ajuda cita valores a partir de R$ 24,90 e a partir de R$ 29,90 em artigos diferentes; o valor da unidade aparece no app ou na recepção.']
+  destino: { tipo: pagina, url: 'https://www.smartfit.com.br/academias/estrada-das-pitas' }
+  situacao: confirmada
+  fonte: Central de ajuda da Smart Fit (artigos "A Smart Fit possui passe diário?" e "Posso fazer uma aula experimental na Smart Fit?")
+  url: https://ajuda.smartfit.com.br/hc/pt-br/articles/360051874051-A-Smart-Fit-possui-passe-di%C3%A1rio
+  conferido_em: '2026-11-18'
+  pendencias: ['Valor exato nesta unidade (a rede publica só o "a partir de").']
