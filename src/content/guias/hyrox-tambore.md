@@ -33,7 +33,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Onde treinar Hyrox perto do Tamboré?"
     r: "Fora do bairro, a poucos quilômetros. A busca de Hyrox do Wellhub lista a OBox, na Av. dos Parques, 329, do lado de Alphaville em Santana de Parnaíba, a partir do plano Gold, e a BlackSheep Alphaville, na Alameda Araguaia, a partir do Gold+. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, e o CrossFit Barueri divulga aulas da prova nas redes."
@@ -83,7 +83,7 @@ Para a terceira frente, o caminho é sair do bairro. A busca de Hyrox do Wellhub
 | [BlackSheep Alphaville](/academias/blacksheep-alphaville/) | Alameda Araguaia, 122, Alphaville Industrial | Gold+, R$ 439,99 |
 | Saúde Training Club Granja Viana | Av. São Camilo, 1081, Carapicuíba | Basic+, R$ 99,99 |
 
-A OBox aparece no mapa do Google no AlphaSítio Mall, em outro endereço; o guia ainda não tem ficha dela, então confirme com a academia. Fora do Wellhub, o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes sociais. A BlackSheep é a ficha do guia que inclui Hyrox na grade. O clube oficial da marca, segundo a própria BlackSheep, está em Moema. Uma combinação possível: musculação e esteira perto de casa durante a semana, com aula avulsa no box para praticar as estações. Se o lado de cross training interessa, leia também sobre [CrossFit](/modalidades/crossfit/).
+A OBox aparece no mapa do Google no AlphaSítio Mall, em outro endereço; o guia ainda não tem ficha dela, então confirme com a academia. Fora do Wellhub, o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes sociais. A BlackSheep é a ficha do guia que inclui Hyrox na grade. Desde dezembro de 2026, o site da rede apresenta a unidade de Alphaville como HYROX Training Club oficial, além da de Moema. Uma combinação possível: musculação e esteira perto de casa durante a semana, com aula avulsa no box para praticar as estações. Se o lado de cross training interessa, leia também sobre [CrossFit](/modalidades/crossfit/).
 
 ![Montinho, personal trainer que prepara para o Hyrox no Tamboré, de boné em frente ao espelho de uma academia](../../assets/montinho/montinho-personal-trainer-espelho-academia.jpg)
 

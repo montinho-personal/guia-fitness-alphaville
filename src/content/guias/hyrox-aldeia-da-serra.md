@@ -27,7 +27,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Tem academia na Aldeia da Serra?"
     r: "Tem. Nas buscas e no mapa do Google aparecem Area Fitness, na Av. dos Patos, The One Aldeia da Serra, WFIT Pilates e Musculação, Aldeia Fitness e Performance e Ecofitness Aldeia. O guia ainda não tem ficha delas, com horário e preço conferidos na fonte de cada uma; confirme direto com a academia."
@@ -61,7 +61,7 @@ A corrida é metade da prova, e a Aldeia oferece ruas internas para treiná-la a
 
 ## O que vai faltar
 
-SkiErg, remo ergômetro, trenó e bola de wall ball raramente fazem parte de uma sala de condomínio, e nenhuma ficha do guia confirma esses itens em academia alguma. Nas academias do bairro, pergunte antes. Para conhecer a técnica, a alternativa mais segura é sair do bairro. A [BlackSheep Alphaville](/academias/blacksheep-alphaville/), em Alphaville Industrial, lista treino no formato da prova e vende aula avulsa, e o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, com check-in prévio no app. Pelo que a marca divulga, a filial reconhecida como Training Club fica em Moema. Boxes de [CrossFit](/modalidades/crossfit/) são outra ponte para o condicionamento. Ligue antes e pergunte pelos aparelhos. Para testar antes de matricular, veja as academias com [diária e aula experimental](/ferramentas/academias-diaria-aula-experimental-alphaville/).
+SkiErg, remo ergômetro, trenó e bola de wall ball raramente fazem parte de uma sala de condomínio, e nenhuma ficha do guia confirma esses itens em academia alguma. Nas academias do bairro, pergunte antes. Para conhecer a técnica, a alternativa mais segura é sair do bairro. A [BlackSheep Alphaville](/academias/blacksheep-alphaville/), em Alphaville Industrial, lista treino no formato da prova e vende aula avulsa, e o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, com check-in prévio no app. Mais perto, na Alameda Araguaia, a [BlackSheep Alphaville](/academias/blacksheep-alphaville/) aparece no site da rede, desde dezembro de 2026, como HYROX Training Club oficial. Boxes de [CrossFit](/modalidades/crossfit/) são outra ponte para o condicionamento. Ligue antes e pergunte pelos aparelhos. Para testar antes de matricular, veja as academias com [diária e aula experimental](/ferramentas/academias-diaria-aula-experimental-alphaville/).
 
 ![Montinho, personal trainer que prepara para o Hyrox na Aldeia da Serra, na sala de musculação da Arena 18, em Alphaville](../../assets/montinho/montinho-personal-trainer-arena-18.jpg)
 

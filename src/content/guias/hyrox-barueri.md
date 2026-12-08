@@ -37,7 +37,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-22
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Onde treinar Hyrox em Barueri?"
     r: "Em Alphaville Industrial, que fica em Barueri. A BlackSheep Alphaville, na Alameda Araguaia, 122, lista treino no formato da prova. O CrossFit Barueri, na Av. Juruá, 307, divulga aulas de Hyrox nas redes sociais. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver. Para a corrida e a força, serve a academia perto de casa."
@@ -79,7 +79,7 @@ A [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/) lista corri
 
 ## A conta de juntar academia e box
 
-Na [BlackSheep](/academias/blacksheep-alphaville/), a tabela da rede marca R$ 480 por mês no ilimitado, R$ 75 a aula avulsa e R$ 400 o mês de teste para quem chega. Já no centro de Barueri, as mensalidades publicadas ficam entre R$ 119,90 e R$ 139,90 com fidelidade. Somar uma academia barata para força e corrida com algumas aulas avulsas no box talvez custe menos que o ilimitado. Faça a conta com a sua frequência real. Uma ressalva: segundo a rede, o endereço que funciona como Training Club oficial é o de Moema.
+Na [BlackSheep](/academias/blacksheep-alphaville/), a tabela da rede marca R$ 480 por mês no ilimitado, R$ 75 a aula avulsa e R$ 400 o mês de teste para quem chega. Já no centro de Barueri, as mensalidades publicadas ficam entre R$ 119,90 e R$ 139,90 com fidelidade. Somar uma academia barata para força e corrida com algumas aulas avulsas no box talvez custe menos que o ilimitado. Faça a conta com a sua frequência real. O site da rede, conferido em 8 de dezembro de 2026, apresenta a unidade de Alphaville como HYROX Training Club oficial, além da de Moema.
 
 ![Montinho, personal trainer que prepara para o Hyrox em Barueri, em selfie no espelho da academia depois do treino](../../assets/montinho/montinho-personal-trainer-selfie-academia.jpg)
 

@@ -37,18 +37,18 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-21
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Onde treinar Hyrox em Alphaville?"
     r: "Com ficha no guia, a BlackSheep Alphaville, na Alameda Araguaia, lista treino no formato da prova, e o Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, com check-in no app e vagas limitadas. A OBox Training Club, no AlphaSítio Mall, em Santana de Parnaíba, aparece nas buscas como Training Club da prova, mas o guia ainda não conferiu isso na fonte oficial."
   - p: "Tem Hyrox em Barueri?"
     r: "A página de Hyrox em Barueri do guia reúne as opções da cidade. O CrossFit Barueri, na Av. Juruá, divulga Hyrox nas redes sociais, mas o site do box não cita a prova; confirme na recepção."
   - p: "Onde fica o Training Club oficial de Hyrox mais perto de Alphaville?"
-    r: "A lista oficial está na busca de Training Clubs do site do HYROX. Pelo que a BlackSheep divulga, o Training Club da rede fica em Moema, em São Paulo. A OBox, no AlphaSítio Mall, aparece nas buscas como Training Club; confira na busca oficial antes de se matricular."
+    r: "A lista oficial está na busca de Training Clubs do site do HYROX. Pelo site da Crosslift Blacksheep, conferido em 8 de dezembro de 2026, a unidade de Alphaville, na Alameda Araguaia, é HYROX Training Club oficial, assim como a de Moema, em São Paulo. A OBox, no AlphaSítio Mall, aparece nas buscas como Training Club; confira na busca oficial antes de se matricular."
   - p: "Quais são as estações do Hyrox?"
     r: "Oito, sempre nesta ordem, cada uma depois de 1 km de corrida: SkiErg (1.000 m), Sled Push (50 m), Sled Pull (50 m), Burpee Broad Jump (80 m), remo (1.000 m), Farmers Carry (200 m), Sandbag Lunges (100 m) e Wall Balls (100 repetições)."
   - p: "Dá para treinar Hyrox com Wellhub ou TotalPass em Alphaville?"
-    r: "A BlackSheep Alphaville entra no Wellhub e a Ironberg Alphaville no TotalPass, a partir do TP 6. Confira no aplicativo se a aula de Hyrox está liberada no seu plano; o Day Pass da Ironberg é a outra forma de testar sem matrícula."
+    r: "A BlackSheep Alphaville entra no Wellhub, a partir do Gold+, e no TotalPass, a partir do TP 4; a Ironberg Alphaville, no TotalPass a partir do TP 6. Confira no aplicativo se a aula de Hyrox está liberada no seu plano; o Day Pass da Ironberg é a outra forma de testar sem matrícula."
 ---
 
 > **Transparência.** Quem mantém este guia é o Montinho, personal com atendimento em Alphaville e oferece preparação para Hyrox. O quadro dele no fim da página é anúncio próprio.
@@ -63,9 +63,9 @@ No Hyrox, corrida e exercício funcional se revezam: oito vezes você cobre 1 km
 
 ## BlackSheep e Ironberg: as fichas com treino de Hyrox
 
-Na Alameda Araguaia, 122, a [BlackSheep Alphaville](/academias/blacksheep-alphaville/) lista Hyrox, treino híbrido, cross training e [funcional](/modalidades/funcional/). Segundo a rede, a unidade oferece o Hybrid, voltado a esse tipo de prova. A própria rede informa, porém, que o Hyrox Training Club oficial dela fica em Moema, e não aqui.
+Na Alameda Araguaia, 122, a [BlackSheep Alphaville](/academias/blacksheep-alphaville/) lista Hyrox, treino híbrido, cross training e [funcional](/modalidades/funcional/). Desde dezembro de 2026, o site da rede apresenta a unidade como HYROX Training Club oficial, com aulas de uma hora todos os dias úteis (seis só na quinta) e no domingo às 8h. A grade completa está no [guia de personal no BlackSheep](/guias/personal-trainer-blacksheep-alphaville/).
 
-Os preços publicados são da rede inteira: ilimitado a R$ 480 por mês em contrato de três meses ou mais, aula avulsa a R$ 75 e mês de teste a R$ 400 para novos alunos. Pelo Wellhub, a entrada pede o plano Gold+. Fique de olho no horário: de segunda a quinta vai até 20h30, na sexta fecha às 19h30, e no fim de semana a janela é curta, das 9h às 10h30.
+Os preços publicados são da rede inteira: ilimitado a R$ 480 por mês em contrato de três meses ou mais, aula avulsa a R$ 75 e mês de teste a R$ 400 para novos alunos. Pelo Wellhub, a entrada pede o plano Gold+; pelo TotalPass, o TP 4. Fique de olho no horário: de segunda a quinta vai até 20h30, na sexta fecha às 19h30, e no fim de semana a janela é curta, das 8h às 10h30, segundo o site da rede.
 
 A [Ironberg Alphaville](/academias/ironberg-alphaville/), na Estrada da Aldeinha, é a outra ficha com Hyrox: o site da unidade lista as aulas de Hyrox e Ironbike entre o que o Day Pass inclui, onde houver, com check-in prévio no app e vagas limitadas. O Day Pass custa R$ 120 e vale até 23h59 do dia de uso. É o jeito mais simples de experimentar sem matrícula.
 

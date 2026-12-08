@@ -37,7 +37,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-08
 perguntas:
   - p: "Onde treinar Hyrox em Santana de Parnaíba?"
     r: "Do lado de Alphaville, na OBox. A busca do Wellhub lista a Obox na Av. dos Parques, 329, Centro de Apoio I, com Hyrox, treino híbrido, cross training e funcional, das 6h às 21h, a partir do plano Gold (R$ 319,99). O mapa do Google mostra a OBox Training Club no AlphaSítio Mall, na Alameda Pau Brasil, 48; confirme o endereço com a academia. Já em Barueri, a BlackSheep Alphaville também lista Hyrox."
@@ -89,7 +89,7 @@ Forth, Mattos e Olympia não abrem no domingo; entre as academias de bairro, a A
 
 ## E as estações específicas?
 
-Nenhuma ficha de Santana de Parnaíba menciona SkiErg, remo ou trenó, nem a bola usada no wall ball. Fora a OBox, a ficha do guia com Hyrox na lista fica em Barueri: a [BlackSheep Alphaville](/academias/blacksheep-alphaville/), em Alphaville Industrial. Mesmo ali, o título de clube oficial, de acordo com a rede, pertence à filial de Moema. O Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes; detalhes em [Hyrox em Barueri](/guias/hyrox-barueri/). Boxes de [CrossFit](/modalidades/crossfit/) também ajudam no condicionamento, mas não substituem a prática nos aparelhos.
+Nenhuma ficha de Santana de Parnaíba menciona SkiErg, remo ou trenó, nem a bola usada no wall ball. Fora a OBox, a ficha do guia com Hyrox na lista fica em Barueri: a [BlackSheep Alphaville](/academias/blacksheep-alphaville/), em Alphaville Industrial. O site da rede, conferido em 8 de dezembro de 2026, apresenta essa unidade como HYROX Training Club oficial. O Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes; detalhes em [Hyrox em Barueri](/guias/hyrox-barueri/). Boxes de [CrossFit](/modalidades/crossfit/) também ajudam no condicionamento, mas não substituem a prática nos aparelhos.
 
 Ao visitar qualquer academia, pergunte se há SkiErg e remo, se existe espaço para trenó, se tem bola e alvo de wall ball e se personal de fora pode entrar.
 
