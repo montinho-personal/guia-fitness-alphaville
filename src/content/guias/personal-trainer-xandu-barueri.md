@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Academia Xandu, no Jardim Florida"
 descricao: "Academia Xandu, perto da Prefeitura de Barueri: plano Starter do Wellhub, musculação, dança e bike. Como fica a conta com personal e o que perguntar antes."
 h1: "Personal trainer na Academia Xandu"
-resposta: "A Academia Xandu fica na Rua Copo de Leite, no Jardim Florida, a poucas quadras da Prefeitura de Barueri. É a única academia do guia que entra no plano Starter do Wellhub, a R$ 39,99 por mês, o que deixa mais orçamento para o profissional. A regra para personal de fora não foi publicada e precisa ser confirmada com a academia."
+resposta: "A Academia Xandu fica na Rua Copo de Leite, no Jardim Florida, a poucas quadras da Prefeitura de Barueri. Entra no plano Starter do Wellhub, o mais barato do agregador, a R$ 39,99 por mês, o que deixa mais orçamento para o profissional. A regra para personal de fora não foi publicada e precisa ser confirmada com a academia."
 cluster: D
 secao: guias
 palavra_chave: personal trainer academia xandu barueri
@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** O guia é escrito sob responsabilidade do Montinho, personal de Barueri. O bloco final traz um anúncio dele, marcado como publicidade.

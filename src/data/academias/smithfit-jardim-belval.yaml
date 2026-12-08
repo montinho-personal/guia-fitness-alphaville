@@ -1,0 +1,69 @@
+nome: 'Academia SmithFit'
+regiao: barueri
+bairro: 'Jardim Belval'
+tipo: academia
+resumo: 'Academia de musculação na Av. Itaqui, 346, no Jardim Belval, aberta das 7h às 22h nos dias úteis e também no domingo de manhã; Basic no Wellhub.'
+endereco: 'Av. Itaqui, 346 - Jardim Belval, Barueri - SP, 06420-210'
+geo:
+  lat: -23.5084482
+  lng: -46.8935451
+horario:
+  seg:
+  - 07:00-22:00
+  ter:
+  - 07:00-22:00
+  qua:
+  - 07:00-22:00
+  qui:
+  - 07:00-22:00
+  sex:
+  - 07:00-22:00
+  sab:
+  - 09:00-14:00
+  dom:
+  - 09:00-14:00
+modalidades:
+- musculacao
+atividades_listadas:
+- 'Condicionamento corporal'
+- 'Musculação'
+comodidades:
+- 'Armários'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Condicionamento corporal", "Musculação"]
+  musculacao: true
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/academia-smithfit-jardim-belval-barueri/
+mensalidade: null
+telefone: '(11) 99648-7393'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-smithfit-jardim-belval-barueri/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Av. Itaqui, 346, no Jardim Belval. Abre das 7h às 22h de segunda a sexta e das 9h às 14h no sábado e no domingo, segundo o Wellhub.'
+- 'O Wellhub lista musculação e condicionamento. Entre as academias do Jardim Belval conferidas pelo guia, é a única que abre no domingo. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

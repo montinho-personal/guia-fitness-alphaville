@@ -1,0 +1,113 @@
+{
+ "busca": "academia jardim belval barueri",
+ "data": "2026-12-08",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/academia-jardim-belval-barueri/",
+ "autocompletar_busca": "academia jardim belval barueri",
+ "autocompletar": [
+  "academia de ginastica artistica jardim belval barueri",
+  "academia jardim belval",
+  "academia barueri belval",
+  "academia jd belval"
+ ],
+ "perguntas": [
+  "Existe alguma academia de ginástica no Jardim Belval?",
+  "Qual o valor da mensalidade de uma academia de bairro?",
+  "Qual é o valor da mensalidade da Nation?",
+  "Quem tem Gympass paga academia?"
+ ],
+ "outras_pesquisas": [
+  "Rua Ricardo Peagno 44 Jardim Belval",
+  "Academia em Barueri Jardim Silveira",
+  "Academia em Barueri Centro",
+  "Primax Academia Barueri",
+  "Academia Evolution barueri",
+  "Primax Academia valor mensalidade",
+  "Academia primax fotos",
+  "Academia de ginástica Artística Barueri",
+  "Academia gratuita em barueri",
+  "Ginástica Artística Barueri inscrição",
+  "Academia evolution osasco",
+  "Academia Barueri perto de mim"
+ ],
+ "visao_de_ia": null,
+ "mapa": [
+  {
+   "posicao": 2,
+   "nome": "Academia Evolution",
+   "tipo": "Sala de fitness",
+   "endereco": "R. Salgueiro, 78",
+   "nota": 4.6,
+   "avaliacoes": 61
+  },
+  {
+   "posicao": 3,
+   "nome": "Academia SmithFit",
+   "tipo": "Academia",
+   "endereco": "Av. Itaqui, 346",
+   "nota": 4.6,
+   "avaliacoes": 89
+  },
+  {
+   "posicao": 4,
+   "nome": "Academia Corpo Em Movimento",
+   "tipo": "Personal Trainer para mulheres",
+   "endereco": "Av. Henrique Gonçalves Baptista, 222",
+   "nota": 4.7,
+   "avaliacoes": 69
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Academia Primax - Centro - Barueri",
+   "endereco": "https://www.gurupass.com.br/detalhes-da-academia/academia-primax/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "academia.evolution",
+   "endereco": "https://www.instagram.com/academia.evolution/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academias - Prefeitura de Barueri",
+   "endereco": "https://portal.barueri.sp.gov.br/secretarias/secretaria-de-esportes/academias"
+  },
+  {
+   "posicao": 4,
+   "titulo": "RK FIT BELVAL - Jardim Belval",
+   "endereco": "https://wellhub.com/pt-br/search/partners/rk-fit-belval/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Primax Academia (@primax_academia) • Instagram photos and videos",
+   "endereco": "https://www.instagram.com/primax_academia/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academia Evolution - Barueri",
+   "endereco": "https://wellhub.com/pt-br/search/partners/academia-evolution-896c6f9a-d4a5-42e5-93b8-42bb6738b291/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academia Smart Fit Estrada das Pitas | Barueri - SP",
+   "endereco": "https://www.smartfit.com.br/academias/estrada-das-pitas"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academias em Barueri, SP",
+   "endereco": "https://www.gurupass.com.br/buscar-academias/sp/barueri/?type=city"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Primax Academia | Barueri SP",
+   "endereco": "https://www.facebook.com/primaxfitnesstraining/"
+  },
+  {
+   "posicao": 10,
+   "titulo": "Academia Evolution",
+   "endereco": "https://totalpass.com/br/academias/academia-evolution-0edce8c2-9f57-430e-949f-5e9bf1d861ef/"
+  }
+ ]
+}

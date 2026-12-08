@@ -1,0 +1,68 @@
+nome: 'Cross Espartano'
+regiao: barueri
+bairro: 'Vila Engenho Novo'
+tipo: estudio
+resumo: 'Treino funcional em grupo na Rua Arnaldo Antônio, 197, no Engenho Novo, só à noite nos dias úteis; Basic no Wellhub.'
+endereco: 'R. Arnaldo Antônio, 197 - Vila Engenho Novo, Barueri - SP, 06416-240'
+geo:
+  lat: -23.4846508
+  lng: -46.8910472
+horario:
+  seg:
+  - 17:00-21:00
+  ter:
+  - 17:00-21:00
+  qua:
+  - 17:00-21:00
+  qui:
+  - 17:00-21:00
+  sex:
+  - 17:00-21:00
+  sab: []
+  dom: []
+modalidades:
+- funcional
+atividades_listadas:
+- 'Circuitos funcionais'
+- 'Treino em suspensão'
+- 'Treino funcional'
+comodidades:
+- 'Armários'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Circuitos funcionais", "Treino em suspensão", "Treino funcional"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/cross-espartano-vila-engenho-novo/
+mensalidade: null
+telefone: '(11) 94315-2466'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/cross-espartano-vila-engenho-novo/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o Wellhub mostra o fechamento às 21h01; o guia arredondou para 21h.'
+pendencias:
+- Mensalidade direta
+analise:
+- 'Fica na Rua Arnaldo Antônio, 197, na Vila Engenho Novo. As aulas são das 17h às 21h, de segunda a sexta.'
+- 'O Wellhub lista circuito funcional, treino em suspensão e treino funcional. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-08'
+atualizado_em: '2026-12-08'

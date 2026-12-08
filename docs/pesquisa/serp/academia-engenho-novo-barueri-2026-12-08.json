@@ -1,0 +1,111 @@
+{
+ "busca": "academia engenho novo barueri",
+ "data": "2026-12-08",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/academia-engenho-novo-barueri/",
+ "autocompletar_busca": "academia engenho novo barueri",
+ "autocompletar": [
+  "academia engenho novo",
+  "academia eng novo"
+ ],
+ "perguntas": [
+  "Qual é o valor mensal de uma academia?",
+  "Pode ir 2x por dia na academia?",
+  "Qual é o valor da mensalidade da Nation?",
+  "Qual o valor da mensalidade da academia do Sesc?"
+ ],
+ "outras_pesquisas": [
+  "Academia Impacto engenho novo",
+  "Academia Impacto barueri",
+  "Imagens de academia impacto barueri",
+  "Stone studio integrado barueri",
+  "Academia Impacto preço",
+  "Body up academia barueri",
+  "Bodyup academia carapicuíba",
+  "Avaliações sobre stone studio integrado barueri",
+  "Academia perto de mim",
+  "Stone studio integrado fotos",
+  "Academia impacto itaim Paulista",
+  "Smart Fit"
+ ],
+ "visao_de_ia": null,
+ "mapa": [
+  {
+   "posicao": 2,
+   "nome": "BodyUp Academia Barueri",
+   "tipo": "Academia",
+   "endereco": "Barueri - SP",
+   "nota": 4.7,
+   "avaliacoes": 153
+  },
+  {
+   "posicao": 3,
+   "nome": "SkyFit Estrada dos Romeiros",
+   "tipo": "Academia",
+   "endereco": "Barueri - SP",
+   "nota": 4.8,
+   "avaliacoes": 215
+  },
+  {
+   "posicao": 4,
+   "nome": "STONE STUDIO INTEGRADO",
+   "tipo": "Academia",
+   "endereco": "Barueri - SP",
+   "nota": 5,
+   "avaliacoes": 12
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Stone Studio Integrado - Vila Engenho Novo",
+   "endereco": "https://wellhub.com/pt-br/search/partners/stone-studio-integrado-vila-engenho-novo/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia Impacto (@academia_i)",
+   "endereco": "https://www.instagram.com/academia_i/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academia Impacto - Barueri",
+   "endereco": "https://wellhub.com/pt-br/search/partners/academia-impacto-barueri/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Academia de Musculação em Barueri",
+   "endereco": "https://academiaimpactobarueri.com.br/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academia BodyUp (@bodyupacademia) • Instagram photos and videos",
+   "endereco": "https://www.instagram.com/bodyupacademia/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academias perto de mim em Vila Engenho Novo, Barueri | Vídeos",
+   "endereco": "https://www.trecho.online/pt/barueri/vila-engenho-novo/locais/posts/barueri-academias-rua-belgica-32-vila-engenho-novo-32-vila-engenho-novo-baruerishopping-7b96a59c-7cef-4668-b99c-c2ec39c4ca84"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academia Smart Fit Estrada das Pitas | Barueri - SP",
+   "endereco": "https://www.smartfit.com.br/academias/estrada-das-pitas"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academia BodyUp Barueri",
+   "endereco": "https://totalpass.com/br/academias/stone-academia-82f4b01e-10b1-4499-b225-b0030114881b/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Unidade Barueri",
+   "endereco": "https://www.bluefit.com.br/unidade/barueri"
+  },
+  {
+   "posicao": 10,
+   "titulo": "Stone Studio Integrado (@stoneintegrado)",
+   "endereco": "https://www.instagram.com/stoneintegrado/"
+  }
+ ]
+}

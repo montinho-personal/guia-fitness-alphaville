@@ -1,5 +1,5 @@
 ---
-titulo: "Jiu-jitsu em Barueri: escolas, horários e Wellhub"
+titulo: "Jiu-jitsu em Barueri: escolas, infantil, gratuito e Wellhub"
 descricao: "Onde treinar jiu-jitsu em Barueri: Team Cruz, CT Guerreiros, CT Fuinha, Studio Cathéo Fight e Bluefit, com bairro, horário de turma e plano de Wellhub e TotalPass."
 h1: "Jiu-jitsu em Barueri: onde treinar"
 resposta: "Barueri tem nove lugares com jiu-jitsu para adultos no guia, todos aceitos no Wellhub: Gracie Barra e Studio RR (Vila Universal), Team Cruz (Parque Viana), CT Guerreiros (Jardim Belval), CT Fuinha (Parque dos Camargos), Studio Cathéo Fight (Engenho Novo), RFT (Jardim Paraíso), Soul Warriors (Vila Boa Vista) e a academia Bluefit Barueri (Bethaville). O mais barato no Wellhub é o CT Guerreiros, no Basic. De graça, a Prefeitura oferece jiu-jítsu nas Escolas de Esportes, com inscrição online."
