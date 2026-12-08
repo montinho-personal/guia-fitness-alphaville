@@ -19,9 +19,9 @@ horario:
   sex:
   - 06:00-19:30
   sab:
-  - 09:00-10:30
+  - 08:00-10:30
   dom:
-  - 09:00-10:30
+  - 08:00-10:30
 modalidades:
 - cross-training
 - funcional
@@ -51,6 +51,15 @@ agregadores:
   plano_minimo: Gold+
   preco_plano: R$ 439,99
   url: https://wellhub.com/pt-br/search/partners/blacksheep-alphaville-alphaville-industrial-barueri/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Hyrox", "Cross Training"]
+  musculacao: false
+  conferido_em: '2026-12-08'
+  plano_minimo: TP 4
+  preco_plano: R$ 299,90
+  url: https://totalpass.com/br/academias/blacksheep-alphaville/
 mensalidade:
   valor: R$ 480/mês (plano ilimitado)
   resumo: Plano ilimitado a R$ 480 por mês, em contrato trimestral, semestral ou anual.
@@ -61,19 +70,25 @@ mensalidade:
   - nome: Mês teste
     preco: R$ 400
     condicoes: Só para novos alunos.
+  - nome: Pacote de 5 aulas
+    preco: R$ 325
+    condicoes: R$ 65 por aula. Cross em todas as unidades da rede, com LPO e Hyrox onde houver.
   - nome: Pacote de 10 aulas
     preco: R$ 500
     condicoes: R$ 50 por aula.
+  - nome: Pacote de 20 aulas
+    preco: R$ 900
+    condicoes: R$ 45 por aula.
   - nome: Aula avulsa (drop in)
     preco: R$ 75
     condicoes: Uma aula.
   abrangencia: rede
   fonte: Site oficial da Crosslift Blacksheep (tabela de planos)
   url: https://www.crossliftblacksheep.com.br/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-08'
   aviso: A tabela é da rede, que tem seis unidades em São Paulo; não há preço específico da unidade Alphaville.
 site: https://www.crossliftblacksheep.com.br
-telefone: (11) 97642-8929
+telefone: (11) 98836-5137
 proveniencia:
 - campos:
   - endereco
@@ -88,35 +103,56 @@ proveniencia:
   nivel: fonte-publica
 - campos:
   - mensalidade
+  - telefone
   fonte: Site oficial da Crosslift Blacksheep
   url: https://www.crossliftblacksheep.com.br/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-08'
   nivel: fonte-publica
+- campos:
+  - horario
+  fonte: Site oficial da Crosslift Blacksheep (página HYROX em Alphaville)
+  url: https://crossliftblacksheep.com.br/hyrox-alphaville/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+- campos:
+  - agregadores
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/blacksheep-alphaville/
+  conferido_em: '2026-12-08'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o site oficial (página HYROX em Alphaville) dá sábado e domingo das 8h às 10h30; o Wellhub, das 9h às 10h30; o TotalPass, de segunda a quinta até 21h e sexta até 20h. O guia segue o site oficial.'
+- 'Telefone: o site oficial e o TotalPass dão (11) 98836-5137, que é o WhatsApp da unidade; o Wellhub, (11) 97642-8929.'
+horario_fonte:
+  fonte: Site oficial da Crosslift Blacksheep (página HYROX em Alphaville)
+  url: https://crossliftblacksheep.com.br/hyrox-alphaville/
+  conferido_em: '2026-12-08'
 pendencias:
-- Grade de aulas atual da unidade Alphaville
+- 'Grade de Cross e Cross LPO da unidade (o site publica só a grade de HYROX)'
+- Regra para personal trainer de fora
 analise:
-- Fica no mesmo conjunto de galpões do Templo SA, na Alameda Araguaia, 122. Funciona das 6h às 20h30 de segunda a quinta e até 19h30 na sexta; no fim de semana há uma janela das 9h às 10h30.
-- É a única unidade deste guia que lista Hyrox entre as atividades, ao lado de cross training e treino funcional. A página informa estacionamento, área de pesos livres e personal trainer. No Wellhub, o acesso exige o plano Gold+.
-- 'A rede publica a tabela de planos no site: o ilimitado custa R$ 480 por mês em contrato trimestral ou mais longo, a aula avulsa sai por R$ 75 e há um mês de teste a R$ 400 para novos alunos. Em Alphaville, a unidade oferece o Hybrid, treino voltado a provas de Hyrox; a rede informa que o Hyrox Training Club oficial fica na unidade Moema.'
+- Fica no mesmo conjunto de galpões do Templo SA, na Alameda Araguaia, 122. Funciona das 6h às 20h30 de segunda a quinta e até 19h30 na sexta; no fim de semana há uma janela das 8h às 10h30, segundo o site da rede.
+- É a única unidade deste guia que lista Hyrox entre as atividades, ao lado de cross training e treino funcional. A página informa estacionamento, área de pesos livres e personal trainer. No Wellhub, o acesso exige o plano Gold+; no TotalPass, o TP 4.
+- 'A rede publica a tabela de planos no site: o ilimitado custa R$ 480 por mês em contrato trimestral ou mais longo, a aula avulsa sai por R$ 75 e há um mês de teste a R$ 400 para novos alunos. Desde a conferência de 8 de dezembro de 2026, o site da rede apresenta a unidade de Alphaville como HYROX Training Club oficial, ao lado de Moema, com aulas de HYROX de uma hora em todos os dias úteis e no domingo, às 8h.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-08'
 acesso_avulso:
 - tipo: aula-experimental
-  nome: Aula experimental de Hybrid
+  nome: Aula experimental de HYROX
   modalidades: [cross-training, hyrox]
   musculacao: false
   preco: { situacao: a-consultar }
   regras: ['Agendamento pelo WhatsApp da unidade.']
-  destino: { tipo: reserva, url: 'https://crossliftblacksheep.com.br/hybrid-alphaville/' }
+  destino: { tipo: reserva, url: 'https://crossliftblacksheep.com.br/hyrox-alphaville/' }
   situacao: confirmada
-  fonte: Site oficial da Crosslift Blacksheep (página Hybrid Alphaville)
-  url: https://crossliftblacksheep.com.br/hybrid-alphaville/
-  conferido_em: '2026-11-13'
+  fonte: Site oficial da Crosslift Blacksheep (página HYROX em Alphaville)
+  url: https://crossliftblacksheep.com.br/hyrox-alphaville/
+  conferido_em: '2026-12-08'
 - tipo: diaria
   nome: Aula avulsa (drop in)
   modalidades: [cross-training]

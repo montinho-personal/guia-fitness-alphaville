@@ -24,9 +24,9 @@ perguntas:
   - p: "Onde tem CrossFit em Barueri?"
     r: "Na cidade de Barueri, fora de Alphaville, a Unika CF fica na Rua da Prata, 102, no Jardim dos Camargos. A CrossFit Barueri, apesar do nome, fica em Alphaville, na Av. Juruá, 307."
   - p: "CrossFit aceita Wellhub e TotalPass?"
-    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross do Silver e Unika CF do Silver, com o CrossFit listado a partir do Gold. No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, Unika CF do TP 3 e OdinCross do TP 2."
+    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross do Silver e Unika CF do Silver, com o CrossFit listado a partir do Gold. No TotalPass: Templo SA, CrossFit Barueri e BlackSheep a partir do TP 4, Unika CF do TP 3 e OdinCross do TP 2."
   - p: "Tem CrossFit no domingo em Alphaville?"
-    r: "Templo SA e BlackSheep listam uma aula no domingo, das 9h às 10h30, e a Unika CF, das 9h às 10h. A CrossFit Barueri não lista domingo."
+    r: "O Templo SA lista domingo das 9h às 10h30, o BlackSheep das 8h às 10h30 (pelo site da rede) e a Unika CF das 9h às 10h. A CrossFit Barueri não lista domingo."
   - p: "Tem CrossFit infantil em Barueri?"
     r: "A Unika CF lista CrossFit infantil no Wellhub. Nos outros boxes, pergunte se há turma kids."
   - p: "O que é mais barato, CrossFit ou academia?"
@@ -39,7 +39,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não é coach de CrossFit nem tem relação com os boxes citados; o bloco dele no rodapé é publicidade.
@@ -51,7 +51,7 @@ Os três ficam no Alphaville Industrial, a poucos minutos um do outro. O [Templo
 | Box | Dias úteis | Fim de semana | Wellhub | TotalPass |
 |---|---|---|---|---|
 | CrossFit Barueri | 6h às 22h30 (sexta até 21h30) | sábado 7h ao meio-dia | Gold | TP 4 |
-| BlackSheep Alphaville | 6h às 20h30 (sexta até 19h30) | sábado e domingo 9h às 10h30 | Gold+ | não consta |
+| BlackSheep Alphaville | 6h às 20h30 (sexta até 19h30) | sábado e domingo 8h às 10h30 | Gold+ | TP 4 |
 | Templo SA | manhã até 13h e fim de tarde | sábado e domingo 9h às 10h30 | Gold | TP 4 |
 
 Os horários vêm dos agregadores e mostram a janela de aulas, não porta aberta o dia todo. Peça a grade de turmas antes de se matricular.
@@ -82,7 +82,7 @@ Se a ideia é treino em circuito, sem levantamento olímpico, veja [treino funci
 
 ## E o Hyrox?
 
-O BlackSheep informa no site que, em Alphaville, oferece o Hybrid, um treino voltado à prova, e que as aulas de Hyrox propriamente ditas ficam na unidade de Moema, em São Paulo. Já a busca de Hyrox do Wellhub, lida em 23/11/2026, lista Hyrox entre as atividades do BlackSheep Alphaville (a partir do Gold+) e da OBox, na Av. dos Parques, 329, do lado de Alphaville em Santana de Parnaíba (a partir do Gold), que ainda não tem ficha no guia. O [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas de Hyrox e se diz Training Club oficial em posts do próprio box no Instagram; o site dele não cita a prova, e o guia não conseguiu conferir na busca oficial. As opções por bairro estão em [Hyrox em Barueri](/guias/hyrox-barueri/) e [Hyrox em Santana de Parnaíba](/guias/hyrox-santana-de-parnaiba/). O formato da prova e as opções da região estão em [Hyrox: o que é e como funciona](/modalidades/hyrox/) e em [Hyrox ou CrossFit](/guias/hyrox-ou-crossfit/).
+O BlackSheep informa no site, conferido em 8 de dezembro de 2026, que a unidade de Alphaville é HYROX Training Club oficial, como a de Moema, com aulas de HYROX todos os dias úteis e no domingo. Já a busca de Hyrox do Wellhub, lida em 23/11/2026, lista Hyrox entre as atividades do BlackSheep Alphaville (a partir do Gold+) e da OBox, na Av. dos Parques, 329, do lado de Alphaville em Santana de Parnaíba (a partir do Gold), que ainda não tem ficha no guia. O [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas de Hyrox e se diz Training Club oficial em posts do próprio box no Instagram; o site dele não cita a prova, e o guia não conseguiu conferir na busca oficial. As opções por bairro estão em [Hyrox em Barueri](/guias/hyrox-barueri/) e [Hyrox em Santana de Parnaíba](/guias/hyrox-santana-de-parnaiba/). O formato da prova e as opções da região estão em [Hyrox: o que é e como funciona](/modalidades/hyrox/) e em [Hyrox ou CrossFit](/guias/hyrox-ou-crossfit/).
 
 ## Como escolher um box
 

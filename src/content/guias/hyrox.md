@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** O Montinho, personal da região que também prepara pessoas para o Hyrox, cuida deste guia. O bloco com o serviço dele, embaixo, é publicidade; as informações sobre a prova vêm apenas do site oficial.
@@ -72,7 +72,7 @@ Quem já faz aulas em box costuma se perguntar se vale migrar. A comparação [H
 
 ## Onde treinar na região
 
-Entre as academias com ficha no guia, o [BlackSheep Alphaville](/academias/blacksheep-alphaville/) é a única que lista Hyrox nas atividades. Segundo a rede, o clube de treino oficial da marca fica na unidade de Moema, e não em Alphaville. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/) lista "Treino Híbrido" entre as atividades; pergunte o que a aula inclui.
+Entre as academias com ficha no guia, o [BlackSheep Alphaville](/academias/blacksheep-alphaville/) é a única que lista Hyrox nas atividades. O site da rede, conferido em 8 de dezembro de 2026, apresenta a unidade de Alphaville como HYROX Training Club oficial, ao lado da de Moema. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/) lista "Treino Híbrido" entre as atividades; pergunte o que a aula inclui.
 
 O site oficial tem uma busca de Training Clubs. O guia não conferiu quais endereços da região aparecem nela, então vale consultar antes de escolher. Nenhuma ficha do guia menciona SkiErg, trenó ou remo: pergunte na academia se esses aparelhos existem.
 
