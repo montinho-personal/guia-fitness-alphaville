@@ -34,7 +34,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-18
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** Quem escreve e cuida deste guia trabalha como personal em Alphaville: o Montinho. Ao final aparece um anúncio dele, e é só lá que ele se oferece. O conteúdo vale para quem for começar com outro profissional também.
@@ -69,7 +69,7 @@ Nas demais, pergunte na recepção se existe aula experimental, diária ou passe
 
 ## Quem orienta no salão
 
-Algumas fichas mostram que tipo de apoio o novato encontra. A **Smart Fit Sodimac**, no 2º pavimento do estacionamento da Sodimac, informa professores formados e anuncia o Plano Smart a R$ 149,90 mensais, com fidelidade. Já a **Scelta**, situada no Alphaville Empresarial, anuncia personal trainer e fisioterapeuta entre as facilidades da casa.
+Algumas fichas mostram que tipo de apoio o novato encontra. A **Smart Fit Sodimac**, no 2º pavimento do estacionamento da Sodimac, informa professores formados e anuncia o Plano Fit a R$ 129,90 mensais, com fidelidade. Já a **Scelta**, situada no Alphaville Empresarial, anuncia personal trainer e fisioterapeuta entre as facilidades da casa.
 
 O professor do salão esclarece dúvidas e monta uma ficha, mas cuida de muita gente ao mesmo tempo. Para quem precisa de alguém olhando cada repetição, o personal cumpre outro papel. A diferença está explicada em [academia ou personal](/guias/academia-ou-personal/).
 

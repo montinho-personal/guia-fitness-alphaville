@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-08
 ---
 
 > **Transparência.** O Montinho, personal trainer da região de Alphaville, edita este guia. Ao pé da página, o serviço dele aparece em formato de anúncio, e é isso que ele é.
@@ -70,7 +70,7 @@ A ficha registra estacionamento, mas as regras e o custo ainda não foram confir
 
 ## Outras opções no Alphaville Industrial
 
-- [Smart Fit Sodimac Alphaville](/academias/smart-fit-sodimac-alphaville/), na Alameda Araguaia, tem preço publicado: Plano Smart a R$ 149,90 com fidelidade. Veja também o [artigo sobre personal nessa unidade](/guias/personal-trainer-smart-fit-sodimac-alphaville/).
+- [Smart Fit Sodimac Alphaville](/academias/smart-fit-sodimac-alphaville/), na Alameda Araguaia, tem preço publicado: Plano Fit a R$ 129,90 com fidelidade. Veja também o [artigo sobre personal nessa unidade](/guias/personal-trainer-smart-fit-sodimac-alphaville/).
 - [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/), na Av. Juruá, publica funcionamento 24 horas. Leia o [texto sobre personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/) e a lista de [academias 24 horas](/ferramentas/academias-abertas-alphaville/).
 
 Para um panorama da região, a página [personal trainer em Alphaville](/guias/personal-trainer-alphaville/) reúne os formatos de treino acompanhado.

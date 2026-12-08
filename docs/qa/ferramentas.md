@@ -12,8 +12,8 @@ achados e o que foi corrigido.
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
-| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026 |
-| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
+| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026 |
+| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
@@ -329,3 +329,31 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 **Decisão do Renato (07/12/2026):** as faixas de preço de personal diferiam da referência atual do Personal por Perto (ajustes de 18/11). Ele mandou alinhar com a atual: faixas copiadas da página de lá, Tamboré e Aldeia com faixa própria e total do mês de 2 a 3× igual ao pacote de referência. Teste novo em `tests/preco-personal.test.ts`.
 
 **Menores, sem correção agora:** preço: parâmetros UTM somem ao recalcular e `freq` fica na URL no modo online. Hyrox: meta decimal lida como minutos e "40:00" como horas; estação "0:00" tratada como vazia; parâmetros inválidos ignorados sem aviso; foco no erro ao carregar pela URL; aviso ao vivo verboso; alvos de toque entre 24 e 43 px; tabelas sem legenda; borda dos campos com contraste 2,54:1; "(arredondado)" e "pagos pelo profissional" fixos no texto; conta de 4 contra 4,33 sessões por mês; afirmação sobre condomínio sem fonte. Não conferido: cargas, trenós de 2 × 25 m e regras do Pro (hyrox.com bloqueado neste ambiente).
+
+### Rodada 10 — 08/12/2026: treino no condomínio e academia perto de casa ou do trabalho
+
+**Especialistas:**
+- **QA funcional** (Playwright, Chromium): todos os equipamentos, dias, experiência, local e região; seletor próprio; URL com valores inválidos; recarregar, link compartilhado e voltar; geolocalização permitida, fora da região e negada; os 5 raios, as 8 opções de horário e os filtros; 170 links internos, todos 200.
+- **Mobile e acessibilidade** (Pixel 7, iPhone 13 e 320 px, axe-core): largura, área de toque, contraste de foco e bordas, ordem de Tab, nomes acessíveis, regiões ao vivo e foco depois de cada ação.
+- **Auditor de cálculos:** referência independente. Condomínio: as 65.536 combinações de equipamento, 0 divergências. Caminho: 41 pontos × 41 destinos × 5 raios (8.405 buscas) contra as 115 fichas, 0 divergências. Também conferiu os 41 pontos no OpenStreetMap e os preços citados nos sites.
+
+**Erros corrigidos:**
+- As duas ferramentas: mudar um campo depois do resultado deixava resultado, URL e mensagem do WhatsApp com os dados antigos (o botão mandava a lista errada). Agora o resultado acompanha o formulário.
+- Caminho: "Aumente a distância para vê-la" aparecia quando a mais próxima ficava além de 5 km (`?a=aldeia-da-serra&r=3`, RK Fit a 5,3 km) e "tire um dos filtros" aparecia sem filtro marcado. Nova função `dicaSemResultado` em `src/lib/caminho.ts`.
+- Caminho: um erro depois de uma busca válida deixava a busca antiga na URL e recarregar trazia o resultado de volta. Agora o erro limpa o endereço.
+- Caminho: com "Minha localização" e um destino, a URL gravava só `?b=`, que não restaura nada. Agora não grava parâmetros quando a saída é a localização.
+- Caminho (acessibilidade): o erro ficava fora da tela quando o foco ia para o campo (no iPhone 13, a 806 px numa tela de 664). Agora aparece logo abaixo do campo culpado, com `aria-invalid` e `aria-describedby`.
+- Caminho (mobile): o checkbox "Só academias com musculação" ficava espremido (17,4 × 22 px). Agora 22 × 22.
+- Condomínio (acessibilidade): contorno de foco dos botões do resultado com 2,93:1 sobre o fundo escuro. Agora #FF8A33.
+- Condomínio: "Como dividir a semana" dizia que, com 2 ou 3 dias, todo grupo aparece mais de uma vez; com 2 dias, agachar, levantar do chão, abdômen e cardio aparecem uma vez. Texto corrigido.
+- Condomínio: a resposta direta falava em "cinco grupos de força" (a página usa quatro, com o abdômen à parte).
+- Condomínio: o aviso de pernas citava halteres para quem marcou só kettlebell. Agora cita o peso marcado.
+- Dado: a Smart Fit Sodimac Alphaville passou a ter Plano Fit a R$ 129,90 (site oficial, 08/12/2026), e o Black está em promoção a R$ 139,90 por 12 meses. A ficha dizia "a partir de R$ 149,90" e "sem Plano Fit". Ficha e 11 páginas corrigidas (rede Smart Fit em Barueri, preços, Tamboré, região, Ironberg ou Smart Fit e quatro guias de personal).
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA10): dica sem resultado nos casos dentro e fora do maior raio, com e sem filtro; URL limpa no erro e com localização; resultado que acompanha o formulário nas duas ferramentas; erro ligado ao campo; checkbox e contorno de foco. Antes das correções falhavam (2 falhas). `npm run verificar`: 162 testes, 0 erros, 162 avisos de auditoria (mesma base do dia). Reteste no navegador (iPhone 13): todos os casos acima passam, sem erro de JavaScript.
+
+**Pendente:**
+- Ponto "Aldeia da Serra (praça central)" (-23.4979, -46.9491): no OpenStreetMap é o centro de uma área administrativa, e a busca reversa devolve Avenida dos Lagos, Jardim Belval; dali nenhuma ficha fica a menos de 5 km. Trocar a coordenada pede uma fonte para o ponto (decisão do Renato: qual lugar representa a Aldeia da Serra).
+- Ironberg R$ 399: a página de planos é montada por JavaScript e não mostrou preço ao auditor; fica para a próxima conferência da ficha.
+- Menores: o resultado é anunciado só pelo título (não pelo resumo); link do nome da academia com 22,5 px de altura; "5,0 km" e "3,0 km" com ",0"; em 320 px o seletor "Para onde vai" corta o texto; com "Em casa", o WhatsApp ainda diz "simulador de treino em condomínio"; com localização e destino, o WhatsApp presume "trabalho"; título "Nenhuma academia" quando boxes estão incluídos; feriado municipal não é pulado ao escolher "dia útil"; a resposta direta do caminho cita 7 das 19 academias sem "entre elas"; a pergunta "O que não pode faltar" cita banco regulável sem fonte (pela regra do simulador, o kettlebell empata com os halteres); "Aparelhos de perna" é um item só.
+

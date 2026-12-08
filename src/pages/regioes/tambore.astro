@@ -13,7 +13,7 @@ import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, agregador, abreDomingo, faixasDia, dataIso, type Academia } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-11-17') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-12-08') };
 const todas = await academias();
 const pega = (ids: string[]) => ids.map((id) => todas.find((a) => a.id === id)).filter((a): a is Academia => !!a);
 // Grupos por onde ficam. A lista é fixa porque "Tamboré" no nome nem sempre quer dizer o bairro.
@@ -66,7 +66,7 @@ const __todasDestaque = await __academias();
       <p>Parte do Tamboré pertence a Santana de Parnaíba. Ali ficam a <a href="/academias/g13-alphaville-tambore/">G13 BJJ Alphaville</a>, escola de jiu-jitsu com muay thai e boxe junto ao Residencial Tamboré III, e a <a href="/academias/arena-tambore/">Arena Tamboré</a>, na Alameda América, 440, com beach tennis, futevôlei e vôlei. Nenhuma das duas é academia de musculação.</p>
 
       <h2>Com Tamboré no nome, em Alphaville Industrial</h2>
-      <p>Duas opções levam Tamboré no nome, mas ficam na Alameda Araguaia, em Alphaville Industrial. A <a href="/academias/smart-fit-carrefour-tambore/">Smart Fit do Carrefour Hiper Tamboré</a>, no número 2751, tem o Plano Fit mais barato entre as Smart Fit da região: {sfc.data.mensalidade?.valor} por mês. A <a href="/academias/prainha-tambore/">Prainha Tamboré</a>, no 3628, é arena de beach tennis. A outra Smart Fit da Alameda Araguaia é a <a href="/academias/smart-fit-sodimac-alphaville/">Smart Fit Sodimac</a>, {sfs.data.mensalidade?.valor} por mês.</p>
+      <p>Duas opções levam Tamboré no nome, mas ficam na Alameda Araguaia, em Alphaville Industrial. A <a href="/academias/smart-fit-carrefour-tambore/">Smart Fit do Carrefour Hiper Tamboré</a>, no número 2751, tem o Plano Fit {sfc.data.mensalidade?.valor} por mês, o mesmo preço da unidade da Sodimac, mas com adesão. A <a href="/academias/prainha-tambore/">Prainha Tamboré</a>, no 3628, é arena de beach tennis. A outra Smart Fit da Alameda Araguaia é a <a href="/academias/smart-fit-sodimac-alphaville/">Smart Fit Sodimac</a>, {sfs.data.mensalidade?.valor} por mês.</p>
 
       <h2>Como escolher</h2>
       <ul>
