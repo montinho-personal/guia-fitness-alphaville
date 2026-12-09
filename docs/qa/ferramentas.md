@@ -14,8 +14,8 @@ achados e o que foi corrigido.
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
-| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026 |
-| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
+| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026 |
+| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
@@ -356,4 +356,28 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - ~~Ponto "Aldeia da Serra (praça central)" (-23.4979, -46.9491): no OpenStreetMap é o centro de uma área administrativa, e a busca reversa devolve Avenida dos Lagos, Jardim Belval; dali nenhuma ficha fica a menos de 5 km. Trocar a coordenada pede uma fonte para o ponto (decisão do Renato: qual lugar representa a Aldeia da Serra).~~ Resolvido em 09/12/2026: o Renato indicou o centro comercial na Av. dos Pinheiros; o ponto passou para -23.4955, -46.9648 (Av. dos Pássaros, junto ao cruzamento, conferido na busca reversa do OpenStreetMap) e virou "Aldeia da Serra (centrinho da Av. dos Pinheiros)".
 - ~~Ironberg R$ 399: a página de planos é montada por JavaScript e não mostrou preço ao auditor; fica para a próxima conferência da ficha.~~ Resolvido em 09/12/2026: o Renato confirmou R$ 399 por mês no plano anual; a pendência da ficha virou divergência registrada (o site da unidade mostra R$ 399,99).
 - Menores: o resultado é anunciado só pelo título (não pelo resumo); link do nome da academia com 22,5 px de altura; "5,0 km" e "3,0 km" com ",0"; em 320 px o seletor "Para onde vai" corta o texto; com "Em casa", o WhatsApp ainda diz "simulador de treino em condomínio"; com localização e destino, o WhatsApp presume "trabalho"; título "Nenhuma academia" quando boxes estão incluídos; feriado municipal não é pulado ao escolher "dia útil"; a resposta direta do caminho cita 7 das 19 academias sem "entre elas"; a pergunta "O que não pode faltar" cita banco regulável sem fonte (pela regra do simulador, o kettlebell empata com os halteres); "Aparelhos de perna" é um item só.
+
+### Rodada 11 — 09/12/2026: buscador Wellhub e TotalPass e academias abertas
+
+**Funcional (Playwright, build local):** 792 combinações de benefício, região, plano e modalidade e 2.268 pares no modo "qual plano cobre as duas", comparados com um cálculo próprio a partir das fichas; 1.248 buscas de horário (13 datas com Natal, 1º de janeiro e domingos, 15 horários com 00:00 e 23:59, 4 durações, 4 regiões); 520 links internos com 200; sem erro de console.
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** sem estouro de largura, contraste AA, rótulos, foco visível, `aria-live` nos resultados, teclado de data e hora.
+**Cálculos:** 139 entradas de agregador conferidas contra a tabela de planos; contagens e listas do texto refeitas à mão; casos de horário em 23:30, 00:00, faixa que cruza a meia-noite, 24h e feriado.
+
+**Erros achados e corrigidos:**
+- Abertas: o campo "Chego às" tinha `step="900"` e o navegador barrava 18:10 ou 23:59. Agora aceita qualquer minuto.
+- Abertas: `?regiao=barueri` sem data mostrava a lista de domingo de todas as regiões, e trocar a região não refazia a busca. Agora a região da URL filtra e a troca refaz o resultado.
+- Abertas: "Seu treino termina às meia-noite" e "das 23h às meia-noite". Nova função `asHora` ("à meia-noite").
+- Abertas: depois de um botão de ajuste ("Chegar 1 hora antes"), o foco caía no `body`; agora vai para o resumo do resultado.
+- Abertas: a FAQ de 24 horas repetia o nome da Gaviões; a lista "fecham depois das 22h" mostrava a Panobianco como "meia-noite" sem dizer que na sexta fecha às 23h.
+- Wellhub e TotalPass: a página dava "16 de novembro" para a tabela do TotalPass, conferida em 17/11.
+- Wellhub e TotalPass: unidade sem lista de atividades aparecia como "não lista yoga" no modo plano e "a confirmar" no modo par. Agora fica a confirmar nos dois.
+- Dado: a Unika CF estava como Silver no Wellhub, mas a própria ficha registra que o CrossFit, única atividade dela, só aparece a partir do Gold. Ficha, guia de Bethaville e guia de CrossFit corrigidos.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA11): `asHora`, plano mínimo nunca abaixo do plano citado na nota da ficha (varre todas as fichas), data própria do TotalPass, foco no resumo, hora livre, região da URL e "a confirmar" sem lista. Antes das correções falhavam (3 falhas, mais 1 depois do QA funcional). `npm run verificar`: 0 erros, 161 avisos (mesma base do dia). Reteste no navegador: todos os casos passam, sem erro de JavaScript.
+
+**Pendente:**
+- MaxFit: a terça está como 07:00-12:00 e 12:00-22:00 e os outros dias úteis como 14:00-22:00; parece erro na ficha, mas corrigir pede conferir na fonte (Wellhub) na próxima revisão da ficha.
+- Liffe Pilates e Voll Pilates: o agregador marca `musculacao: true`, mas a ficha não lista musculação; conferir na página do Wellhub.
+- Fábrica Premium (Santana de Parnaíba) entra na lista "domingo em Alphaville e Tamboré" do texto; os filtros já a excluem.
+- Menores: "Chegar 1 hora antes" com 00:00 não muda nada; `?atalho=` inválido deixa a data vazia; o modo par apaga da URL o estado do modo plano; voltar do navegador sai da página (as duas usam `replaceState`); chips de região com 35 px de altura; a barra do WhatsApp cobre os ajustes a 320 px; "Atualizado em 17/11/2026" na página de benefícios, com fichas conferidas depois.
 

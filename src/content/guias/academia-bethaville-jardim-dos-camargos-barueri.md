@@ -46,14 +46,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-09
 perguntas:
   - p: "Qual o horário da Bluefit Barueri, em Bethaville?"
     r: "Pela ficha do guia, das 5h às 23h59 de segunda a sexta, das 8h às 16h no sábado e das 10h às 16h no domingo. Confirme feriados na unidade."
   - p: "Quanto custa a Bluefit Barueri?"
     r: "O guia não encontrou a mensalidade da unidade publicada. No Wellhub, ela entra pelo Silver+ (R$ 199,99 por mês, pela tabela de novembro de 2026). Para comparar com outras redes da cidade, veja o guia Panobianco, Bluefit ou Gaviões."
   - p: "Quanto custa o Wellhub (Gympass) por mês?"
-    r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. Em Bethaville e no Jardim dos Camargos, a Academia Dekster entra pelo Basic (R$ 69,99), a Unika CF e a Voll Pilates pelo Silver (R$ 149,99), a Bluefit pelo Silver+ (R$ 199,99) e o S & L Studio Pilates pelo Gold+ (R$ 439,99)."
+    r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. Em Bethaville e no Jardim dos Camargos, a Academia Dekster entra pelo Basic (R$ 69,99), a Voll Pilates pelo Silver (R$ 149,99), a Bluefit pelo Silver+ (R$ 199,99), a Unika CF pelo Gold (R$ 319,99), plano em que aparecem as aulas de CrossFit, e o S & L Studio Pilates pelo Gold+ (R$ 439,99)."
   - p: "Tem academia aberta no domingo em Bethaville?"
     r: "A Bluefit Barueri abre no domingo das 10h às 16h, pela ficha do guia. A Unika CF tem aula no domingo das 9h às 10h. Os estúdios de pilates e a Dekster não abrem no domingo."
   - p: "Onde fazer pilates em Bethaville?"
@@ -77,7 +77,7 @@ Bethaville e o Jardim dos Camargos têm três lugares para musculação ou trein
 | Lugar | Dias úteis | Sábado | Domingo | Wellhub | TotalPass |
 |---|---|---|---|---|---|
 | Bluefit Barueri | 5h às 23h59 | 8h às 16h | 10h às 16h | Silver+ | — |
-| Unika CF | 6h às 22h (sexta até 21h) | 9h às 11h | 9h às 10h | Silver | TP 3 |
+| Unika CF | 6h às 22h (sexta até 21h) | 9h às 11h | 9h às 10h | Gold | TP 3 |
 | Dekster | 15h às 22h | Não informado | Fechada | Basic | — |
 
 *Horários das fichas, conferidos nas páginas do Wellhub e do TotalPass. Planos conferidos em novembro e dezembro de 2026. "—" quer dizer que o guia não encontrou o lugar no agregador. Nenhum dos três publica mensalidade.*

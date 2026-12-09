@@ -439,3 +439,46 @@ test('QA10: caminho limpa a URL no erro e com localização; os dois resultados 
   assert.ok(/addEventListener\('change'[^\n]*if \(!res\.hidden\) calcular\(false\)/.test(tc));
   assert.ok(/\.tc-res \.tc-bt:focus-visible \{ outline-color: #FF8A33/.test(tc));
 });
+
+// QA11 (09/12/2026): buscador Wellhub e TotalPass e academias abertas.
+test('QA11: hora com a preposição certa ("à meia-noite", não "às meia-noite")', async () => {
+  const { asHora } = await import('../src/lib/horarios.ts');
+  assert.equal(asHora(1440), 'à meia-noite');
+  assert.equal(asHora(1380), 'às 23h');
+  assert.equal(asHora(1410), 'às 23h30');
+  const src = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.doesNotMatch(src, /às \$\{fimTxt\}|termina às \$\{hora\(/);
+});
+
+test('QA11: plano mínimo do Wellhub não fica abaixo do plano em que a nota da ficha diz que as aulas aparecem', () => {
+  const ORDEM = ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold', 'Gold+', 'Platinum', 'Diamond', 'Diamond+'];
+  const dir = 'src/data/academias/';
+  for (const f of readdirSync(dir)) {
+    const y = readFileSync(dir + f, 'utf8');
+    const bloco = y.split(/\n- nome: /).find((b) => b.startsWith('Wellhub'));
+    if (!bloco) continue;
+    const nota = /nota: .*a partir do plano (\w+\+?)/.exec(bloco);
+    if (!nota) continue;
+    const min = /plano_minimo: (\S+)/.exec(bloco)![1];
+    assert.ok(ORDEM.indexOf(min) >= ORDEM.indexOf(nota[1]), `${f}: plano_minimo ${min}, mas a nota diz ${nota[1]}`);
+  }
+});
+
+test('QA11: TotalPass com a própria data de conferência; foco volta ao resumo depois de um ajuste', () => {
+  const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.match(wt, /planos\.totalpass\.conferido_em/);
+  assert.match(wt, /url: planos\.totalpass\.url, data: dataLonga\(confTP\)/);
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.match(ab, /id="ab-resumo" aria-live="polite" tabindex="-1"/);
+  assert.match(ab, /buscar\('ajuste'\);[\s\S]{0,200}resumo\.focus\(\)/);
+});
+
+test('QA11: hora livre no formulário, região da URL filtra e benefício sem lista de atividades fica a confirmar', () => {
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.doesNotMatch(ab, /name="hora" step="900"/);
+  assert.match(ab, /buscar\('link:regiao'\)/);
+  assert.match(ab, /el\('regiao'\)\.addEventListener\('change'/);
+  const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.match(wt, /modsConf: Object\.keys\(MODS_BEN\)\.filter\(\(m\) => cobreModalidade\(e, m\) === null\)/);
+  assert.match(wt, /não detalha as atividades/);
+});
