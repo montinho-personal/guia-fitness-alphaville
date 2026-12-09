@@ -40,10 +40,10 @@ agregadores:
   atividades: ["CrossFit", "CrossFit infantil"]
   musculacao: false
   conferido_em: '2026-11-17'
-  plano_minimo: Silver
-  preco_plano: R$ 149,99
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
   url: https://wellhub.com/pt-br/search/partners/unika-cf-barueri/
-  nota: Na página do Wellhub, as aulas de CrossFit aparecem a partir do plano Gold.
+  nota: 'A página do Wellhub mostra "a partir do Silver", mas as aulas de CrossFit, as únicas da unidade, aparecem a partir do plano Gold; o guia usa o Gold.'
 - nome: TotalPass
   situacao: confirmada
   planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
@@ -90,4 +90,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-09'

@@ -56,6 +56,9 @@ const proximoFeriado = feriados.find((f) => f.data >= hojeSP);
 const lista = (xs: Un[]) => xs.map((x) => x.nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const faixaDia = (x: Un, dia: string) => faixasTexto(x.horario[dia as 'dom'].map(faixaMin));
 const fechaDia = (x: Un, dia: string) => hora(Math.max(...x.horario[dia as 'dom'].map((s) => faixaMin(s)[1])));
+// Fechamento nos dias úteis: um horário só quando é igual de segunda a sexta; senão, o diferente vem à parte (ex.: "meia-noite; sexta, 23h").
+const fechaUteis = (x: Un) => { const u = ['seg', 'ter', 'qua', 'qui', 'sex'] as const, base = fechaDia(x, 'seg'); const dif = u.filter((d) => fechaDia(x, d) !== base); return dif.length ? `${base}; ${dif.map((d) => `${NOME_UTIL[d]}, ${fechaDia(x, d)}`).join('; ')}` : base; };
+const NOME_UTIL: Record<string, string> = { seg: 'segunda', ter: 'terça', qua: 'quarta', qui: 'quinta', sex: 'sexta' };
 const porLugar = (xs: Un[]) => ['Alphaville', 'Tamboré', 'Barueri', 'Santana de Parnaíba'].map((l) => [l, xs.filter((x) => x.lugar === l)] as const).filter(([, v]) => v.length);
 
 const titulo = 'Academias abertas aos domingos e 24h em Alphaville';
@@ -63,7 +66,7 @@ const descricao = 'Veja quais academias de Alphaville, Tamboré e Barueri abrem 
 const perguntas = [
   { p: 'Quais academias abrem domingo em Alphaville?', r: `Com horário de domingo publicado e conferido, em Alphaville e Tamboré: ${lista(domingo.filter((x) => x.lugar === 'Alphaville' || x.lugar === 'Tamboré'))}. O horário mais comum é das 8h às 14h.` },
   { p: 'Quais academias abrem domingo em Barueri?', r: `Na cidade de Barueri, fora de Alphaville: ${lista(domingo.filter((x) => x.lugar === 'Barueri')) || 'nenhuma com ficha no guia'}. As unidades da Smart Fit do Centro e do Parque Shopping abrem das 8h às 14h.` },
-  { p: 'Existe academia 24 horas em Alphaville?', r: `${h24todos.length ? `Com 24 horas confirmadas nos sete dias da grade: ${lista(h24todos)}.` : 'Nenhuma unidade tem 24 horas confirmadas nos sete dias.'}${h24parcial.length ? ` ${lista(h24parcial)} ${h24parcial.length === 1 ? 'funciona' : 'funcionam'} 24 horas só em parte da semana: ${h24parcial.map((x) => `${x.nome}, ${diasTexto(x.d24)}`).join('; ')}.` : ''}` },
+  { p: 'Existe academia 24 horas em Alphaville?', r: `${h24todos.length ? `Com 24 horas confirmadas nos sete dias da grade: ${lista(h24todos)}.` : 'Nenhuma unidade tem 24 horas confirmadas nos sete dias.'}${h24parcial.length ? ` ${lista(h24parcial)} ${h24parcial.length === 1 ? `funciona 24 horas só em parte da semana: ${diasTexto(h24parcial[0].d24)}.` : `funcionam 24 horas só em parte da semana: ${h24parcial.map((x) => `${x.nome}, ${diasTexto(x.d24)}`).join('; ')}.`}` : ''}` },
   { p: 'Como funciona a academia 24 horas?', r: 'A porta fica aberta a qualquer hora, mas o que funciona de madrugada muda de uma academia para outra. Nas fichas do guia, a Ironberg Alphaville publica 24 horas todos os dias, inclusive em feriados, e é só musculação, sem grade de aulas coletivas. A Gaviões 24h Alphaville aparece com 24 horas de segunda a sábado; o domingo diverge entre Wellhub e TotalPass, e nenhuma das fontes diz se há equipe de madrugada. Antes de contar com o horário, pergunte na recepção se há professor à noite, se as aulas acontecem só em horário comercial e se o feriado segue o horário normal.' },
   { p: 'Tem academia 24 horas em Barueri?', r: 'As opções 24 horas ficam no lado de Alphaville, que pertence a Barueri: a Ironberg, na Estrada da Aldeinha, e a Gaviões 24h, na Av. Juruá. Na cidade de Barueri fora de Alphaville, nenhuma academia com ficha tem horário de 24 horas.' },
   { p: 'Academia abre em feriado?', r: `Depende da unidade. ${comPadraoFeriado.length} academias publicam uma grade genérica para feriados (${lista(comPadraoFeriado)}), que o buscador mostra como "horário padrão de feriados". Ela não garante o horário de uma data específica: confirme na véspera. Nas demais, o horário do feriado fica a confirmar.` },
@@ -102,7 +105,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         <label class="campo"><span class="rotulo">Região</span>
           <select name="regiao"><option value="">Todas</option>{Object.entries(REGIOES).map(([k, v]) => <option value={k}>{k === 'alphaville' ? 'Alphaville e Tamboré' : v.nome}</option>)}</select></label>
         <label class="campo"><span class="rotulo">Data</span><input type="date" name="data" required></label>
-        <label class="campo"><span class="rotulo">Chego às</span><input type="time" name="hora" step="900"></label>
+        <label class="campo"><span class="rotulo">Chego às</span><input type="time" name="hora" step="60"></label>
         <label class="campo"><span class="rotulo">Vou treinar</span>
           <select name="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hora</option><option value="75">1h15</option><option value="90">1h30</option><option value="120">2 horas</option></select></label>
       </div>
@@ -112,7 +115,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
 
     <section class="bloco fino" aria-labelledby="ab-res-t" id="ab-res">
       <div class="cab"><h2 id="ab-res-t">Abertas aos domingos</h2></div>
-      <p class="ab-resumo" id="ab-resumo" aria-live="polite">{domingo.length} academias de musculação com horário de domingo publicado. Escolha uma data para conferir feriados e exceções.</p>
+      <p class="ab-resumo" id="ab-resumo" aria-live="polite" tabindex="-1">{domingo.length} academias de musculação com horário de domingo publicado. Escolha uma data para conferir feriados e exceções.</p>
       <p class="ab-aviso">O horário é o geral da unidade. Ele não confirma o acesso pelo Wellhub, pelo TotalPass ou com personal externo, que podem ter outra janela.</p>
       <ul class="ab-lista" id="ab-lista">
         {domingo.map((x) => (
@@ -141,7 +144,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
 
       <h2>Abrem antes das 6h e fecham depois das 22h</h2>
       {abreAntes6.length ? <p><strong>Abrem antes das 6h em todos os dias úteis:</strong> {abreAntes6.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.nome}</a> ({hora(Math.min(...x.horario.seg.map((s) => faixaMin(s)[0])))})</>)}.</p> : null}
-      {fechaDepois22.length ? <p><strong>Fecham depois das 22h em todos os dias úteis:</strong> {fechaDepois22.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.nome}</a> ({fechaDia(x, 'seg')})</>)}.</p> : null}
+      {fechaDepois22.length ? <p><strong>Fecham depois das 22h em todos os dias úteis:</strong> {fechaDepois22.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.nome}</a> ({fechaUteis(x)})</>)}.</p> : null}
 
       <h2>Domingo por região</h2>
       {porLugar(domingo).map(([l, xs]) => <p><strong>{l}:</strong> {xs.map((x) => `${x.nome} (${faixaDia(x, 'dom')})`).join('; ')}.</p>)}
@@ -163,7 +166,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
 
   <script type="application/json" id="ab-dados" set:html={dadosJson}></script>
   <script>
-    import { avaliar, situacaoNoDia, diaDaSemana, faixasTexto, hora, textoMotivo, min, type Feriado, type Resultado } from '../../lib/horarios';
+    import { avaliar, situacaoNoDia, diaDaSemana, faixasTexto, hora, asHora, textoMotivo, min, type Feriado, type Resultado } from '../../lib/horarios';
     const J = JSON.parse(document.getElementById('ab-dados')!.textContent!);
     const U = J.U as any[], FER = J.feriados as Feriado[];
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
@@ -221,16 +224,16 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       titulo.textContent = `Abertas: ${titDia}`;
         resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia aberta' : 'academias abertas'} neste dia, com horário confirmado. Informe a hora em que você chega para saber se dá tempo de treinar.` : 'Nenhuma academia com horário confirmado para este dia.';
       } else {
-        const ini = min(horaV); const fimTxt = hora(ini + dur);
+        const ini = min(horaV); const fimTxt = asHora(ini + dur);
         for (const x of xs) {
           const r: Resultado = avaliar(x, data, ini, dur, FER);
-          if (r.tipo === 'compativel') okF.push([r.fecha, cartao(x, `<p class="ab-hor"><strong>Horário do dia:</strong> ${faixasTexto(r.horarioDia) || 'continua do dia anterior'}.</p><p class="ab-ok">${aberta(r.fecha)} Seu treino termina às ${hora(r.termina)}${r.termina > 1440 ? ' do dia seguinte' : ''}.${r.entrada !== undefined ? ` Última entrada às ${hora(r.entrada)}.` : ''}</p>`), x.destaque ? 1 : 0]);
+          if (r.tipo === 'compativel') okF.push([r.fecha, cartao(x, `<p class="ab-hor"><strong>Horário do dia:</strong> ${faixasTexto(r.horarioDia) || 'continua do dia anterior'}.</p><p class="ab-ok">${aberta(r.fecha)} Seu treino termina ${asHora(r.termina)}${r.termina > 1440 ? ' do dia seguinte' : ''}.${r.entrada !== undefined ? ` Última entrada às ${hora(r.entrada)}.` : ''}</p>`), x.destaque ? 1 : 0]);
           else if (r.tipo === 'a-confirmar') (r.motivo === 'feriado-padrao' ? padrao : pendentes).push(itemPend(x, textoMotivo(r.motivo) + (r.faixas?.length ? ` (${faixasTexto(r.faixas)})` : '')));
           else if (r.motivo === 'fechada') fechadas++; else incomp++;
         }
         ok = okF.sort((a, b) => b[2] - a[2] || b[0] - a[0]).map((z) => z[1]);
-        titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} às ${fimTxt}`;
-        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} às ${fimTxt}.`;
+        titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} ${fimTxt}`;
+        resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} ${fimTxt}.`;
       }
       lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button><button type="button" data-aj="curto">Treino de 45 min</button><button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';
@@ -268,6 +271,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (aj === 'todas-acad') ids = [];
       ev('abertas_ajuste', { ajuste: aj! });
       buscar('ajuste');
+      // O botão clicado some com a lista refeita: o foco vai para o resumo, que diz o novo resultado.
+      resumo.focus();
     });
 
     // Estado inicial: domingo já está no HTML. Parâmetros de links (ficha, comparador, artigos) refazem a busca.
@@ -287,7 +292,9 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (p.get('hora')) el('hora').value = p.get('hora')!;
       const dz = p.get('dur'); el('dur').value = dz && el('dur').querySelector(`option[value="${CSS.escape(dz)}"]`) ? dz : '60'; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
     else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
-    else el('data').value = proximo((d) => diaDaSemana(d) === 'dom');
+    else { el('data').value = proximo((d) => diaDaSemana(d) === 'dom'); if (p.get('regiao') && el('regiao').value) buscar('link:regiao'); }
+    // Com um resultado na tela, trocar a região refaz a busca (como no buscador de benefícios).
+    el('regiao').addEventListener('change', () => { if (el('data').value) buscar('regiao'); });
   </script>
 </Base>
 

@@ -22,7 +22,7 @@ const ents = (a: Academia) => a.data.agregadores as unknown as EntradaBen[];
 const linhas = BENEFICIOS.flatMap((ben) => todas.flatMap((a) => {
   const e = ents(a).find((x) => x.nome === ben); if (!e) return [];
   const pe = politicaPE(a.data.personal_externo);
-  return [{ a, ben, e, acessam: planosQueAcessam(e, ORDEM[ben]) ?? [], mods: Object.keys(MODS_BEN).filter((m) => cobreModalidade(e, m) === true), rank: ORDEM[ben].indexOf(e.plano_minimo), pe }];
+  return [{ a, ben, e, acessam: planosQueAcessam(e, ORDEM[ben]) ?? [], mods: Object.keys(MODS_BEN).filter((m) => cobreModalidade(e, m) === true), modsConf: Object.keys(MODS_BEN).filter((m) => cobreModalidade(e, m) === null), rank: ORDEM[ben].indexOf(e.plano_minimo), pe }];
 })).sort((x, y) => Number(!!y.a.data.montinho_atende) - Number(!!x.a.data.montinho_atende) || x.rank - y.rank || ORDEM_REG[x.a.data.regiao] - ORDEM_REG[y.a.data.regiao] || x.a.data.nome.localeCompare(y.a.data.nome, 'pt-BR'));
 
 const conta = (ben: Beneficio, mod?: string, reg?: string) => linhas.filter((l) => l.ben === ben && (!mod || l.mods.includes(mod)) && (!reg || l.a.data.regiao === reg)).length;
@@ -32,6 +32,8 @@ const lista = (xs: string[]) => xs.join(', ').replace(/, ([^,]*)$/, ' e $1');
 // "Plano mais baixo": ordem só pelo plano (o destaque da casa, que abre as listas, não entra nesta afirmação).
 const minMusc = (ben: Beneficio) => linhas.filter((l) => l.ben === ben && l.mods.includes('musculacao') && l.a.data.regiao === 'alphaville').slice().sort((x, y) => x.rank - y.rank || x.a.data.nome.localeCompare(y.a.data.nome, 'pt-BR')).slice(0, 6).map((l) => `${l.a.data.nome} (${l.e.plano_minimo})`);
 const conf = new Date(planos.conferido_em);
+const confTP = new Date(planos.totalpass.conferido_em);
+const confTexto = `${dataLonga(conf)} (Wellhub) e ${dataLonga(confTP)} (TotalPass)`;
 const R = (n: string) => n.replace('.', ',');
 
 // Dados para a parte interativa (o mesmo conteúdo já está no HTML).
@@ -100,7 +102,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                 const d = l.a.data;
                 const peAceita = l.pe.status === 'aceita' || l.pe.status === 'aceita-com-condicoes';
                 return (
-                  <li class={`bn-item${l.a.data.montinho_atende ? ' cartao-destaque' : ''}`} data-ben={ben} data-reg={d.regiao} data-planos={l.acessam.join('|')} data-mods={l.mods.join(' ')} data-id={l.a.id}>{l.a.data.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
+                  <li class={`bn-item${l.a.data.montinho_atende ? ' cartao-destaque' : ''}`} data-ben={ben} data-reg={d.regiao} data-planos={l.acessam.join('|')} data-mods={l.mods.join(' ')} data-mods-conf={l.modsConf.join(' ')} data-id={l.a.id}>{l.a.data.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
                     <div class="bn-cab">
                       <h4><a href={urlAcademia(l.a)} data-evento="clique_academia" data-ref="beneficios">{d.nome}</a></h4>
                       <span class="bn-local">{d.bairro} · {REGIOES[d.regiao].nome}</span>
@@ -109,7 +111,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                     <p class="bn-mod" data-musc={l.mods.includes('musculacao') ? '1' : '0'}>{l.mods.includes('musculacao') ? 'Musculação incluída' : 'Sem musculação na lista do benefício'}{l.mods.filter((m) => m !== 'musculacao').length > 0 && <> · também {l.mods.filter((m) => m !== 'musculacao').map((m) => MODS_BEN[m].rotulo.toLowerCase()).join(', ')}</>}</p>
                     {(l.e.nota || (l.e.condicoes ?? []).length > 0) && <ul class="bn-cond">{l.e.nota && <li>{l.e.nota}</li>}{(l.e.condicoes ?? []).map((c) => <li>{c}</li>)}</ul>}
                     {ben === 'TotalPass' && l.e.planos && <p class="bn-planos">Planos que dão acesso: {l.acessam.join(', ')}</p>}
-                    <p class="bn-meta">Conferido em {l.e.conferido_em ? dataCurta(new Date(l.e.conferido_em as any)) : dataCurta(conf)} · <a href={l.e.url} rel="nofollow noopener" target="_blank">página da unidade no {ben}</a></p>
+                    <p class="bn-meta">Conferido em {l.e.conferido_em ? dataCurta(new Date(l.e.conferido_em as any)) : dataCurta(l.ben === 'TotalPass' ? confTP : conf)} · <a href={l.e.url} rel="nofollow noopener" target="_blank">página da unidade no {ben}</a></p>
                     <p class="bn-pe">{peAceita ? <>Personal externo: a academia aceita em geral; <strong>para quem entra pelo {ben}, a confirmar</strong>. </> : ''}<a href={urlPE(d.nome)} data-evento="clique_guia_personal_externo" data-ref="beneficios">Ver regras para personal externo</a></p>
                     <p class="bn-acoes"><a class="btn peq" href={urlCalc(l.a.id, ben)} data-evento="clique_calculadora" data-ref="beneficios">Simular meu custo nesta academia</a> <a class="link-forte" href={urlAcademia(l.a)} data-evento="clique_academia" data-ref="beneficios">Ver a ficha</a></p>
                   </li>
@@ -142,13 +144,13 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
     <div class="prosa">
       <h2>Como os dados foram conferidos</h2>
-      <p>Cada unidade foi conferida na sua página oficial de parceiro no Wellhub e no TotalPass, comparando nome e endereço com a ficha do guia. Do Wellhub vêm o plano mínimo ("a partir do plano"), as atividades e avisos como reserva ou horários específicos; do TotalPass vêm os planos que dão acesso e as modalidades. A cobertura de uma unidade nunca é estendida a outra da mesma rede. Unidade que não aparece no catálogo fica como "a confirmar", e não como "não aceita". Os preços são os de referência das tabelas dos próprios benefícios em {dataLonga(conf)}; o valor que você paga depende do acordo da sua empresa.</p>
+      <p>Cada unidade foi conferida na sua página oficial de parceiro no Wellhub e no TotalPass, comparando nome e endereço com a ficha do guia. Do Wellhub vêm o plano mínimo ("a partir do plano"), as atividades e avisos como reserva ou horários específicos; do TotalPass vêm os planos que dão acesso e as modalidades. A cobertura de uma unidade nunca é estendida a outra da mesma rede. Unidade que não aparece no catálogo fica como "a confirmar", e não como "não aceita". Os preços são os de referência das tabelas dos próprios benefícios, consultadas em {confTexto}; o valor que você paga depende do acordo da sua empresa.</p>
 
       <h2>Tabela de planos de referência</h2>
     </div>
     <div class="rolagem" tabindex="0" role="region" aria-label="Planos de referência">
       <table class="dados">
-        <caption>Preço mensal de referência exibido nas páginas de parceiros, em {dataLonga(conf)}. O valor final depende do acordo com a sua empresa.</caption>
+        <caption>Preço mensal de referência exibido nas páginas de parceiros, consultadas em {confTexto}. O valor final depende do acordo com a sua empresa.</caption>
         <thead><tr><th scope="col">Wellhub</th><th scope="col">Por mês</th><th scope="col">TotalPass</th><th scope="col">Por mês</th></tr></thead>
         <tbody>{Array.from({ length: Math.max(planos.wellhub.planos.length, planos.totalpass.planos.length) }, (_, i) => <tr><th scope="row">{planos.wellhub.planos[i]?.[0] ?? ''}</th><td>{planos.wellhub.planos[i] ? `R$ ${planos.wellhub.planos[i][1]}` : ''}</td><th scope="row">{planos.totalpass.planos[i]?.[0] ?? ''}</th><td>{planos.totalpass.planos[i] ? `R$ ${planos.totalpass.planos[i][1]}` : ''}</td></tr>)}</tbody>
       </table>
@@ -165,7 +167,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     <VideoMontinho id="RvapDDClRXY" titulo="O melhor exercício é o que você mantém" pagina="wellhub-totalpass" />
     <Perguntas itens={perguntas} titulo="Perguntas sobre Wellhub (Gympass) e TotalPass" />
     <LeiaTambem url={URL_PAG} />
-    <div style="margin-top:28px"><Fontes fontes={[{ titulo: planos.wellhub.fonte, url: planos.wellhub.url, data: dataLonga(conf) }, { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(conf) }, { titulo: 'Página de cada unidade nos dois benefícios, com link em cada resultado' }]} /></div>
+    <div style="margin-top:28px"><Fontes fontes={[{ titulo: planos.wellhub.fonte, url: planos.wellhub.url, data: dataLonga(conf) }, { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(confTP) }, { titulo: 'Página de cada unidade nos dois benefícios, com link em cada resultado' }]} /></div>
   </div>
 
   <script type="application/json" id="bn-dados" set:html={JSON.stringify({ academias: dadosJS, ordem: ORDEM, mods: Object.fromEntries(Object.entries(MODS_BEN).map(([k, m]) => [k, m.rotulo])) })}></script>
@@ -190,19 +192,20 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       document.querySelectorAll<HTMLElement>('[data-ben][role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ben === ben)));
       let n = 0;
       document.querySelectorAll<HTMLElement>('.bn-grupo').forEach((g) => { g.hidden = g.dataset.grupo !== ben; });
-      const outra: string[] = [];
+      const outra: string[] = [], semLista: string[] = [];
       document.querySelectorAll<HTMLElement>(`.bn-item[data-ben="${ben}"]`).forEach((li) => {
         const okReg = !reg || li.dataset.reg === reg;
         const okPlano = !plano || li.dataset.planos!.split('|').includes(plano);
         const okMod = li.dataset.mods!.split(' ').includes(mod);
-        if (okReg && okPlano && !okMod) outra.push(li.querySelector('h4')!.textContent!);
+        // Sem lista de atividades na página do benefício = a confirmar, não "não lista" (como no modo par).
+        if (okReg && okPlano && !okMod) (li.dataset.modsConf!.split(' ').includes(mod) ? semLista : outra).push(li.querySelector('h4')!.textContent!);
         li.hidden = !(okReg && okPlano && okMod); if (!li.hidden) n++;
       });
       const rot = J.mods[mod].toLowerCase();
       $('bn-conta').textContent = `${n} ${n === 1 ? 'unidade' : 'unidades'} com ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}`;
       const po = document.querySelector<HTMLElement>(`[data-outra="${ben}"]`)!;
-      po.hidden = !outra.length;
-      po.innerHTML = outra.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não lista ${esc(rot)}:</strong> ${outra.map(esc).join(', ')}.` : '';
+      po.hidden = !outra.length && !semLista.length;
+      po.innerHTML = [outra.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não lista ${esc(rot)}:</strong> ${outra.map(esc).join(', ')}.` : '', semLista.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não detalha as atividades (${esc(rot)} a confirmar):</strong> ${semLista.map(esc).join(', ')}.` : ''].filter(Boolean).join(' ');
       $('bn-vazio').hidden = n > 0;
       if (!n) $('bn-vazio-txt').textContent = `Nenhuma unidade confirmada para ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}${reg ? ' nesta região' : ''}. Isso não significa que as academias recusem o plano: pode ser um plano abaixo do mínimo delas ou uma unidade ainda não conferida.`;
       const q = new URLSearchParams(); q.set('b', ben.toLowerCase()); if (plano) q.set('plano', plano); if (mod !== 'musculacao') q.set('mod', mod); if (reg) q.set('reg', reg);
