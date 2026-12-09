@@ -4,7 +4,7 @@ bairro: Alphaville Industrial
 tipo: academia
 rede: Bluefit
 titulo_seo: 'Bluefit Alphaville: horário, endereço, Wellhub e preço'
-resumo: Unidade da rede Bluefit na Alameda Amazonas, com musculação, bike e aulas coletivas, aberta até meia-noite em dias úteis.
+resumo: Unidade da rede Bluefit na Alameda Amazonas, com musculação, bike e aulas coletivas, aberta até meia-noite em dias úteis e com planos a partir de R$ 139,90 no site oficial.
 endereco: Alameda Amazonas, 388 - Alphaville Industrial, Barueri - SP, 06454-070
 geo:
   lat: -23.496749
@@ -19,7 +19,7 @@ horario:
   qui:
   - 05:00-23:59
   sex:
-  - 05:00-22:00
+  - 05:00-23:59
   sab:
   - 07:00-19:00
   dom:
@@ -71,57 +71,85 @@ agregadores:
   situacao: confirmada
   atividades: ["Body Jam", "Body Pump", "Cardio", "Condicionamento corporal", "Corrida", "Corrida na esteira", "Fisiculturismo", "Fortalecimento", "Indoor bike", "Levantamento de peso", "Mobilidade", "Musculação", "Perda de peso", "Pesos livres", "Power Bike", "Queima de gordura", "Respiração consciente", "RPM", "Tonificação", "Treinamento cardio", "Treino localizado", "Zumba"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-09'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/bluefit-alphaville-alphaville-industrial/
-mensalidade: null
+mensalidade:
+  valor: a partir de R$ 139,90
+  resumo: Plano Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade, com matrícula grátis.
+  planos:
+  - nome: Plano Blue
+    preco: R$ 139,90/mês
+    condicoes: Sem fidelidade. Acesso só a esta unidade. Primeiro mês a R$ 49,90. Matrícula grátis.
+  - nome: Plano Gold
+    preco: R$ 169,90/mês
+    condicoes: Fidelidade de 12 meses. Acesso a todas as academias da rede. Primeiro mês promocional, segundo a página. Matrícula grátis.
+  - nome: Plano Premium
+    preco: R$ 194,90/mês
+    condicoes: Sem fidelidade. Acesso a todas as academias da rede. Primeiro mês a R$ 49,90. Matrícula grátis.
+  abrangencia: unidade
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/academia/alphaville
+  conferido_em: '2026-12-09'
+  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os três planos incluem 5 diárias por mês para convidados, Arena Bike e bioimpedância.'
 site: https://www.instagram.com/bluefit.alphaville/
 telefone: (11) 94041-1693
 proveniencia:
 - campos:
-  - mensalidade-rede
+  - mensalidade
+  - horario
+  - comodidades
   fonte: Site oficial da Bluefit (página da unidade)
-  url: https://www.bluefit.com.br/unidade/alphaville
-  conferido_em: '2026-11-16'
+  url: https://www.bluefit.com.br/academia/alphaville
+  conferido_em: '2026-12-09'
   nivel: fonte-publica
 - campos:
   - endereco
   - geo
-  - horario
   - modalidades
   - comodidades
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/bluefit-alphaville-alphaville-industrial/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-09'
   nivel: fonte-publica
+horario_fonte:
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/academia/alphaville
+  conferido_em: '2026-12-09'
+horario_feriados:
+  faixas: ['07:00-19:00']
+  fonte: 'Site oficial da Bluefit (página da unidade) — "Sábado, domingo e feriados: 07h às 19h"'
+  url: https://www.bluefit.com.br/academia/alphaville
+  conferido_em: '2026-12-09'
+divergencias:
+- 'Horário: o site oficial informa das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados; o Wellhub mostra das 5h às 23h nos dias úteis e das 8h às 17h no fim de semana (conferido em 09/12/2026). A ficha usa o site oficial.'
 pendencias:
-- Mensalidade direta da academia
 - Regras do estacionamento
 perguntas:
 - p: 'Onde fica a Bluefit Alphaville?'
   r: 'Na Alameda Amazonas, 388, no Alphaville Industrial, em Barueri. Não confunda com a Bluefit Tamboré, na Av. Tucunaré, nem com a Bluefit Barueri, em Bethaville.'
 - p: 'Qual o horário da Bluefit Alphaville?'
-  r: 'Das 5h à meia-noite de segunda a quinta, das 5h às 22h na sexta e das 7h às 19h no sábado e no domingo, segundo as fontes da ficha.'
+  r: 'Das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados, segundo o site oficial da Bluefit, conferido em 09/12/2026. O Wellhub mostra horário mais curto; vale o da rede.'
 - p: 'Qual o telefone da Bluefit Alphaville?'
   r: '(11) 94041-1693, segundo a ficha do guia.'
 - p: 'Quanto é a mensalidade da Bluefit?'
-  r: 'O site da rede anuncia planos a partir de R$ 119,90 por mês; o valor exato de cada plano da unidade aparece na página de matrícula e pode variar. Confira antes de assinar.'
+  r: 'Na página da unidade, conferida em 09/12/2026: Plano Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso a toda a rede; Premium a R$ 194,90, sem fidelidade e com acesso a toda a rede. A matrícula está grátis e o primeiro mês tem preço promocional. Os valores podem mudar sem aviso.'
 - p: 'A Bluefit aceita Gympass (Wellhub)?'
   r: 'Sim. Esta unidade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês.'
 - p: 'A Bluefit aceita TotalPass?'
   r: 'O guia não encontrou esta unidade no TotalPass.'
 analise:
-- De segunda a quinta funciona das 5h até 23h59. Na sexta fecha às 22h, e no fim de semana abre das 7h às 19h, inclusive no domingo.
-- A página da unidade lista áreas separadas de musculação, pesos livres, cardio e funcional, além de bike e aulas como body pump e zumba. Informa também estacionamento e balança de bioimpedância. No Wellhub, o acesso começa no plano Silver+.
+- Funciona das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados, segundo o site oficial. O Wellhub mostra horário mais curto, das 5h às 23h nos dias úteis e das 8h às 17h no fim de semana.
+- A página da unidade lista áreas separadas de musculação, pesos livres, cardio e funcional, além de bike e aulas como body pump e zumba. Informa também estacionamento e balança de bioimpedância. O plano mais barato do site é o Blue, a R$ 139,90 por mês sem fidelidade e só nesta unidade; no Wellhub, o acesso começa no Silver+ (R$ 199,99). Os três planos da rede dão 5 diárias por mês para convidados.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-09'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

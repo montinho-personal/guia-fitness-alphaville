@@ -37,7 +37,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-09
 ---
 
 > **Transparência.** Este conteúdo é publicado pelo Montinho, que atua como personal em Alphaville, e o quadro assinado por ele ao pé da página é anúncio.
@@ -63,7 +63,7 @@ O que ele não faz é montar dieta. Cardápio, quantidades e suplementação sã
 Para quem trabalha no Industrial ou no Empresarial, treinar antes ou depois do expediente costuma funcionar melhor do que voltar para casa e sair de novo. Alguns exemplos das fichas:
 
 - **Smart Fit Sodimac**, na Alameda Araguaia, abre às 6h nos dias úteis e tem Plano Fit publicado a R$ 129,90 com fidelidade;
-- **Bluefit Alphaville**, na Alameda Amazonas, abre às 5h, fecha às 23h59 de segunda a quinta (às 22h na sexta) e funciona também aos domingos;
+- **Bluefit Alphaville**, na Alameda Amazonas, abre às 5h, fecha à meia-noite de segunda a sexta e funciona também aos domingos, das 7h às 19h;
 - **Academia Scelta**, no Empresarial, abre às 5h30 e lista estacionamento e fisioterapeuta;
 - **Academia Gaviões 24h** não fecha em nenhum dia da semana.
 

@@ -23,7 +23,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-11-28
+atualizado_em: 2026-12-09
 perguntas:
   - p: "Onde fazer pilates em Alphaville?"
     r: "Estúdios com ficha no guia: Studio Vitalle e Studio Physio Pilates, na Calçada das Violetas; Inspire Pilates, na Praça Flor de Linho; Pilates Gaviões, na Av. Juruá; Clínica Health Body e Spine Movi Pilates, na Alameda Grajaú; e Clínica de Fisioterapia Araguaia, na Alameda Araguaia. Academias como Bodytech Iguatemi, VoiFit, Scelta e SkyFit também listam pilates."
@@ -74,24 +74,42 @@ O pilates de estúdio em Alphaville é um serviço de dia útil. Studio Vitalle,
 
 A diferença entre o Silver e o Platinum é grande, e costuma refletir o preço da aula direta no estúdio. Compare com os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
-## Pilates no resto de Barueri, pelo Wellhub
+## Pilates em Barueri e Santana de Parnaíba
 
-Fora de Alphaville, a busca de pilates do Wellhub em Barueri, lida em 23/11/2026, mostra estúdios e academias que ainda não têm ficha no guia. Servem de ponto de partida para quem mora no centro e nos bairros:
+Fora de Alphaville, os estúdios abaixo já têm ficha no guia, com endereço, horário e plano conferidos nas páginas de cada um no Wellhub. O plano indicado é o de entrada de cada lugar; a aula de pilates pode exigir plano acima, e vários estúdios trabalham com turmas pequenas e horário marcado. Confira no aplicativo antes de ir.
 
-| Lugar | Bairro | Wellhub a partir de |
+**Barueri**
+
+| Estúdio | Bairro | Wellhub a partir de |
 |---|---|---|
-| Pure Pilates Barueri Centro | Centro (Av. 26 de Março) | Silver, R$ 149,99 |
-| Pure Pilates Rua da Prata | Jardim dos Camargos | Silver, R$ 149,99 |
-| Voll Pilates Bethaville | Bethaville | Silver, R$ 149,99 |
-| Studio de Pilates Inspire & Expire | Jardim dos Camargos | Silver+, R$ 199,99 |
-| Quali Studio Pilates | Jardim dos Camargos | Silver+, R$ 199,99 |
-| UP Physio Pilates e Acupuntura | Jardim Silveira | Silver+, R$ 199,99 |
-| Pilates Débora Borborema | Vila Militar | Silver+, R$ 199,99 |
-| Pilates Leoene Amorim | Centro | Gold, R$ 319,99 |
-| S & L Studio Pilates | Bethaville | Gold+, R$ 439,99 |
-| Studio Mahêla | Vila Engenho Novo | Platinum, R$ 599,99 |
+| [Pure Pilates Barueri Centro](/academias/pure-pilates-barueri-centro/) | Centro (Av. Vinte e Seis de Março) | Silver, R$ 149,99 |
+| [Pilates Leoene Amorim](/academias/pilates-leoene-amorim-barueri-centro/) | Centro (Av. Henriqueta Mendes Guerra) | Gold, R$ 319,99 |
+| [Pure Pilates Rua da Prata](/academias/pure-pilates-rua-da-prata/) | Jardim dos Camargos | Silver, R$ 149,99 |
+| [Inspire & Expire Pilates](/academias/inspire-expire-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Silver+, R$ 199,99 |
+| [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Silver+, R$ 199,99 |
+| [Vip Fly](/academias/vip-fly-jardim-dos-camargos/) | Jardim dos Camargos | Gold, R$ 319,99 |
+| [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | Bethaville | Silver, R$ 149,99 |
+| [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) | Bethaville | Gold+, R$ 439,99 |
+| [Pure Pilates Jardim Silveira](/academias/pure-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
+| [Voll Pilates Jardim Silveira](/academias/voll-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
+| [Stone Studio Integrado](/academias/stone-studio-integrado-engenho-novo/) | Vila Engenho Novo | Silver, R$ 149,99 |
+| [Studio Mahêla](/academias/studio-mahela-engenho-novo/) | Vila Engenho Novo | Platinum, R$ 599,99 |
 
-Academias com pilates na grade, como a [Texfit](/academias/texfit-barueri-centro/) e a Primax, no centro, também aparecem na mesma busca. O plano indicado é o de entrada de cada lugar; a aula de pilates pode exigir plano acima, e vários estúdios trabalham com turmas pequenas e horário marcado. Confira no aplicativo antes de ir.
+A Pilates Leoene Amorim é a única dessa lista que também aparece no TotalPass, a partir do TP 4. Na mesma busca do Wellhub, de 23/11/2026, apareceram ainda a UP Physio Pilates e Acupuntura, no Jardim Silveira, e o Pilates Débora Borborema, na Vila Militar, os dois a partir do Silver+; eles ainda não têm ficha. Academias com pilates na grade, como a [Texfit](/academias/texfit-barueri-centro/) e a [Primax](/academias/primax-barueri-centro/), no Centro, são outra opção para quem quer pilates e musculação no mesmo lugar.
+
+**Santana de Parnaíba**
+
+| Estúdio | Bairro | Wellhub a partir de |
+|---|---|---|
+| [Pure Pilates Santana de Parnaíba](/academias/pure-pilates-fazendinha/) | Fazendinha | Silver, R$ 149,99 |
+| [AR Pilates Studio](/academias/ar-pilates-fazendinha/) | Fazendinha | Gold, R$ 319,99 |
+| [Liffe Pilates](/academias/liffe-pilates-fazendinha/) | Fazendinha | Gold, R$ 319,99 |
+| [Pure Pilates Santana Centro](/academias/pure-pilates-santana-centro/) | Jardim Professor Benoá | Silver, R$ 149,99 |
+| [Dinamic Pilates](/academias/dinamic-pilates-jardim-sao-luis/) | Jardim São Luís | Gold, R$ 319,99 |
+| [Pilates Equilíbrio e Movimento](/academias/equilibrio-e-movimento-votuparim/) | Votuparim | Gold, R$ 319,99 |
+| [Studio Pilates Vivian Zansavio](/academias/vivian-zansavio-pilates-votuparim/) | Votuparim | Silver+, R$ 199,99 |
+
+A entrada mais barata nas duas cidades é o Silver (R$ 149,99), nas unidades da Pure Pilates e da Voll e no Stone Studio. Os estúdios por bairro estão também em [academia no Centro de Barueri](/guias/academia-centro-barueri/), [academia na Fazendinha](/guias/academia-fazendinha-santana-de-parnaiba/) e [academia no Centro de Santana de Parnaíba](/guias/academia-centro-santana-de-parnaiba/).
 
 ## O que o guia ainda não conferiu
 
