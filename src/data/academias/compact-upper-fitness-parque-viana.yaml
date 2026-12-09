@@ -1,0 +1,70 @@
+nome: 'Compact Upper Fitness'
+regiao: barueri
+bairro: 'Parque Viana'
+tipo: academia
+resumo: 'Academia de musculação na Rua Jequitibá, 117, no Parque Viana, aberta das 6h às 22h nos dias úteis e no sábado de manhã; Basic no Wellhub.'
+endereco: 'R. Jequitibá, 117 - Parque Viana, Barueri - SP, 06449-040'
+geo:
+  lat: -23.541695
+  lng: -46.8691827
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 09:00-13:00
+  dom: []
+modalidades:
+- musculacao
+atividades_listadas:
+- 'Musculação'
+- 'Fisiculturismo'
+- 'Treino híbrido'
+comodidades: []
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Fisiculturismo", "Musculação", "Treino Híbrido"]
+  musculacao: true
+  conferido_em: '2026-12-09'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/compact-upper-fitness-jardim-tropical-sao-jose-de-ribamar/
+mensalidade: null
+telefone: '(11) 94229-5240'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/compact-upper-fitness-jardim-tropical-sao-jose-de-ribamar/
+  conferido_em: '2026-12-09'
+  nivel: fonte-publica
+divergencias:
+- 'Endereço: o Wellhub informa Rua Jequitibá, 117; no mapa do Google (busca de 09/12/2026) a Compact Upper Fitness Lutas & Musculação aparece na Rua Limoeiro, 11, também no Parque Viana. A ficha usa o endereço do Wellhub.'
+- 'Lutas: o nome no mapa do Google cita lutas, mas o Wellhub lista só musculação, fisiculturismo e treino híbrido.'
+- 'TotalPass: a página da academia no TotalPass informa que ela não faz mais parte da rede (conferido em 09/12/2026).'
+pendencias:
+- Mensalidade direta
+- 'Endereço: confirmar se a academia fica na Rua Jequitibá ou na Rua Limoeiro'
+analise:
+- 'Fica no Parque Viana, no sul de Barueri, a poucas quadras da Estrada dos Pinheiros. Abre das 6h às 22h de segunda a sexta e das 9h às 13h no sábado; no domingo fecha.'
+- 'Pelo Wellhub, entra no Basic (R$ 69,99), com musculação, fisiculturismo e treino híbrido. A página do Wellhub leva ao perfil da Upper Fitness Academia, outra academia do bairro, na Rua Igarapava.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-09'
+atualizado_em: '2026-12-09'
