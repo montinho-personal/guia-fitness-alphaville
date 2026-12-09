@@ -46,6 +46,8 @@ Atualizada em 16/11/2026. Junta o que estava em `docs/pauta-blog.md`, em `docs/p
 | ~~34~~ | ~~Academia no Jardim Belval (Barueri)~~ | publicado em 08/12, `/guias/academia-jardim-belval-barueri/`, com fichas novas da SmithFit, Evolution, RK Fit e New Power | | Pedido do Renato (3 próximos); entrou no lugar do item 33, bloqueado |
 | ~~35~~ | ~~Academia no Engenho Novo (Barueri)~~ | publicado em 08/12, `/guias/academia-engenho-novo-barueri/`, com fichas novas da BodyUp, Stone, Cross Espartano, Studio Mahêla e On Force | | |
 | ~~36~~ | ~~Academia no Polvilho e na Cidade São Pedro (Santana de Parnaíba)~~ | publicado em 08/12, `/guias/academia-polvilho-santana-de-parnaiba/`, com o lado de Cajamar em tabela (sem ficha) | | |
+| ~~37~~ | ~~Academia no Parque Viana (Barueri)~~ | publicado em 09/12, `/guias/academia-parque-viana-barueri/`, com ficha nova da Compact Upper Fitness | | Busca de 09/12 com mapa e AC local (Upper, Team Cruz, Smart Fit) |
+| 38 | Academia no Jardim São Luís (Santana de Parnaíba) | busca de 09/12 | | **Não fazer:** a procura por "academia jardim são luís" é do bairro de São Paulo; sem busca do bairro de Santana. As 3 fichas (Forth e outras) seguem nas páginas de Santana |
 
 Itens antigos da pauta que **já existem** e saíram desta lista: academia barata (→ `/academias/precos/`), domingo, piscina e natação (`/modalidades/natacao/`), perto de..., Santana de Parnaíba (`/regioes/santana-de-parnaiba/`), Hyrox, beach tennis, lutas e jiu-jitsu, CrossFit, Ironberg ou NitroGym, premium. Aldeia da Serra como página de academias: não há academia com ficha no bairro; fica coberta pelas páginas de personal.
 

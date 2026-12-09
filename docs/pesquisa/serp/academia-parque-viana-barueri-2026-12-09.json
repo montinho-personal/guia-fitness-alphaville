@@ -1,0 +1,110 @@
+{
+ "busca": "academia parque viana barueri",
+ "data": "2026-12-09",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "perguntas": [
+  "Qual é o preço mensal de uma academia?",
+  "Pode ir 2x por dia na academia?",
+  "Quanto custa 1 mês de smart fit?",
+  "Qual o valor da mensalidade da academia do Sesc?"
+ ],
+ "outras_pesquisas": [
+  "Smart fit parque viana barueri",
+  "Rua limoeiro 11 parque viana",
+  "Upper fitness academia",
+  "Team Cruz Barueri",
+  "Smart fit parque viana telefone",
+  "Team Cruz Parque Viana",
+  "Smart Fit Barueri Centro",
+  "Smart Fit barueri parque shopping",
+  "Academia Barueri",
+  "Smart Fit barueri zélia",
+  "Smart Fit barueri telefone",
+  "Smart Fit barueri horário de funcionamento"
+ ],
+ "mapa": [
+  {
+   "titulo": "Upper fitness Academia",
+   "endereco": "Rua : Igarapava, 16",
+   "nota": 4.8,
+   "avaliacoes": 325
+  },
+  {
+   "titulo": "Compact Upper Fitness Lutas & Musculação",
+   "endereco": "R. Limoeiro, 11",
+   "nota": 4.7,
+   "avaliacoes": 58
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "UPPER FITNESS ACADEMIA (@upperfitnessacademia)",
+   "endereco": "https://www.instagram.com/upperfitnessacademia/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia Team Cruz - Parque Viana",
+   "endereco": "https://wellhub.com/pt-br/search/partners/academia-team-cruz-parque-viana/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academia Smart Fit Estrada das Pitas | Barueri - SP",
+   "endereco": "https://www.smartfit.com.br/academias/estrada-das-pitas"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Compact Upper Fitness - Barueri",
+   "endereco": "https://wellhub.com/pt-br/search/partners/compact-upper-fitness-jardim-tropical-sao-jose-de-ribamar/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "COMPACT FITNESS E LUTAS (@compactfitness_lutas) · Barueri, SP",
+   "endereco": "https://www.instagram.com/compactfitness_lutas/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academias em Barueri, SP",
+   "endereco": "https://www.gurupass.com.br/buscar-academias/sp/barueri/?type=city"
+  },
+  {
+   "posicao": 7,
+   "titulo": "team cruz parque viana",
+   "endereco": "https://totalpass.com/br/academias/team-cruz-parque-viana/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "UPPER Fitness Academia | Barueri SP",
+   "endereco": "https://www.facebook.com/upperfitnessacademia/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Academias em Barueri",
+   "endereco": "https://www.baruerifacil.com.br/guia/esporte/academias-39"
+  }
+ ],
+ "autocompletar": [
+  "academia parque viana barueri",
+  "academia upper parque viana",
+  "academia team cruz parque viana",
+  "academia smart fit parque viana",
+  "academia parque viviane"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "A Upper fitness Academia oferece foco em treino feminino e aulas coletivas, enquanto a Compact Upper Fitness Lutas & Musculação concentra-se em musculação e lutas.",
+   "Deseja conferir valores de planos , modalidades e horários de aulas ou outras academias próximas no Parque Viana?"
+  ],
+  "fontes": [
+   {
+    "titulo": "UPPER FITNESS ACADEMIA (@upperfitnessacademia) • Instagram photos and videos",
+    "endereco": "https://www.instagram.com/upperfitnessacademia/"
+   },
+   {
+    "titulo": "COMPACT FITNESS E LUTAS (@compactfitness_lutas) · Barueri, SP",
+    "endereco": "https://www.instagram.com/compactfitness_lutas/"
+   }
+  ]
+ }
+}

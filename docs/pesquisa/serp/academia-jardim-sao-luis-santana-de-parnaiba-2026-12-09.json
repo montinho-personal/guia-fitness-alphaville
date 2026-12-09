@@ -1,0 +1,99 @@
+{
+ "busca": "academia jardim são luís santana de parnaíba",
+ "data": "2026-12-09",
+ "aparelho": "mobile",
+ "local": "Santana de Parnaiba,State of Sao Paulo,Brazil",
+ "perguntas": [
+  "Qual a academia mais famosa de São Paulo?",
+  "Pode ficar sem camisa na academia?",
+  "Quanto custa o valor mensal de uma academia?",
+  "Como chamam as academias ao ar livre?"
+ ],
+ "outras_pesquisas": [],
+ "mapa": [
+  {
+   "titulo": "Meta Fit Academia",
+   "endereco": "R. Pôrto Rico, 48",
+   "nota": 4.8,
+   "avaliacoes": 76
+  },
+  {
+   "titulo": "Forth Academia",
+   "endereco": "R. Prof. Edgar de Moraes, 528",
+   "nota": 4.8,
+   "avaliacoes": 127
+  },
+  {
+   "titulo": "BusterFit",
+   "endereco": "R. Treze de Maio, 224",
+   "nota": 4.5,
+   "avaliacoes": 267
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Academias em Santana de Parnaíba, SP",
+   "endereco": "https://www.gurupass.com.br/buscar-academias/sp/santana-de-parnaiba/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Faça uma visita! Rua das bananeiras N 37, Parque Santana II, Santana De Parnaiba-SP (11) 4554-5902 in SOUFITNESS ACADEMIA",
+   "endereco": "https://www.instagram.com/reel/B7Zm5KEgvvp/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academias em Santana de Parnaíba, SP | Solutudo - O maior guia de empresas do Brasil",
+   "endereco": "https://www.solutudo.com.br/empresas/sp/santana-parnaiba/academias"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Academias no Jardim São Luís, São Paulo: preços e avaliações",
+   "endereco": "https://academiasgru.com.br/academias/sp/sao-paulo/jardim-sao-luis"
+  },
+  {
+   "posicao": 5,
+   "titulo": "▷ Personal trainers em Santana de Parnaíba, Brasil | Ranking, opiniões e comparativo",
+   "endereco": "https://localtreino.com/personal-trainers/santana-de-parnaiba/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Point fitness (@pointfitness2022) · Santana de Parnaíba, SP",
+   "endereco": "https://www.instagram.com/pointfitness2022/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academia de para Mulheres em SANTANA DE PARNAIBA SP - R. Padre Luís Alves de Siqueira e Castro, 522",
+   "endereco": "https://santanadeparnaiba.mylinq.com.br/box-vida-saud%C3%A1vel---santana-de-parna%C3%ADba-santana-de-parnaiba-telelista-219534.htm"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academia Arena Fitness - Jardim Maria Luíza I",
+   "endereco": "https://wellhub.com/pt-br/search/partners/academia-arena-fitness-jardim-maria-luiza-i/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Academia de Feminina em SANTANA DE PARNAIBA SP - R. Padre Luís Alves de Siqueira e Castro, 522",
+   "endereco": "https://santanadeparnaiba.mylinq.com.br/box-vida-saud%C3%A1vel---santana-de-parna%C3%ADba-santana-de-parnaiba-telelista-230481.htm"
+  },
+  {
+   "posicao": 10,
+   "titulo": "BVS SANTANA DE PARNAIBA ACADEMIA LTDA",
+   "endereco": "https://cnpja.com/office/28955049000117"
+  }
+ ],
+ "autocompletar": [
+  "academia jardim são luís são paulo",
+  "academia mellofit jardim são luís",
+  "academia califórnia jardim são luís",
+  "academia nivel jardim sao luis",
+  "academia zeus jardim sao luis",
+  "academia nível mais jardim são luís",
+  "academia base jardim sao luis",
+  "academia spartacus jardim sao luis",
+  "nova academia jardim sao luis",
+  "academia gavioes jardim sao luis",
+  "academia jardim america sao luis"
+ ],
+ "visao_de_ia": null
+}
