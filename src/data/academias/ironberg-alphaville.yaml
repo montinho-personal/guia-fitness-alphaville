@@ -93,8 +93,7 @@ proveniencia:
 divergencias:
 - 'Endereço: o site oficial informa Estrada da Aldeinha, 181, no Jardim Santa Cecília; o TotalPass usa o mesmo número, mas indica o bairro Alphaville Empresarial.'
 - 'Horário: o site oficial diz 24 horas, inclusive em feriados; o TotalPass mostra uma janela das 0h às 0h30, que parece erro de cadastro.'
-pendencias:
-- 'Planos: o site da unidade (alphaville.ironberg.com.br) mostra Global Anual a R$ 399,99/mês e Global Mensal a R$ 599,99/mês sem fidelidade; o site da rede mostra fidelidade 12 meses R$ 399, 6 meses R$ 499 e recorrência R$ 599, com matrícula de R$ 120. Confirmar qual vale.'
+- 'Planos: o site da unidade (alphaville.ironberg.com.br) mostra Global Anual a R$ 399,99/mês e Global Mensal a R$ 599,99/mês sem fidelidade; o site da rede mostra fidelidade 12 meses R$ 399, 6 meses R$ 499 e recorrência R$ 599, com matrícula de R$ 120. Em conferência do Guia em 09/12/2026, o plano anual sai a R$ 399 por mês, como no site da rede.'
 perguntas:
 - p: Qual o valor da mensalidade da Ironberg Alphaville?
   r: No site oficial da rede, conferido em 16/11/2026, os planos são de R$ 399 por mês no plano de fidelidade de 12 meses, R$ 499 no de 6 meses e R$ 599 no plano de recorrência de 12 meses, todos com matrícula única de R$ 120. A rede informa que os valores valem para todas as unidades. Vídeos e posts antigos podem mostrar outros preços.
