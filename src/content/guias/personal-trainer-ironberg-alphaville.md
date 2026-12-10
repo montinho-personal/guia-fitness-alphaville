@@ -17,8 +17,8 @@ lista_ids: [ironberg-alphaville]
 fontes:
   - titulo: "Site oficial da Ironberg (página da unidade e página inicial)"
     url: "https://www.ironberg.com.br/alphaville.html"
-  - titulo: "Site oficial da Ironberg (página de planos)"
-    url: "https://www.ironberg.com.br/planos.html"
+  - titulo: "Site oficial da Ironberg Alphaville (planos e Day Pass da unidade)"
+    url: "https://alphaville.ironberg.com.br/"
   - titulo: "Página da unidade no TotalPass"
     url: "https://totalpass.com/br/academias/ironberg-alphaville/"
 video:
