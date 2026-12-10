@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-12-07
+atualizado_em: 2026-12-10
 perguntas:
   - p: "Onde tem jiu-jitsu em Barueri?"
     r: "Com ficha no guia: Gracie Barra, na Rua Maria Eliza, e Studio RR, na Estrada Dr. Cícero Borges de Morais (Vila Universal); Team Cruz, na Estrada dos Pinheiros (Parque Viana); CT Guerreiros, na Rua Tiradentes (Jardim Belval); CT Fuinha, na Av. Zélia (Parque dos Camargos); Studio Cathéo Fight, na Av. Capitão Francisco César (Engenho Novo); RFT, na Av. Sargento José Siqueira (Jardim Paraíso); Soul Warriors, na Rua Campos Sales (Vila Boa Vista); e Bluefit Barueri, na Av. Trindade (Bethaville)."
@@ -91,7 +91,7 @@ Antes de matricular, pergunte a idade mínima da turma, quantas crianças há po
 
 Nas escolas, o horário publicado mostra quando o lugar está aberto, não quando tem aula da sua faixa. A Team Cruz tem uma turma de uma hora de manhã e outra das 18h às 22h. O CT Fuinha começa às 6h, para no meio do dia e volta à noite. O CT Guerreiros tem o dia inteiro de segunda a quarta e só a noite na quinta e na sexta. A RFT funciona de manhã e à noite, e a Soul Warriors tem janelas de manhã cedo, no almoço e da tarde à noite. Gracie Barra, Studio RR e Cathéo informam horário corrido de dia; peça a grade de turmas antes de assinar.
 
-Quem precisa treinar no fim de semana tem o sábado no CT Guerreiros, no CT Fuinha e no Studio RR. No domingo, nenhuma escola abre; só a Bluefit Barueri, que é academia, funciona das 10h às 16h, e não há garantia de aula de jiu-jitsu nesse horário.
+Quem precisa treinar no fim de semana tem o sábado no CT Guerreiros, no CT Fuinha e no Studio RR. No domingo, nenhuma escola abre; só a Bluefit Barueri, que é academia, funciona das 8h às 14h, e não há garantia de aula de jiu-jitsu nesse horário.
 
 ## Wellhub e TotalPass
 

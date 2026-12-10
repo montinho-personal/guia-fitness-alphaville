@@ -4,7 +4,7 @@ bairro: Bethaville
 tipo: academia
 rede: Bluefit
 titulo_seo: 'Bluefit Barueri (Bethaville): horário, Wellhub e preço'
-resumo: Unidade da rede Bluefit na Av. Trindade, em Bethaville, com musculação, lutas e aulas em grupo.
+resumo: Unidade da rede Bluefit na Av. Trindade, em Bethaville, com musculação, lutas e aulas em grupo, aberta até a meia-noite em dias úteis e com planos a partir de R$ 169,90 no site oficial.
 endereco: Av. Trindade, 344 - 2023 - Bethaville I, Barueri - SP, 06404-326
 geo:
   lat: -23.506171
@@ -23,7 +23,7 @@ horario:
   sab:
   - 08:00-16:00
   dom:
-  - 10:00-16:00
+  - 08:00-14:00
 modalidades:
 - musculacao
 - cross-training
@@ -64,53 +64,82 @@ agregadores:
   situacao: confirmada
   atividades: ["Aeróbica", "Aula de pula corda", "Aulas em grupo", "Caiaque", "Crossfoot", "Fisiculturismo", "GRIT", "Grupos Especiais", "Jiu-jitsu", "Muay Thai", "Musculação", "Treino de Power Plate"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-10'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/academia-bluefit-barueri/
-mensalidade: null
+mensalidade:
+  valor: a partir de R$ 169,90
+  resumo: Plano Gold a R$ 169,90 por mês, com fidelidade de 12 meses e acesso a todas as academias da rede, com matrícula e anuidade grátis.
+  planos:
+  - nome: Plano Gold
+    preco: R$ 169,90/mês
+    condicoes: Fidelidade de 12 meses. Acesso a todas as academias da rede. Primeiro mês promocional, segundo a página. Matrícula e anuidade grátis.
+  - nome: Plano Premium
+    preco: R$ 194,90/mês
+    condicoes: Sem fidelidade. Acesso a todas as academias da rede. Matrícula e anuidade grátis.
+  abrangencia: unidade
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/unidade/barueri
+  conferido_em: '2026-12-10'
+  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os dois planos incluem 5 diárias por mês para convidados. Diferente da unidade de Alphaville, a de Barueri não mostra o Plano Blue (só a unidade).'
 site: https://www.instagram.com/bluefitbarueri/
 proveniencia:
 - campos:
-  - mensalidade-rede
+  - mensalidade
+  - horario
   fonte: Site oficial da Bluefit (página da unidade)
   url: https://www.bluefit.com.br/unidade/barueri
-  conferido_em: '2026-11-16'
+  conferido_em: '2026-12-10'
   nivel: fonte-publica
 - campos:
   - endereco
   - geo
-  - horario
   - modalidades
   - comodidades
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/academia-bluefit-barueri/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-10'
   nivel: fonte-publica
+horario_fonte:
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/unidade/barueri
+  conferido_em: '2026-12-10'
+horario_feriados:
+  faixas: ['08:00-14:00']
+  fonte: 'Site oficial da Bluefit (página da unidade) — "Domingo e feriado: 08h às 14h"'
+  url: https://www.bluefit.com.br/unidade/barueri
+  conferido_em: '2026-12-10'
+divergencias:
+- 'Domingo: o site oficial informa das 8h às 14h (também nos feriados); o Wellhub mostra das 10h às 16h (conferido em 10/12/2026). A ficha usa o site oficial.'
 pendencias:
-- Mensalidade direta da academia
+- Grade completa de aulas no fim de semana
 perguntas:
 - p: 'Onde fica a Bluefit Barueri?'
   r: 'Na Av. Trindade, 344, em Bethaville I, em Barueri. Nas buscas, aparece também como Bluefit Bethaville.'
 - p: 'Qual o horário da Bluefit Barueri?'
-  r: 'Das 5h à meia-noite de segunda a sexta, das 8h às 16h no sábado e das 10h às 16h no domingo, segundo as fontes da ficha.'
+  r: 'Das 5h à meia-noite de segunda a sexta, das 8h às 16h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial da Bluefit, conferido em 10/12/2026. O Wellhub ainda mostra o domingo das 10h às 16h; vale o da rede.'
 - p: 'Quanto é a mensalidade da Bluefit?'
-  r: 'O site da rede anuncia planos a partir de R$ 119,90 por mês; o valor exato de cada plano da unidade aparece na página de matrícula e pode variar. Confira antes de assinar.'
+  r: 'Na página da unidade de Barueri, conferida em 10/12/2026: Plano Gold a R$ 169,90 por mês, com fidelidade de 12 meses, e Premium a R$ 194,90, sem fidelidade; os dois dão acesso a toda a rede, com matrícula e anuidade grátis. O Plano Blue, de R$ 139,90 e só para uma unidade, aparece na página da Bluefit Alphaville, mas não na de Barueri.'
 - p: 'A Bluefit aceita Gympass (Wellhub)?'
   r: 'Sim. Esta unidade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês.'
 - p: 'A Bluefit aceita TotalPass?'
   r: 'O guia não encontrou esta unidade no TotalPass.'
+- p: 'A Bluefit Barueri tem diária?'
+  r: 'A página da unidade, conferida em 10/12/2026, não mostra diária avulsa. O que ela informa é que os planos Gold e Premium incluem 5 diárias por mês para convidados de quem é aluno, válidas só no mês e não cumulativas. Para opções de diária e aula experimental na região, veja a ferramenta do guia.'
+- p: 'Como cancelar a mensalidade da Bluefit?'
+  r: 'Pelas perguntas frequentes do atendimento da rede (conferidas em 10/12/2026), o pedido é feito na recepção da unidade de origem; se não der para ir, pelo formulário Fale Conosco, explicando o motivo. O plano recorrente não para sozinho quando a pessoa deixa de ir: sem o pedido, as mensalidades continuam sendo cobradas. O valor da multa no Plano Gold, que tem fidelidade de 12 meses, não aparece nessa página; confira no contrato.'
 analise:
-- Abre das 5h às 23h59 de segunda a sexta. No sábado funciona das 8h às 16h, e no domingo, das 10h às 16h.
-- Além da musculação, a grade listada inclui muay thai, jiu-jitsu e aulas em grupo. A página da unidade registra itens de acessibilidade — banheiro, chuveiro e estacionamento acessíveis — que nem todas as academias da região informam. No Wellhub, o acesso começa no plano Silver+.
+- Abre das 5h à meia-noite de segunda a sexta, das 8h às 16h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial. O Wellhub mostra o domingo das 10h às 16h.
+- Além da musculação, a grade listada inclui muay thai, jiu-jitsu e aulas em grupo. A página da unidade registra itens de acessibilidade — banheiro, chuveiro e estacionamento acessíveis — que nem todas as academias da região informam. Na página oficial, os planos começam no Gold, a R$ 169,90 por mês com fidelidade; no Wellhub, o acesso começa no Silver+ (R$ 199,99). A grade de aulas dos dias úteis tem muay thai e jiu-jitsu às 6h, 7h, 18h e 19h, em dias alternados.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-10'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

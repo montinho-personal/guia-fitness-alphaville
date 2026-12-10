@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-04
+atualizado_em: 2026-12-10
 ---
 
 > **Transparência.** Quem escreve e mantém este conteúdo é o Montinho, personal homem com atuação em Barueri. O quadro de divulgação dele, no rodapé, é publicidade.
@@ -63,7 +63,7 @@ Para quem vai treinar com acompanhamento em Barueri, alguns itens das fichas faz
 |---|---|---|---|---|
 | [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/) | Centro | Área infantil, elevador, nutricionista, personal trainer | 8h às 14h | Com condições: a rede manda conferir na unidade |
 | [Academia Texfit](/academias/texfit-barueri-centro/) | Centro | Área infantil, personal trainer | 10h às 14h | Não publica regra |
-| [Bluefit Barueri](/academias/bluefit-barueri/) | Bethaville | Estacionamento, chuveiro acessível, secador, personal trainer | 10h às 16h | Cadastro na unidade e plano próprio do profissional |
+| [Bluefit Barueri](/academias/bluefit-barueri/) | Bethaville | Estacionamento, chuveiro acessível, secador, personal trainer | 8h às 14h | Cadastro na unidade e plano próprio do profissional |
 | [Academia Boa Forma](/academias/boa-forma-barueri/) | Jardim Alberto | Piscina, natação, estacionamento, personal trainer | Fechada | Não publica regra |
 | [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/) | Centro | Ducha aquecida, armário rotativo | 8h às 14h | Se a rede autorizar, só para aluno matriculado |
 

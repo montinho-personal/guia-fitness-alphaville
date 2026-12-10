@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-10
 ---
 
 > **Transparência.** Este guia leva a assinatura do Montinho, um dos personais que atendem em Barueri. A apresentação do trabalho dele, ao fim da leitura, é um anúncio.
@@ -66,7 +66,7 @@ Para objetivos que pedem mais carga ou variedade, uma mensalidade baixa no centr
 
 - [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/): Plano Orange anunciado a R$ 119,90 por mês, com fidelidade de 12 meses. Cita o serviço de personal trainer na própria página.
 - [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/): Plano Fit a R$ 139,90 por mês com fidelidade, sem taxa de adesão.
-- [Bluefit Barueri](/academias/bluefit-barueri/), no Bethaville: preço não publicado, serviço de personal trainer anunciado e domingo das 10h às 16h.
+- [Bluefit Barueri](/academias/bluefit-barueri/), no Bethaville: planos a partir de R$ 169,90 no site oficial, serviço de personal trainer anunciado e domingo das 8h às 14h.
 
 No centro, as duas unidades abrem às 5h nos dias úteis (a Smart Fit fecha às 23h59; a Panobianco, às 23h59 de segunda a quinta e às 23h na sexta) e, aos domingos, funcionam entre 8h e 14h. Nenhuma delas publica as condições para personal externo. Antes de levar o seu profissional, tire a dúvida na recepção. Compare valores na [tabela de preços](/academias/precos/) e os horários de domingo na seleção [academias que abrem no domingo](/ferramentas/academias-abertas-alphaville/).
 

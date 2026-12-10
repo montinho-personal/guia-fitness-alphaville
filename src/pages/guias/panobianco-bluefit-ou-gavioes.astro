@@ -16,7 +16,7 @@ import { distKm, distTexto } from '../../lib/caminho';
 
 // Comparativo de três redes pedido pelas buscas "panobianco ou bluefit", "panobianco ou gavioes" e "academia gavioes ou panobianco"
 // (SerpApi, 20/11/2026; docs/pesquisa/serp/panobianco-bluefit-ou-gavioes-2026-11-20.json). Uma página só, em vez de dois comparativos finos.
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-11-20') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-12-10') };
 const todas = await __academias();
 const pb = todas.find((a) => a.id === 'panobianco-barueri-centro')!;
 const pc = todas.find((a) => a.id === 'panobianco-capitao-francisco')!;
@@ -89,7 +89,7 @@ const ferramentas = ferramentasPara({ tipo: 'comparativo', academias: [{ id: pb.
       <p>Pelos agregadores, a ordem fica clara. A Panobianco entra no Wellhub pelo {wpb.plano_minimo}, de {wpb.preco_plano} por mês. A Bluefit Barueri e a Gaviões pedem o {wbf.plano_minimo}, de {wbf.preco_plano}. No TotalPass, só a Gaviões aparece, a partir do {tgv.plano_minimo}, de {tgv.preco_plano}. Os valores de cada plano estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Horário: a Gaviões não fecha</h2>
-      <p>A Gaviões de Alphaville funciona 24 horas de segunda a sábado; no domingo e nos feriados, o horário está a confirmar. A Bluefit Barueri abre às 5h e fecha à meia-noite de segunda a sexta. A Panobianco Barueri Centro também abre às 5h e vai até a meia-noite de segunda a quinta, fechando às 23h na sexta. No fim de semana, a Panobianco abre das 8h às 17h no sábado e das 8h às 14h no domingo; a Bluefit, das 8h às 16h no sábado e das 10h às 16h no domingo. Para conferir um dia e horário específicos, use o <a href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:panobianco-bluefit-ou-gavioes">buscador de academias abertas</a>.</p>
+      <p>A Gaviões de Alphaville funciona 24 horas de segunda a sábado; no domingo e nos feriados, o horário está a confirmar. A Bluefit Barueri abre às 5h e fecha à meia-noite de segunda a sexta. A Panobianco Barueri Centro também abre às 5h e vai até a meia-noite de segunda a quinta, fechando às 23h na sexta. No fim de semana, a Panobianco abre das 8h às 17h no sábado e das 8h às 14h no domingo; a Bluefit, das 8h às 16h no sábado e das 8h às 14h no domingo e nos feriados. Para conferir um dia e horário específicos, use o <a href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:panobianco-bluefit-ou-gavioes">buscador de academias abertas</a>.</p>
 
       <h2>Aulas e estrutura</h2>
       <p>A Panobianco Barueri Centro tem a grade mais variada das três em dança e aeróbica, com aulas como body jam, fitness dance, bounce e aeropower, além de muay thai. Lista também área infantil, cadeira de massagem e nutricionista. A Bluefit Barueri puxa para lutas e treino intenso: jiu-jítsu, muay thai, GRIT e cross training. A Gaviões de Alphaville tem a lista mais ampla de modalidades, com bike indoor, pilates, yoga, boxe e muay thai, e informa rooftop com máquinas, toalhas, manobrista e estacionamento grátis segundo o TotalPass.</p>
