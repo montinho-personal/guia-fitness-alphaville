@@ -140,6 +140,8 @@ perguntas:
   r: 'Sim. Esta unidade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês.'
 - p: 'A Bluefit aceita TotalPass?'
   r: 'O guia não encontrou esta unidade no TotalPass.'
+- p: 'Como cancelar a mensalidade da Bluefit?'
+  r: 'Pelas perguntas frequentes do atendimento da rede (conferidas em 10/12/2026), o pedido é feito na recepção da unidade de origem; se não der para ir, pelo formulário Fale Conosco, explicando o motivo. O plano recorrente não para sozinho quando a pessoa deixa de ir: sem o pedido, as mensalidades continuam sendo cobradas. O valor da multa no Plano Gold, que tem fidelidade de 12 meses, não aparece nessa página; confira no contrato.'
 analise:
 - Funciona das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados, segundo o site oficial. O Wellhub mostra horário mais curto, das 5h às 23h nos dias úteis e das 8h às 17h no fim de semana.
 - A página da unidade lista áreas separadas de musculação, pesos livres, cardio e funcional, além de bike e aulas como body pump e zumba. Informa também estacionamento e balança de bioimpedância. O plano mais barato do site é o Blue, a R$ 139,90 por mês sem fidelidade e só nesta unidade; no Wellhub, o acesso começa no Silver+ (R$ 199,99). Os três planos da rede dão 5 diárias por mês para convidados.
@@ -149,7 +151,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-09'
+atualizado_em: '2026-12-10'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

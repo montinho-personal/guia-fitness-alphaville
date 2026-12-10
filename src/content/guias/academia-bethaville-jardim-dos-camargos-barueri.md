@@ -2,7 +2,7 @@
 titulo: "Academia em Bethaville e Jardim dos Camargos (Barueri)"
 descricao: "Onde treinar em Bethaville e no Jardim dos Camargos, em Barueri: Bluefit, Unika CF, Dekster e estúdios de pilates, com horário, domingo e plano do Wellhub."
 h1: "Academia em Bethaville e no Jardim dos Camargos: onde treinar"
-resposta: "Em Bethaville, a academia completa é a Bluefit Barueri, na Av. Trindade, aberta das 5h às 23h59 nos dias úteis e também no fim de semana; entra pelo Silver+ do Wellhub. No Jardim dos Camargos, vizinho de Bethaville, ficam o box Unika CF e a Academia Dekster, de musculação e karatê, na Rua da Prata. O resto são estúdios: dois de pilates em Bethaville e quatro no Jardim dos Camargos, entre eles um de pilates aéreo e um de acrobacia, além de um grupo de capoeira. Nenhum deles publica mensalidade; o guia traz o plano mínimo do Wellhub de cada um."
+resposta: "Em Bethaville, a academia completa é a Bluefit Barueri, na Av. Trindade, aberta das 5h às 23h59 nos dias úteis e também no fim de semana; entra pelo Silver+ do Wellhub. No Jardim dos Camargos, vizinho de Bethaville, ficam o box Unika CF e a Academia Dekster, de musculação e karatê, na Rua da Prata. O resto são estúdios: dois de pilates em Bethaville e quatro no Jardim dos Camargos, entre eles um de pilates aéreo e um de acrobacia, além de um grupo de capoeira. A Bluefit publica planos a partir de R$ 169,90; os demais não publicam mensalidade, e o guia traz o plano mínimo do Wellhub de cada um."
 cluster: B
 secao: guias
 palavra_chave: academia bethaville barueri
@@ -46,16 +46,16 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-10
 perguntas:
   - p: "Qual o horário da Bluefit Barueri, em Bethaville?"
     r: "Pela ficha do guia, das 5h às 23h59 de segunda a sexta, das 8h às 16h no sábado e das 10h às 16h no domingo. Confirme feriados na unidade."
   - p: "Quanto custa a Bluefit Barueri?"
-    r: "O guia não encontrou a mensalidade da unidade publicada. No Wellhub, ela entra pelo Silver+ (R$ 199,99 por mês, pela tabela de novembro de 2026). Para comparar com outras redes da cidade, veja o guia Panobianco, Bluefit ou Gaviões."
+    r: "Na página oficial da unidade, conferida em 10/12/2026, o Plano Gold sai a R$ 169,90 por mês, com fidelidade de 12 meses, e o Premium a R$ 194,90, sem fidelidade. No Wellhub, ela entra pelo Silver+ (R$ 199,99 por mês). Para comparar com outras redes da cidade, veja o guia Panobianco, Bluefit ou Gaviões."
   - p: "Quanto custa o Wellhub (Gympass) por mês?"
     r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. Em Bethaville e no Jardim dos Camargos, a Academia Dekster entra pelo Basic (R$ 69,99), a Voll Pilates pelo Silver (R$ 149,99), a Bluefit pelo Silver+ (R$ 199,99), a Unika CF pelo Gold (R$ 319,99), plano em que aparecem as aulas de CrossFit, e o S & L Studio Pilates pelo Gold+ (R$ 439,99)."
   - p: "Tem academia aberta no domingo em Bethaville?"
-    r: "A Bluefit Barueri abre no domingo das 10h às 16h, pela ficha do guia. A Unika CF tem aula no domingo das 9h às 10h. Os estúdios de pilates e a Dekster não abrem no domingo."
+    r: "A Bluefit Barueri abre no domingo e nos feriados das 8h às 14h, pelo site oficial da rede. A Unika CF tem aula no domingo das 9h às 10h. Os estúdios de pilates e a Dekster não abrem no domingo."
   - p: "Onde fazer pilates em Bethaville?"
     r: "Em Bethaville, há o S & L Studio Pilates, na Av. Anápolis, 100, sala 1310, e a Voll Pilates, na Rua Adelino Cardana, 293. No Jardim dos Camargos, ao lado, ficam a Pure Pilates e o Quali Studio, na Rua da Prata, o Inspire & Expire, na Rua Ametista, e o Vip Fly, na Rua da Liberdade."
   - p: "Tem academia ao ar livre no Jardim dos Camargos?"
@@ -76,7 +76,7 @@ Bethaville e o Jardim dos Camargos têm três lugares para musculação ou trein
 
 | Lugar | Dias úteis | Sábado | Domingo | Wellhub | TotalPass |
 |---|---|---|---|---|---|
-| Bluefit Barueri | 5h às 23h59 | 8h às 16h | 10h às 16h | Silver+ | — |
+| Bluefit Barueri | 5h às 23h59 | 8h às 16h | 8h às 14h | Silver+ | — |
 | Unika CF | 6h às 22h (sexta até 21h) | 9h às 11h | 9h às 10h | Gold | TP 3 |
 | Dekster | 15h às 22h | Não informado | Fechada | Basic | — |
 

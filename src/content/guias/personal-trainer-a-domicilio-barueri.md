@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-25
+atualizado_em: 2026-12-10
 perguntas:
   - p: "Quanto custa personal trainer a domicílio em Barueri?"
     r: "Não há tabela oficial. A calculadora de preço de personal do guia mostra uma faixa de referência editorial para Barueri, por aula e por mês, conforme quantas vezes você treina na semana. Pergunte também se o deslocamento entra no preço."
@@ -79,7 +79,7 @@ Dá para somar uma academia às aulas no apartamento sem estourar o orçamento. 
 
 - **[Panobianco Barueri Centro](/academias/panobianco-barueri-centro/)**, que cita personal trainer na própria ficha;
 - **[Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/)**, que em dias úteis fecha só às 23h59;
-- **[Bluefit Barueri](/academias/bluefit-barueri/)**, no Bethaville, sem preço publicado.
+- **[Bluefit Barueri](/academias/bluefit-barueri/)**, no Bethaville, com planos a partir de R$ 169,90 no site oficial.
 
 Os trens da CPTM, pela Linha 8-Diamante, atravessam Barueri, o que ajuda quem prefere deixar o carro na garagem. Quer levar o seu próprio personal? Confirme com a academia se ela permite.
 
