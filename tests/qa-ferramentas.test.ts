@@ -482,3 +482,52 @@ test('QA11: hora livre no formulário, região da URL filtra e benefício sem li
   assert.match(wt, /modsConf: Object\.keys\(MODS_BEN\)\.filter\(\(m\) => cobreModalidade\(e, m\) === null\)/);
   assert.match(wt, /não detalha as atividades/);
 });
+
+// QA12 (10/12/2026): diária e aula experimental e academias que aceitam personal externo.
+test('QA12: WhatsApp só afirma o lugar onde o Montinho atende; nas demais academias que aceitam personal, pergunta', async () => {
+  const { mensagemWhatsapp } = await import('../src/lib/acesso.ts');
+  assert.match(mensagemWhatsapp({ nome: 'Smart Fit Sodimac Alphaville', personal: 'aceita-com-condicoes' }), /Você consegue me atender lá\?/);
+  assert.match(mensagemWhatsapp({ nome: 'Ironberg Alphaville', personal: 'aceita-com-condicoes' }), /Você consegue me atender lá\?/);
+  assert.match(mensagemWhatsapp({ nome: 'Arena 18', personal: 'aceita-com-condicoes', atende: true }), /Quero treinar na Arena 18\./);
+  const pag = readFileSync(new URL('../src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', import.meta.url), 'utf8');
+  assert.match(pag, /atende: !!a\.data\.montinho_atende/);
+});
+
+test('QA12: data da URL precisa existir no calendário; empate entre diárias e plano não vira "plano mais em conta"', async () => {
+  const { dataValidaFutura, compararDiaria } = await import('../src/lib/acesso.ts');
+  assert.equal(dataValidaFutura('2027-02-30', '2026-12-10'), false);
+  assert.equal(dataValidaFutura('2026-13-45', '2026-12-10'), false);
+  assert.equal(dataValidaFutura('2026-12-09', '2026-12-10'), false);
+  assert.equal(dataValidaFutura('2026-12-10', '2026-12-10'), true);
+  assert.equal(dataValidaFutura('2028-02-29', '2026-12-10'), true);
+  const r = compararDiaria(10000, 5, 50000);
+  assert.equal(r.empatam, true); assert.equal(r.compensaDiaria, false);
+  const pag = readFileSync(new URL('../src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', import.meta.url), 'utf8');
+  assert.match(pag, /r\.empatam \?/);
+  assert.match(pag, /qm\.set\('mod'/);
+  assert.match(pag, /p\.get\('mod'\)/);
+  assert.match(pag, /dataValidaFutura\(dv/);
+});
+
+test('QA12: personal externo guarda busca, região e situação na URL e lê ?st=', () => {
+  const pag = readFileSync(new URL('../src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', import.meta.url), 'utf8');
+  assert.match(pag, /history\.replaceState/);
+  assert.match(pag, /por\('st', st\)/);
+  assert.match(pag, /get\('st'\)/);
+  assert.match(pag, /replace\(\/\\s\+\/g, ' '\)/);
+});
+
+test('QA12: prazo do Day Pass da Ironberg conta o dia da compra (fonte: site da unidade)', () => {
+  const pag = readFileSync(new URL('../src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', import.meta.url), 'utf8');
+  const ficha = readFileSync(new URL('../src/data/academias/ironberg-alphaville.yaml', import.meta.url), 'utf8');
+  assert.doesNotMatch(pag + ficha, /7 dias depois da compra/);
+});
+
+test('QA12: aviso do filtro de modalidade fica fora das seções que se escondem; busca com rótulo visível e borda com contraste', () => {
+  const pag = readFileSync(new URL('../src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', import.meta.url), 'utf8');
+  const i = pag.indexOf('id="av-anuncio"'), s = pag.indexOf('id="av-diaria"');
+  assert.ok(i > 0 && s > 0 && i < s, '#av-anuncio deve vir antes da seção #av-diaria, fora dela');
+  const pe = readFileSync(new URL('../src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(pe, /\.pe-busca input\{[^}]*#E3DDCF/);
+  assert.match(pe, /class="pe-rotulo"/);
+});
