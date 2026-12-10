@@ -40,7 +40,7 @@ test('preço da rede aparece como referência, com o da unidade a consultar', ()
 
 test('WhatsApp do Montinho: sem unidade, unidade que aceita, pendente e com restrição', () => {
   assert.equal(mensagemWhatsapp(), `${MENSAGEM_BASE} Quero treinar em [academia, condomínio ou bairro]. Quais horários você tem?`);
-  assert.match(mensagemWhatsapp({ nome: 'Arena 18', personal: 'aceita-com-condicoes' }), /Quero treinar na Arena 18\. Quais horários/);
+  assert.match(mensagemWhatsapp({ nome: 'Arena 18', personal: 'aceita-com-condicoes', atende: true }), /Quero treinar na Arena 18\. Quais horários/);
   assert.match(mensagemWhatsapp({ nome: 'Gaviões 24h', personal: 'a-confirmar' }), /Tenho interesse em treinar na Gaviões 24h\. Você consegue me atender lá\?/);
   assert.match(mensagemWhatsapp({ nome: 'X', personal: undefined }), /Você consegue me atender lá\?/);
   assert.match(mensagemWhatsapp({ nome: 'Fechada', personal: 'nao-aceita' }), /\[academia, condomínio ou bairro\]/);

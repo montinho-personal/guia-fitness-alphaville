@@ -65,11 +65,12 @@ export type StatusPersonal = 'aceita' | 'aceita-com-condicoes' | 'nao-aceita' | 
 export const MENSAGEM_BASE = 'Oi, Montinho! Vim pelo Guia Fitness Alphaville e queria saber como funciona a aula experimental com você.';
 /**
  * Mensagem do WhatsApp do Montinho. Sem unidade: o visitante completa o lugar.
- * Unidade que aceita personal externo (confirmado): cita a unidade. Pendente: pergunta se ele atende lá.
+ * Unidade onde o Montinho atende (montinho_atende): cita a unidade. Demais (aceita, com condições ou pendente): pergunta se ele atende lá.
  * Restrição confirmada (não aceita): volta para a mensagem geral.
  */
-export function mensagemWhatsapp(unidade?: { nome: string; personal: StatusPersonal }, lugarLivre?: string): string {
-  if (unidade && (unidade.personal === 'aceita' || unidade.personal === 'aceita-com-condicoes')) return `${MENSAGEM_BASE} Quero treinar na ${unidade.nome}. Quais horários você tem?`;
+export function mensagemWhatsapp(unidade?: { nome: string; personal: StatusPersonal; atende?: boolean }, lugarLivre?: string): string {
+  // Só onde o atendimento do Montinho é confirmado (montinho_atende) a mensagem afirma o lugar; nas demais que aceitam personal, ela pergunta (QA12).
+  if (unidade && unidade.atende && unidade.personal !== 'nao-aceita') return `${MENSAGEM_BASE} Quero treinar na ${unidade.nome}. Quais horários você tem?`;
   if (unidade && unidade.personal !== 'nao-aceita') return `${MENSAGEM_BASE} Tenho interesse em treinar na ${unidade.nome}. Você consegue me atender lá? Quais horários você tem?`;
   return `${MENSAGEM_BASE} Quero treinar em ${lugarLivre || '[academia, condomínio ou bairro]'}. Quais horários você tem?`;
 }
@@ -83,11 +84,18 @@ export function compararDiaria(diariaCentavos: number, idasNoMes: number, mensal
   const diarias = diariaCentavos * idasNoMes;
   const primeiroMes = mensalCentavos + taxaInicialCentavos;
   const empate = Math.ceil(mensalCentavos / diariaCentavos);
-  return { diarias, mensal: mensalCentavos, primeiroMes, diferenca: diarias - mensalCentavos, compensaDiaria: diarias < mensalCentavos, idasParaEmpatar: empate };
+  return { diarias, mensal: mensalCentavos, primeiroMes, diferenca: diarias - mensalCentavos, compensaDiaria: diarias < mensalCentavos, empatam: diarias === mensalCentavos, idasParaEmpatar: empate };
+}
+
+/** Data AAAA-MM-DD que existe no calendário (2027-02-30 e 2026-13-45 não existem) e não é anterior a hoje. */
+export function dataValidaFutura(dv: string | null | undefined, hoje: string): boolean {
+  if (!dv || !/^\d{4}-\d{2}-\d{2}$/.test(dv)) return false;
+  const d = new Date(`${dv}T12:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === dv && dv >= hoje;
 }
 
 /** Destino do botão: canal oficial da academia ou, no atendimento do Montinho, o WhatsApp dele com a unidade na mensagem. */
 export function destinoOferta(o: Oferta, unidade: string, numeroMontinho: string): { href: string; evento: string } {
-  if (o.responsavel === 'montinho') return { href: linkWhatsappMontinho(numeroMontinho, mensagemWhatsapp({ nome: unidade, personal: 'aceita' })), evento: 'clique_whatsapp' };
+  if (o.responsavel === 'montinho') return { href: linkWhatsappMontinho(numeroMontinho, mensagemWhatsapp({ nome: unidade, personal: 'aceita', atende: true })), evento: 'clique_whatsapp' };
   return { href: o.destino.url, evento: 'clique_acesso_academia' };
 }

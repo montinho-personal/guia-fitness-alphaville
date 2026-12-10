@@ -38,7 +38,7 @@ const dados = {
   U: Object.fromEntries([...new Set(itens.map((x) => x.a))].map((a) => [a.id, { horario: a.data.horario, horario_status: a.data.horario_status ?? {}, ultima_entrada: a.data.ultima_entrada ?? {}, horario_feriados: a.data.horario_feriados ? { faixas: a.data.horario_feriados.faixas } : null, horario_excecoes: a.data.horario_excecoes.map((e) => ({ ...e, conferido_em: '' })), municipio: municipio(a), regiao: a.data.regiao }])),
   O: Object.fromEntries(itens.map((x) => [x.k, x.o])),
   feriados: FER.feriados,
-  personal: Object.fromEntries(unidades.map((a) => [a.id, { nome: a.data.nome, personal: a.data.personal_externo?.status }])),
+  personal: Object.fromEntries(unidades.map((a) => [a.id, { nome: a.data.nome, personal: a.data.personal_externo?.status, atende: !!a.data.montinho_atende }])),
   whats: WHATSAPP,
 };
 const confirmadas = diariasMusc.filter((x) => x.o.situacao === 'confirmada');
@@ -49,7 +49,7 @@ const descricao = 'Onde fazer musculação pagando só uma diária e onde testar
 const perguntas = [
   { p: 'Tem academia com diária em Alphaville?', r: `Sim. Com diária de musculação confirmada na fonte oficial, em Alphaville e no Tamboré: ${listaD(confirmadas.filter((x) => REG_ALPHA.includes(x.a.data.regiao)))}.${confirmadas.some((x) => !REG_ALPHA.includes(x.a.data.regiao)) ? ` Fora de Alphaville e do Tamboré: ${listaD(confirmadas.filter((x) => !REG_ALPHA.includes(x.a.data.regiao)))}.` : ''}` },
   { p: 'Quanto custa a diária da NitroGym Tamboré?', r: 'R$ 90 pelo day use, com pagamento direto no local e acesso a todas as áreas da academia, segundo o site da NitroGym. O estacionamento do shopping fica incluso por até 3 horas.' },
-  { p: 'A Ironberg Alphaville vende diária?', r: 'Vende. O site da unidade mostra o Day Pass a R$ 120: uma entrada válida até 23h59 do dia de uso, com musculação e, onde houver, aulas de Hyrox e Ironbike com check-in no app. Dá para usar em até 7 dias depois da compra; passado esse prazo, o valor não é devolvido.' },
+  { p: 'A Ironberg Alphaville vende diária?', r: 'Vende. O site da unidade mostra o Day Pass a R$ 120: uma entrada válida até 23h59 do dia de uso, com musculação e, onde houver, aulas de Hyrox e Ironbike com check-in no app. Dá para usar em até 7 dias, contando o dia da compra; passado esse prazo, o valor não é devolvido.' },
   { p: 'Tem day use na Smart Fit?', r: 'Tem o passe diário, que vale o dia inteiro, com as aulas coletivas da data. A central de ajuda da rede fala em valores a partir de R$ 24,90 (outro artigo da mesma central diz a partir de R$ 29,90): o preço de cada unidade aparece no app ou no totem da recepção. A Smart Fit não faz aula experimental. Alunos Black e ex-alunos com pendência não podem comprar o passe.' },
   { p: 'Como é uma aula experimental na academia?', r: 'Depende do lugar. Em box de CrossFit, costuma ser uma aula guiada, às vezes separada da turma, para aprender os movimentos. Em academia premium, muitas vezes é uma visita com apresentação do espaço. Antes de ir, pergunte se dá para treinar musculação, quanto tempo dura e se precisa reservar.' },
   { p: 'Diária ou mensalidade: o que compensa?', r: 'Some as diárias do mês e compare com o plano mensal sem fidelidade. Na NitroGym, por exemplo, 7 diárias de R$ 90 já passam do plano mensal de R$ 589. A ferramenta faz essa conta para a quantidade de idas que você escolher; a matrícula, quando existe, pesa só no primeiro mês.' },
@@ -70,6 +70,7 @@ const dataBR = (d: Date) => dataLonga(d);
       <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 24,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
     </div>
 
+    <p id="av-anuncio" class="so-leitor" aria-live="polite"></p>
     <div class="av-modos nao-imprime" role="group" aria-label="O que você quer fazer">
       <button type="button" data-modo="diaria" aria-pressed="true">Quero treinar hoje</button>
       <button type="button" data-modo="teste" aria-pressed="false">Quero testar antes de contratar</button>
@@ -87,7 +88,7 @@ const dataBR = (d: Date) => dataLonga(d);
         </div>
         <label class="av-check"><input type="checkbox" name="preco"> Só com preço confirmado</label>
       </form>
-      <p id="av-anuncio" class="so-leitor" aria-live="polite"></p><p class="av-resumo" id="av-resumo" aria-live="polite">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
+      <p class="av-resumo" id="av-resumo" aria-live="polite">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
       <ul class="av-lista" id="av-lista-diaria">
         {ordem(diariasMusc).map(({ a, o, k }) => {
           const m = mensalDe(a);
@@ -173,10 +174,10 @@ const dataBR = (d: Date) => dataLonga(d);
 
     <div class="prosa">
       <h2>Como comprar uma diária</h2>
-      <p>Cada academia faz de um jeito. Na NitroGym Tamboré, o day use é pago direto no local. Na Ironberg, o Day Pass é comprado no site da unidade e vale até 23h59 do dia de uso, com até 7 dias para ser usado. Na Smart Fit, o passe diário sai no app ou no totem da recepção. Leve documento e, se for de carro, confira a regra do estacionamento. Antes de sair, confirme se a diária vale no horário em que você pretende chegar: o site das academias nem sempre diz se a entrada avulsa segue todo o horário de funcionamento. Para ver o horário de cada unidade, use o <a href="/ferramentas/academias-abertas-alphaville/">buscador de academias abertas</a>.</p>
+      <p>Cada academia faz de um jeito. Na NitroGym Tamboré, o day use é pago direto no local. Na Ironberg, o Day Pass é comprado no site da unidade e vale até 23h59 do dia de uso, com até 7 dias para ser usado, contando o dia da compra. Na Smart Fit, o passe diário sai no app ou no totem da recepção. Leve documento e, se for de carro, confira a regra do estacionamento. Antes de sair, confirme se a diária vale no horário em que você pretende chegar: o site das academias nem sempre diz se a entrada avulsa segue todo o horário de funcionamento. Para ver o horário de cada unidade, use o <a href="/ferramentas/academias-abertas-alphaville/">buscador de academias abertas</a>.</p>
 
       <h2>O que pode estar incluído numa aula experimental</h2>
-      <p>"Aula experimental" quer dizer coisas diferentes. No CrossFit Barueri, é uma aula grátis, separada da turma, para aprender os movimentos. Na BlackSheep Alphaville, é uma aula de HYROX agendada pelo WhatsApp. Na SIX e na Fábrica Premium, o que existe é uma visita agendada para conhecer o espaço, que não é a mesma coisa que treinar. Pergunte sempre: dá para treinar musculação, quanto tempo dura, quem acompanha e se há custo.</p>
+      <p>"Aula experimental" quer dizer coisas diferentes. No CrossFit Barueri, é uma aula grátis, separada da turma, para aprender os movimentos. Na BlackSheep Alphaville, é uma aula de HYROX agendada pelo WhatsApp. Na SIX, o que existe é uma visita agendada para conhecer o espaço, que não é a mesma coisa que treinar. A Fábrica Premium tem botões de "Agendar visita" e "Agendar aula" no site, os dois pelo WhatsApp; se a visita inclui treino, o site não diz. Pergunte sempre: dá para treinar musculação, quanto tempo dura, quem acompanha e se há custo.</p>
 
       <h2>Quando é preciso reservar</h2>
       <p>Aula experimental em box e estúdio quase sempre precisa de horário marcado, porque a turma tem limite de vagas. Diária em academia de musculação costuma dispensar reserva. Feriados mudam a regra: confira o <a href="/ferramentas/academias-abertas-alphaville/?atalho=feriado">horário de feriado</a> e confirme com a unidade.</p>
@@ -191,7 +192,7 @@ const dataBR = (d: Date) => dataLonga(d);
 
   <script type="application/json" id="av-dados" set:html={JSON.stringify(dados)}></script>
   <script>
-    import { disponibilidade, mensagemWhatsapp, linkWhatsappMontinho, compararDiaria } from '../../lib/acesso';
+    import { disponibilidade, mensagemWhatsapp, linkWhatsappMontinho, compararDiaria, dataValidaFutura } from '../../lib/acesso';
     import { min, hora } from '../../lib/horarios';
     const J = JSON.parse(document.getElementById('av-dados')!.textContent!);
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
@@ -214,6 +215,7 @@ const dataBR = (d: Date) => dataLonga(d);
     const itens = [...document.querySelectorAll<HTMLLIElement>('#av-lista-diaria .av-item')];
     const resumo = document.getElementById('av-resumo')!, vazio = document.getElementById('av-vazio')!;
     function aplicar(origem = 'filtro') {
+      if (el('data').value && el('data').value < agoraSP().data) el('data').value = agoraSP().data; // data passada digitada (QA12)
       const reg = el('regiao').value, data = el('data').value, horaV = el('hora').value, idas = Number(el('idas').value), soPreco = (el('preco') as HTMLInputElement).checked;
       let n = 0, abertas = 0;
       for (const li of itens) {
@@ -230,10 +232,10 @@ const dataBR = (d: Date) => dataLonga(d);
         const comp = li.querySelector<HTMLElement>('[data-comp]')!, cent = Number(li.dataset.cent), mensal = Number(li.dataset.mensal), taxa = Number(li.dataset.taxa || 0);
         if (cent && mensal) {
           const r = compararDiaria(cent, idas, mensal, taxa);
-          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.idasParaEmpatar} idas, o plano compensa.`;
+          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.idasParaEmpatar} idas, o plano compensa.`;
         } else comp.textContent = '';
       }
-      resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} em academia aberta nesse horário.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
+      resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} ${abertas === 1 ? 'vale' : 'valem'} nesse horário, com a academia aberta.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
       vazio.hidden = n > 0;
       // Filtros no endereço, para recarregar ou compartilhar com o mesmo resultado.
       { const q = new URLSearchParams(location.search); const set = (k: string, v: string) => { if (v) q.set(k, v); else q.delete(k); };
@@ -253,13 +255,15 @@ const dataBR = (d: Date) => dataLonga(d);
       itensT.forEach((li) => { li.hidden = !!b.dataset.mod && li.dataset.musc !== '1'; });
       const nT = itensT.filter((li) => !li.hidden).length; anuncio.textContent = `${nT} ${nT === 1 ? 'opção' : 'opções'} de teste${b.dataset.mod ? ' com musculação' : ''}.`;
       ev('acesso_teste_filtro', { modalidade: b.dataset.mod || 'todas' });
+      const qm = new URLSearchParams(location.search); if (b.dataset.mod) qm.set('mod', b.dataset.mod); else qm.delete('mod');
+      history.replaceState(null, '', `?${qm}`);
     }));
 
     // WhatsApp do Montinho: mensagem muda com a unidade escolhida (nada do texto vai para o analytics)
     const onde = document.getElementById('av-onde') as HTMLSelectElement, wa = document.getElementById('av-wa') as HTMLAnchorElement;
     onde.addEventListener('change', () => {
       const u = J.personal[onde.value];
-      wa.href = linkWhatsappMontinho(J.whats, mensagemWhatsapp(u ? { nome: u.nome, personal: u.personal } : undefined));
+      wa.href = linkWhatsappMontinho(J.whats, mensagemWhatsapp(u ? { nome: u.nome, personal: u.personal, atende: u.atende } : undefined));
       wa.dataset.ref = u ? 'acesso-experimental-unidade' : 'acesso-experimental';
     });
 
@@ -269,11 +273,12 @@ const dataBR = (d: Date) => dataLonga(d);
     // Ao voltar para a aba (ou depois da meia-noite), "hoje" é recalculado.
     el('hora').addEventListener('focus', () => { const h = agoraSP().data; el('data').min = h; if (el('data').value < h) el('data').value = h; });
     if (p.get('regiao') && el('regiao').querySelector(`option[value="${CSS.escape(p.get('regiao')!)}"]`)) el('regiao').value = p.get('regiao')!;
-    { const dv = p.get('data'); if (dv && /^\d{4}-\d{2}-\d{2}$/.test(dv) && dv >= agoraSP().data) el('data').value = dv; }
+    { const dv = p.get('data'); if (dataValidaFutura(dv, agoraSP().data)) el('data').value = dv!; }
     if (p.get('hora') && /^\d{2}:\d{2}$/.test(p.get('hora')!)) el('hora').value = p.get('hora')!;
     { const iv = p.get('idas'); if (iv && el('idas').querySelector(`option[value="${CSS.escape(iv)}"]`)) el('idas').value = iv; }
     if (p.get('preco') === '1') (el('preco') as HTMLInputElement).checked = true;
     modo(p.get('modo') === 'teste' ? 'teste' : 'diaria', false);
+    { const mv = p.get('mod'); const bm = mv ? document.querySelector<HTMLButtonElement>(`[data-mod="${CSS.escape(mv)}"]`) : null; if (bm) bm.click(); }
     aplicar('inicio');
   </script>
 </Base>
@@ -309,7 +314,7 @@ const dataBR = (d: Date) => dataLonga(d);
   .av .av-dl { margin: 0; display: grid; gap: 6px; }
   .av .av-dl div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; font-size: 16px; }
   .av .av-dl dt { font-weight: 700; }
-  .av .av-dl dd { margin: 0; }
+  .av .av-dl dd { margin: 0; overflow-wrap: anywhere; }
   .av .av-ok { color: #0f6b3a; font-weight: 700; }
   .av .av-pend { font-size: 14px; color: #8a4b00; margin: 8px 0 0; }
   .av .av-comp { font-size: 15px; margin: 8px 0 0; }

@@ -16,8 +16,8 @@ achados e o que foi corrigido.
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
-| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026 |
-| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
+| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026 |
+| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
@@ -381,3 +381,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Fábrica Premium (Santana de Parnaíba) entra na lista "domingo em Alphaville e Tamboré" do texto; os filtros já a excluem.
 - Menores: "Chegar 1 hora antes" com 00:00 não muda nada; `?atalho=` inválido deixa a data vazia; o modo par apaga da URL o estado do modo plano; voltar do navegador sai da página (as duas usam `replaceState`); chips de região com 35 px de altura; a barra do WhatsApp cobre os ajustes a 320 px; "Atualizado em 17/11/2026" na página de benefícios, com fichas conferidas depois.
 
+
+
+### Rodada 12 — 10/12/2026: diária e aula experimental e academias que aceitam personal externo
+
+**Funcional (Playwright, build local):** cerca de 95 verificações na diária (região, "só com preço", idas 1/4/8/12, 10 cenários de data e hora com domingo, feriado, 23h30 e 5h, modos, WhatsApp, 15 URLs válidas e inválidas, teclado do seletor) e 116 na de personal (20 combinações de região e situação, 17 buscas, 8 URLs, 10 cartões contra o YAML); 59 e 133 links internos com 200; sem erro de console.
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** sem rolagem lateral, contraste de texto AA (menor 4,71:1), foco visível, nomes acessíveis, `aria-live` nos resultados, barra do WhatsApp sem cobrir o fim da página.
+**Cálculos e fontes:** 9 casos refeitos na diária (Ironberg 4 e 8 idas, empate em 5; NitroGym 4 e 8 idas, empate em 7; Smart Fit sem comparação; preço confirmado; regiões; 23h30, domingo 22h e Natal) e 6 na de personal (53 / 13 / 0 / 0 / 40, redes, ordem, filtros, taxas, datas). NitroGym, Ironberg (Day Pass), CrossFit Barueri, G13, BlackSheep, Scelta, SIX, Tecfit, Smart Fit (Normas 4.3), Bluefit e Panobianco conferidos na fonte.
+
+**Erros achados e corrigidos:**
+- Personal: busca e filtros não iam para a URL (voltar de uma ficha perdia tudo) e `?st=` não era lido. Agora `q`, `reg` e `st` ficam na URL e são lidos ao abrir; espaço duplo na busca não zera mais o resultado.
+- Diária: o filtro "Só musculação" não ia para a URL (`mod`); data inexistente na URL (`2027-02-30`) deixava o campo vazio; data passada digitada era aceita. Nova função `dataValidaFutura`.
+- Diária: empate entre diárias e mensalidade dizia "o plano mensal sai mais em conta" (latente); agora diz que custam o mesmo.
+- Diária: a mensagem do WhatsApp afirmava "Quero treinar na Smart Fit/Ironberg/Bluefit/Panobianco", como se o Montinho atendesse lá. Agora só a Arena 18 (`montinho_atende`) leva a mensagem direta; nas demais, pergunta "Você consegue me atender lá?".
+- Diária: "7 dias depois da compra" (FAQ e ficha da Ironberg) virou "7 dias, contando o dia da compra", como diz o site da unidade.
+- Diária: a Fábrica Premium era descrita só como visita; o site tem "Agendar visita" e "Agendar aula", pelo WhatsApp. Texto e regra da ficha ajustados.
+- Diária: o resumo "0 em academia aberta" às 23h30 contradizia o cartão da Ironberg (aberta 24h, diária vence); agora diz quantas "valem nesse horário".
+- Acessibilidade: o aviso do filtro de modalidade ficava dentro de uma seção escondida e nunca era lido; a busca de personal tinha borda de 1,35:1 e rótulo só no placeholder (agora borda #6B7280 e rótulo visível); `scroll-padding-bottom` subiu para 210 px, para o foco não ficar sob a barra do WhatsApp a 320 px; palavra longa no cartão da Tecfit quebra.
+- Docs: `docs/acesso-avulso.md` com HYROX na BlackSheep, Smart Fit Estrada das Pitas e nota da On Force.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA12, 5 testes): falhavam antes das correções (4 de 4 na primeira leva, mais 1 depois do QA de mobile). `npm run verificar`: 0 erros, 161 avisos (mesma base). Reteste no navegador (iPhone 13): URL e voltar na de personal, `?st=`, `mod` com recarga, data inválida volta para hoje, mensagens do WhatsApp; sem erro de JavaScript.
+
+**Pendente (depende de fonte ou de decisão do Renato):**
+- Ironberg: a URL citada (`ironberg.com.br/planos.html`) agora redireciona para a lista de unidades. A matrícula de R$ 120 (usada na comparação) e a política de personal (R$ 1.000/mês) ficaram sem página pública que as mostre; o site da unidade traz a matrícula do Global Mensal como nula. Precisa confirmar com a unidade ou com o Renato antes de manter ou tirar.
+- Smart Fit: duas condições de personal (só alunos matriculados; carência de ex-funcionários) vêm do formulário do Contrato Personal, sem URL na ficha; a central de ajuda (diária, aula experimental) está atrás do Cloudflare, bloqueada aqui. As 6 fichas não têm canal de consulta.
+- Arena 18: aula grátis e taxa de R$ 400 só pela informação do Montinho (sem página pública).
+- Menores: chips de 35 px e links de ação de 32 px (acima de 24, abaixo de 44); a fileira de situação rola de lado sem indicar; chips "Aceita (0)" e "Não aceita (0)" só levam à lista vazia; o resumo de personal chama de "confirmada" a aceitação das 2 Panobianco, cuja condição é "verificar na unidade"; `replaceState` faz o voltar sair da página (padrão do site).

@@ -52,7 +52,7 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
     <section class="pe" id="pe" aria-labelledby="pe-t">
       <h2 id="pe-t" class="so-leitor">Lista de academias</h2>
       <div class="pe-filtros nao-imprime" role="search">
-        <label class="pe-busca"><span class="so-leitor">Buscar academia</span><input type="search" id="pe-q" placeholder="Busque sua academia pelo nome ou bairro" autocomplete="off"></label>
+        <label class="pe-busca"><span class="pe-rotulo">Buscar academia pelo nome ou bairro</span><input type="search" id="pe-q" placeholder="Ex.: Smart Fit, Tamboré" autocomplete="off"></label>
         <div class="pe-chips" role="group" aria-label="Região">
           <button type="button" data-reg="" aria-pressed="true">Todas</button>
           {Object.entries(REGIOES).map(([id, r]) => <button type="button" data-reg={id} aria-pressed="false">{r.nome}</button>)}
@@ -136,7 +136,7 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
     const conta = document.getElementById('pe-conta')!;
     const vazio = document.getElementById('pe-vazio')!;
     let reg = '', st = '';
-    const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
     const ev = (n: string, d: Record<string, string>) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     let tBusca = 0;
     function aplicar() {
@@ -145,6 +145,11 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
       itens.forEach((li) => { const ok = (!reg || li.dataset.reg === reg) && (!st || li.dataset.st === st) && (!t || li.dataset.q!.includes(t)); li.hidden = !ok; if (ok) n++; });
       conta.textContent = n === 1 ? '1 academia' : `${n} academias`;
       vazio.hidden = n > 0;
+      // Estado na URL (QA12): filtros e busca sobrevivem ao recarregar e ao voltar de uma ficha.
+      const u = new URL(location.href);
+      const por = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+      por('q', q.value.trim()); por('reg', reg); por('st', st);
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
     }
     function chips(attr: string, set: (v: string) => void) {
       document.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
@@ -163,6 +168,12 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
       document.querySelectorAll('button[data-reg]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.reg === reg0)));
       aplicar();
     }
+    const st0 = new URLSearchParams(location.search).get('st');
+    if (st0 && document.querySelector(`button[data-st="${CSS.escape(st0)}"]`)) {
+      st = st0;
+      document.querySelectorAll('button[data-st]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.st === st0)));
+      aplicar();
+    }
     if (q0) aplicar();
     document.getElementById('pe-limpar')!.addEventListener('click', () => {
       q.value = ''; reg = ''; st = '';
@@ -176,7 +187,8 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
   .pe{margin:8px 0 28px}
   .pe-filtros{background:var(--papel);padding:12px 0 10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--linha)}
   @media(min-width:900px){.pe-filtros{position:sticky;top:0;z-index:5}}
-  .pe-busca input{width:100%;font:600 17px/1.2 var(--display);padding:13px 14px;border:1.5px solid #E3DDCF;border-radius:12px;background:#fff;color:var(--tinta)}
+  .pe-rotulo{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+  .pe-busca input{width:100%;font:600 17px/1.2 var(--display);padding:13px 14px;border:1.5px solid #6B7280;border-radius:12px;background:#fff;color:var(--tinta)}
   .pe-busca input:focus{border-color:var(--alameda);box-shadow:0 0 0 3px rgba(27,79,156,.18);outline:none}
   .pe-chips{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:-6px;scrollbar-width:none}
   .pe-chips button{flex:none;border:1.5px solid #E3DDCF;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
