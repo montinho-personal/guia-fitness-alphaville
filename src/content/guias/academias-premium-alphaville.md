@@ -16,8 +16,8 @@ lista_ids: [six-alphaville, ironberg-alphaville, nitrogym-tambore, arena-18-alph
 fontes:
   - titulo: "Busca de bike do Wellhub em Barueri, Soul Ride (lida em 24/11/2026)"
     url: "https://wellhub.com/pt-br/search/sp/barueri/bike/?term=bike"
-  - titulo: "Site oficial da Ironberg (página de planos)"
-    url: "https://www.ironberg.com.br/planos.html"
+  - titulo: "Site oficial da Ironberg Alphaville (planos e Day Pass da unidade)"
+    url: "https://alphaville.ironberg.com.br/"
   - titulo: "Site oficial da NitroGym (página da unidade)"
     url: "https://nitrogymacademia.com.br/unidades/unidade-tambore"
   - titulo: "Exame: como é treinar na academia mais cara do Brasil (agosto de 2026)"

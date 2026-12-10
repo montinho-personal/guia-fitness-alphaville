@@ -60,12 +60,12 @@ mensalidade:
     condicoes: Matrícula única de R$ 120.
   - nome: Global Mensal sem fidelidade
     preco: R$ 599,99/mês
-    condicoes: Valor do site da unidade (alphaville.ironberg.com.br), sem fidelidade; matrícula de R$ 120 pela tabela da rede.
+    condicoes: Valor do site da unidade (alphaville.ironberg.com.br), sem fidelidade; matrícula de R$ 120 pela tabela da rede, confirmada pelo Montinho Personal Trainer em 10/12/2026.
   abrangencia: rede
-  fonte: Site oficial da Ironberg (página de planos)
-  url: https://www.ironberg.com.br/planos.html
-  conferido_em: '2026-11-16'
-  aviso: O site informa que os valores valem para todas as unidades da rede. O site da unidade vende Day Pass a R$ 120.
+  fonte: Site oficial da Ironberg (página de planos da rede, conferida em 16/11/2026) e confirmação do Montinho Personal Trainer em 10/12/2026
+  url: https://alphaville.ironberg.com.br/
+  conferido_em: '2026-12-10'
+  aviso: 'Desde dezembro de 2026, a antiga página de planos da rede (ironberg.com.br/planos.html) leva para a lista de unidades; a tabela com matrícula de R$ 120 foi confirmada pelo Montinho, que mantém este guia. A rede informava que os valores valem para todas as unidades. O site da unidade vende Day Pass a R$ 120.'
 site: https://www.ironberg.com.br/alphaville.html
 proveniencia:
 - campos:
@@ -79,9 +79,9 @@ proveniencia:
   nivel: fonte-publica
 - campos:
   - mensalidade
-  fonte: Site oficial da Ironberg (página de planos)
-  url: https://www.ironberg.com.br/planos.html
-  conferido_em: '2026-11-16'
+  fonte: Site oficial da Ironberg (página de planos da rede, conferida em 16/11/2026, hoje fora do ar) e confirmação do Montinho Personal Trainer em 10/12/2026
+  url: https://alphaville.ironberg.com.br/
+  conferido_em: '2026-12-10'
   nivel: fonte-publica
 - campos:
   - geo
@@ -114,7 +114,7 @@ perguntas:
 - p: Quais lugares tem Ironberg?
   r: 'Segundo o site da rede, conferido em 21/11/2026, a Ironberg tem unidades em Alphaville (Barueri), Brasília, Florianópolis, Maringá, São Caetano do Sul, São Paulo (Rua Robert Bosch e Tatuapé), Santos, Fortaleza, Sorocaba, São Bernardo do Campo e Rio de Janeiro, e anuncia Campinas e Piracicaba como em breve.'
 - p: Posso levar personal trainer de fora na Ironberg Alphaville?
-  r: Pode, com cadastro do profissional na unidade. O personal externo paga à academia uma taxa fixa de R$ 1.000 por mês, segundo informação do Montinho Personal Trainer, que mantém este guia; a página da rede confirma o modelo de valor fixo.
+  r: Pode, com cadastro do profissional na unidade. O personal externo paga à academia uma taxa fixa de R$ 1.000 por mês, segundo informação do Montinho Personal Trainer, que mantém este guia; informação confirmada por ele em 10/12/2026.
 analise:
 - 'É, de longe, a maior academia do guia em área declarada: o site da rede fala em 32 mil m², com estacionamento gratuito para mais de mil carros, e a apresenta como o maior centro de treinamento de musculação do mundo. Fica na Estrada da Aldeinha, já fora dos bairros residenciais de Alphaville, com acesso pela rodovia.'
 - 'Funciona 24 horas, inclusive em feriados, segundo o site oficial. O foco é só musculação, sem grade de aulas coletivas. Os preços são os mesmos em todas as unidades da rede: R$ 399 por mês no plano de 12 meses, R$ 499 no de 6 meses e R$ 599 no recorrente, sempre com matrícula de R$ 120.'
@@ -136,12 +136,12 @@ personal_externo:
     centavos: 100000
     quem_paga: profissional
     periodicidade: mes
-    condicoes: Valor fixo pago pelo profissional, não por aula nem por aluno; a rede cita descontos progressivos com novos alunos.
+    condicoes: Valor fixo pago pelo profissional, não por aula nem por aluno; a página de planos da rede, conferida em 17/11/2026, citava descontos progressivos com novos alunos.
   abrangencia: unidade
-  fonte: Site oficial da Ironberg (página de planos) e informação do Montinho Personal Trainer sobre a unidade Alphaville
-  url: https://www.ironberg.com.br/planos.html
-  conferido_em: 2026-11-17
-  nota: Valor e cadastro informados pelo Montinho Personal Trainer, que mantém este guia; a página da rede confirma que o personal paga um valor fixo.
+  fonte: Informação do Montinho Personal Trainer sobre a unidade Alphaville (confirmada em 10/12/2026)
+  url: https://alphaville.ironberg.com.br/
+  conferido_em: 2026-12-10
+  nota: Valor e cadastro informados pelo Montinho Personal Trainer, que mantém este guia, e confirmados por ele em 10/12/2026. A página de planos da rede que mostrava o modelo de valor fixo (ironberg.com.br/planos.html) saiu do ar em dezembro de 2026.
 horario_fonte:
   fonte: 'Site oficial da Ironberg (página inicial da rede: 24 horas por dia, inclusive nos feriados)'
   url: https://www.ironberg.com.br/
