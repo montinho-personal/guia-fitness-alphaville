@@ -1,5 +1,5 @@
 ---
-titulo: "Personal trainer na Bluefit Barueri, no Bethaville"
+titulo: "Bluefit Barueri com personal: planos, horário e Wellhub"
 descricao: "Bluefit Barueri, na Av. Trindade: regra para personal de fora, horário do site oficial, planos Gold e Premium, Wellhub Silver+ e grade de lutas."
 h1: "Personal trainer na Bluefit Barueri"
 resposta: "A Bluefit Barueri fica na Av. Trindade, 344, em Bethaville, e aceita personal de fora pela regra da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e compra o uniforme oficial; o valor desse plano não é publicado. Pelo site oficial, a unidade abre das 5h à meia-noite de segunda a sexta, das 8h às 16h no sábado e das 8h às 14h no domingo e nos feriados. O plano mais barato da página é o Gold, a R$ 169,90 por mês com fidelidade de 12 meses; no Wellhub, ela entra pelo Silver+ (R$ 199,99)."
