@@ -1,0 +1,84 @@
+nome: 'Studio In Dança'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: estudio
+resumo: 'Escola de dança na Avenida Municipal, 446, no Jardim Silveira, com aulas à noite nos dias úteis e no fim de semana, de balé infantil a forró e hip-hop; Silver no Wellhub.'
+endereco: 'Avenida Municipal, 446 - Jardim Silveira, Barueri - SP, 06433-000'
+geo:
+  lat: -23.5244014
+  lng: -46.8930646
+horario:
+  seg:
+  - 18:00-22:30
+  ter:
+  - 18:00-22:30
+  qua:
+  - 18:00-22:30
+  qui:
+  - 18:00-22:30
+  sex:
+  - 18:00-22:30
+  sab:
+  - 09:00-18:30
+  dom:
+  - 13:30-17:00
+modalidades:
+- danca
+atividades_listadas:
+- 'Bachata'
+- 'Ballet clássico'
+- 'Ballet infantil'
+- 'Dança forró'
+- 'Dança sertaneja'
+- 'Fitness dance'
+- 'Hip-hop'
+- 'Jazz funk'
+- 'Samba rock'
+- 'Stiletto Dance'
+- 'Vaneirão'
+comodidades:
+- 'Armários'
+- 'Banheiro acessível'
+- 'Bebedouro'
+- 'Itens de higiene pessoal'
+- 'Mini bar'
+- 'Tapete de ioga'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Bachata", "Ballet clássico", "Ballet infantil", "Dança forró", "Dança sertaneja", "Fitness dance", "Hip-hop", "Jazz funk", "Samba rock", "Stiletto Dance", "Vaneirão"]
+  musculacao: false
+  conferido_em: '2026-12-11'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/studio-in-danca-silveira/
+mensalidade: null
+site: https://www.instagram.com/indanca_barueri
+telefone: '(11) 95100-8230'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-in-danca-silveira/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Escola de dança na Avenida Municipal, no Jardim Silveira. Pelo Wellhub, funciona das 18h às 22h30 nos dias úteis, das 9h às 18h30 no sábado e das 13h30 às 17h no domingo.'
+- 'A grade listada vai de balé clássico e infantil a hip-hop, jazz funk, stiletto, forró, sertanejo, samba rock, bachata e vaneirão. Entra pelo Silver (R$ 149,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'

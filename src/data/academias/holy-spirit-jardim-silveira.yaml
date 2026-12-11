@@ -1,0 +1,85 @@
+nome: 'Holy Spirit Academia'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: academia
+resumo: 'Academia de musculação na Avenida Municipal, 254, no Jardim Silveira, aberta das 5h às 22h30 nos dias úteis e também no sábado e no domingo de manhã; Silver no Wellhub.'
+endereco: 'Avenida Municipal, 254 - Jardim Silveira, Barueri - SP, 06433-000'
+geo:
+  lat: -23.5231974
+  lng: -46.8916591
+horario:
+  seg:
+  - 05:00-22:30
+  ter:
+  - 05:00-22:30
+  qua:
+  - 05:00-22:30
+  qui:
+  - 05:00-22:30
+  sex:
+  - 05:00-22:30
+  sab:
+  - 08:00-16:00
+  dom:
+  - 08:00-12:00
+modalidades:
+- musculacao
+- bike
+- funcional
+atividades_listadas:
+- 'Cycling indoor'
+- 'Fisiculturismo'
+- 'Musculação'
+- 'Treino funcional'
+comodidades:
+- 'Ar condicionado'
+- 'Armários'
+- 'Assistência a pessoas com deficiência'
+- 'Chuveiro'
+- 'Estacionamento'
+- 'Estacionamento acessível'
+- 'Loja de artigos esportivos'
+- 'Nutricionista'
+- 'Portas adaptadas para cadeiras de rodas'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Cycling indoor", "Fisiculturismo", "Musculação", "Treino funcional"]
+  musculacao: true
+  conferido_em: '2026-12-11'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/holy-spirit-academia-jardim-silveira/
+mensalidade: null
+site: https://www.instagram.com/holyspiritacademia/
+telefone: '(11) 91065-2321'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/holy-spirit-academia-jardim-silveira/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+divergencias:
+- 'Unidades: a rede tem outra Holy Spirit Academia no Jardim Paulista, na Av. Marginal Direita, 780 (página própria no Wellhub). Esta ficha é a do Jardim Silveira.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Fica na Avenida Municipal, no Jardim Silveira. Abre das 5h às 22h30 de segunda a sexta, das 8h às 16h no sábado e das 8h às 12h no domingo, segundo o Wellhub.'
+- 'Tem musculação, bike indoor e treino funcional, com estacionamento e itens de acessibilidade (portas adaptadas e estacionamento acessível) na lista de comodidades. Entra no Wellhub pelo Silver (R$ 149,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'

@@ -1,0 +1,92 @@
+nome: 'Academia Z3 Fitness'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: academia
+resumo: 'Academia de bairro na Av. Brigadeiro Manoel Rodrigues Jordão, 1598, no Jardim Silveira, com musculação e aulas de dança, jump e GAP; fecha no meio do dia e entra pelo Basic do Wellhub.'
+endereco: 'Av. Brg. Manoel Rodrigues Jordão, 1598 - Jardim Silveira, Barueri - SP, 06433-010'
+geo:
+  lat: -23.5321878
+  lng: -46.8848816
+horario:
+  seg:
+  - 06:00-11:00
+  - 15:00-21:30
+  ter:
+  - 06:00-11:00
+  - 15:00-21:30
+  qua:
+  - 06:00-11:00
+  - 15:00-21:30
+  qui:
+  - 06:00-11:00
+  - 15:00-21:30
+  sex:
+  - 06:00-11:00
+  - 15:00-21:00
+  sab:
+  - 09:00-12:00
+  dom: []
+modalidades:
+- musculacao
+- danca
+- funcional
+- pilates
+atividades_listadas:
+- 'Abdominal'
+- 'Alongamento'
+- 'Aulas em grupo'
+- 'Dança'
+- 'Dança sertaneja'
+- 'Fisiculturismo'
+- 'Funcional'
+- 'Glúteos, abdômen e pernas'
+- 'Jump'
+- 'Mat Pilates'
+- 'Musculação'
+- 'Personal trainer'
+- 'Step aerobics'
+- 'Zumba'
+comodidades:
+- 'Armários'
+- 'Loja de artigos esportivos'
+- 'Nutricionista'
+- 'Personal trainer'
+- 'Vestiário'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Abdominal", "Alongamento", "Aulas em grupo", "Dança", "Dança sertaneja", "Fisiculturismo", "Funcional", "Glúteos, abdômen e pernas", "Jump", "Mat Pilates", "Musculação", "Personal trainer", "Step aerobics", "Zumba"]
+  musculacao: true
+  conferido_em: '2026-12-11'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/academia-z3-fitness-jardim-silveira-barueri/
+mensalidade: null
+site: https://www.facebook.com/z3fitnessacademia
+telefone: '(11) 4194-0016'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-z3-fitness-jardim-silveira-barueri/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Fica na Av. Brigadeiro Manoel Rodrigues Jordão, no Jardim Silveira. Pelo Wellhub, abre das 6h às 11h e das 15h às 21h30 nos dias úteis (na sexta, até as 21h) e das 9h às 12h no sábado; fecha entre 11h e 15h e no domingo.'
+- 'Além da musculação, lista aulas em grupo: zumba, dança sertaneja, jump, step, GAP, abdominal e mat pilates. Entra pelo Basic (R$ 69,99), o plano mais barato com academia de musculação no Wellhub.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'

@@ -92,4 +92,4 @@ perguntas:
 2. **Pergunte o preço da unidade.** A Panobianco anuncia preço da rede no site, mas pede para confirmar na unidade; nas outras, o valor só sai na recepção.
 3. **Leia a regra de cancelamento** do plano com fidelidade antes de assinar.
 
-As academias dos outros bairros estão na página de [Barueri](/regioes/barueri/) e em [academia no Centro de Barueri](/guias/academia-centro-barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.
+Seguindo pela Av. Capitão Francisco César até o Trevo da Cruz Preta, ficam a Panobianco Capitão Francisco, a SkyFit Estrada dos Romeiros e a Academia Corpus, em [academia na Cruz Preta](/guias/academia-cruz-preta-vila-pindorama-barueri/). As academias dos outros bairros estão na página de [Barueri](/regioes/barueri/) e em [academia no Centro de Barueri](/guias/academia-centro-barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.
