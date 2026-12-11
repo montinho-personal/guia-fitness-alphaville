@@ -52,7 +52,7 @@ const perguntasAlpha = (() => {
   const sc = ach('scelta-alphaville');
   if (sc) out.push({ p: 'Qual o horário da Scelta em Alphaville?', r: `A Scelta, na ${end(sc)}, funciona de segunda a sexta ${faixasDia(sc.data.horario.seg)}, no sábado ${faixasDia(sc.data.horario.sab)} e no domingo ${faixasDia(sc.data.horario.dom)}, segundo as fontes da ficha.` });
   const bf = ach('bluefit-alphaville');
-  if (bf) out.push({ p: 'Onde fica a Bluefit em Alphaville?', r: `Há duas unidades com ficha no guia: a Bluefit Alphaville, na ${end(bf)}, e a Bluefit Tamboré, na Av. Tucunaré. A de Alphaville publica planos a partir de R$ 139,90 por mês no site oficial.` });
+  if (bf) out.push({ p: 'Onde fica a Bluefit em Alphaville?', r: `Há duas unidades com ficha no guia: a Bluefit Alphaville, na ${end(bf)}, e a Bluefit Tamboré, na Av. Tucunaré. No site oficial, a de Alphaville publica planos a partir de R$ 139,90 por mês e a do Tamboré, a partir de R$ 129,90.` });
   const vf = ach('voifit-alphaville');
   if (vf) out.push({ p: 'Onde fica a VoiFit em Alphaville?', r: `A VoiFit fica na ${end(vf)}, no Empresarial 18 do Forte, e funciona de segunda a sexta ${faixasDia(vf.data.horario.seg)}.` });
   const comPreco = xs.filter((a) => a.data.mensalidade && a.data.tipo === 'academia').map((a) => ({ a, v: Math.min(...a.data.mensalidade!.planos.filter((p) => !/aula|teste|drop|pacote|diária|day use|fim de semana/i.test(p.nome)).map((p) => Number(p.preco.replace(/[^\d,]/g, '').replace(',', '.')))) })).sort((x, y) => x.v - y.v);

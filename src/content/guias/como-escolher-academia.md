@@ -21,7 +21,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-11
 perguntas:
   - p: "Qual o principal critério para escolher uma academia?"
     r: "A distância. Uma academia no caminho entre casa e trabalho é a que você continua frequentando depois do primeiro mês. Em seguida vem o horário: ela precisa estar aberta em todos os dias e horas em que você pode treinar."
@@ -33,6 +33,8 @@ perguntas:
     r: "Visite no dia e na hora em que vai treinar, observe fila nos aparelhos, conservação dos equipamentos, limpeza de banheiros e vestiários e se há professor circulando na sala. Pergunte se há aula experimental ou diária e peça o contrato por escrito."
   - p: "Qual é melhor, academia de bairro ou de rede?"
     r: "Depende do que pesa para você. Nas fichas do guia, a de rede publica mais o preço e tem as opções de 24 horas; a de bairro quase sempre entra no Wellhub ou no TotalPass, mas não publica mensalidade. Compare as duas no seu trajeto e no seu horário."
+  - p: "Qual o valor da mensalidade de uma academia de bairro?"
+    r: "Nas fichas do guia, as academias de bairro não publicam mensalidade numa fonte que dê para conferir; o preço sai na recepção ou no WhatsApp. Como quase todas aceitam Wellhub ou TotalPass, o plano do agregador serve de referência: no Wellhub, a maioria delas entra pelo Basic, de R$ 69,99 por mês, e algumas pelo Starter, de R$ 39,99."
   - p: "Qual a melhor academia de Alphaville?"
     r: "Não existe uma melhor para todo mundo. A melhor é a que fica no seu trajeto, abre no seu horário e tem a estrutura que você vai usar. O teste qual academia combina com você e o comparador do guia cruzam esses critérios com os dados de cada academia da região."
 
@@ -52,7 +54,7 @@ Antes dos critérios, vale saber em que tipo de lugar você quer treinar. Na reg
 
 Nenhuma das duas é melhor por definição; o que muda é o que você consegue saber antes de entrar. Em 8 de dezembro de 2026, o guia tinha ficha de 52 academias (sem contar boxes e estúdios): 18 de rede e 34 de bairro.
 
-- **Preço:** 9 das 18 de rede têm mensalidade publicada e conferida (Smart Fit, Ironberg, NitroGym e Panobianco Barueri Centro). Entre as 34 de bairro, nenhuma publica mensalidade numa fonte que o guia conseguiu ler; o preço sai na recepção ou no WhatsApp.
+- **Preço:** 9 das 18 de rede têm mensalidade publicada e conferida (Smart Fit, Ironberg, NitroGym e Panobianco Barueri Centro). Entre as 34 de bairro, nenhuma publica mensalidade numa fonte que o guia conseguiu ler; o preço sai na recepção ou no WhatsApp. Por isso o guia não calcula uma mensalidade média de academia de bairro: sem tabela publicada, a referência mais segura é o plano do agregador que a academia aceita. No Wellhub, a maioria das academias de bairro do guia entra pelo Basic, de R$ 69,99 por mês, e algumas já pelo Starter, de R$ 39,99 (tabela conferida em novembro de 2026).
 - **Wellhub e TotalPass:** 33 das 34 de bairro aceitam pelo menos um dos dois, contra 15 das 18 de rede. Para quem tem o benefício da empresa, isso facilita testar uma academia de bairro antes de fechar contrato.
 - **Horário:** as duas academias com horário publicado de 24 horas, Ironberg e Gaviões 24h, são de rede. As de bairro fecham mais cedo e têm domingo mais curto ou nenhum; confira no [buscador de academias abertas](/ferramentas/academias-abertas-alphaville/).
 - **Várias unidades:** o plano de rede pode liberar outras unidades, como o Black da Smart Fit. Para quem alterna entre a academia perto de casa e a perto do trabalho, isso pesa.

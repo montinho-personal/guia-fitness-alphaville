@@ -4,22 +4,22 @@ bairro: Tamboré
 tipo: academia
 rede: Bluefit
 titulo_seo: 'Bluefit Tamboré: horário, endereço, Wellhub e preço'
-resumo: Unidade da rede Bluefit na Av. Tucunaré, no Tamboré, voltada a musculação e aberta todos os dias.
+resumo: Unidade da rede Bluefit na Av. Tucunaré, no Tamboré, voltada a musculação, aberta todos os dias e com planos a partir de R$ 129,90 no site oficial.
 endereco: Av. Tucunaré, 1498, sala 02, piso superior, bloco 02 - Tamboré, Barueri - SP, 06460-020
 geo:
   lat: -23.488764
   lng: -46.833994
 horario:
   seg:
-  - 05:00-23:59
+  - 05:00-23:00
   ter:
-  - 05:00-23:59
+  - 05:00-23:00
   qua:
-  - 05:00-23:59
+  - 05:00-23:00
   qui:
-  - 05:00-23:59
+  - 05:00-23:00
   sex:
-  - 05:00-23:59
+  - 05:00-23:00
   sab:
   - 08:00-17:00
   dom:
@@ -65,56 +65,86 @@ agregadores:
   situacao: confirmada
   atividades: ["Cardio", "Condicionamento corporal", "Corrida", "Corrida na esteira", "Fisiculturismo", "Fortalecimento", "HIIT", "Levantamento de peso", "Musculação", "Perda de peso", "Pernas", "Pesos livres", "Queima de gordura", "Tonificação", "Treinamento cardio", "Treino de resistência", "Treino funcional"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-11'
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/academia-bluefit-tambore-granja-viana-cotia/
-mensalidade: null
+mensalidade:
+  valor: a partir de R$ 129,90
+  resumo: Plano Blue a R$ 129,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso à rede; Premium a R$ 194,90, sem fidelidade e com acesso à rede.
+  planos:
+  - nome: Plano Blue
+    preco: R$ 129,90/mês
+    condicoes: Sem fidelidade. Acesso só à academia escolhida. Primeiro mês a R$ 49,90, segundo a página. Matrícula grátis.
+  - nome: Plano Gold
+    preco: R$ 169,90/mês
+    condicoes: Fidelidade de 12 meses. Acesso a todas as academias da rede. Primeiro mês a R$ 9,90, segundo a página. Matrícula grátis.
+  - nome: Plano Premium
+    preco: R$ 194,90/mês
+    condicoes: Sem fidelidade. Acesso a todas as academias da rede. Primeiro mês a R$ 49,90, segundo a página. Matrícula grátis.
+  abrangencia: unidade
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/unidade/tambore
+  conferido_em: '2026-12-11'
+  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os três planos incluem 5 diárias por mês para convidados, válidas só no mês. O Plano Blue aqui custa R$ 129,90; na Bluefit Alphaville, R$ 139,90.'
 site: https://www.instagram.com/bluefitacademia
 telefone: (11) 93461-6493
 proveniencia:
 - campos:
-  - mensalidade-rede
+  - mensalidade
+  - horario
   fonte: Site oficial da Bluefit (página da unidade)
   url: https://www.bluefit.com.br/unidade/tambore
-  conferido_em: '2026-11-16'
+  conferido_em: '2026-12-11'
   nivel: fonte-publica
 - campos:
   - endereco
   - geo
-  - horario
   - modalidades
   - comodidades
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/academia-bluefit-tambore-granja-viana-cotia/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-11'
   nivel: fonte-publica
+horario_fonte:
+  fonte: Site oficial da Bluefit (página da unidade)
+  url: https://www.bluefit.com.br/unidade/tambore
+  conferido_em: '2026-12-11'
+horario_feriados:
+  faixas: ['08:00-14:00']
+  fonte: 'Site oficial da Bluefit (página da unidade) — "Domingos e feriados: 08h às 14h"'
+  url: https://www.bluefit.com.br/unidade/tambore
+  conferido_em: '2026-12-11'
+divergencias:
+- 'Horário: a ficha dizia que a unidade abria até 23h59 nos dias úteis; o site oficial e o Wellhub informam das 5h às 23h (conferido em 11/12/2026).'
 pendencias:
-- Mensalidade direta da academia
+- Grade de aulas coletivas (a página da unidade não mostra grade)
 perguntas:
 - p: 'Onde fica a Bluefit Tamboré?'
   r: 'Na Av. Tucunaré, 1498, sala 02, piso superior, bloco 02, segundo o site da rede. É o mesmo número do Mackenzie Mall, por isso aparece nas buscas como Bluefit Alphaville Mackenzie.'
 - p: 'Qual o horário da Bluefit Tamboré?'
-  r: 'Das 5h à meia-noite de segunda a sexta, das 8h às 17h no sábado e das 8h às 14h no domingo, segundo as fontes da ficha.'
+  r: 'Das 5h às 23h de segunda a sexta, das 8h às 17h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial da Bluefit e o Wellhub, conferidos em 11/12/2026.'
 - p: 'Qual o telefone da Bluefit Tamboré?'
-  r: '(11) 93461-6493, segundo a ficha do guia.'
-- p: 'Quanto é a mensalidade da Bluefit?'
-  r: 'O site da rede anuncia planos a partir de R$ 119,90 por mês; o valor exato de cada plano da unidade aparece na página de matrícula e pode variar. Confira antes de assinar.'
+  r: '(11) 93461-6493, o número do perfil da academia no Google e na página do Wellhub.'
+- p: 'Quanto é a mensalidade da Bluefit Tamboré?'
+  r: 'Na página da unidade, conferida em 11/12/2026: Plano Blue a R$ 129,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso à rede; Premium a R$ 194,90, sem fidelidade e com acesso à rede. A matrícula está grátis e o primeiro mês tem preço promocional (R$ 9,90 no Gold e R$ 49,90 nos outros dois).'
 - p: 'A Bluefit aceita Gympass (Wellhub)?'
   r: 'Sim. Esta unidade entra no Wellhub a partir do plano Silver, de R$ 149,99 por mês.'
 - p: 'A Bluefit aceita TotalPass?'
   r: 'O guia não encontrou esta unidade no TotalPass.'
+- p: 'A Bluefit Tamboré tem diária?'
+  r: 'A página da unidade, conferida em 11/12/2026, não mostra diária avulsa. Os três planos incluem 5 diárias por mês para convidados de quem é aluno, válidas só no mês.'
 analise:
-- Funciona das 5h às 23h59 de segunda a sexta. No sábado abre das 8h às 17h e no domingo, das 8h às 14h.
-- A lista de atividades é centrada em musculação, pesos livres e cardio, sem a grade extensa de aulas coletivas de outras unidades da rede. A página informa estacionamento e personal trainer no local. No Wellhub, entra a partir do plano Silver, um nível abaixo do exigido pela Bluefit Alphaville.
+- Funciona das 5h às 23h de segunda a sexta, das 8h às 17h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial.
+- A lista de atividades é centrada em musculação, pesos livres e cardio, sem a grade extensa de aulas coletivas de outras unidades da rede. A página informa estacionamento e personal trainer no local. Na página oficial, o plano mais barato é o Blue, a R$ 129,90 por mês sem fidelidade, R$ 10 abaixo do mesmo plano na Bluefit Alphaville. No Wellhub, entra a partir do plano Silver, um nível abaixo do exigido pela Bluefit Alphaville.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-11'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:
