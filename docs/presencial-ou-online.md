@@ -8,7 +8,7 @@ No mesmo espírito da ferramenta do Personal por Perto, com perguntas, regras e 
 - 9 perguntas: experiência, execução, dor ou restrição, presença, correção por vídeo, agenda, local de treino, o que mais precisa e peso do valor.
 - Cada resposta soma pontos para o presencial, para o online ou para os dois (`PERGUNTAS` em `src/lib/formatoPersonal.ts`).
 - Quatro resultados: presencial, online, híbrido e "os dois podem funcionar". Só aponta um formato com diferença de pelo menos 3 pontos (`MARGEM`).
-- Híbrido: quando a necessidade pede presença (iniciante, insegurança, dor, quer correção na hora ou não aceita vídeo) e a rotina não deixa (agenda difícil ou fora da região).
+- Híbrido: quando a necessidade pede presença (iniciante, incluindo quem está começando há menos de 6 meses desde a QA de 11/12/2026, insegurança, dor, quer correção na hora ou não aceita vídeo) e a rotina não deixa (agenda difícil ou fora da região).
 - O valor mensal tem peso baixo e não entra na conta de quem não tem autonomia para treinar sozinho; o resultado avisa.
 - Conflitos entre as respostas aparecem na tela. Não há porcentagem.
 - Dor, lesão ou restrição: aviso para falar com o médico antes, em qualquer formato.

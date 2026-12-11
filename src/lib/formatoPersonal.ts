@@ -87,12 +87,12 @@ export function avaliar(r: Respostas): Resultado {
     p += x.p; o += x.o;
     if (x.motivo) { if (x.p > x.o) pro.presencial.push(x.motivo); else if (x.o > x.p) pro.online.push(x.motivo); else { pro.presencial.push(x.motivo); pro.online.push(x.motivo); } }
   }
-  const precisaPresenca = semAutonomia || r.dor === 'sim' || r.precisa === 'correcao' || r.video === 'nao';
+  const precisaPresenca = semAutonomia || r.experiencia === 'comecando' || r.dor === 'sim' || r.precisa === 'correcao' || r.video === 'nao';
   const rotinaContra = r.agenda === 'impossivel' || r.agenda === 'dificil' || r.local === 'fora';
   const conflitos: string[] = [];
   if (precisaPresenca && rotinaContra) conflitos.push('Sua necessidade aponta para o presencial, mas sua rotina aponta para o online.');
   if (r.presenca === 'preciso' && r.execucao === 'segura' && r.experiencia === 'regular') conflitos.push('Você não precisa de presença pela técnica, mas diz que sem alguém ao lado não treina: é constância, não execução.');
-  if (orcamentoIgnorado) conflitos.push('O valor pesa para você, mas ele não entrou na conta: sem autonomia para treinar sozinho, o online mais barato tende a não ser usado.');
+  if (orcamentoIgnorado) conflitos.push('O valor pesa para você, mas ele não entrou na conta: pelas suas respostas sobre experiência, execução ou presença, o online mais barato tende a não ser usado.');
   const avisos: string[] = [];
   if (r.dor === 'sim') avisos.push('Com dor, lesão ou restrição, converse com o seu médico antes de começar, em qualquer formato.');
   let tipo: TipoResultado;
