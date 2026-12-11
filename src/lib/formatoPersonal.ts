@@ -87,12 +87,12 @@ export function avaliar(r: Respostas): Resultado {
     p += x.p; o += x.o;
     if (x.motivo) { if (x.p > x.o) pro.presencial.push(x.motivo); else if (x.o > x.p) pro.online.push(x.motivo); else { pro.presencial.push(x.motivo); pro.online.push(x.motivo); } }
   }
-  const precisaPresenca = semAutonomia || r.dor === 'sim' || r.precisa === 'correcao' || r.video === 'nao';
+  const precisaPresenca = semAutonomia || r.experiencia === 'comecando' || r.dor === 'sim' || r.precisa === 'correcao' || r.video === 'nao';
   const rotinaContra = r.agenda === 'impossivel' || r.agenda === 'dificil' || r.local === 'fora';
   const conflitos: string[] = [];
   if (precisaPresenca && rotinaContra) conflitos.push('Sua necessidade aponta para o presencial, mas sua rotina aponta para o online.');
   if (r.presenca === 'preciso' && r.execucao === 'segura' && r.experiencia === 'regular') conflitos.push('Você não precisa de presença pela técnica, mas diz que sem alguém ao lado não treina: é constância, não execução.');
-  if (orcamentoIgnorado) conflitos.push('O valor pesa para você, mas ele não entrou na conta: sem autonomia para treinar sozinho, o online mais barato tende a não ser usado.');
+  if (orcamentoIgnorado) conflitos.push('O valor pesa para você, mas ele não entrou na conta: pelas suas respostas sobre experiência, execução ou presença, o online mais barato tende a não ser usado.');
   const avisos: string[] = [];
   if (r.dor === 'sim') avisos.push('Com dor, lesão ou restrição, converse com o seu médico antes de começar, em qualquer formato.');
   let tipo: TipoResultado;
@@ -100,8 +100,8 @@ export function avaliar(r: Respostas): Resultado {
   else if (p - o >= MARGEM) tipo = 'presencial';
   // Quem precisa de presença (iniciante, dor, correção na hora, não grava vídeo) não recebe "online" puro.
   else if (o - p >= MARGEM) tipo = precisaPresenca ? 'hibrido' : 'online';
-  // Começando, com dor ou muita dúvida na execução e sem a rotina contra: a resposta da página é o presencial (decisão do Renato, 03/12/2026).
-  else if (r.experiencia === 'nunca' || r.experiencia === 'comecando' || r.execucao === 'insegura' || r.dor === 'sim') tipo = 'presencial';
+  // Começando, com dor, muita dúvida na execução ou sem treinar sozinho (QA 11/12/2026), e sem a rotina contra: a resposta da página é o presencial (decisão do Renato, 03/12/2026).
+  else if (r.experiencia === 'nunca' || r.experiencia === 'comecando' || r.execucao === 'insegura' || r.presenca === 'preciso' || r.dor === 'sim') tipo = 'presencial';
   else tipo = 'ambos';
   const resumo = {
     presencial: 'Pelas suas respostas, ter o profissional ao lado durante o treino resolve mais do que um plano a distância.',

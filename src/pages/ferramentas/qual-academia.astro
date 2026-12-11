@@ -67,13 +67,17 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
       (function () {
         var p = new URLSearchParams(location.search);
         function sel(nome, v) { if (v && f.elements[nome] && Array.prototype.some.call(f.elements[nome].options, function (o) { return o.value === v; })) f.elements[nome].value = v; }
-        sel('regiao', p.get('regiao')); sel('modalidade', p.get('modalidade'));
+        sel('regiao', p.get('regiao')); sel('modalidade', p.get('modalidade')); sel('wellhub', p.get('wellhub'));
         ['quando', 'precisa'].forEach(function (k) { (p.get(k) || '').split(',').forEach(function (v) { Array.prototype.forEach.call(f.querySelectorAll('input[name="' + k + '"]'), function (el) { if (el.value === v) el.checked = true; }); }); });
       })();
       var ROT = { cedo: 'Abre antes das 6h', tarde: 'Fecha depois das 22h', h24: 'Funciona 24 horas', domingo: 'Abre aos domingos', estacionamento: 'Estacionamento informado', acessivel: 'Itens de acessibilidade informados' };
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var crit = [], r = f.elements.regiao.value, m = f.elements.modalidade.value, w = f.elements.wellhub.value;
+        // Estado na URL (QA 11/12/2026): recarregar ou compartilhar o link mantém as respostas.
+        var u = new URLSearchParams(); if (r) u.set('regiao', r); if (m) u.set('modalidade', m); if (w !== '') u.set('wellhub', w);
+        ['quando', 'precisa'].forEach(function (k) { var vs = Array.prototype.filter.call(f.querySelectorAll('input[name="' + k + '"]'), function (el) { return el.checked; }).map(function (el) { return el.value; }); if (vs.length) u.set(k, vs.join(',')); });
+        history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString() : ''));
         if (r) crit.push(['Fica na região escolhida', function (d) { return d.regiao === r; }]);
         if (m) crit.push(['Lista ' + M[m], function (d) { return d.modalidades.indexOf(m) > -1; }]);
         [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }, k === 'h24' ? function (d) { return d.h24dias ? ROT.h24 + ' (' + d.h24dias + ')' : ''; } : null]); });
@@ -83,14 +87,15 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
           .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
         var dest = xs.filter(function (x) { return x.d.destaque; })[0];
         var todos = xs.filter(function (x) { return x.n === crit.length; });
-        var mostra = (todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; })).slice(0, 6);
+        var perto = todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; });
+        var mostra = perto.slice(0, 6);
         resumo.textContent = todos.length
           ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : '.')
-          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. Estas são as que chegam mais perto.') : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
+          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. ' + (perto.length > 6 ? perto.length + ' empatam mais perto, com ' + perto[0].n + ' de ' + crit.length + '; abaixo, as 6 primeiras em ordem alfabética. Marque menos critérios para afinar.' : 'Estas são as que chegam mais perto.')) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
         if (dest) mostra = [dest].concat(mostra.filter(function (x) { return x !== dest; }));
         lista.innerHTML = mostra.map(function (x) {
           return '<article class="cartao' + (x.d.destaque ? ' cartao-destaque' : '') + '">' + (x.d.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '<span class="rotulo cor-marca">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + '</span><h3><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a></h3>' +
-            '<p style="margin:0;font-family:var(--display);font-weight:700">' + x.n + ' de ' + crit.length + ' critérios</p><ul style="list-style:none;padding:0;margin:0;font-size:16px">' +
+            '<p style="margin:0;font-family:var(--display);font-weight:700">' + x.n + ' de ' + crit.length + (crit.length === 1 ? ' critério' : ' critérios') + '</p><ul style="list-style:none;padding:0;margin:0;font-size:16px">' +
             x.rs.map(function (r2) { return '<li class="' + (r2[1] ? 'sim-l' : 'nao-l') + '">' + (r2[1] ? '✓ ' : '✗ ') + esc(r2[0]) + '</li>'; }).join('') +
             '</ul><p class="selo" style="margin-top:auto;padding-left:0">Conferido em ' + esc(x.d.conferido) + '</p></article>';
         }).join('');

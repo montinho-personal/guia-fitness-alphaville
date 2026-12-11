@@ -28,7 +28,7 @@ const linhas: [string, string, string][] = [
 const perguntas = [
   { p: 'Qual a diferença entre personal presencial e online?', r: 'No presencial, o profissional está ao seu lado durante o treino: corrige na hora, ajusta a carga e conduz a sessão. No online, ele planeja o treino, acompanha a evolução e corrige por vídeo, e você treina no horário que conseguir. A diferença central é a presença durante o treino, não a qualidade.' },
   { p: 'Personal trainer online vale a pena?', r: 'Costuma valer para quem já executa os exercícios com segurança e precisa de plano, progressão e cobrança, mas não de alguém ao lado. Para quem está começando, tem dor ou não treina sozinho, o presencial tende a render mais no início.' },
-  { p: 'Quanto é um personal trainer online?', r: `Pela referência editorial da calculadora do guia, o acompanhamento online em Alphaville fica entre ${faixaTxt(onl.mes)} por mês, contra ${faixaTxt(pres.mes)} do presencial 3 vezes por semana. São faixas de referência, não preços pesquisados.` },
+  { p: 'Quanto é um personal trainer online?', r: `Pela referência editorial da calculadora do guia, o acompanhamento online em Alphaville fica na faixa de ${faixaTxt(onl.mes)} por mês, contra ${faixaTxt(pres.mes)} do presencial 3 vezes por semana. São faixas de referência, não preços pesquisados.` },
   { p: 'Como funciona o personal trainer online?', r: 'Em geral: uma avaliação inicial por formulário ou conversa, o treino entregue num aplicativo ou planilha, vídeos seus para correção da execução e ajustes periódicos do plano. Combine antes com que frequência o profissional revisa o treino e por onde vocês se falam.' },
   { p: 'Personal online consegue corrigir a execução?', r: 'Consegue, por vídeo: você grava a série e recebe o retorno depois. Funciona bem para quem já tem alguma base. Para quem tem muita dúvida ou não se sente à vontade gravando, a correção presencial costuma ser melhor no começo.' },
   { p: 'Dá para combinar presencial e online?', r: 'Dá, e faz sentido para quem precisa de checagem técnica de tempos em tempos, mas não sustenta horário fixo toda semana. Só funciona com combinado claro: quantas aulas presenciais, com que intervalo e o que acontece entre elas.' },
@@ -102,13 +102,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
       <VideoApp pagina="presencial-ou-online" />
 
       <h2>Online não é o presencial mais barato</h2>
-      <p>O online costuma custar menos por mês porque não ocupa a hora exclusiva do profissional nem o deslocamento dele. Mas são serviços diferentes: um entrega presença, o outro entrega planejamento e acompanhamento. Escolher o online só pelo preço, sem autonomia para treinar sozinho, costuma sair caro: o serviço fica pago e não usado. Por isso, no teste, o valor não decide o resultado de quem diz que não treina sozinho.</p>
+      <p>O online costuma custar menos por mês porque não ocupa a hora exclusiva do profissional nem o deslocamento dele. Mas são serviços diferentes: um entrega presença, o outro entrega planejamento e acompanhamento. Escolher o online só pelo preço, sem autonomia para treinar sozinho, costuma sair caro: o serviço fica pago e não usado. Por isso, no teste, o valor não decide o resultado de quem nunca treinou, tem muita dúvida nos exercícios ou diz que não treina sozinho.</p>
 
       <h2>E o modelo híbrido?</h2>
-      <p>Faz sentido quando os dois lados puxam ao mesmo tempo: você precisa de checagem técnica, mas a rotina não comporta horário fixo toda semana. Funciona com combinado explícito, por exemplo uma aula presencial a cada quinze dias e o acompanhamento online entre elas. Sem isso, vira um presencial espaçado sem acompanhamento.</p>
+      <p>Faz sentido quando os dois lados puxam ao mesmo tempo: você precisa de checagem técnica, mas a rotina não comporta horário fixo toda semana. Também aparece quando quase tudo aponta para o online, mas uma resposta pede presença: dor ou restrição, começo no treino, correção na hora ou não querer gravar vídeo. Funciona com combinado explícito, por exemplo uma aula presencial a cada quinze dias e o acompanhamento online entre elas. Sem isso, vira um presencial espaçado sem acompanhamento.</p>
 
       <h2>Como o teste chega ao resultado</h2>
-      <p>Cada resposta soma pontos para o presencial, para o online ou para os dois. O teste só aponta um formato quando a diferença é clara; quando não é, diz que os dois podem funcionar. Se a sua necessidade aponta para um lado e a sua rotina para o outro, ele mostra o conflito e sugere o híbrido. O teste não mostra porcentagem, porque nove perguntas não sustentam essa precisão. As regras são fixas: as mesmas respostas dão sempre o mesmo resultado. Com dor, lesão ou restrição médica, a liberação do médico vem antes de qualquer formato.</p>
+      <p>Cada resposta soma pontos para o presencial, para o online ou para os dois. O teste só aponta um formato quando a diferença é clara; quando não é, diz que os dois podem funcionar. Se a sua necessidade aponta para um lado e a sua rotina para o outro, ele mostra o conflito e sugere o híbrido; e quem precisa de presença não recebe o online puro, mesmo com o resto apontando para ele. O teste não mostra porcentagem, porque nove perguntas não sustentam essa precisão. As regras são fixas: as mesmas respostas dão sempre o mesmo resultado. Com dor, lesão ou restrição médica, a liberação do médico vem antes de qualquer formato.</p>
       <p>Mora em outra cidade? O <a href="https://www.personalporperto.com.br/ferramentas/presencial-ou-online/" rel="noopener">Personal por Perto</a> tem uma ferramenta parecida, sem o recorte de Alphaville.</p>
     </div>
 
@@ -126,14 +126,16 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
     const li = (xs: string[], vazio: string) => (xs.length ? xs : [vazio]).map((t) => `<li>${t.charAt(0).toUpperCase() + t.slice(1)}${/[.!?]$/.test(t) ? '' : '.'}</li>`).join('');
     const LOCAL_PRECO: Record<string, string> = { condominio: 'condominio', casa: 'domicilio', academia: 'academia', fora: 'online' };
     let iniciou = false;
-    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('formato_personal_inicio'); } erro.hidden = true; });
+    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('formato_personal_inicio'); } erro.hidden = true; limpaFalta(); });
+    const limpaFalta = () => f.querySelectorAll('.po-falta').forEach((el) => { el.classList.remove('po-falta'); el.querySelector('.po-falta-msg')?.remove(); el.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid')); });
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const r: Respostas = {}; new FormData(f).forEach((v, k) => { r[k] = String(v); });
       const falta = PERGUNTAS.find((q) => !r[q.id]);
       if (falta) {
         erro.textContent = `Falta responder: "${falta.titulo}"`; erro.hidden = false;
-        const fs = f.querySelector<HTMLElement>(`[data-q="${falta.id}"]`)!; fs.scrollIntoView({ block: 'center' }); fs.querySelector<HTMLInputElement>('input')!.focus(); return;
+        limpaFalta(); const fs = f.querySelector<HTMLElement>(`[data-q="${falta.id}"]`)!; fs.classList.add('po-falta'); fs.querySelectorAll('input').forEach((i) => i.setAttribute('aria-invalid', 'true'));
+        const msg = document.createElement('p'); msg.className = 'po-falta-msg'; msg.textContent = 'Falta responder esta pergunta.'; fs.querySelector('.po-ops')!.before(msg); fs.scrollIntoView({ block: 'center' }); fs.querySelector<HTMLInputElement>('input')!.focus(); return;
       }
       const x = avaliar(r);
       $('po-res-t').textContent = x.titulo; $('po-resumo').textContent = x.resumo;
@@ -164,7 +166,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
   .po .po-ops { display: grid; gap: 8px; margin-top: 10px; }
   .po .po-op { position: relative; display: block; }
   .po .po-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .po .po-op span { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #9aa3b2; background: #fff; font-size: 16px; }
+  .po .po-op span { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #6B7280; background: #fff; font-size: 16px; }
+  .po .po-q.po-falta { border: 2px solid #a11; }
+  .po .po-falta-msg { color: #a11; font-weight: 700; margin: 8px 0 0; }
   .po .po-op input:checked + span { border-color: #111827; background: #111827; color: #fff; font-weight: 600; }
   .po .po-op input:focus-visible + span { outline: 3px solid #FF6A00; outline-offset: 2px; }
   .po .po-erro { color: #a11; font-weight: 700; margin: 0; }

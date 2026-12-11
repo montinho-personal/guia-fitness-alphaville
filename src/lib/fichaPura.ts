@@ -23,8 +23,8 @@ export const temEstacionamentoLista = (comodidades: string[]) => comodidades.som
 export const ORDEM_WELLHUB = ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold', 'Gold+', 'Platinum', 'Diamond', 'Diamond+'];
 /** Posição do plano na ordem; plano fora da lista quebra o build, para não virar -1 ("coberto até pelo Starter"). */
 export const nivelWellhub = (plano: string) => { const i = ORDEM_WELLHUB.indexOf(plano); if (i < 0) throw new Error(`Plano do Wellhub fora de ORDEM_WELLHUB: ${plano}`); return i; };
-/** Planos que o teste oferece: todos até o mais alto exigido por alguma academia. */
-export const planosOferecidos = (niveis: (number | null)[]) => ORDEM_WELLHUB.slice(0, Math.max(-1, ...niveis.map((n) => n ?? -1)) + 1);
+/** Planos que o teste oferece: todos os da ordem, até o Diamond+ (QA 11/12/2026: quem tem plano acima do exigido também precisa achar o seu). Sem nenhuma academia no Wellhub, nenhum. */
+export const planosOferecidos = (niveis: (number | null)[]) => (niveis.some((n) => n !== null) ? ORDEM_WELLHUB.slice() : []);
 
 // ---- Academia perto de (QA 05/12/2026) ----
 /** Distância em linha reta: "no mesmo endereço" abaixo de 30 m, múltiplos de 50 m abaixo de 1 km, depois km com uma casa. 975 m vira "1,0 km", não "1000 m". */
