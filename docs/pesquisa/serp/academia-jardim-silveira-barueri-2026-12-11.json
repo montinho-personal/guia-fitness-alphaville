@@ -1,0 +1,91 @@
+{
+ "busca": "academia jardim silveira barueri",
+ "data": "2026-12-11",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "academia jardim silveira barueri",
+  "academia boa forma jardim silveira barueri",
+  "holy spirit academia jardim silveira",
+  "academia boa forma jardim silveira",
+  "academia avenida municipal jardim silveira",
+  "academia jd silveira"
+ ],
+ "perguntas": [
+  "Qual o valor da mensalidade de uma academia de bairro?",
+  "Pode ir 2x por dia na academia?",
+  "Qual o valor da mensalidade da academia do Sesc?",
+  "Quanto custa para treinar na Oxygen?"
+ ],
+ "outras_pesquisas": [
+  "Escola de dança barueri centro",
+  "Aulas de dança em barueri gratis",
+  "Escola de dança em barueri"
+ ],
+ "visao_de_ia": {
+  "texto": [],
+  "fontes": []
+ },
+ "mapa": [
+  {
+   "nome": "Holy Spirit Academia",
+   "endereco": "Avenida Mun., 254",
+   "nota": 4.8,
+   "avaliacoes": 340
+  },
+  {
+   "nome": "Flash Point Academia",
+   "endereco": "Av. Brg. Manoel Rodrigues Jordão, 552",
+   "nota": 4.7,
+   "avaliacoes": 106
+  },
+  {
+   "nome": "ACADEMIA Z3 FITNESS",
+   "endereco": "Av. Brg. Manoel Rodrigues Jordão, 1598",
+   "nota": 4.7,
+   "avaliacoes": 146
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Barueri, SP Av. Marginal Direita, 780 – Jardim Paulista Vem viver essa experiência com a gente! Holy Spirit Academia, cuidando do seu corpo, fortalecendo sua fé.",
+   "url": "https://www.instagram.com/reel/DSxCFNAEhKS/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Personal trainer em Jardim Silveira (Barueri) - 1 profissionais a partir de R$80/h",
+   "url": "https://www.superprof.com.br/aulas/personal-trainer/jardim-silveira-barueri/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academias em Rua Silveira, Barueri, SP, 06411-010, Brasil",
+   "url": "https://wellhub.com/pt-br/search/sp/barueri--silveira/fitness-dance/?term=fitness-dance"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Jardim Silveira, Barueri - SP, 06433-000, Brazil: Discover The Opening Hours, Reviews, Directions & Nearby Places of Holy Spirit Academia",
+   "url": "https://wanderboat.ai/local-businesses/brazil/regi%C3%A3o-imediata-de-s%C3%A3o-paulo/holy-spirit-academia/jUbfVtXcQXWxV5WvcMWdTQ"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Hoje é dia 🔥🔥 Hoje tem Aula de Ritmos 🔥🔥 Academia Boa Forma 💕 Jardim Silveira 💕 ...",
+   "url": "https://www.instagram.com/p/CuCi1pvuSXq/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Barueri: Prefeitura inaugura o novo Complexo Esportivo do Jardim Silveira",
+   "url": "https://barueriemtemporeal.com.br/complexo-esportivo-do-jardim-silveira/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academias em Barueri, São Paulo, SP, Brasil",
+   "url": "https://wellhub.com/pt-br/search/sp/barueri--jardim-santa-cecilia/treino/?term=treino"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Corpore Academia Barueri",
+   "url": "https://www.facebook.com/oliveiracorporeacademia/"
+  }
+ ]
+}

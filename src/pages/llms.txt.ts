@@ -30,6 +30,8 @@ export const GET: APIRoute = async ({ site }) => {
 - [Academia em Bethaville e no Jardim dos Camargos, em Barueri](${u('/guias/academia-bethaville-jardim-dos-camargos-barueri/')})
 - [Academia no Centro de Santana de Parnaíba](${u('/guias/academia-centro-santana-de-parnaiba/')})
 - [Academia no Parque Viana, em Barueri](${u('/guias/academia-parque-viana-barueri/')})
+- [Academia no Jardim Silveira, em Barueri](${u('/guias/academia-jardim-silveira-barueri/')})
+- [Academia na Cruz Preta e na Vila Pindorama, em Barueri](${u('/guias/academia-cruz-preta-vila-pindorama-barueri/')})
 - [Academia no Jardim Belval, em Barueri](${u('/guias/academia-jardim-belval-barueri/')})
 - [Academia no Engenho Novo, em Barueri](${u('/guias/academia-engenho-novo-barueri/')})
 - [Academia no Polvilho e na Cidade São Pedro, em Santana de Parnaíba](${u('/guias/academia-polvilho-santana-de-parnaiba/')})

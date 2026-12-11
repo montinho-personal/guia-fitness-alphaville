@@ -1,0 +1,80 @@
+nome: 'UP Physio Pilates e Acupuntura'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: estudio
+resumo: 'Estúdio de pilates e fisioterapia na Rua Deputado Emílio Carlos, 64, no Jardim Silveira, aberto das 7h às 22h nos dias úteis e no sábado de manhã; Silver+ no Wellhub.'
+endereco: 'R. Dep. Emílio Carlos, 64 - Jardim Silveira, Barueri - SP, 06434-070'
+geo:
+  lat: -23.526531
+  lng: -46.8915265
+horario:
+  seg:
+  - 07:00-13:00
+  - 14:00-22:00
+  ter:
+  - 07:00-13:00
+  - 14:00-22:00
+  qua:
+  - 07:00-13:00
+  - 14:00-22:00
+  qui:
+  - 07:00-13:00
+  - 14:00-22:00
+  sex:
+  - 07:00-13:00
+  - 14:00-22:00
+  sab:
+  - 07:00-13:00
+  dom: []
+modalidades:
+- pilates
+atividades_listadas:
+- 'Musculação'
+- 'Personal trainer - Pilates'
+- 'Pilates'
+comodidades:
+- 'Bebedouro'
+- 'Fisioterapeuta'
+- 'Itens de higiene pessoal'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Musculação", "Personal trainer - Pilates", "Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-11'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/up-physio-pilates-e-acupuntura-jardim-silveira/
+mensalidade: null
+site: https://www.instagram.com/up.physio.pilates
+telefone: '(11) 98837-3996'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/up-physio-pilates-e-acupuntura-jardim-silveira/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+divergencias:
+- 'Musculação: a página do Wellhub inclui "Musculação" nas atividades de um estúdio de pilates e fisioterapia; a ficha classifica o lugar como pilates.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Estúdio de pilates com fisioterapeuta, no Jardim Silveira. Abre das 7h às 13h e das 14h às 22h de segunda a sexta e das 7h às 13h no sábado, pelo Wellhub.'
+- 'Entra pelo Silver+ (R$ 199,99). A página do Wellhub também marca musculação entre as atividades, mas o estúdio é de pilates; confirme antes se quiser treino de musculação.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'

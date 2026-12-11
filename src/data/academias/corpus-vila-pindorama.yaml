@@ -1,0 +1,80 @@
+nome: 'Academia Corpus'
+regiao: barueri
+bairro: 'Vila Pindorama'
+tipo: academia
+resumo: 'Academia de musculação na Rua Tibiriçá, 26, na Vila Pindorama, ao lado do Trevo da Cruz Preta, aberta das 5h às 23h nos dias úteis; Basic no Wellhub.'
+endereco: 'R. Tibiriçá, 26 - Vila Pindorama, Barueri - SP, 06413-240'
+geo:
+  lat: -23.4928353
+  lng: -46.8820863
+horario:
+  seg:
+  - 05:00-23:00
+  ter:
+  - 05:00-23:00
+  qua:
+  - 05:00-23:00
+  qui:
+  - 05:00-23:00
+  sex:
+  - 05:00-22:00
+  sab:
+  - 08:00-14:00
+  dom: []
+modalidades:
+- musculacao
+- hiit
+atividades_listadas:
+- 'Condicionamento corporal'
+- 'Fisiculturismo'
+- 'HIIT'
+- 'Musculação'
+comodidades:
+- 'Armários'
+- 'Banheiro acessível'
+- 'Chuveiro'
+- 'Chuveiro acessível'
+- 'Loja de artigos esportivos'
+- 'Personal trainer'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Condicionamento corporal", "Fisiculturismo", "HIIT", "Musculação"]
+  musculacao: true
+  conferido_em: '2026-12-11'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/academia-corpus-vila-pindorama/
+mensalidade: null
+site: https://www.facebook.com/academiacorpusoficial
+telefone: '(11) 95360-8566'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-corpus-vila-pindorama/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+divergencias:
+- 'Nome: nas buscas, a academia aparece como "Academia Corpus Cruz Preta"; no Wellhub, o bairro é Vila Pindorama. O Trevo da Cruz Preta fica na Vila Pindorama (OpenStreetMap).'
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Fica na Rua Tibiriçá, na Vila Pindorama, a poucos metros do Trevo da Cruz Preta. Abre das 5h às 23h de segunda a quinta, das 5h às 22h na sexta e das 8h às 14h no sábado; no domingo fecha, segundo o Wellhub.'
+- 'Musculação, fisiculturismo e HIIT, com chuveiro e banheiro acessíveis. Entra pelo Basic (R$ 69,99).'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'

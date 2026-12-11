@@ -113,4 +113,4 @@ Segundo a Prefeitura, o Complexo Esportivo do Jardim Silveira tem uma academia d
 2. **Pergunte o preço da unidade.** Fora a Smart Fit, nenhuma academia do bairro publica mensalidade.
 3. **Leia a regra de cancelamento** do plano com fidelidade antes de assinar.
 
-As academias dos outros bairros, como o Centro e Bethaville, estão na página de [Barueri](/regioes/barueri/) e em [academia no Centro de Barueri](/guias/academia-centro-barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.
+Vizinho, o Jardim Silveira tem a Holy Spirit, a Flash Point, a Z3 Fitness e a Boa Forma, em [academia no Jardim Silveira](/guias/academia-jardim-silveira-barueri/). As academias dos outros bairros, como o Centro e Bethaville, estão na página de [Barueri](/regioes/barueri/) e em [academia no Centro de Barueri](/guias/academia-centro-barueri/). O [checklist de visita](/ferramentas/checklist/) ajuda a comparar duas academias no mesmo dia.

@@ -1,0 +1,76 @@
+nome: 'Arc Assessoria em Treinamento Funcional'
+regiao: barueri
+bairro: 'Jardim Silveira'
+tipo: estudio
+titulo_seo: 'Arc Treinamento Funcional, Jardim Silveira: horário e Wellhub'
+resumo: 'Estúdio de treino funcional na Av. Brigadeiro Manoel Rodrigues Jordão, 816, no Jardim Silveira, com turmas cedo e à noite; Basic no Wellhub.'
+endereco: 'Av. Brg. Manoel Rodrigues Jordão, 816 - Jardim Silveira, Barueri - SP, 06433-010'
+geo:
+  lat: -23.5281981
+  lng: -46.8900838
+horario:
+  seg:
+  - 07:00-10:00
+  - 17:00-21:00
+  ter:
+  - 07:00-10:00
+  - 17:00-21:00
+  qua:
+  - 07:00-10:00
+  - 17:00-21:00
+  qui:
+  - 07:00-10:00
+  - 17:00-21:00
+  sex:
+  - 07:00-10:00
+  - 17:00-21:00
+  sab:
+  - 08:00-10:00
+  dom: []
+modalidades:
+- funcional
+atividades_listadas:
+- 'Alongamento'
+- 'Funcional'
+- 'Treino funcional'
+comodidades:
+- 'Fisioterapeuta'
+- 'Itens de higiene pessoal'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Alongamento", "Funcional", "Treino funcional"]
+  musculacao: false
+  conferido_em: '2026-12-11'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/arc-assessoria-em-treinamento-funcional-ltda-jardim-silveira-barueri/
+mensalidade: null
+telefone: '(11) 99805-0481'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/arc-assessoria-em-treinamento-funcional-ltda-jardim-silveira-barueri/
+  conferido_em: '2026-12-11'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- TotalPass
+analise:
+- 'Estúdio de treino funcional e alongamento no Jardim Silveira, com horários das 7h às 10h e das 17h às 21h nos dias úteis e das 8h às 10h no sábado, pelo Wellhub.'
+- 'Não tem musculação na lista. Entra pelo Basic (R$ 69,99); a página registra fisioterapeuta entre as comodidades.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-11'
+atualizado_em: '2026-12-11'
