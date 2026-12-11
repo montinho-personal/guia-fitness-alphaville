@@ -555,3 +555,18 @@ test('QA13: qual academia lê o plano do Wellhub da URL e grava as respostas nel
   const qa = readFileSync(new URL('../src/pages/ferramentas/qual-academia.astro', import.meta.url), 'utf8');
   assert.match(qa, /sel\('wellhub', p\.get\('wellhub'\)\)/); assert.match(qa, /history\.replaceState/);
 });
+test('QA13: quem diz que não treina sozinho, sem a rotina contra, recebe presencial, não "os dois"', async () => {
+  const { avaliar } = await import('../src/lib/formatoPersonal.ts');
+  const r = avaliar({ experiencia: 'regular', execucao: 'segura', dor: 'nao', presenca: 'preciso', video: 'sim', agenda: 'facil', local: 'condominio', precisa: 'motivacao', orcamento: 'decisivo' });
+  assert.equal(r.tipo, 'presencial');
+});
+test('QA13: o teste oferece o Diamond+ mesmo sem ficha que o exija; resumo diz quando corta a lista de empatadas', async () => {
+  const { planosOferecidos } = await import('../src/lib/fichaPura.ts');
+  assert.ok(planosOferecidos([0, 8, null]).includes('Diamond+'));
+  const J = JSON.parse(readFileSync(new URL('../src/data/planos-agregadores.json', import.meta.url), 'utf8'));
+  assert.ok(J.wellhub.planos.some(([n]: [string]) => n === 'Diamond+'));
+  const qa = readFileSync(new URL('../src/pages/ferramentas/qual-academia.astro', import.meta.url), 'utf8');
+  assert.match(qa, /empatam mais perto/);
+  const po = readFileSync(new URL('../src/pages/ferramentas/personal-presencial-ou-online.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(po, /fica entre \$\{faixaTxt/);
+});

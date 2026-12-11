@@ -18,8 +18,8 @@ achados e o que foi corrigido.
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
-| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026 |
-| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
+| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026 |
+| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026 |
@@ -408,3 +408,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Arena 18: aula grátis e taxa de R$ 400 só pela informação do Montinho (sem página pública).
 - Menores: chips de 35 px e links de ação de 32 px (acima de 24, abaixo de 44); a fileira de situação rola de lado sem indicar; chips "Aceita (0)" e "Não aceita (0)" só levam à lista vazia; o resumo de personal chama de "confirmada" a aceitação das 2 Panobianco, cuja condição é "verificar na unidade"; `replaceState` faz o voltar sair da página (padrão do site).
 - **Resolvido em 10/12/2026:** o Renato confirmou a matrícula de R$ 120 e a taxa de personal de R$ 1.000 por mês da Ironberg Alphaville. A ficha passou a citar a confirmação dele e o site da unidade; o link morto da página de planos da rede saiu das fontes da ficha e de dois guias.
+
+
+### Rodada 13 — 11/12/2026: personal presencial ou online e qual academia combina com você
+
+**Funcional (Playwright, build local):** cerca de 83 mil verificações: as 41.472 combinações do presencial ou online e 40.960 envios do qual academia (região, modalidade, horários, necessidades e Wellhub), comparados com um cálculo independente; seletor, chips, busca da lista, URLs de preenchimento, voltar do navegador, 173 links internos (todos 200), console sem erro.
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** sem rolagem lateral, contraste de texto AA, foco visível e ordem do Tab, nomes acessíveis (legend em todos os grupos), seletor pelo teclado, área de toque.
+**Cálculos e fontes:** 10 casos refeitos no presencial ou online e 8 no qual academia; as 41.472 combinações refeitas por implementação independente (0 diferenças); as marcações das 122 fichas recalculadas do YAML (0 diferenças); Arena 18, Bluefit Tamboré, SkyFit, Gaviões, Ironberg, Panobianco e a tabela do Wellhub conferidas na fonte.
+
+**Erros achados e corrigidos:**
+- Presencial ou online: quem estava começando (menos de 6 meses) com a rotina contra nunca recebia o híbrido (720 combinações davam presencial ou online), contra a regra do doc. Agora "começando" conta como necessidade de presença.
+- Presencial ou online: quem diz que não treina sozinho, sem a rotina contra, recebia "os dois podem funcionar… decida pelo bolso", ao lado do aviso de que o valor não entrou na conta (369 combinações). Agora é presencial, como diz a resposta direta da página.
+- Presencial ou online: o aviso do valor dizia "sem autonomia para treinar sozinho" a quem marcou "Treino bem sozinho"; agora cita experiência, execução ou presença. O texto "Como o teste chega ao resultado" e "E o modelo híbrido?" passou a explicar o híbrido sem conflito de rotina. "fica entre R$ 110 a R$ 550" virou "na faixa de".
+- Presencial ou online: pergunta sem resposta mostrava o erro só perto do botão, fora da tela, sem marca na pergunta; agora a pergunta ganha borda vermelha, a frase "Falta responder esta pergunta" e `aria-invalid`. Borda das opções de #9AA3B2 (2,54:1) para #6B7280.
+- Qual academia: o Wellhub Diamond+ (R$ 779,99, conferido na página da Estação Alphaville no Wellhub em 11/12) não aparecia; o teste agora oferece todos os planos, e a tabela ganhou o Diamond+. `?wellhub=` passou a ser lido e as respostas ficam na URL.
+- Qual academia: com mais de 6 empatadas sem atender a tudo, o resumo não dizia que a lista era cortada; agora diz quantas empatam e com quantos critérios. "1 de 1 critérios" virou "1 de 1 critério".
+- Chips do site (`.chip span`): borda de #D9D2C2 (1,48:1) para #8A8272 (3,74:1).
+- Ficha da 24h Premium dizia que o Gold+ era o plano mais alto exigido no guia; há fichas com Platinum e Diamond.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA13, 6 testes): falhavam antes das correções (os 3 primeiros com o código antigo; os de "não treina sozinho" e Diamond+ conferidos com a função antiga, que dava "ambos" e não oferecia o plano). `npm run verificar`: 0 erros.
+
+**Pendente (depende de decisão do Renato ou de fonte):**
+- "Estacionamento informado" conta "Estacionamento acessível" (CT Challenge School e WarLab só têm esse item no Wellhub). Manter ou exigir "Estacionamento"?
+- Regra de 03/12 ("começando, dor ou muita dúvida, sem rotina contra → presencial") só vale quando a diferença de pontos é menor que 3; com o resto apontando forte para o online, o resultado é híbrido. Aceitar ou forçar presencial?
+- Arena 18 aparece sempre em primeiro, mesmo com 0 critérios (identificada como destaque da casa).
+- Starter+ (R$ 58,99, citado pelo auditor) não foi visto na página conferida; não entrou na tabela.
+- Menores: barra do WhatsApp ocupa até 29% da tela em 320 px; chips com 38 px de altura; iframe do vídeo sem contorno de foco; presencial ou online sem estado na URL; link de preço do híbrido por viagem usa `formato=condominio`.

@@ -100,8 +100,8 @@ export function avaliar(r: Respostas): Resultado {
   else if (p - o >= MARGEM) tipo = 'presencial';
   // Quem precisa de presença (iniciante, dor, correção na hora, não grava vídeo) não recebe "online" puro.
   else if (o - p >= MARGEM) tipo = precisaPresenca ? 'hibrido' : 'online';
-  // Começando, com dor ou muita dúvida na execução e sem a rotina contra: a resposta da página é o presencial (decisão do Renato, 03/12/2026).
-  else if (r.experiencia === 'nunca' || r.experiencia === 'comecando' || r.execucao === 'insegura' || r.dor === 'sim') tipo = 'presencial';
+  // Começando, com dor, muita dúvida na execução ou sem treinar sozinho (QA 11/12/2026), e sem a rotina contra: a resposta da página é o presencial (decisão do Renato, 03/12/2026).
+  else if (r.experiencia === 'nunca' || r.experiencia === 'comecando' || r.execucao === 'insegura' || r.presenca === 'preciso' || r.dor === 'sim') tipo = 'presencial';
   else tipo = 'ambos';
   const resumo = {
     presencial: 'Pelas suas respostas, ter o profissional ao lado durante o treino resolve mais do que um plano a distância.',

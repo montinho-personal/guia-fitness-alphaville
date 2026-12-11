@@ -87,10 +87,11 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
           .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
         var dest = xs.filter(function (x) { return x.d.destaque; })[0];
         var todos = xs.filter(function (x) { return x.n === crit.length; });
-        var mostra = (todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; })).slice(0, 6);
+        var perto = todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; });
+        var mostra = perto.slice(0, 6);
         resumo.textContent = todos.length
           ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : '.')
-          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. Estas são as que chegam mais perto.') : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
+          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. ' + (perto.length > 6 ? perto.length + ' empatam mais perto, com ' + perto[0].n + ' de ' + crit.length + '; abaixo, as 6 primeiras em ordem alfabética. Marque menos critérios para afinar.' : 'Estas são as que chegam mais perto.')) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
         if (dest) mostra = [dest].concat(mostra.filter(function (x) { return x !== dest; }));
         lista.innerHTML = mostra.map(function (x) {
           return '<article class="cartao' + (x.d.destaque ? ' cartao-destaque' : '') + '">' + (x.d.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '<span class="rotulo cor-marca">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + '</span><h3><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a></h3>' +
