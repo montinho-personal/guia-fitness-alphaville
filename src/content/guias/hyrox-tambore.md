@@ -33,7 +33,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-11
 perguntas:
   - p: "Onde treinar Hyrox perto do Tamboré?"
     r: "Fora do bairro, a poucos quilômetros. A busca de Hyrox do Wellhub lista a OBox, na Av. dos Parques, 329, do lado de Alphaville em Santana de Parnaíba, a partir do plano Gold, e a BlackSheep Alphaville, na Alameda Araguaia, a partir do Gold+. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, e o CrossFit Barueri divulga aulas da prova nas redes."
@@ -67,7 +67,7 @@ A página da [modalidade Hyrox](/modalidades/hyrox/) resume a prova.
 
 ## O que cada academia do bairro cobre
 
-A [Bluefit Tamboré](/academias/bluefit-tambore/), na Av. Tucunaré, lista corrida na esteira, treino funcional, HIIT e treino de resistência, e abre todos os dias: das 5h às 23h59 nos dias úteis, das 8h às 17h no sábado e das 8h às 14h no domingo, segundo a ficha. Dá conta da primeira frente e de parte da segunda.
+A [Bluefit Tamboré](/academias/bluefit-tambore/), na Av. Tucunaré, lista corrida na esteira, treino funcional, HIIT e treino de resistência, e abre todos os dias: das 5h às 23h nos dias úteis, das 8h às 17h no sábado e das 8h às 14h no domingo, segundo o site oficial da rede. Dá conta da primeira frente e de parte da segunda.
 
 A [NitroGym Tamboré](/academias/nitrogym-tambore/), dentro do Shopping Tamboré, na Av. Piracema, é voltada à musculação e lista cardio. Serve para construir a força de pernas, costas e pegada. O estacionamento do shopping fica incluso por até 3 horas, tempo de sobra para uma sessão de força seguida de esteira.
 

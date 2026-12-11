@@ -32,7 +32,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-11
 ---
 
 ## O que diferencia uma sala de musculação da outra
@@ -64,7 +64,7 @@ Para quem treina musculação a sério, barras, anilhas, halteres e bancos conta
 | Academia | Onde fica | Segunda a sexta | Wellhub a partir de |
 |---|---|---|---|
 | [Bluefit Alphaville](/academias/bluefit-alphaville/) | Alameda Amazonas, 388, Alphaville Industrial | 5h à meia-noite | Silver+ |
-| [Bluefit Tamboré](/academias/bluefit-tambore/) | Av. Tucunaré, 1498, Tamboré | 5h à meia-noite | Silver |
+| [Bluefit Tamboré](/academias/bluefit-tambore/) | Av. Tucunaré, 1498, Tamboré | 5h às 23h | Silver |
 | [Academia 24h Premium](/academias/24h-premium-alphaville/) | Alameda Grajaú, 525, Alphaville Industrial | 5h às 23h | Gold+ |
 | [Bluefit Barueri](/academias/bluefit-barueri/) | Av. Trindade, 344, Bethaville | 5h à meia-noite | Silver+ |
 | [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/) | R. José Maria Balieiro, 267, Centro | 5h à meia-noite (sexta até 23h) | Basic |

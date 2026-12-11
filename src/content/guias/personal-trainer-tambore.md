@@ -2,7 +2,7 @@
 titulo: "Personal trainer no Tamboré: preço, condomínio e academias"
 descricao: "Como funciona o treino com personal trainer no Tamboré: academia do residencial, treino em casa e as duas academias do bairro com ficha no guia."
 h1: "Personal trainer no Tamboré"
-resposta: "No Tamboré, quase todo treino com personal começa dentro do residencial: na academia do condomínio ou em casa. Para quem prefere academia comercial, o bairro tem duas com ficha neste guia, a NitroGym na Avenida Piracema e a Bluefit na Avenida Tucunaré, ambas abertas das 5h às 23h59 nos dias úteis."
+resposta: "No Tamboré, quase todo treino com personal começa dentro do residencial: na academia do condomínio ou em casa. Para quem prefere academia comercial, o bairro tem duas com ficha neste guia, a NitroGym na Avenida Piracema, aberta das 5h às 23h59 nos dias úteis, e a Bluefit na Avenida Tucunaré, das 5h às 23h."
 cluster: D
 secao: guias
 palavra_chave: personal trainer tamboré
@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-14
-atualizado_em: 2026-11-14
+atualizado_em: 2026-12-11
 ---
 
 > **Transparência.** O Montinho, personal trainer que mantém este guia, atende no Tamboré. O bloco dele, no fim da página, é publicidade da casa.

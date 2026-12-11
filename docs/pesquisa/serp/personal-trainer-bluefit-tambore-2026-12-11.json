@@ -1,0 +1,71 @@
+{
+ "busca": "bluefit tamboré",
+ "data": "2026-12-11",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "bluefit tamboré barueri sp",
+  "bluefit tamboré telefone",
+  "bluefit tambore horario",
+  "bluefit tambore horario de funcionamento",
+  "bluefit tambore aulas",
+  "academia bluefit tamboré",
+  "academia bluefit tamboré fotos",
+  "academia bluefit tamboré avaliações",
+  "bluefit tamboré fotos"
+ ],
+ "perguntas": [
+  "Qual o valor da diária da academia Bluefit?",
+  "Quem é o dono da Bluefit?",
+  "Onde reclamar da Bluefit?",
+  "Qual a melhor Smart Fit ou Bluefit?"
+ ],
+ "outras_pesquisas": [],
+ "visao_de_ia": {
+  "texto": null,
+  "fontes": [],
+  "nota": "o Google não mostrou visão de IA para esta busca"
+ },
+ "knowledge_graph": {
+  "title": "Academia BlueFit Tamboré",
+  "type": "Academia em Barueri, São Paulo",
+  "phone": "011934616493"
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Academias no Tamboré, Barueri: preços e avaliações",
+   "endereco": "https://academiasgru.com.br/academias/sp/barueri/tambore"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Atenção Personal, essa é a sua chance de trazer seus alunos para a melhor academia do ...",
+   "endereco": "https://www.instagram.com/p/DUqGiXXjdla/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Bluefit inaugura 2ª unidade em Barueri, com campanha de R$9,90 mensal",
+   "endereco": "https://jornaldebarueri.com.br/servicos/bluefit-inaugura-2a-unidade-no-tambore-com-campanha-de-r990-mensal"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Unidade Teste",
+   "endereco": "https://www.bluefit.com.br/unidade/0"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Academia BlueFit Alphaville - FitClick",
+   "endereco": "https://fitclick.com.br/academia/academia-bluefit-alphaville"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Uma noite inesquecível! A festa de inauguração da Bluefit Tambores foi cheia ...",
+   "endereco": "https://www.instagram.com/reel/DFaPCHiO3vY/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "BLUEFIT ACADEMIAS DE GINASTICA E PARTICIPACOES S.A. - 24921465003916 | Consulte aqui!",
+   "endereco": "https://empresas.serasaexperian.com.br/consulta-gratis/BLUEFIT-ACADEMIAS-DE-GINASTICA-E-PARTICIPACOES-SA-24921465003916"
+  }
+ ]
+}

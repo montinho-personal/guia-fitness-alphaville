@@ -16,7 +16,7 @@ import { distKm, distTexto } from '../../lib/caminho';
 
 // Comparativo pedido pelas buscas "bluefit ou skyfit" e "skyfit ou bluefit" (SerpApi, 19/11/2026). Ver docs/pesquisa/serp/skyfit-ou-bluefit-2026-11-19.json.
 // "Smart Fit ou Bluefit" não entra aqui: o site do Montinho já tem esse comparativo, e o guia linka para ele.
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-19'), atualizado: new Date('2026-12-09') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-19'), atualizado: new Date('2026-12-11') };
 const todas = await academias();
 const sk = todas.find((a) => a.id === 'skyfit-alphaville')!;
 const bf = todas.find((a) => a.id === 'bluefit-alphaville')!;
@@ -100,7 +100,7 @@ const __todasDestaque = await __academias();
       <p>A Bluefit aceita personal de fora com as condições da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e usa o uniforme oficial. O valor desse plano não é publicado. Na SkyFit, o guia ainda não conseguiu confirmar se a unidade aceita personal externo. Antes de contratar um profissional, confira na <a href="/ferramentas/academias-que-aceitam-personal-externo/" data-evento="clique_ferramenta" data-ref="personal:skyfit-ou-bluefit">lista de academias que aceitam personal externo</a>.</p>
 
       <h2>Outras unidades na região</h2>
-      <p>A Bluefit tem {redeBF.length} unidades com ficha no guia: além de Alphaville, {outrasBF.map((a, i) => <>{i > 0 && ' e '}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}. A do Tamboré fica aberta até a meia-noite também na sexta; a de Barueri, no Bethaville, tem jiu-jítsu e muay thai na grade. Os planos e o Wellhub variam por unidade.</p>
+      <p>A Bluefit tem {redeBF.length} unidades com ficha no guia: além de Alphaville, {outrasBF.map((a, i) => <>{i > 0 && ' e '}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}. A do Tamboré fecha às 23h nos dias úteis e publica o Plano Blue a R$ 129,90; a de Barueri, no Bethaville, tem jiu-jítsu e muay thai na grade. Os planos e o Wellhub variam por unidade.</p>
       {outrasSK.length > 0 && <p>A SkyFit tem também {outrasSK.map((a, i) => <>{i > 0 && ', '}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}, em Barueri, mais focada em musculação e cardio, que entra pelo TotalPass a partir do {agregador(outrasSK[0], 'TotalPass')?.plano_minimo}.</p>}
 
       <h2>Resumo por perfil</h2>

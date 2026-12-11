@@ -11,7 +11,7 @@ import Perguntas from '../../components/Perguntas.astro';
 import planos from '../../data/planos-agregadores.json';
 import { academias, agregador, ORDEM_WELLHUB, urlAcademia, REGIOES, TIPOS, dataLonga, dataCurta, dataIso, eDestaque, type Academia } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-08') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-11') };
 const todas = await academias();
 const reais = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
 // Menor preço mensal regular: ignora aula avulsa, diária, pacotes, mês de teste e planos só de fim de semana.
@@ -39,6 +39,7 @@ const confTP = new Date(planos.totalpass.conferido_em ?? planos.conferido_em);
 const whSem = semPreco.map((a) => agregador(a, 'Wellhub')).filter((w) => !!w).map((w) => ({ p: w!.plano_minimo, v: reais(precoPlano(w!.plano_minimo) ?? w!.preco_plano ?? '') })).filter((x) => x.v > 0);
 const whMin = Math.min(...whSem.map((x) => x.v)), whMax = Math.max(...whSem.map((x) => x.v));
 const bluefit = todas.filter((a) => a.data.rede === 'Bluefit' && !a.data.mensalidade);
+const bfRede = comPreco.filter((a) => a.data.rede === 'Bluefit');
 const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Quanto custa academia em Alphaville e Barueri: mensalidades';
 const descricao = 'Quanto custa academia em Alphaville e Barueri: mensalidades publicadas da Ironberg, NitroGym, Smart Fit e outras, com fonte e data, e o plano de Wellhub ou TotalPass.';
@@ -54,6 +55,7 @@ const perguntas = [
   { p: 'Quanto custa uma academia 24 horas em Alphaville?', r: `As academias com horário publicado de 24 horas no guia são ${h24.map((a) => a.data.nome).join(' e ')}. ${ib?.data.mensalidade ? `A Ironberg publica preço a partir de ${brl(menor(ib))} por mês. ` : ''}A Gaviões não publica mensalidade; pelos agregadores, entra a partir do Silver+ do Wellhub e do TP 3 do TotalPass.` },
   { p: 'Academia em Alphaville aceita Gympass?', r: `Sim, várias. O Gympass hoje se chama Wellhub. Das ${todas.length} academias do guia, ${nWellhub} aparecem no Wellhub e ${nTotal} no TotalPass, cada uma exigindo um plano mínimo diferente. A página Wellhub e TotalPass mostra o plano de cada academia.` },
   { p: 'Quanto custa academia de jiu-jitsu ou de luta em Alphaville?', r: `As escolas de jiu-jitsu da região, como a G13 no Tamboré III, não publicam mensalidade, e o guia não tem fichas de Alliance e Gracie Barra; por isso não há valores diretos para comparar. Entre as fichas atuais, listam lutas na grade: ${todas.filter((a) => a.data.modalidades.includes('lutas')).map((a) => a.data.nome).join(', ')}.` },
+  bfRede.length && sf.length ? { p: 'Qual é melhor, Bluefit ou Smart Fit?', r: `Não há uma melhor para todo mundo; compare preço, contrato e agregador. Com os preços publicados, a Smart Fit entra a partir de ${brl(Math.min(...sf.map(menor)))} por mês (${sf.length} unidades com preço no guia, no Plano Fit com fidelidade) e a Bluefit, a partir de ${brl(Math.min(...bfRede.map(menor)))} (${bfRede.map((a) => `${a.data.nome}, ${brl(menor(a))}`).join('; ')}). O Plano Blue da Bluefit não tem fidelidade, mas vale só na unidade. Nos agregadores, as unidades da Bluefit da região entram pelo Wellhub; a maioria das da Smart Fit, pelo TotalPass. Veja a tabela acima e confira o horário de cada ficha.` } : null,
   { p: 'Qual o valor de uma academia por mês na região?', r: `Com os preços publicados, uma academia de musculação da região custa de ${brl(menor(academiasComPreco[0]))} a ${brl(menor(academiasComPreco[academiasComPreco.length - 1]))} por mês no plano de entrada. Antes de comparar, some matrícula, taxa anual e estacionamento, e veja se o plano dá acesso a outras unidades.` },
 ].filter((x): x is { p: string; r: string } => !!x);
 const schema = [{ '@type': 'Article', headline: titulo, description: descricao, inLanguage: 'pt-BR', datePublished: dataIso(gov.publicado), dateModified: dataIso(gov.atualizado), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') } }];

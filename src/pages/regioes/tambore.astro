@@ -13,7 +13,7 @@ import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, agregador, abreDomingo, faixasDia, dataIso, type Academia } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-12-08') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-12-11') };
 const todas = await academias();
 const pega = (ids: string[]) => ids.map((id) => todas.find((a) => a.id === id)).filter((a): a is Academia => !!a);
 // Grupos por onde ficam. A lista é fixa porque "Tamboré" no nome nem sempre quer dizer o bairro.
@@ -32,7 +32,7 @@ const titulo = 'Academia no Tamboré: Shopping Tamboré, Tucunaré e Tamboré II
 const descricao = `Academias no Tamboré: NitroGym no Shopping Tamboré, Bluefit e lutas na Av. Tucunaré, G13 no Tamboré III e Smart Fit do Carrefour, com horário e preço.`;
 const perguntas = [
   { p: 'Tem academia no Shopping Tamboré?', r: `Sim. A NitroGym Tamboré fica no Shopping Tamboré, na Av. Piracema, 669. Abre das 5h à meia-noite nos dias úteis e das 6h às 22h no fim de semana, com plano ${nitro.data.mensalidade?.valor ?? ''} por mês e estacionamento do shopping incluso por 3 horas, segundo a rede.` },
-  { p: 'Qual a academia mais barata do Tamboré?', r: `Entre as que publicam preço, a Smart Fit do Carrefour Hiper Tamboré, na Alameda Araguaia, 2751: ${sfc.data.mensalidade?.resumo ?? ''} A Bluefit Tamboré não publica mensalidade; nos agregadores, entra pelo ${ag(blue, 'Wellhub')} no Wellhub${ag(blue, 'TotalPass') ? ` e pelo ${ag(blue, 'TotalPass')} no TotalPass` : ''}.` },
+  { p: 'Qual a academia mais barata do Tamboré?', r: `Entre as que publicam preço, duas empatam no valor de entrada, R$ 129,90 por mês. Na Smart Fit do Carrefour Hiper Tamboré, na Alameda Araguaia, 2751: ${sfc.data.mensalidade?.resumo ?? ''} Na Bluefit Tamboré, na Av. Tucunaré, é o Plano Blue, sem fidelidade e sem matrícula, válido só nessa unidade; nos agregadores, entra pelo ${ag(blue, 'Wellhub')} no Wellhub${ag(blue, 'TotalPass') ? ` e pelo ${ag(blue, 'TotalPass')} no TotalPass` : ''}.` },
   { p: 'Tem Smart Fit no Tamboré?', r: 'A Smart Fit mais perto do Tamboré é a do Carrefour Hiper Tamboré, na Alameda Araguaia, 2751, em Alphaville Industrial. A outra unidade próxima é a da Sodimac, também na Alameda Araguaia.' },
   { p: 'Tem academia no Tamboré 1, 2, 3, 10 ou 11?', r: 'Tamboré 1, 2, 3, 10 e 11 são residenciais. As academias internas dos condomínios não têm ficha no guia; informe-se na administração. Aberta ao público, a G13 fica junto ao Residencial Tamboré III, na Av. Marcos Penteado de Ulhôa Rodrigues.' },
   { p: 'Quais academias do Tamboré abrem no domingo?', r: `${domingo.length} das ${lista.length} opções desta página abrem no domingo: ${domingo.map((a) => a.data.nome).join(', ')}. Confira o horário de cada uma na ficha.` },
@@ -60,7 +60,7 @@ const __todasDestaque = await __academias();
     <div class="prosa">
       <h2>Shopping Tamboré e Av. Tucunaré</h2>
       <p>A <a href="/academias/nitrogym-tambore/">NitroGym Tamboré</a> fica no Shopping Tamboré, na Av. Piracema, 669. É academia premium de musculação: abre das 5h à meia-noite nos dias úteis e das 6h às 22h no sábado e no domingo, publica plano {nitro.data.mensalidade?.valor} por mês e informa estacionamento do shopping incluso por 3 horas. No TotalPass, entra a partir do {ag(nitro, 'TotalPass')}. A comparação com a Ironberg está em <a href="/guias/ironberg-ou-nitrogym/">Ironberg ou NitroGym</a>.</p>
-      <p>Na Av. Tucunaré, a <a href="/academias/bluefit-tambore/">Bluefit Tamboré</a> é a academia de rede do bairro, no número 1498, voltada a musculação e aberta todos os dias. Não publica mensalidade; no Wellhub, entra pelo {ag(blue, 'Wellhub')}. No mesmo endereço, no Mackenzie Mall, fica a <a href="/academias/templo-jiu-jitsu-tambore/">Templo Jiu Jitsu Culture</a>, e alguns números antes, no 955, o <a href="/academias/jaco-fight-club-alphaville/">Jacó Fight Club</a>, com muay thai, boxe, jiu-jitsu e MMA.</p>
+      <p>Na Av. Tucunaré, a <a href="/academias/bluefit-tambore/">Bluefit Tamboré</a> é a academia de rede do bairro, no número 1498, voltada a musculação e aberta todos os dias. No site oficial, os planos começam no Blue, a R$ 129,90 por mês sem fidelidade; no Wellhub, entra pelo {ag(blue, 'Wellhub')}. No mesmo endereço, no Mackenzie Mall, fica a <a href="/academias/templo-jiu-jitsu-tambore/">Templo Jiu Jitsu Culture</a>, e alguns números antes, no 955, o <a href="/academias/jaco-fight-club-alphaville/">Jacó Fight Club</a>, com muay thai, boxe, jiu-jitsu e MMA.</p>
 
       <h2>Centro Empresarial Tamboré e Tamboré III, do lado de Santana de Parnaíba</h2>
       <p>Parte do Tamboré pertence a Santana de Parnaíba. Ali ficam a <a href="/academias/g13-alphaville-tambore/">G13 BJJ Alphaville</a>, escola de jiu-jitsu com muay thai e boxe junto ao Residencial Tamboré III, e a <a href="/academias/arena-tambore/">Arena Tamboré</a>, na Alameda América, 440, com beach tennis, futevôlei e vôlei. Nenhuma das duas é academia de musculação.</p>
