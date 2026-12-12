@@ -66,7 +66,7 @@ agregadores:
   atividades: ["Abdominal", "Alongamento", "Bike", "Boxing Fit", "Circuitos", "Corrida", "Duatlo", "Fisiculturismo", "Funcional", "Hidroginástica", "Hidroterapia", "Jump", "Musculação", "Natação", "Natação para adultos", "Pernas", "Personal trainer", "Ritmos", "Step aerobics", "Treino localizado", "Zumba"]
   musculacao: true
   condicoes: ["Reserva ou agendamento necessário, segundo o Wellhub."]
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-12'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/boa-forma-jardim-alberto-barueri/
@@ -75,7 +75,7 @@ agregadores:
   planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Musculação", "Aula de Natação"]
   musculacao: true
-  conferido_em: '2026-11-18'
+  conferido_em: '2026-12-12'
   plano_minimo: TP 3
   preco_plano: R$ 199,90
   url: https://totalpass.com/br/academias/boa-forma/
@@ -98,21 +98,24 @@ proveniencia:
   - agregadores
   fonte: Página da unidade no TotalPass (Rua Dr. Francis Hornet, 120, CEP 06433-220)
   url: https://totalpass.com/br/academias/boa-forma/
-  conferido_em: '2026-11-18'
+  conferido_em: '2026-12-12'
   nivel: fonte-publica
 divergencias:
+- 'Horário dos dias úteis: o Wellhub dá 7h às 21h30 na segunda e 7h às 22h de terça a sexta; o TotalPass dá 7h às 21h30 de segunda a sexta (as duas páginas conferidas em 12/12/2026). A ficha segue o Wellhub; confirme na recepção se for treinar depois das 21h30.'
+- 'Telefone: (11) 97782-3712 na página do Wellhub; (11) 96640-9164 como WhatsApp na página do TotalPass (12/12/2026).'
+- 'Na busca do Google aparece uma "Academia Boa Forma" no TotalPass em Pojuca (BA), homônima, sem relação com a de Barueri.'
 - 'Número do endereço: 73 nos dados de localização do Wellhub e 120 no texto de apresentação da mesma página.'
 pendencias:
 - Número correto do endereço
-- Mensalidade
+- Mensalidade (o site próprio aparece na busca, mas não abriu daqui em 12/12/2026)
 - Horários das aulas de natação e hidroginástica
 analise:
 - É a única academia do guia que informa piscina, com natação para adultos, hidroginástica e hidroterapia na grade. Para quem procura academia com piscina em Barueri, é a opção a conferir primeiro.
-- Funciona das 7h às 22h de segunda a sexta (21h30 na segunda) e das 8h às 13h no sábado; não há horário listado para domingo. A página informa estacionamento e espaço adaptado para cadeira de rodas. No Wellhub, o acesso começa no plano Silver+. O número do endereço aparece de dois jeitos na mesma página, 73 e 120, na Rua Dr. Francis D Hornet.
+- Funciona das 7h às 22h de segunda a sexta (21h30 na segunda) e das 8h às 13h no sábado; não há horário listado para domingo. A página informa estacionamento e espaço adaptado para cadeira de rodas; no TotalPass, a academia marca estacionamento grátis e pago. No Wellhub, o acesso começa no plano Silver+. O número do endereço aparece de dois jeitos na mesma página, 73 e 120, na Rua Dr. Francis D Hornet.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-12'
