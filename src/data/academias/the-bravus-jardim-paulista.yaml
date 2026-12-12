@@ -1,0 +1,98 @@
+nome: The Bravus Academia
+regiao: barueri
+bairro: Jardim Paulista
+tipo: academia
+resumo: 'Academia na Av. Marginal Direita, no Jardim Paulista, com musculação, cross training, muay thai, HIIT e aulas de dança e step, aberta das 6h às 23h nos dias úteis.'
+endereco: 'Av. Marginal Direita, 546 - Jardim Paulista, Barueri - SP'
+geo:
+  lat: -23.5402534
+  lng: -46.880261
+horario:
+  seg:
+  - 06:00-23:00
+  ter:
+  - 06:00-23:00
+  qua:
+  - 06:00-23:00
+  qui:
+  - 06:00-23:00
+  sex:
+  - 06:00-23:00
+  sab:
+  - 08:00-12:00
+  dom: []
+modalidades:
+- musculacao
+- cross-training
+- funcional
+- hiit
+- lutas
+- danca
+atividades_listadas:
+- Abd
+- Circuitos funcionais
+- Crosstrain
+- Fisiculturismo
+- Fitness dance
+- HIIT
+- Jump
+- Muay Thai
+- Musculação
+- Pernas
+- RitBox
+- Step aerobics
+comodidades:
+- Ar condicionado
+- Armários
+- Loja de artigos esportivos
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Abd", "Circuitos funcionais", "Crosstrain", "Fisiculturismo", "Fitness dance", "HIIT", "Jump", "Muay Thai", "Musculação", "Pernas", "RitBox", "Step aerobics"]
+  musculacao: true
+  condicoes: ["Não é necessária reserva para participar das atividades, segundo o Wellhub."]
+  conferido_em: '2026-12-12'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/the-bravus-academia-vila-pouso-alegre-barueri/
+mensalidade: null
+site: https://www.facebook.com/bravus.academia/
+telefone: '(11) 4382-1894'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da academia no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/the-bravus-academia-vila-pouso-alegre-barueri/
+  conferido_em: '2026-12-12'
+  nivel: fonte-publica
+divergencias:
+- 'O endereço da página do Wellhub dá Jardim Paulista; o endereço da própria página (slug) cita Vila Pouso Alegre. A ficha segue o endereço exibido.'
+pendencias:
+- Mensalidade direta
+- Grade de aulas
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a The Bravus Academia?
+  r: 'Na Av. Marginal Direita, 546, no Jardim Paulista, em Barueri, segundo o Wellhub.'
+- p: Qual o horário da The Bravus Academia?
+  r: 'Das 6h às 23h de segunda a sexta e das 8h às 12h no sábado; domingo fechado, segundo o Wellhub (12/12/2026). O telefone informado é (11) 4382-1894.'
+- p: A The Bravus aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic (R$ 69,99 por mês, conferido em 12/12/2026), com musculação, cross training, muay thai e aulas, sem reserva.'
+analise:
+- 'Junta musculação, cross training e muay thai no plano Basic do Wellhub (R$ 69,99), o mesmo das academias de bairro mais baratas do guia nesse aplicativo.'
+- 'Abre às 6h e fecha às 23h nos dias úteis, mas o sábado é curto, só de manhã.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-12'
+atualizado_em: '2026-12-12'

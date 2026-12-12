@@ -37,6 +37,23 @@ const boxes = xs.filter((a) => a.data.tipo === 'box');
 const redes = xs.filter((a) => a.data.rede);
 
 const ach = (id: string) => xs.find((a) => a.id === id);
+// Guia de bairro para cada bairro de Barueri que tem artigo próprio (pauta, parte 2, 12/12/2026).
+const GUIA_BAIRRO: Record<string, [string, string]> = {
+  'Centro': ['/guias/academia-centro-barueri/', 'Academia no Centro de Barueri'],
+  'Bethaville': ['/guias/academia-bethaville-jardim-dos-camargos-barueri/', 'Academia no Bethaville e no Jardim dos Camargos'],
+  'Jardim dos Camargos': ['/guias/academia-bethaville-jardim-dos-camargos-barueri/', 'Academia no Bethaville e no Jardim dos Camargos'],
+  'Vila Pindorama': ['/guias/academia-cruz-preta-vila-pindorama-barueri/', 'Academia na Cruz Preta e na Vila Pindorama'],
+  'Jardim Regina Alice': ['/guias/academia-cruz-preta-vila-pindorama-barueri/', 'Academia na Cruz Preta e na Vila Pindorama'],
+  'Engenho Novo': ['/guias/academia-engenho-novo-barueri/', 'Academia no Engenho Novo'],
+  'Vila Engenho Novo': ['/guias/academia-engenho-novo-barueri/', 'Academia no Engenho Novo'],
+  'Jardim Belval': ['/guias/academia-jardim-belval-barueri/', 'Academia no Jardim Belval'],
+  'Jardim Silveira': ['/guias/academia-jardim-silveira-barueri/', 'Academia no Jardim Silveira'],
+  'Jardim Alberto': ['/guias/academia-jardim-silveira-barueri/', 'Academia no Jardim Silveira'],
+  'Parque dos Camargos': ['/guias/academia-parque-dos-camargos-barueri/', 'Academia no Parque dos Camargos'],
+  'Parque Viana': ['/guias/academia-parque-viana-barueri/', 'Academia no Parque Viana'],
+};
+// Fichas dentro do limite do distrito de Aldeia (OpenStreetMap, relação 3032200, código IBGE 350570810), conferido em 12/12/2026.
+const ALDEIA = ['smart-fit-parque-shopping-barueri', 'smart-fit-estrada-das-pitas', 'compact-upper-fitness-parque-viana', 'team-cruz-parque-viana', 'mister-big-jardim-itaparica', 'the-bravus-jardim-paulista'];
 const end = (a?: Academia) => a ? a.data.endereco.split(' - ').slice(0, 2).join(', ') : '';
 const perguntasAlpha = (() => {
   if (regiao !== 'alphaville') return [];
@@ -69,6 +86,8 @@ const perguntasBarueri = (() => {
   if (sf.length) out.push({ p: 'Onde tem Smart Fit em Barueri?', r: `O guia tem ${sf.length} unidades da Smart Fit na cidade: ${sf.map((a) => `${a.data.nome} (${end(a)})`).join('; ')}. A unidade da Sodimac fica em Alphaville, que também pertence a Barueri.` });
   const pb = ach('panobianco-barueri-centro');
   if (pb) out.push({ p: 'Quanto custa a Panobianco Barueri Centro?', r: `${pb.data.mensalidade ? pb.data.mensalidade.resumo + ' ' : ''}O guia ainda não confirmou se a unidade do centro pratica o preço anunciado pela rede. Ela fica na ${end(pb)} e funciona de segunda a quinta ${faixasDia(pb.data.horario.seg)}.` });
+  const aldeia = ALDEIA.map(ach).filter((a): a is Academia => !!a);
+  if (aldeia.length) out.push({ p: 'Existe alguma academia na Aldeia de Barueri?', r: `Sim. Aldeia de Barueri é um distrito do município e não se confunde com a Aldeia da Serra. Pelo limite do distrito no OpenStreetMap, ${aldeia.length} academias com ficha no guia ficam dentro dele: ${aldeia.map((a) => `${a.data.nome} (${a.data.bairro})`).join('; ')}. Bairros como Jardim Silveira e Parque dos Camargos ficam fora desse limite.` });
   out.push({ p: 'Tem academia 24 horas em Barueri?', r: 'Fora de Alphaville, nenhuma academia com ficha no guia tem horário de 24 horas. As duas academias 24 horas do guia, Gaviões 24h e Ironberg, ficam em Alphaville, que faz parte do município de Barueri.' });
   const comPreco = xs.filter((a) => a.data.mensalidade).map((a) => ({ a, v: Math.min(...a.data.mensalidade!.planos.filter((p) => !/aula|teste|drop|pacote|diária|day use|fim de semana/i.test(p.nome)).map((p) => Number(p.preco.replace(/[^\d,]/g, '').replace(',', '.')))) })).sort((x, y) => x.v - y.v);
   if (comPreco.length) out.push({ p: 'Qual a academia mais barata de Barueri?', r: `Pelos preços publicados, a mensalidade de entrada mais baixa é a da ${comPreco[0].a.data.nome}, a partir de R$ ${comPreco[0].v.toFixed(2).replace('.', ',')} por mês com fidelidade. Algumas academias de bairro não divulgam valores e podem cobrar menos.` });
@@ -197,6 +216,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
       {bairros.filter(({ as }) => as.some((a) => !__destaqueReg.includes(a))).map(({ b, as }) => (
         <>
           <h3 style="font-size:20px;margin:22px 0 12px">{b} <span style="color:var(--cinza);font-weight:500">· {as.length}</span></h3>
+          {regiao === 'barueri' && GUIA_BAIRRO[b] && <p style="margin:-4px 0 12px">Guia do bairro: <a href={GUIA_BAIRRO[b][0]}>{GUIA_BAIRRO[b][1]}</a></p>}
           <div class="cartoes">{as.filter((a) => !__destaqueReg.includes(a)).map((a) => <CartaoAcademia a={a} nivel="h4" />)}</div>
         </>
       ))}
