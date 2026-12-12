@@ -67,7 +67,7 @@ A ficha não tem mensalidade direta: o valor não foi publicado nas fontes, e a 
 
 ## Perto dali, na mesma avenida
 
-- [Academia Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/), na Av. Juruá, 253, listada com funcionamento 24 horas todos os dias ([personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/)).
+- [Academia Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/), na Rua Juruá, 253, listada com funcionamento 24 horas todos os dias ([personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/)).
 - [CrossFit Barueri](/academias/crossfit-barueri/), o box do mesmo número, com aulas de segunda a sábado ([personal no CrossFit Barueri](/guias/personal-trainer-crossfit-barueri/)).
 
 Para a região inteira, veja a [visão geral de personal em Alphaville](/guias/personal-trainer-alphaville/).

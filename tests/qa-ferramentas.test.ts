@@ -570,3 +570,34 @@ test('QA13: o teste oferece o Diamond+ mesmo sem ficha que o exija; resumo diz q
   const po = readFileSync(new URL('../src/pages/ferramentas/personal-presencial-ou-online.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(po, /fica entre \$\{faixaTxt/);
 });
+// QA14 (12/12/2026): comparador de academias e checklist de visita.
+test('QA14: comparador mostra domingo "a confirmar" e avisa que a soma de horas deixa o dia de fora', async () => {
+  const { domingoTexto } = await import('../src/lib/fichaPura.ts');
+  const h = { seg: ['00:00-23:59'], ter: ['00:00-23:59'], qua: ['00:00-23:59'], qui: ['00:00-23:59'], sex: ['00:00-23:59'], sab: ['00:00-23:59'], dom: [] };
+  assert.equal(domingoTexto(h as any, { dom: 'a-confirmar' } as any), 'domingo a confirmar');
+  const dados = readFileSync(new URL('../src/lib/dados.ts', import.meta.url), 'utf8');
+  assert.match(dados, /domingoTxt: domingoTexto\(/); assert.match(dados, /diasAConfirmar:/);
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.match(cmp, /domingoTxt === 'domingo a confirmar'/); assert.match(cmp, /a confirmar\)/);
+});
+test('QA14: comparador marca o destaque da casa e não grava academia repetida na URL', () => {
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.match(cmp, /destaque da casa/); assert.match(cmp, /Destaque · publicidade da casa/);
+  assert.match(cmp, /ids\.forEach\(function \(id, i\) \{ q\.set\('abc'\[i\], id\); \}\)/);
+  assert.match(cmp, /A mesma academia foi escolhida mais de uma vez/);
+});
+test('QA14: CTA padrão dos guias não diz que o Montinho atende em academias sem a ressalva', () => {
+  const g = readFileSync(new URL('../src/components/GuiaPagina.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(g, /atende em academias e condomínios/); assert.match(g, /dependendo das regras do local/);
+});
+test('QA14: Gaviões com endereço do site oficial e telefone com proveniência própria', () => {
+  const y = readFileSync(new URL('../src/data/academias/gavioes-24h-alphaville.yaml', import.meta.url), 'utf8');
+  assert.match(y, /^endereco: Rua Juruá, 253/m); assert.match(y, /- campos:\n  - telefone\n/); assert.doesNotMatch(y, /segundo a ficha do guia/);
+});
+test('QA14: tabela do comparador cabe em 320 px, avisa a rolagem, aria-live só no resumo e impressão sem corte', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /@media \(max-width:400px\)\{table\.tab-cmp/); assert.match(css, /scroll-padding-left/);
+  assert.match(css, /\.rolagem\{overflow:visible!important/); assert.match(css, /fieldset\{break-inside:avoid\}/);
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(cmp, /<section class="bloco fino" aria-live/); assert.match(cmp, /id="cmp-aviso"/); assert.match(cmp, /id="cmp-dica"/);
+});

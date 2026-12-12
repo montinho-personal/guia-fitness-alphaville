@@ -5,7 +5,7 @@ bairro: Alphaville Industrial
 tipo: academia
 rede: Gaviões
 resumo: Unidade da rede Gaviões na Av. Juruá, listada com funcionamento 24 horas de segunda a sábado; o domingo diverge entre as fontes.
-endereco: Av. Juruá, 253 - Alphaville Industrial, Barueri - SP, 06455-010
+endereco: Rua Juruá, 253 - Alphaville Industrial, Barueri - SP, 06455-010
 geo:
   lat: -23.500589
   lng: -46.853785
@@ -81,6 +81,18 @@ site: https://academiagavioes.com.br
 telefone: (11) 94074-7584
 proveniencia:
 - campos:
+  - endereco
+  fonte: Site oficial da Academia Gaviões (página da unidade)
+  url: https://www.academiagavioes.com.br/unidades/item/spalphaville
+  conferido_em: '2026-12-12'
+  nivel: fonte-publica
+- campos:
+  - telefone
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/academia-gavioes-24h-alphaville-alphaville-industrial/
+  conferido_em: '2026-12-12'
+  nivel: fonte-publica
+- campos:
   - modalidades
   - comodidades
   fonte: Site oficial da Academia Gaviões (página da unidade)
@@ -88,7 +100,6 @@ proveniencia:
   conferido_em: '2026-11-13'
   nivel: fonte-publica
 - campos:
-  - endereco
   - geo
   - horario
   - modalidades
@@ -108,6 +119,7 @@ proveniencia:
   conferido_em: '2026-11-16'
   nivel: fonte-publica
 divergencias:
+- 'Endereço: o site oficial da rede diz Rua Juruá, 253; o Wellhub e o TotalPass dizem Av. Juruá, 253 (conferido em 12/12/2026). A ficha segue o site oficial.'
 - 'Domingo: o Wellhub mostra a unidade aberta 24 horas também no domingo; o TotalPass informa que ela não abre aos domingos. Confirme com a academia antes de contar com o domingo.'
 pendencias:
 - Mensalidade e diária
@@ -119,9 +131,9 @@ perguntas:
 - p: A Gaviões Alphaville tem aula experimental?
   r: 'As fontes conferidas pelo guia não publicam aula experimental nem diária da Gaviões Alphaville. Pergunte na recepção ou pelo telefone (11) 94074-7584. Para testar outras academias da região sem matrícula, veja a ferramenta de diária e aula experimental do guia.'
 - p: Qual o endereço da Gaviões Alphaville?
-  r: 'Rua Juruá, 253, em Alphaville Industrial, Barueri, segundo a página da unidade no site da rede, conferida em 22/11/2026. Um post de terceiros nas redes fala em Av. Juruá, 301; o guia segue o endereço do site oficial. A mesma página lista musculação, artes marciais, corpo e mente, danças, sala de bike, pilates, aulas aeróbicas e um rooftop com máquinas.'
+  r: 'Rua Juruá, 253, em Alphaville Industrial, Barueri, segundo a página da unidade no site da rede, conferida em 12/12/2026 (o Wellhub e o TotalPass escrevem Av. Juruá). Um post de terceiros nas redes fala em Av. Juruá, 301; o guia segue o endereço do site oficial. A mesma página lista musculação, artes marciais, corpo e mente, danças, sala de bike, pilates, aulas aeróbicas e um rooftop com máquinas.'
 - p: Qual o telefone da Gaviões Alphaville?
-  r: '(11) 94074-7584, segundo a ficha do guia. A unidade fica na Av. Juruá, 253, no Alphaville Industrial.'
+  r: '(11) 94074-7584, segundo a página da unidade no Wellhub (conferida em 12/12/2026). A unidade fica na Rua Juruá, 253, no Alphaville Industrial.'
 - p: Quanto custa a mensalidade da Academia Gaviões 24h Alphaville?
   r: A Gaviões não publica mensalidade no site; a página da unidade leva a uma plataforma de matrícula. Pelos agregadores, a unidade entra a partir do plano Silver+ do Wellhub (R$ 199,99 por mês) e do TP 3 do TotalPass (R$ 199,90 por mês). Para o valor do plano direto, consulte a recepção.
 - p: Qual é a diária da Academia Gaviões Alphaville?
@@ -148,7 +160,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-12'
 personal_externo:
   status: a-confirmar
   condicoes: []

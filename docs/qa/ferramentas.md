@@ -20,8 +20,8 @@ achados e o que foi corrigido.
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
-| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026 |
-| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026 |
+| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026 |
+| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026 |
 | 15 | Preços das academias | `/academias/precos/` | `tests/qa-ferramentas.test.ts` (QA8) | 06/12/2026 |
 
@@ -434,3 +434,28 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Arena 18 aparece sempre em primeiro, mesmo com 0 critérios (identificada como destaque da casa).
 - Starter+ (R$ 58,99, citado pelo auditor) não foi visto na página conferida; não entrou na tabela.
 - Menores: barra do WhatsApp ocupa até 29% da tela em 320 px; chips com 38 px de altura; iframe do vídeo sem contorno de foco; presencial ou online sem estado na URL; link de preço do híbrido por viagem usa `formato=condominio`.
+
+
+### Rodada 14 — 12/12/2026: comparador de academias e checklist de visita
+
+**Funcional (Playwright, build local):** seletor (busca sem acento, teclado, toque), nenhuma, uma, duas e três academias, a mesma academia repetida, trocar e remover, URL (recarregar, voltar, ids inválidos, XSS no parâmetro), copiar link, 6 comparações prontas, 44 links internos (200), impressão; checklist com 27 itens, marcar pelo texto e pelo teclado, localStorage corrompido ou bloqueado, imprimir, compartilhar, 26 links. As 13 linhas da tabela recalculadas em Python para as 123 fichas: 0 diferenças.
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** sem estouro da página, áreas de toque, contraste de texto AA, bordas e foco, nomes acessíveis (caption, scope, fieldset e legend), aria-live, impressão em A4 e A5.
+**Cálculos e fontes:** 10 casos refeitos à mão (24 horas, dia a confirmar, horário partido, estúdio, com e sem mensalidade); recálculo independente das 123 fichas (0 divergências); Gaviões, 24h Premium, NitroGym, Ironberg, BlackSheep e as tabelas do Wellhub e do TotalPass conferidas na fonte em 12/12.
+
+**Erros achados e corrigidos:**
+- Comparador: domingo "a confirmar" (Gaviões, VoiFit) aparecia como "Não listado"; agora "A confirmar", e as horas por semana avisam "(sem o dia a confirmar)".
+- Comparador: a Arena 18 vinha em primeiro sem marcação; agora a opção diz "(destaque da casa)" e a coluna leva o selo "Destaque · publicidade da casa".
+- Comparador: a mesma academia em dois campos dizia "Escolha pelo menos duas academias" e a repetição ia para a URL e para o link copiado; agora há aviso e a URL guarda só academias diferentes. "Link copiado" some quando a comparação muda.
+- Comparador a 320 px: a coluna fixa ocupava 56% da área e nenhuma academia cabia inteira; agora 120 px contra 140 de cada academia. Dica "Arraste a tabela para o lado" quando a tabela rola; `scroll-padding-left` para o foco não ficar atrás da coluna fixa; aria-live só num resumo curto ("Comparando…"), não na tabela inteira.
+- Impressão: tabela sem corte (`.rolagem` sem rolagem no papel), cabeçalho preto sobre branco (antes 2,67:1) e grupos do checklist sem quebra no meio.
+- Gaviões: o endereço da ficha (Av. Juruá) contradizia o FAQ e o site oficial (Rua Juruá); a ficha segue o site oficial, com divergência registrada (Wellhub e TotalPass escrevem Av.). FAQ citava conferência em 22/11 sem registro, e o telefone vinha "segundo a ficha do guia"; agora tem proveniência do Wellhub (12/12).
+- CTA padrão dos guias dizia que o Montinho "atende em academias e condomínios"; agora diz casa, condomínio e Arena 18, e outras academias "dependendo das regras do local".
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA14, 5 testes): conferido que o código anterior não tinha `domingoTxt`, o selo de destaque, a URL sem repetida, a ressalva do CTA nem as regras de impressão. `npm run verificar`: 0 erros.
+
+**Pendente (decisão do Renato):**
+- Horas por semana arredondam meia hora para cima (BlackSheep 76,5 → 77) sem "cerca de".
+- Acessibilidade não conta "Elevador" nem "Cães de serviço são permitidos".
+- Panobianco Barueri Centro aparece com o preço da rede (com aviso na ficha), embora o texto diga que a mensalidade aparece "só quando a academia publica".
+- FAQ "academia mais cara" na ficha da Gaviões não considera o box BlackSheep (R$ 480).
+- Menores: "Cabem no mesmo plano?" leva só as 2 primeiras academias; "Limpar marcações" do checklist sem confirmação; marcações salvas pela posição do item; MaxFit com terça em duas faixas seguidas (7h às 12h e 12h às 22h); barra do WhatsApp e botão de fechar de 36 px; iframe do vídeo sem contorno de foco.
