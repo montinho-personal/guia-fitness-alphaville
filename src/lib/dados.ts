@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { confirmado, dias24h, texto24h, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
+import { confirmado, domingoTexto, dias24h, texto24h, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
 export { abreAntesDas6, fechaApos22, horasSemana, eAcessivel, ORDEM_WELLHUB, nivelWellhub };
 
 export type Academia = CollectionEntry<'academias'>;
@@ -170,6 +170,9 @@ export function paraFerramentas(lista: Academia[]) {
     h24: dias24h(a.data.horario, a.data.horario_status).length > 0,
     h24dias: texto24h(a.data.horario, a.data.horario_status),
     domingo: abreDomingo(a.data.horario, a.data.horario_status),
+    // QA 12/12/2026: dia a confirmar não vira "Não listado" no comparador.
+    domingoTxt: domingoTexto(a.data.horario, a.data.horario_status),
+    diasAConfirmar: Object.values(a.data.horario_status ?? {}).filter((v) => v === 'a-confirmar').length,
     cedo: abreAntesDas6(a.data.horario, a.data.horario_status),
     tarde: fechaApos22(a.data.horario, a.data.horario_status),
     horasSemana: horasSemana(a.data.horario, a.data.horario_status),

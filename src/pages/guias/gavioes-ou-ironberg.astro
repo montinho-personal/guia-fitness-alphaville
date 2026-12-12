@@ -21,7 +21,7 @@ const km = (() => { const R = 6371, rad = (x: number) => (x * Math.PI) / 180, a 
 const wGv = agregador(gv, 'Wellhub'), tGv = agregador(gv, 'TotalPass'), tIb = agregador(ib, 'TotalPass');
 const mods = (xs: string[]) => xs.map((m) => MODALIDADES[m as keyof typeof MODALIDADES]).join(', ');
 const linhas: [string, string, string][] = [
-  ['Onde fica', 'Av. Juruá, 253, Alphaville Industrial', 'Estrada da Aldeinha, 181, Jardim Santa Cecília'],
+  ['Onde fica', 'Rua Juruá, 253, Alphaville Industrial', 'Estrada da Aldeinha, 181, Jardim Santa Cecília'],
   ['Horário', '24 horas de segunda a sábado; domingo diverge entre as fontes', '24 horas, todos os dias, inclusive feriados (site da rede)'],
   ['Mensalidade', 'Não publicada', 'A partir de R$ 399/mês no plano de 12 meses + matrícula de R$ 120'],
   ['Diária', 'Não publicada', 'Day Pass de R$ 120 no site da unidade'],
