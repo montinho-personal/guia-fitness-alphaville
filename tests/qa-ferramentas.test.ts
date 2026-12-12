@@ -594,3 +594,10 @@ test('QA14: Gaviões com endereço do site oficial e telefone com proveniência 
   const y = readFileSync(new URL('../src/data/academias/gavioes-24h-alphaville.yaml', import.meta.url), 'utf8');
   assert.match(y, /^endereco: Rua Juruá, 253/m); assert.match(y, /- campos:\n  - telefone\n/); assert.doesNotMatch(y, /segundo a ficha do guia/);
 });
+test('QA14: tabela do comparador cabe em 320 px, avisa a rolagem, aria-live só no resumo e impressão sem corte', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /@media \(max-width:400px\)\{table\.tab-cmp/); assert.match(css, /scroll-padding-left/);
+  assert.match(css, /\.rolagem\{overflow:visible!important/); assert.match(css, /fieldset\{break-inside:avoid\}/);
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(cmp, /<section class="bloco fino" aria-live/); assert.match(cmp, /id="cmp-aviso"/); assert.match(cmp, /id="cmp-dica"/);
+});
