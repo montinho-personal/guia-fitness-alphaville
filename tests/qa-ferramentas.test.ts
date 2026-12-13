@@ -601,3 +601,43 @@ test('QA14: tabela do comparador cabe em 320 px, avisa a rolagem, aria-live só 
   const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(cmp, /<section class="bloco fino" aria-live/); assert.match(cmp, /id="cmp-aviso"/); assert.match(cmp, /id="cmp-dica"/);
 });
+
+// QA rodada 15 (13/12/2026): página de preços com texto fixo que não acompanhava as fichas.
+import { precoPlanoRede, adesaoPlanoRede, empatadasNoMenor, adesao } from '../src/lib/precos.ts';
+import { parse as parseYaml } from 'yaml';
+const fichaSF = (id: string) => { const d = parseYaml(readFileSync(`src/data/academias/${id}.yaml`, 'utf8')); return { nome: d.nome as string, planos: d.mensalidade.planos }; };
+const SF = ['smart-fit-barueri-av-zelia', 'smart-fit-barueri-centro', 'smart-fit-carrefour-tambore', 'smart-fit-estrada-das-pitas', 'smart-fit-parque-shopping-barueri', 'smart-fit-sodimac-alphaville'].map(fichaSF);
+test('QA15: Plano Black da Smart Fit sai das fichas (Sodimac em promoção a R$ 139,90)', () => {
+  const b = precoPlanoRede(SF, 'Plano Black');
+  assert.equal(b.todasIguais, false);
+  assert.ok(b.texto.includes('R$ 139,90 na Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'));
+  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.ok(!src.includes('Em todas, o Plano Black custa R$ 159,90'));
+});
+test('QA15: adesão do Plano Black agrupada pelas fichas (grátis na Sodimac e na Estrada das Pitas; sem R$ 9,90)', () => {
+  assert.equal(adesao('Com fidelidade. Adesão grátis.'), 'grátis');
+  assert.equal(adesao('Adesão de R$ 29,90. Primeiro mês'), 'R$ 29,90');
+  assert.equal(adesao('Com fidelidade.'), null);
+  const a = adesaoPlanoRede(SF, 'Plano Black');
+  const gratis = a.grupos.find(([k]) => k === 'grátis')![1];
+  assert.deepEqual([...gratis].sort(), ['Smart Fit Estrada das Pitas', 'Smart Fit Sodimac Alphaville']);
+  assert.equal(a.grupos.find(([k]) => k === 'R$ 29,90')![1].length, 4);
+  assert.ok(!readFileSync('src/pages/academias/precos.astro', 'utf8').includes('R$ 9,90'));
+});
+test('QA15: empate no menor preço cita todas, e a faixa de Alphaville não afirma fidelidade para todas', () => {
+  const xs = [{ n: 'Bluefit Tamboré', v: 129.9 }, { n: 'Smart Fit Carrefour', v: 129.9 }, { n: 'Smart Fit Sodimac', v: 129.9 }, { n: 'Ironberg', v: 399 }];
+  assert.deepEqual(empatadasNoMenor(xs, (x) => x.v).map((x) => x.n), ['Bluefit Tamboré', 'Smart Fit Carrefour', 'Smart Fit Sodimac']);
+  assert.deepEqual(empatadasNoMenor([], (x: number) => x), []);
+  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.ok(!src.includes('(${alpha[0].data.nome}) a ${brl'));
+  assert.ok(!src.includes('em planos com fidelidade'));
+  assert.ok(!src.includes("a mais barata com preço publicado é a ${alpha[0]"));
+});
+test('QA15: "Leia também" não repete URL e a SIX é comparada com o plano certo', () => {
+  const lt = readFileSync('src/components/LeiaTambem.astro', 'utf8');
+  assert.ok(lt.includes('[...new Set(explicitos ?? RELACIONADOS[url] ?? [])]'));
+  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.ok(!src.includes('cerca de dez vezes o preço das academias mais caras'));
+  // 3.900 / 599 ≈ 6,5 (plano mensal); 3.900 / 399 ≈ 9,8 (plano de entrada)
+  assert.ok(3900 / 599 > 6 && 3900 / 599 < 7 && Math.round(3900 / 399) === 10);
+});

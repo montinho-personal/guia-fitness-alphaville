@@ -22,8 +22,8 @@ achados e o que foi corrigido.
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026 |
-| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026 |
-| 15 | Preços das academias | `/academias/precos/` | `tests/qa-ferramentas.test.ts` (QA8) | 06/12/2026 |
+| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026 |
+| 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15) | 06/12/2026, 13/12/2026 |
 
 ## Registro das rodadas
 
@@ -459,3 +459,31 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Panobianco Barueri Centro aparece com o preço da rede (com aviso na ficha), embora o texto diga que a mensalidade aparece "só quando a academia publica".
 - FAQ "academia mais cara" na ficha da Gaviões não considera o box BlackSheep (R$ 480).
 - Menores: "Cabem no mesmo plano?" leva só as 2 primeiras academias; "Limpar marcações" do checklist sem confirmação; marcações salvas pela posição do item; MaxFit com terça em duas faixas seguidas (7h às 12h e 12h às 22h); barra do WhatsApp e botão de fechar de 36 px; iframe do vídeo sem contorno de foco.
+
+### Rodada 15 — 13/12/2026: academia perto de... e preços das academias
+
+**Funcional (Playwright, build local, 390 px):** 156 links internos únicos (todos 200), "Pular para o conteúdo", os 9 "Ir para" com hash e recarregar no hash, perguntas frequentes (3 e 9), menu, consentimento de cookies, barra do WhatsApp, busca global (vazio, sem resultado, `<script>`, 300 caracteres, teclado), console e rede (sem erro); ordem das duas tabelas de preços e coerência entre perto-de e preços.
+**Mobile e acessibilidade (Pixel 7 e iPhone 13):** sem estouro de largura, contraste (selo 6,18:1, legenda 6,28:1, cabeçalho 15,31:1, foco 3,88:1), foco visível, nomes acessíveis, tabelas com caption e scope, headings sem pular nível, áreas de toque (WCAG 2.5.8).
+**Cálculos e fontes:** distâncias refeitas por haversine e equiretangular em mais de 60 pares dos 9 pontos (todas batem, com raio, corte em 6 e empate); preços: menor e maior, box, filtro de aula e diária (BlackSheep, NitroGym), ordem com empate, faixa do Wellhub, contagens e Bodytech em Silver+ (R$ 199,99) conferidos contra as fichas e `planos-agregadores.json`.
+
+**Erros achados e corrigidos:**
+- Preços: "Em todas, o Plano Black custa R$ 159,90" era falso (Sodimac R$ 139,90 em promoção de 12 meses); o texto agora sai das fichas (`precoPlanoRede`).
+- Preços: "adesão de R$ 29,90 em Barueri e de R$ 9,90 na Sodimac" era falso (Sodimac e Estrada das Pitas sem adesão; R$ 9,90 não está em ficha nenhuma); agora sai das fichas, agrupado (`adesaoPlanoRede`).
+- Preços: a faixa de Alphaville dizia "em planos com fidelidade", mas o Plano Blue da Bluefit Tamboré não tem; e "a mais barata é a Bluefit Tamboré" ignorava o empate com as Smart Fit Carrefour e Sodimac (R$ 129,90). Agora cita as empatadas (`empatadasNoMenor`) e não afirma fidelidade para todas.
+- Preços: "cerca de dez vezes o preço das academias mais caras" só valia contra o plano de entrada; agora diz "dez vezes o plano de entrada e mais de seis vezes o plano mensal". A comparação "mais caras" passou a dizer "academias de musculação" (o box BlackSheep, R$ 480, fica fora).
+- Preços: a legenda da tabela sem preço dava a data da tabela de planos como data de conferência de cada plano mínimo; agora diz que o plano mínimo vale na data da ficha.
+- "Leia também" repetia "Academias abertas aos domingos e 24h" (duas constantes com a mesma URL em `artigos.ts`); o componente agora tira URLs repetidas, em todas as páginas.
+- Celular: dica "Arraste a tabela para o lado" antes das duas tabelas de preços (o preço ficava fora da tela), legenda "Abra a ficha" no lugar de "Clique", e os links "Ir para" da perto-de com área de toque maior (cerca de 51 px de altura).
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA15, 4 testes, com `src/lib/precos.ts`): falhariam antes (a lib não existia e os textos fixos estavam no código). Resultado: 186 testes passam; `npm run verificar` com 0 erros, 159 avisos.
+
+**Não mudado (regra já decidida):** na perto-de, a Arena 18 aparece com o selo, mas na posição da distância (6ª no 18 do Forte), como decidido na rodada 7: a lista é "as mais perto".
+
+**Pendente (decisão do Renato ou dado):**
+- Gaviões conta como "horário publicado de 24 horas" na pergunta de preços, com domingo "a confirmar" na ficha (a perto-de mostra "domingo a confirmar").
+- Perto-de não mostra o sábado no resumo de horário.
+- NitroGym: plano "Anual (duas unidades)" com "Vale para: Esta unidade" na tabela.
+- "com fidelidade" ainda fixo na frase da mais barata (certo hoje: Panobianco, Plano Orange).
+- Ironberg tem também o Global Mensal a R$ 599,99, acima do recorrente de R$ 599 citado.
+- Ponto do 18 do Forte (OpenStreetMap) a cerca de 217 m do endereço: SIX e 4Perform aparecem "a 200 m" do próprio prédio.
+- Preços da Panobianco e de três Smart Fit de Barueri conferidos em 13/11: fazem 30 dias hoje; reconferir no site oficial.
