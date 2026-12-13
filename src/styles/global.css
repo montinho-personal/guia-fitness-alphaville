@@ -146,6 +146,7 @@ table.tab-cmp tbody th{background:var(--cartao);min-width:8em}
 .rolagem:has(table.tab-cmp){scroll-padding-left:8.5em}
 @media (max-width:400px){table.tab-cmp tbody th,table.tab-cmp thead th:first-child{min-width:0;width:6.5em;padding:9px 8px;font-size:13px}table.tab-cmp thead th{min-width:8em}.rolagem:has(table.tab-cmp){scroll-padding-left:6.5em}}
 .dica-rolagem{font-size:14px;color:var(--cinza);margin:0 0 8px}
+.ir-para{line-height:2.4}.ir-para a{display:inline-block;padding:4px 0}
 table.dados .sim{color:var(--alameda);font-family:var(--display);font-weight:700}
 table.dados .nao{color:var(--cinza)}
 

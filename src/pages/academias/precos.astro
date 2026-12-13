@@ -84,9 +84,10 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <h2>Academias com preço publicado</h2>
       <p>Ordenadas pelo plano mais barato. "Rede" quer dizer que o preço é o anunciado pela marca para todas as unidades, e que a unidade da região pode cobrar outro valor.</p>
     </div>
+    <p class="dica-rolagem so-movel">Arraste a tabela para o lado para ver o preço e as outras colunas.</p>
     <div class="rolagem" tabindex="0" role="region" aria-label="Academias com preço publicado" style="margin:8px 0 28px">
       <table class="dados">
-        <caption>Preços como publicados nos sites oficiais. Clique na academia para ver todos os planos e condições.</caption>
+        <caption>Preços como publicados nos sites oficiais. Abra a ficha da academia para ver todos os planos e condições.</caption>
         <thead><tr><th scope="col">Academia</th><th scope="col">Região</th><th scope="col">Plano de entrada</th><th scope="col">Preço</th><th scope="col">Vale para</th><th scope="col">Conferido</th></tr></thead>
         <tbody>{comPreco.map((a) => { const p = mensais(a).find((x) => reais(x.preco) === menor(a))!; return (
           <tr><th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a></th><td>{a.data.bairro}, {REGIOES[a.data.regiao].nome}</td><td>{p.nome}</td><td style="white-space:nowrap">{p.preco}</td><td>{a.data.mensalidade!.abrangencia === 'rede' ? 'Rede' : 'Esta unidade'}</td><td>{dataCurta(a.data.mensalidade!.conferido_em)}</td></tr>
@@ -106,6 +107,7 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <h2>Academias sem preço publicado</h2>
       <p>A maioria das academias da região não publica mensalidade. Para elas, o plano mínimo que cada uma exige no Wellhub dá uma ideia da faixa: academias que pedem Gold ou Gold+ costumam cobrar mais caro do que as que entram no Basic ou no Silver. É um indício, não um preço.</p>
     </div>
+    <p class="dica-rolagem so-movel">Arraste a tabela para o lado para ver o preço e as outras colunas.</p>
     <div class="rolagem" tabindex="0" role="region" aria-label="Academias sem preço publicado" style="margin:8px 0 28px">
       <table class="dados">
         <caption>Plano mínimo e preço do plano conforme as páginas do Wellhub, em {dataLonga(conf)}, e do TotalPass, em {dataLonga(confTP)}. O preço é o do agregador, não o da academia.</caption>

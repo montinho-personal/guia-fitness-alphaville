@@ -46,7 +46,7 @@ const perguntas = [
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
     <nav class="prosa" aria-label="Pontos de referência">
-      <p><strong>Ir para:</strong> {pontos.map((p, i) => <>{i > 0 && ' · '}<a href={`#${p.id}`}>{p.nome}</a></>)}</p>
+      <p class="ir-para"><strong>Ir para:</strong> {pontos.map((p, i) => <>{i > 0 && ' · '}<a href={`#${p.id}`}>{p.nome}</a></>)}</p>
     </nav>
 
     {pontos.map((p) => (
