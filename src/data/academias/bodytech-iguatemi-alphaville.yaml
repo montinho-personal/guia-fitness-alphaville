@@ -5,7 +5,7 @@ tipo: academia
 rede: Bodytech
 titulo_seo: 'Bodytech Iguatemi Alphaville: horário, Wellhub e telefone'
 resumo: Unidade da Bodytech na Alameda Rio Negro, junto ao Iguatemi Alphaville, com a grade de aulas mais extensa deste guia.
-endereco: Al. Rio Negro, 111 - Alphaville, Barueri - SP, 06454
+endereco: Alameda Rio Negro, 111 - Alphaville Industrial, Barueri - SP, 06454-000
 geo:
   lat: -23.504745
   lng: -46.848598
@@ -23,6 +23,8 @@ horario:
   sab:
   - 09:00-15:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - lutas
@@ -75,15 +77,23 @@ agregadores:
   situacao: confirmada
   atividades: ["Abdômen e braço", "Abdômen e glúteos", "Abdominal", "Alongamento", "Aula de corrida", "Balé", "Ballet fitness", "Body tech", "Boxe", "Circuitos funcionais", "Duatlo", "Fisiculturismo", "Fitness dance", "HIIT", "Indoor bike", "Jump", "Mat Pilates", "Mexe Fitness", "Muay Thai", "Musculação", "Pernas", "Piloxing", "Run HIIT", "Step aerobics", "Street dance", "Strong by Zumba", "Treinamento cardio", "Treino", "Treino combinado", "Treino de core", "Treino localizado", "Zumba"]
   musculacao: true
-  conferido_em: '2026-11-17'
-  plano_minimo: Silver
-  preco_plano: R$ 149,99
+  conferido_em: '2026-12-13'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/bodytech-iguatemi-alphaville/
-  nota: No plano Silver, o acesso vale apenas em horários específicos, segundo o Wellhub.
+  nota: 'No Silver+, o acesso vale só em horários específicos: das 10h às 16h de segunda a sexta e das 9h às 15h no sábado. Todos os horários só a partir do Gold (R$ 319,99), segundo o Wellhub em 13/12/2026.'
 mensalidade: null
 site: https://bodytech.com.br/academias/iguatemi-alphaville
-telefone: (11) 4195-3087
+telefone: (21) 99341-0670
 proveniencia:
+- campos:
+  - endereco
+  - horario
+  - telefone
+  fonte: Página da unidade no site da Bodytech
+  url: https://bodytech.com.br/pt/academias/50
+  conferido_em: '2026-12-13'
+  nivel: fonte-publica
 - campos:
   - endereco
   - geo
@@ -93,35 +103,37 @@ proveniencia:
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/bodytech-iguatemi-alphaville/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-13'
   nivel: fonte-publica
+divergencias:
+- 'Telefone: o site da Bodytech e o Wellhub dão (21) 99341-0670, número de DDD do Rio, onde fica a sede da rede. No Google, o perfil da unidade mostra (11) 99496-7580, e a visão de IA cita também (11) 4195-3087, atribuídos a uma página de ajuda do Shopping Iguatemi que o guia não conseguiu abrir (13/12/2026).'
+- 'Domingo: o site da Bodytech diz "Domingos e Feriados - Fechado", e a grade completa do Wellhub também dá domingo fechado; a grade de horários específicos do Silver+, na mesma página do Wellhub, lista domingo das 9h às 15h (13/12/2026). A ficha segue o site oficial.'
+- 'Plano mínimo no Wellhub: o topo da página dá Silver+ (R$ 199,99); o cartão da unidade na lista de academias próximas, na mesma página, ainda diz Silver (R$ 149,99) (13/12/2026). A ficha segue o topo e a grade de horários.'
 pendencias:
-- Mensalidade direta da academia
-- Quais horários o plano Silver do Wellhub cobre
-- Funcionamento aos domingos
+- Mensalidade direta da academia (o site da Bodytech só mostra os planos depois de um cadastro com dados pessoais)
 perguntas:
 - p: Onde fica a Bodytech Alphaville?
-  r: 'Na Alameda Rio Negro, 111, junto ao Shopping Iguatemi Alphaville, no lado de Barueri.'
+  r: 'Na Alameda Rio Negro, 111, Alphaville Industrial, em Barueri, no Shopping Iguatemi Alphaville, segundo o site da Bodytech.'
 - p: Qual o horário da Bodytech Iguatemi Alphaville?
-  r: 'Das 6h às 22h de segunda a sexta e das 9h às 15h no sábado. No domingo, a fonte da ficha não traz horário.'
+  r: 'Das 6h às 22h de segunda a sexta e das 9h às 15h no sábado. Domingo e feriado fecha, segundo o site da Bodytech (conferido em 13/12/2026).'
 - p: A Bodytech Alphaville aceita Wellhub (Gympass)?
-  r: 'Sim, a partir do plano Silver. Segundo o Wellhub, no Silver o acesso vale só em horários específicos; confira no aplicativo.'
+  r: 'Sim. No Silver+ (R$ 199,99), o acesso vale só das 10h às 16h nos dias úteis e das 9h às 15h no sábado; para treinar em qualquer horário, o plano é o Gold (R$ 319,99), segundo o Wellhub em 13/12/2026.'
 - p: A Bodytech Alphaville aceita TotalPass?
   r: 'O guia não encontrou a unidade Iguatemi Alphaville no TotalPass.'
 - p: Qual o preço da mensalidade da Bodytech Alphaville?
-  r: 'A Bodytech não publica a mensalidade da unidade nas fontes consultadas pelo guia. Peça o valor na recepção e compare com o plano do Wellhub.'
+  r: 'A Bodytech não publica a mensalidade da unidade em página aberta: o site só mostra os planos depois de um cadastro. Peça o valor na recepção e compare com o Gold do Wellhub.'
 - p: Qual o telefone da Bodytech Iguatemi Alphaville?
-  r: '(11) 4195-3087, segundo a ficha do guia.'
+  r: 'O site da Bodytech e o Wellhub dão (21) 99341-0670. No Google aparece também (11) 99496-7580, que o guia não conferiu em página da Bodytech.'
 analise:
 - A lista de atividades publicada passa de trinta itens, de musculação e corrida a balé, boxe, bike e pilates. É a oferta de aulas mais ampla entre as academias reunidas aqui.
-- Dois pontos de atenção. A unidade não tem horário listado para domingo, e no sábado funciona das 9h às 15h. E o acesso pelo Wellhub no plano Silver vale apenas para horários específicos, segundo a própria página; quem pretende usar o agregador deve conferir quais são antes de contar com a academia no horário de pico.
+- Dois pontos de atenção. A unidade fecha no domingo e no feriado, e no sábado funciona só das 9h às 15h. E, pelo Wellhub, o plano de entrada (Silver+) cobre só das 10h às 16h nos dias úteis; quem treina cedo ou depois do expediente precisa do Gold.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-13'
 personal_externo:
   status: a-confirmar
   condicoes: []

@@ -65,7 +65,7 @@ O Jardim Silveira fica no sul de Barueri, com o comércio concentrado na Avenida
 
 ## Qual escolher
 
-**Domingo e horário longo:** a Holy Spirit é a que mais fica aberta: das 5h às 22h30 nos dias úteis e a única do bairro no domingo de manhã. Tem bike indoor e treino funcional além da musculação, estacionamento e itens de acessibilidade, como portas adaptadas para cadeira de rodas.
+**Domingo e horário longo:** a Holy Spirit é a que mais fica aberta: das 5h às 22h30 nos dias úteis e a única do bairro no domingo de manhã. Tem bike indoor e treino funcional além da musculação, estacionamento e itens de acessibilidade, como portas adaptadas para cadeira de rodas. A rede tem outra unidade, a [Holy Spirit do Jardim Paulista](/academias/holy-spirit-jardim-paulista/), na Av. Marginal Direita, 780, que fica aberta até perto da meia-noite nos dias úteis, segundo o Wellhub.
 
 **Wellhub mais barato:** Flash Point e Z3 entram pelo Basic. A Flash Point abre direto, das 5h30 às 22h; a Z3 fecha entre 11h e 15h e compensa com a grade de aulas: zumba, dança sertaneja, jump, step, GAP e mat pilates. Os planos estão em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 

@@ -1,0 +1,233 @@
+{
+ "busca": "bodytech alphaville",
+ "data": "2026-12-13",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "bodytech alphaville iguatemi",
+  "bodytech alphaville wellhub",
+  "bodytech alphaville iguatemi fotos",
+  "bodytech alphaville aceita totalpass",
+  "bodytech alphaville iguatemi barueri",
+  "bodytech alphaville telefone",
+  "bodytech alphaville gympass",
+  "bodytech alphaville preço",
+  "bodytech alphaville aulas",
+  "bodytech alphaville barueri",
+  "bodytech alphaville iguatemi avaliações",
+  "bodytech alphaville aceita gympass",
+  "bodytech alphaville mensalidade",
+  "bodytech alphaville aceita wellhub",
+  "bodytech alphaville tem sauna"
+ ],
+ "perguntas": [
+  "Qual Gympass é aceito na Bodytech?",
+  "Quanto custa um mês na Bodytech?",
+  "Qual a academia mais cara de Alphaville, SP?",
+  "É possível pagar diária na Bodytech?"
+ ],
+ "outras_pesquisas": [
+  "Imagens de bodytech alphaville iguatemi",
+  "Bodytech Alphaville wellhub",
+  "Bodytech alphaville aceita totalpass",
+  "Bodytech preços",
+  "Bodytech iguatemi alphaville gympass",
+  "Avaliações sobre bodytech alphaville iguatemi"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   {
+    "type": "paragraph",
+    "snippet": "A unidade da Bodytech em Alphaville [Início do texto destacado] fica no Piso Lazer do Shopping Iguatemi Alphaville, na Alameda Rio Negro, 111, em Barueri [Fim do texto destacado] .",
+    "snippet_highlighted_words": [
+     "[Início do texto destacado] fica no Piso Lazer do Shopping Iguatemi Alphaville, na Alameda Rio Negro, 111, em Barueri [Fim do texto destacado]"
+    ],
+    "reference_indexes": [
+     0,
+     3
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Horário de funcionamento"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Segunda a sexta: 6h às 22h"
+     },
+     {
+      "snippet": "Sábado: 9h às 15h"
+     },
+     {
+      "snippet": "Domingo e feriados: Fechado",
+      "reference_indexes": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Contato e localização"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Endereço: Al. Rio Negro, 111 (Piso Lazer, Shopping Iguatemi Alphaville) – Alphaville Industrial, Barueri/SP"
+     },
+     {
+      "snippet": "Telefone: (11) 4195-3087 / WhatsApp (11) 99496-7580"
+     },
+     {
+      "snippet": "E-mail: recep.alphaville@bodytech.com.br"
+     },
+     {
+      "snippet": "Instagram: Bodytech Iguatemi Alphaville",
+      "reference_indexes": [
+       0,
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "snippet": "Estrutura e diferenciais"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Treinos: Área de musculação com equipamentos Life Fitness e Technogym, pesos livres, área funcional, salas de aulas coletivas, estúdio de corrida e sala de spinning."
+     },
+     {
+      "snippet": "Comodidades: Vestiários amplos com secador, itens de banho nos boxes e armários; lanchonete no local."
+     },
+     {
+      "snippet": "Estacionamento: Até 3 horas gratuitas para alunos matriculados na unidade."
+     },
+     {
+      "snippet": "Planos e parcerias: Aceita check-in via Wellhub (conforme elegibilidade do plano), além de planos diretos pela academia.",
+      "snippet_links": [
+       {
+        "text": "Wellhub",
+        "link": "https://wellhub.com/pt-br/search/partners/bodytech-iguatemi-alphaville/"
+       }
+      ],
+      "reference_indexes": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "snippet": "Se você quiser avançar, me diga o que está buscando:"
+   },
+   {
+    "type": "list",
+    "list": [
+     {
+      "snippet": "Planos e valores diretos ou via Wellhub"
+     },
+     {
+      "snippet": "Modalidades e horários de aulas (como corrida, spinning ou funcional)"
+     },
+     {
+      "snippet": "Agendamento de visita ou matrícula na unidade"
+     }
+    ]
+   }
+  ],
+  "fontes": [
+   {
+    "titulo": "Onde fica a academia Bodytech? - Iguatemi Alphaville",
+    "link": "https://contato-alphaville.iguatemi.com.br/hc/pt-br/articles/51107019146515-Onde-fica-a-academia-Bodytech",
+    "fonte": "contato-alphaville.iguatemi.com.br"
+   },
+   {
+    "titulo": "Bodytech Iguatemi Alphaville (@bt_iguatemialphaville) • Instagram photos and videos",
+    "link": "https://www.instagram.com/bt_iguatemialphaville/",
+    "fonte": "Instagram"
+   },
+   {
+    "titulo": "Bodytech - Iguatemi Alphaville - Alphaville",
+    "link": "https://wellhub.com/pt-br/search/partners/bodytech-iguatemi-alphaville/",
+    "fonte": "Wellhub"
+   },
+   {
+    "titulo": "Bodytech - Alphaville - Iguatemi",
+    "link": "https://www.google.com/searchviewer/10?svid=CCYSECoOCgwvZy8xcHY1X2o1cGcYCg",
+    "fonte": "Google"
+   },
+   {
+    "titulo": "Bodytech Alphaville: Tour pela academia no Iguatemi",
+    "link": "https://www.tiktok.com/@redebodytech/video/7381536111681604869",
+    "fonte": "TikTok"
+   },
+   {
+    "titulo": "Explorando uma BT! 🚀 O @gaa_tadeu foi conhecer a ...",
+    "link": "https://www.facebook.com/bodytech.academias/videos/explorando-uma-bt-o-gaa_tadeu-foi-conhecer-a-bt_iguatemialphaville-no-shopping-i/485554077464219/",
+    "fonte": "Facebook"
+   },
+   {
+    "titulo": "Estacionamento - Bodytech - IGUATEMI - ALPHAVILLE",
+    "link": "https://bodytech.my.site.com/ajudabtfit/s/article/estacionamento-bodytech-iguatemi-alphaville",
+    "fonte": "Salesforce"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Bodytech Iguatemi Alphaville (@bt_iguatemialphaville)",
+   "link": "https://www.instagram.com/bt_iguatemialphaville/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Bodytech",
+   "link": "https://www.bodytech.com.br/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Bodytech - Iguatemi Alphaville",
+   "link": "https://wellhub.com/pt-br/search/partners/bodytech-iguatemi-alphaville/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "BODYTECH - Descubra o Universo de Marcas no Iguatemi",
+   "link": "https://iguatemi.com.br/alphaville/lojas-e-alimentacao/bodytech"
+  },
+  {
+   "posicao": 5,
+   "titulo": "ACADEMIAS | Bodytech",
+   "link": "https://www.bodytech.com.br/pt/academias/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Estacionamento - Bodytech - IGUATEMI - ALPHAVILLE",
+   "link": "https://bodytech.my.site.com/ajudabtfit/s/article/estacionamento-bodytech-iguatemi-alphaville"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Bodytech Iguatemi Alphaville (@bt_iguatemialphaville)",
+   "link": "https://www.instagram.com/bt_iguatemialphaville/reels/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Bodytech - Alphaville - Iguatemi — Alphaville Industrial, Barueri: planos, estrutura e avaliações | Academias GRU",
+   "link": "https://academiasgru.com.br/academia/bodytech-alphaville-iguatemi"
+  }
+ ],
+ "mapa": []
+}

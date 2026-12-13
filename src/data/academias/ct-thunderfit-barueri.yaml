@@ -1,0 +1,99 @@
+nome: 'CT Thunderfit'
+regiao: barueri
+bairro: 'Jardim Regina Alice'
+tipo: box
+resumo: 'Box de cross training e levantamento de peso na Rua Mar Morto, 125, no Jardim Regina Alice, com aulas em horário marcado e agendamento; Silver no Wellhub.'
+endereco: 'R. Mar Morto, 125 - Jardim Regina Alice, Barueri - SP, 06412-020'
+geo:
+  lat: -23.5031073
+  lng: -46.8793845
+horario:
+  seg:
+  - 06:00-09:00
+  - 12:00-13:00
+  - 17:00-21:00
+  ter:
+  - 06:00-09:00
+  - 12:00-13:00
+  - 17:00-21:00
+  qua:
+  - 06:00-09:00
+  - 12:00-13:00
+  - 17:00-21:00
+  qui:
+  - 06:00-09:00
+  - 12:00-13:00
+  - 17:00-21:00
+  sex:
+  - 06:00-09:00
+  - 12:00-13:00
+  - 17:00-21:00
+  sab:
+  - 08:30-11:00
+  dom: []
+horario_status:
+  dom: fechado
+modalidades:
+- cross-training
+atividades_listadas:
+- '20 min Workout'
+- 'Cross training'
+- 'Levantamento de peso'
+comodidades:
+- 'Armários'
+- 'Chuveiro'
+- 'Estacionamento'
+- 'Loja de artigos esportivos'
+- 'Personal trainer'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["20 min Workout", "Cross training", "Levantamento de peso"]
+  musculacao: false
+  condicoes: ["É necessário agendamento para participar das atividades, segundo o Wellhub."]
+  conferido_em: '2026-12-13'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/ct-thunderfit/
+mensalidade: null
+site: https://www.instagram.com/ct_thunderfit/
+telefone: '(11) 97273-6673'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do box no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/ct-thunderfit/
+  conferido_em: '2026-12-13'
+  nivel: fonte-publica
+divergencias:
+- 'Endereço: o Wellhub dá o mesmo endereço e o mesmo ponto no mapa do CT Cícero Costha (muay thai e boxe), na Rua Mar Morto, 125. São páginas, telefones e atividades diferentes; o guia trata como dois negócios no mesmo endereço (13/12/2026).'
+- 'Horário: o Wellhub lista faixas de aula de uma hora (6h às 9h, 12h às 13h e 17h às 21h nos dias úteis; 8h30 às 11h no sábado). A ficha junta as faixas seguidas; fora delas, não há aula listada.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica o CT Thunderfit?
+  r: 'Na Rua Mar Morto, 125, no Jardim Regina Alice, em Barueri, segundo o Wellhub. É o mesmo endereço do CT Cícero Costha, de muay thai e boxe.'
+- p: Qual o horário do CT Thunderfit?
+  r: 'As aulas vão das 6h às 9h, das 12h às 13h e das 17h às 21h de segunda a sexta, e das 8h30 às 11h no sábado. No domingo não há aula listada. Precisa agendar, segundo o Wellhub (13/12/2026).'
+- p: O CT Thunderfit aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, conferido em 13/12/2026), com cross training, levantamento de peso e o treino de 20 minutos, sempre com agendamento.'
+analise:
+- 'É um box de aula marcada, não uma academia de treino livre: o Wellhub lista cross training, levantamento de peso e um treino de 20 minutos, em faixas de uma hora de manhã, no almoço e à noite.'
+- 'Divide o endereço com o CT Cícero Costha; quem quer juntar luta e cross training encontra as duas coisas na mesma porta, cada uma com a própria página no Wellhub.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-13'
+atualizado_em: '2026-12-13'

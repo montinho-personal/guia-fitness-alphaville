@@ -13,7 +13,7 @@ import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, MODALIDADES, agregador, urlAcademia, dataLonga, dataIso } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-23'), atualizado: new Date('2026-11-23') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-23'), atualizado: new Date('2026-12-13') };
 const todas = await academias();
 const ib = todas.find((a) => a.id === 'ironberg-alphaville')!;
 const bt = todas.find((a) => a.id === 'bodytech-iguatemi-alphaville')!;
@@ -22,10 +22,10 @@ const wBt = agregador(bt, 'Wellhub'), tIb = agregador(ib, 'TotalPass');
 const mods = (xs: string[]) => xs.map((m) => MODALIDADES[m as keyof typeof MODALIDADES]).join(', ');
 const linhas: [string, string, string][] = [
   ['Onde fica', 'Estrada da Aldeinha, 181, Jardim Santa Cecília', 'Alameda Rio Negro, 111, junto ao Shopping Iguatemi Alphaville'],
-  ['Horário', '24 horas, todos os dias, inclusive feriados (site da rede)', 'Das 6h às 22h de segunda a sexta e das 9h às 15h no sábado; a fonte não traz horário de domingo'],
+  ['Horário', '24 horas, todos os dias, inclusive feriados (site da rede)', 'Das 6h às 22h de segunda a sexta e das 9h às 15h no sábado; fecha no domingo e no feriado (site da rede)'],
   ['Mensalidade', 'A partir de R$ 399/mês no plano de 12 meses + matrícula de R$ 120', 'Não publicada'],
   ['Diária', 'Day Pass de R$ 120 no site da unidade', 'Não publicada'],
-  ['Wellhub', 'Não consta', wBt ? `a partir do ${wBt.plano_minimo} (${wBt.preco_plano}), só em horários específicos` : 'Não consta'],
+  ['Wellhub', 'Não consta', wBt ? `a partir do ${wBt.plano_minimo} (${wBt.preco_plano}), só das 10h às 16h nos dias úteis; todos os horários no Gold` : 'Não consta'],
   ['TotalPass', tIb ? `a partir do ${tIb.plano_minimo} (${tIb.preco_plano})` : 'Não consta', 'Não encontrada'],
   ['Modalidades', mods(ib.data.modalidades), mods(bt.data.modalidades)],
   ['Aulas coletivas', 'Não tem grade de aulas; o Day Pass cita Hyrox e Ironbike onde houver', `Mais de 30 atividades listadas no Wellhub (${bt.data.atividades_listadas.length})`],
@@ -39,7 +39,7 @@ const perguntas = [
   { p: 'Quanto custa a mensalidade da Bodytech Alphaville?', r: 'A Bodytech não publica a mensalidade da unidade Iguatemi Alphaville nas fontes consultadas pelo guia. Peça o valor na recepção. Para comparar, a Ironberg publica R$ 399 por mês no plano de 12 meses, mais R$ 120 de matrícula.' },
   { p: 'A Ironberg ou a Bodytech aceitam Wellhub e TotalPass?', r: `Cada uma aceita um. A Bodytech Iguatemi entra no Wellhub a partir do ${wBt?.plano_minimo} (${wBt?.preco_plano}), mas, segundo o Wellhub, nesse plano o acesso vale só em horários específicos. A Ironberg entra no TotalPass a partir do ${tIb?.plano_minimo} (${tIb?.preco_plano}) e não aparece no Wellhub.` },
   { p: 'A Ironberg vale a pena?', r: 'Vale para quem treina musculação com frequência, quer espaço e aparelho sem fila e precisa de horário livre, inclusive de madrugada e no feriado. Para quem quer aulas coletivas, não: a unidade não tem grade de aulas. O Day Pass de R$ 120 é um jeito de testar antes de assinar.' },
-  { p: 'A Bodytech Alphaville abre domingo?', r: 'A fonte da ficha, a página da unidade no Wellhub, não traz horário de domingo, e no sábado a unidade funciona das 9h às 15h. Confirme antes de ir. A Ironberg publica 24 horas todos os dias.' },
+  { p: 'A Bodytech Alphaville abre domingo?', r: 'Não. Segundo o site da Bodytech, a unidade fecha no domingo e no feriado, e no sábado funciona das 9h às 15h. A Ironberg publica 24 horas todos os dias.' },
 ];
 const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Ironberg ou Bodytech em Alphaville: qual academia escolher';
@@ -77,7 +77,7 @@ const __todasDestaque = await __academias();
       <p>Se você faz só musculação, a variedade da Bodytech não pesa. Se gosta de trocar de atividade ao longo da semana, a Ironberg não supre isso, e você teria de combinar com outro lugar.</p>
 
       <h2>Horário: a maior diferença do dia a dia</h2>
-      <p>A Ironberg funciona 24 horas, inclusive em feriados, segundo o site da rede. A Bodytech abre das 6h às 22h nos dias úteis e das 9h às 15h no sábado, e a fonte da ficha não traz horário de domingo. Para quem treina cedo antes do trabalho no Iguatemi ou no Centro Empresarial, as duas servem. Para quem só consegue treinar à noite, depois das 22h, ou no domingo, a conta pende para a Ironberg. Veja todas as opções por horário em <a href="/ferramentas/academias-abertas-alphaville/">academias abertas agora</a>.</p>
+      <p>A Ironberg funciona 24 horas, inclusive em feriados, segundo o site da rede. A Bodytech abre das 6h às 22h nos dias úteis e das 9h às 15h no sábado, e fecha no domingo e no feriado, segundo o site da Bodytech. Para quem treina cedo antes do trabalho no Iguatemi ou no Centro Empresarial, as duas servem. Para quem só consegue treinar à noite, depois das 22h, ou no domingo, a conta pende para a Ironberg. Veja todas as opções por horário em <a href="/ferramentas/academias-abertas-alphaville/">academias abertas agora</a>.</p>
 
       <h2>Preço: um lado publicado, outro não</h2>
       <p>A Ironberg publica a tabela da rede: R$ 399 por mês no plano de 12 meses, R$ 499 no de 6 meses e R$ 599 no recorrente, sempre com matrícula de R$ 120. Também vende o Day Pass a R$ 120 no site da unidade. A Bodytech não publica mensalidade nem diária da unidade Iguatemi Alphaville nas fontes conferidas pelo guia. Para comparar de verdade, peça o valor na recepção. Outras formas de testar sem matrícula estão em <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:ironberg-ou-bodytech">diária e aula experimental</a>.</p>

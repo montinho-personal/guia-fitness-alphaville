@@ -53,7 +53,7 @@ const GUIA_BAIRRO: Record<string, [string, string]> = {
   'Parque Viana': ['/guias/academia-parque-viana-barueri/', 'Academia no Parque Viana'],
 };
 // Fichas dentro do limite do distrito de Aldeia (OpenStreetMap, relação 3032200, código IBGE 350570810), conferido em 12/12/2026.
-const ALDEIA = ['smart-fit-parque-shopping-barueri', 'smart-fit-estrada-das-pitas', 'compact-upper-fitness-parque-viana', 'team-cruz-parque-viana', 'mister-big-jardim-itaparica', 'the-bravus-jardim-paulista'];
+const ALDEIA = ['smart-fit-parque-shopping-barueri', 'smart-fit-estrada-das-pitas', 'compact-upper-fitness-parque-viana', 'team-cruz-parque-viana', 'mister-big-jardim-itaparica', 'the-bravus-jardim-paulista', 'holy-spirit-jardim-paulista'];
 const end = (a?: Academia) => a ? a.data.endereco.split(' - ').slice(0, 2).join(', ') : '';
 const perguntasAlpha = (() => {
   if (regiao !== 'alphaville') return [];
@@ -138,7 +138,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
           <p>Fora desses dois eixos, mas ainda no bairro, estão a <a href="/academias/bluefit-alphaville/">Bluefit Alphaville</a>, na Alameda Amazonas, e a <a href="/academias/24h-premium-alphaville/">Academia 24h Premium</a>, na Alameda Grajaú.</p>
 
           <h2>Iguatemi, Alphaville Empresarial e 18 do Forte</h2>
-          <p>Quatro academias atendem quem circula pelos centros empresariais e comerciais. A <a href="/academias/bodytech-iguatemi-alphaville/">Bodytech</a> fica na Alameda Rio Negro, junto ao Iguatemi Alphaville, e tem a grade de aulas mais extensa do guia, mas não lista horário aos domingos. A <a href="/academias/scelta-alphaville/">Academia Scelta</a>, na Av. Andrômeda, abre todos os dias e informa serviços como fisioterapeuta e cafeteria. No Empresarial 18 do Forte ficam duas opções de perfis opostos: a <a href="/academias/voifit-alphaville/">VoiFit</a>, academia de rede na Av. Alphaville, e a <a href="/academias/six-alphaville/">SIX Alphaville</a>, wellness club no 23º andar com spa, valet e mensalidade de outra ordem de grandeza.</p>
+          <p>Quatro academias atendem quem circula pelos centros empresariais e comerciais. A <a href="/academias/bodytech-iguatemi-alphaville/">Bodytech</a> fica na Alameda Rio Negro, junto ao Iguatemi Alphaville, e tem a grade de aulas mais extensa do guia, mas fecha aos domingos. A <a href="/academias/scelta-alphaville/">Academia Scelta</a>, na Av. Andrômeda, abre todos os dias e informa serviços como fisioterapeuta e cafeteria. No Empresarial 18 do Forte ficam duas opções de perfis opostos: a <a href="/academias/voifit-alphaville/">VoiFit</a>, academia de rede na Av. Alphaville, e a <a href="/academias/six-alphaville/">SIX Alphaville</a>, wellness club no 23º andar com spa, valet e mensalidade de outra ordem de grandeza.</p>
 
           <h2>Arena 18, no Melville Empresarial</h2>
           <p>Ao norte, na Rua Mario Quintana, a <a href="/academias/arena-18-alphaville/">Arena 18</a> é a única academia do guia que junta musculação, funcional e HIIT com quadras de areia para beach tennis, futevôlei e vôlei. A estrutura informada inclui sauna, banho de gelo, spa, fisioterapeuta e nutricionista. O Montinho Personal Trainer, que mantém este guia, atende alunos lá.</p>
