@@ -49,7 +49,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-06
-atualizado_em: 2026-12-06
+atualizado_em: 2026-12-13
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de bike nem tem relação com os estúdios citados. A Arena 18 aparece primeiro na lista porque é onde ele atende; o bloco dele no rodapé é publicidade.
@@ -72,7 +72,7 @@ O **Studio Velocity** também aparece nas buscas por spinning em Alphaville, com
 
 Sete academias de Alphaville listam bike na grade. A [Arena 18](/academias/arena-18-alphaville/), no Melville Empresarial, tem bike e power bike, e a parte de esportes de areia lista ainda aulas de bike com HIIT e funcional. A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, tem indoor bike e power bike e abre até meia-noite nos dias úteis.
 
-A [Bodytech Iguatemi](/academias/bodytech-iguatemi-alphaville/) tem indoor bike e entra pelo Silver do Wellhub. A [Gaviões 24h](/academias/gavioes-24h-alphaville/) e a [24h Premium](/academias/24h-premium-alphaville/) têm bike e horário longo, mas a aula tem hora marcada mesmo na academia que não fecha. No 18 do Forte, a [VoiFit](/academias/voifit-alphaville/) e a [SIX](/academias/six-alphaville/) também listam bike; a SIX chama a aula de spinning.
+A [Bodytech Iguatemi](/academias/bodytech-iguatemi-alphaville/) tem indoor bike e entra pelo Wellhub a partir do Silver+, só das 10h às 16h nos dias úteis; em qualquer horário, só no Gold. A [Gaviões 24h](/academias/gavioes-24h-alphaville/) e a [24h Premium](/academias/24h-premium-alphaville/) têm bike e horário longo, mas a aula tem hora marcada mesmo na academia que não fecha. No 18 do Forte, a [VoiFit](/academias/voifit-alphaville/) e a [SIX](/academias/six-alphaville/) também listam bike; a SIX chama a aula de spinning.
 
 Do lado de Santana de Parnaíba, na Estrada da Bela Vista, a [Fábrica Premium](/academias/fabrica-premium-alphaville/) anuncia bike gamificada.
 

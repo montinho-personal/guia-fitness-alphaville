@@ -1,0 +1,92 @@
+nome: 'Holy Spirit Academia Jardim Paulista'
+regiao: barueri
+bairro: 'Jardim Paulista'
+tipo: academia
+resumo: 'Unidade da Holy Spirit na Av. Marginal Direita, 780, no Jardim Paulista, com musculação e treino funcional, aberta das 5h à meia-noite nos dias úteis e também no fim de semana; Silver no Wellhub.'
+endereco: 'Av. Marginal Direita, 780 - Jardim Paulista, Barueri - SP, 06447-170'
+geo:
+  lat: -23.5392539
+  lng: -46.8782956
+horario:
+  seg:
+  - 05:00-23:59
+  ter:
+  - 05:00-23:59
+  qua:
+  - 05:00-23:59
+  qui:
+  - 05:00-23:59
+  sex:
+  - 05:00-23:59
+  sab:
+  - 08:00-16:00
+  dom:
+  - 08:00-12:00
+modalidades:
+- musculacao
+- funcional
+atividades_listadas:
+- 'Musculação'
+- 'Treino funcional'
+comodidades:
+- 'Ar condicionado'
+- 'Área de cardio'
+- 'Armários'
+- 'Cafeteria'
+- 'Chuveiro'
+- 'Estacionamento'
+- 'Estacionamento acessível'
+- 'Loja de artigos esportivos'
+- 'Mini bar'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Musculação", "Treino funcional"]
+  musculacao: true
+  condicoes: ["Não é necessário agendamento para participar das atividades, segundo o Wellhub."]
+  conferido_em: '2026-12-13'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/holy-spirit-academia-jardim-paulista-jardim-paulista/
+mensalidade: null
+site: https://www.instagram.com/holyspiritacademiajp/
+telefone: '(11) 99376-0397'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/holy-spirit-academia-jardim-paulista-jardim-paulista/
+  conferido_em: '2026-12-13'
+  nivel: fonte-publica
+divergencias:
+- 'Unidades: a rede tem outra Holy Spirit Academia no Jardim Silveira, na Avenida Municipal, 254, que fecha às 22h30 nos dias úteis. Esta ficha é a do Jardim Paulista.'
+- 'O Wellhub dá fechamento às 23h59 nos dias úteis, que pode ser o jeito do sistema de marcar meia-noite (13/12/2026). Confirme na recepção antes de contar com o fim da noite.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a Holy Spirit Academia do Jardim Paulista?
+  r: 'Na Av. Marginal Direita, 780, no Jardim Paulista, em Barueri, segundo o Wellhub. É outra unidade da Holy Spirit do Jardim Silveira.'
+- p: Qual o horário da Holy Spirit Jardim Paulista?
+  r: 'Das 5h às 23h59 de segunda a sexta, das 8h às 16h no sábado e das 8h às 12h no domingo, segundo o Wellhub (13/12/2026). O telefone informado é (11) 99376-0397.'
+- p: A Holy Spirit Jardim Paulista aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, conferido em 13/12/2026), com musculação e treino funcional, sem agendamento.'
+analise:
+- 'Fica na Av. Marginal Direita, a poucas quadras da The Bravus, e é a academia do Jardim Paulista que abre no domingo de manhã, segundo o Wellhub.'
+- 'O foco é musculação e treino funcional, com área de cardio, estacionamento (inclusive acessível) e cafeteria na lista de comodidades. A apresentação da página se define como ambiente cristão.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-13'
+atualizado_em: '2026-12-13'

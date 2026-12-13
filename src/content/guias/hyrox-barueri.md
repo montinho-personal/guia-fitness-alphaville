@@ -12,7 +12,7 @@ cta_titulo: "Hyrox com acompanhamento do Montinho em Barueri"
 cta_texto: "O Montinho, que mantém o guia, tem uma página de preparação para Hyrox no site dele. Na cidade, ele treina alunos em casa, nas áreas fitness de condomínios, na Arena 18 ou em academias que aceitem personal de fora."
 cta_destino: /preparacao-para-hyrox
 lista_titulo: "Academias de Barueri e arredores citadas aqui"
-lista_ids: [blacksheep-alphaville, crossfit-barueri, ironberg-alphaville, unika-cf-barueri, bluefit-barueri, impacto-barueri, panobianco-barueri-centro, boa-forma-barueri]
+lista_ids: [blacksheep-alphaville, crossfit-barueri, ironberg-alphaville, unika-cf-barueri, bluefit-barueri, impacto-barueri, ct-thunderfit-barueri, panobianco-barueri-centro, boa-forma-barueri]
 fontes:
   - titulo: "HYROX — The Fitness Race (site oficial)"
     url: "https://hyrox.com/the-fitness-race/"
@@ -37,7 +37,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-13
 perguntas:
   - p: "Onde treinar Hyrox em Barueri?"
     r: "Em Alphaville Industrial, que fica em Barueri. A BlackSheep Alphaville, na Alameda Araguaia, 122, lista treino no formato da prova. O CrossFit Barueri, na Av. Juruá, 307, divulga aulas de Hyrox nas redes sociais. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver. Para a corrida e a força, serve a academia perto de casa."
@@ -71,7 +71,7 @@ No mapa do Google para "hyrox barueri" aparece também a [Unika CF Barueri](/aca
 
 ## Cross training dentro da cidade
 
-Duas fichas de Barueri trazem cross training na lista. A [Bluefit Barueri](/academias/bluefit-barueri/), na Av. Trindade, em Bethaville, mostra também GRIT, aula de pula corda e Crossfoot. A [Academia Impacto](/academias/impacto-barueri/), na Vila Engenho Novo, combina cross training, musculação e lutas, e abre às 5h nos dias úteis. Nenhuma das duas menciona Hyrox. Elas servem para o condicionamento geral que a prova exige. O guia de [CrossFit](/modalidades/crossfit/) explica as diferenças entre os estilos de aula.
+Três fichas de Barueri trazem cross training na lista. A [Bluefit Barueri](/academias/bluefit-barueri/), na Av. Trindade, em Bethaville, mostra também GRIT, aula de pula corda e Crossfoot. A [Academia Impacto](/academias/impacto-barueri/), na Vila Engenho Novo, combina cross training, musculação e lutas, e abre às 5h nos dias úteis. O [CT Thunderfit](/academias/ct-thunderfit-barueri/), na Rua Mar Morto, no Jardim Regina Alice, é box de aula marcada, com cross training e levantamento de peso em faixas de manhã, no almoço e à noite, com agendamento pelo Wellhub (Silver). Nenhuma das três menciona Hyrox. Elas servem para o condicionamento geral que a prova exige. O guia de [CrossFit](/modalidades/crossfit/) explica as diferenças entre os estilos de aula.
 
 ## Para a parte de corrida
 
