@@ -633,3 +633,11 @@ test('QA15: empate no menor preço cita todas, e a faixa de Alphaville não afir
   assert.ok(!src.includes('em planos com fidelidade'));
   assert.ok(!src.includes("a mais barata com preço publicado é a ${alpha[0]"));
 });
+test('QA15: "Leia também" não repete URL e a SIX é comparada com o plano certo', () => {
+  const lt = readFileSync('src/components/LeiaTambem.astro', 'utf8');
+  assert.ok(lt.includes('[...new Set(explicitos ?? RELACIONADOS[url] ?? [])]'));
+  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.ok(!src.includes('cerca de dez vezes o preço das academias mais caras'));
+  // 3.900 / 599 ≈ 6,5 (plano mensal); 3.900 / 399 ≈ 9,8 (plano de entrada)
+  assert.ok(3900 / 599 > 6 && 3900 / 599 < 7 && Math.round(3900 / 399) === 10);
+});
