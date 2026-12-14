@@ -13,6 +13,8 @@ cta_texto: "O Montinho não dá aula de natação. Ele é personal e trabalha fo
 cta_destino: /personal-trainer-alphaville
 lista_modalidades: [natacao]
 fontes:
+  - titulo: "Prefeitura de Barueri: Escolas de Esportes, 23 modalidades gratuitas (12/02/2026)"
+    url: "https://portal.barueri.sp.gov.br/Noticia/12-02-2026-aulas-das-escolas-de-esportes-de-barueri-retornam-em-todos-os-polos-da-cidade"
   - titulo: "Boa Forma no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/boa-forma-jardim-alberto-barueri/"
   - titulo: "Boa Forma no TotalPass"
@@ -23,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-11-18
+atualizado_em: 2026-12-14
 perguntas:
   - p: "Onde fazer natação em Alphaville?"
     r: "Entre as academias conferidas pelo guia, nenhuma em Alphaville tem piscina. A mais próxima com natação é a Boa Forma, na Rua Dr. Francis D Hornet, no Jardim Alberto, em Barueri. Escolas de natação e clubes de Alphaville aparecem nas buscas, mas ainda não foram conferidos pelo guia."
@@ -34,7 +36,7 @@ perguntas:
   - p: "Quanto custa natação 2 vezes na semana?"
     r: "As escolas e academias da região não publicam preço nas fontes que o guia conseguiu ler. Pergunte o valor do pacote mensal com duas aulas semanais, se há taxa de matrícula e se o exame médico é exigido."
   - p: "Tem natação gratuita em Barueri?"
-    r: "Programas gratuitos costumam depender da prefeitura e mudam de um ano para outro. O guia não conferiu as inscrições atuais; consulte os canais oficiais da Prefeitura de Barueri."
+    r: "Não pelas Escolas de Esportes da Prefeitura: a lista oficial das 23 modalidades gratuitas, de fevereiro de 2026, não inclui natação nem hidroginástica (tem atletismo, pilates, zumba, musculação e lutas, entre outras). Natação em Barueri, hoje, é em academia paga ou por agregador. O que a Prefeitura oferece de graça está em academia gratuita em Barueri."
   - p: "Tem hidroginástica em Barueri?"
     r: "Sim. A Boa Forma, no Jardim Alberto, lista hidroginástica e hidroterapia entre as atividades no Wellhub."
 video:

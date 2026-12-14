@@ -3,7 +3,7 @@ regiao: alphaville
 bairro: Alphaville Industrial
 tipo: box
 titulo_seo: 'CrossFit Barueri (Alphaville): horário, Wellhub e TotalPass'
-resumo: Box de CrossFit na Av. Juruá, em Alphaville Industrial, com aulas de segunda a sábado.
+resumo: Box de CrossFit na Av. Juruá, 307, em Alphaville Industrial, com aulas de CrossFit, Endurance e LPO e aula experimental gratuita.
 endereco: Av. Juruá, 307 - Alphaville Industrial, Barueri - SP, 06455-010
 geo:
   lat: -23.5004
@@ -22,12 +22,16 @@ horario:
   sab:
   - 07:00-12:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - crossfit
 - hiit
 atividades_listadas:
 - CrossFit
 - HIIT
+- Endurance
+- LPO (levantamento de peso olímpico)
 comodidades:
 - Armários
 - Estacionamento
@@ -39,7 +43,7 @@ agregadores:
   situacao: confirmada
   atividades: ["CrossFit", "HIIT"]
   musculacao: false
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-14'
   plano_minimo: Gold
   preco_plano: R$ 319,99
   url: https://wellhub.com/pt-br/search/partners/crossfit-barueri/
@@ -48,7 +52,7 @@ agregadores:
   planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Crossfit"]
   musculacao: false
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-14'
   plano_minimo: TP 4
   preco_plano: R$ 299,90
   url: https://totalpass.com/br/academias/crossfit-barueri/
@@ -57,10 +61,19 @@ site: https://crossfitbarueri.com.br
 telefone: (11) 97503-7921
 proveniencia:
 - campos:
+  - endereco
+  - telefone
+  - atividades_listadas
+  fonte: Site oficial do CrossFit Barueri (página inicial e imagem da grade de aulas)
+  url: https://crossfitbarueri.com.br/
+  conferido_em: '2026-12-14'
+  nivel: fonte-publica
+- campos:
   - agregadores
+  - endereco
   fonte: Página do box no TotalPass
   url: https://totalpass.com/br/academias/crossfit-barueri/
-  conferido_em: '2026-11-16'
+  conferido_em: '2026-12-14'
   nivel: fonte-publica
 - campos:
   - endereco
@@ -71,25 +84,32 @@ proveniencia:
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/crossfit-barueri/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-14'
   nivel: fonte-publica
+divergencias:
+- 'Grade de aulas: a imagem do site oficial (arquivo de novembro de 2024) lista aulas de segunda a sexta, sem sábado; o Wellhub dá o box aberto no sábado das 7h às 12h (14/12/2026). Confirme a aula de sábado pelo WhatsApp.'
+- 'Horário no TotalPass: a página do box marca "Não abre" em todos os dias, o que contradiz o site e o Wellhub; parece campo não preenchido (14/12/2026).'
+- 'Endereço: o site escreve "Alameda Juruá, 307"; Wellhub e TotalPass, "Av. Juruá, 307". É o mesmo número da SkyFit Alphaville.'
 pendencias:
-- Grade de aulas atual
 - Valor da mensalidade
-- 'Número do endereço: a fonte traz a grafia corrompida'
+- Aula de sábado (a grade do site não mostra sábado)
 perguntas:
-- p: Onde fica a CrossFit Barueri?
-  r: 'Apesar do nome, fica em Alphaville: na Av. Juruá, 307, no Alphaville Industrial, em Barueri.'
+- p: Onde fica o CrossFit Barueri?
+  r: 'Apesar do nome, fica em Alphaville: na Av. Juruá, 307, no Alphaville Industrial, em Barueri, segundo o site do box, o Wellhub e o TotalPass.'
+- p: Qual o horário do CrossFit Barueri?
+  r: 'Pelo Wellhub, das 6h às 22h30 de segunda a quinta, das 6h às 21h30 na sexta e das 7h às 12h no sábado; domingo fechado. Na grade do site, a primeira aula de CrossFit é às 6h e a última às 20h30 (19h30 na sexta).'
 - p: A CrossFit Barueri aceita Wellhub e TotalPass?
-  r: 'Sim. No Wellhub, a partir do plano Gold; no TotalPass, a partir do TP 4.'
+  r: 'Sim. No Wellhub, a partir do plano Gold (R$ 319,99); no TotalPass, a partir do TP 4 (R$ 299,90), conferidos em 14/12/2026.'
 - p: Qual o valor mensal do CrossFit em Barueri?
-  r: 'A CrossFit Barueri não publica mensalidade nas fontes consultadas pelo guia. Como referência, a rede BlackSheep publica plano ilimitado a R$ 480 por mês; veja a página de preços do guia.'
+  r: 'O CrossFit Barueri não publica mensalidade no site. Como referência, a rede BlackSheep publica plano ilimitado a R$ 480 por mês; veja a página de preços do guia.'
+- p: Tem aula experimental no CrossFit Barueri?
+  r: 'Tem. O site oferece aula experimental gratuita, separada da turma, com agendamento pelo site ou pelo WhatsApp (11) 97503-7921.'
 - p: Tem outro box de CrossFit em Barueri?
   r: 'Sim. A Unika CF Barueri fica na Rua da Prata, 102, no Jardim dos Camargos, com turma infantil e aula também no domingo de manhã.'
 - p: O que é mais barato, CrossFit ou academia?
   r: 'Em geral, a academia. No box, toda sessão é uma aula conduzida por coach, com turma limitada, o que encarece a mensalidade. Na tabela de preços do guia, o plano ilimitado publicado de um box passa de três vezes a mensalidade mais barata de uma Smart Fit da região.'
 analise:
-- Apesar do nome, o endereço listado fica em Alphaville Industrial, na Av. Juruá, e não no centro de Barueri. Funciona das 6h às 22h30 de segunda a quinta, até 21h30 na sexta e das 7h às 12h no sábado. Não há horário listado para domingo.
+- Apesar do nome, fica em Alphaville Industrial, na Av. Juruá, 307, e não no centro de Barueri. Funciona das 6h às 22h30 de segunda a quinta, até 21h30 na sexta e das 7h às 12h no sábado; domingo fechado.
 - Entre os boxes reunidos aqui, é o que tem a janela mais longa em dias úteis. A página informa estacionamento, vestiário e loja. No Wellhub, o acesso começa no plano Gold.
 status: publicado
 status_fatos: fonte-publica-conferida
@@ -97,7 +117,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-14'
 acesso_avulso:
 - tipo: aula-experimental
   nome: Aula experimental de CrossFit

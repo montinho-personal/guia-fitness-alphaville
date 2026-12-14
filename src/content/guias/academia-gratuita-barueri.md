@@ -35,6 +35,8 @@ perguntas:
     r: "Tem. Pilates está entre as 23 modalidades gratuitas das Escolas de Esportes de Barueri, assim como ioga e zumba. A inscrição é pelo portal de matrícula da Prefeitura."
   - p: "Tem cross training gratuito em Barueri?"
     r: "Tem. A Prefeitura informa duas academias próprias de cross training: a Academia Mauro Corrêa, no Ginásio José Corrêa, no Centro, e a do Complexo Esportivo do Jardim Silveira. Crosstraining também consta entre as modalidades das Escolas de Esportes."
+  - p: "Tem natação gratuita em Barueri?"
+    r: "Não entre as atividades das Escolas de Esportes. A lista oficial das 23 modalidades gratuitas, de fevereiro de 2026, não tem natação nem hidroginástica, e a página dos centros e complexos esportivos da Prefeitura não cita piscina. Para nadar na cidade, o guia lista academias com piscina na página de natação."
   - p: "Adulto pode participar das Escolas de Esportes de Barueri?"
     r: "Pode. Segundo a Prefeitura, as Escolas de Esportes atendem crianças, adolescentes, jovens e adultos. As faixas de idade de cada modalidade aparecem na hora da inscrição."
 status: publicado
@@ -43,7 +45,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-20
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-14
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer que atende em Barueri e região. O bloco dele, no fim da página, é publicidade da casa e está separado das informações da Prefeitura.
