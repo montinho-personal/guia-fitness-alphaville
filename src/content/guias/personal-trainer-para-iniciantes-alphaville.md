@@ -22,7 +22,7 @@ perguntas:
   - p: "Vale a pena pagar personal trainer sendo iniciante?"
     r: "Costuma valer nos primeiros meses, quando a técnica ainda é fraca e o hábito ainda não existe. O personal ensina a execução, ajusta a carga e vira um compromisso fixo na agenda. Depois, muita gente segue sozinha e volta ao profissional para revisar o treino. A comparação completa está no guia academia ou personal."
   - p: "Quanto custa um personal trainer 3 vezes por semana em Alphaville?"
-    r: "O guia não publica preço de personal que não consegue conferir. Três sessões por semana dão cerca de doze aulas no mês, e o valor por aula costuma cair em pacotes com mais aulas. Pergunte o que entra no preço (avaliação, reposição de faltas, taxa da academia) e use a calculadora de custo para somar a mensalidade da academia."
+    r: "O guia não publica preço de personal que não consegue conferir. Três sessões por semana dão cerca de 13 aulas no mês (3 × 52 ÷ 12), e o valor por aula costuma cair em pacotes com mais aulas. Pergunte o que entra no preço (avaliação, reposição de faltas, taxa da academia) e use a calculadora de custo para somar a mensalidade da academia."
   - p: "Como é a primeira aula com personal?"
     r: "Em geral, uma conversa sobre rotina, histórico de dores e objetivo, algumas medidas e testes simples de mobilidade e força, e um primeiro treino leve para aprender os movimentos básicos. A carga sobe nas semanas seguintes, conforme a execução fica segura."
 video:
@@ -34,7 +34,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-14
 ---
 
 > **Transparência.** Quem escreve e cuida deste guia trabalha como personal em Alphaville: o Montinho. Ao final aparece um anúncio dele, e é só lá que ele se oferece. O conteúdo vale para quem for começar com outro profissional também.

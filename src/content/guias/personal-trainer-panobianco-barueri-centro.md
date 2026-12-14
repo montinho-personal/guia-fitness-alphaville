@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-14
 ---
 
 > **Transparência.** Este site sai do trabalho do Montinho, personal que atende também na cidade de Barueri. Embaixo, a caixa com o serviço dele é conteúdo publicitário.
@@ -38,7 +38,7 @@ atualizado_em: 2026-11-15
 Quem paga personal costuma olhar primeiro para o preço da academia, porque as duas contas se somam. Aqui a [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/) se destaca. O site da rede anuncia:
 
 - **Plano Orange**: R$ 119,90 por mês, fidelidade de 12 meses, cobrança recorrente no cartão, sem adesão e com até 4 acessos mensais a outras unidades;
-- **Plano Platinum**: R$ 139,90 por mês, sem fidelidade, sem adesão e sem taxa de cancelamento, com acesso a toda a rede, exceto Select e CT.
+- **Plano Platinum**: R$ 154,90 por mês, sem fidelidade, sem adesão e sem taxa de cancelamento, com acesso a toda a rede, exceto Select e CT.
 
 A própria rede avisa que os planos dependem de cada unidade, e o guia ainda não confirmou o valor praticado neste endereço. Pelo Wellhub, a entrada é o plano Basic, de R$ 69,99, um dos degraus mais baratos do agregador entre as fichas do guia. Os números de outras academias estão na [página de preços](/academias/precos/), e a comparação de agregadores fica em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 

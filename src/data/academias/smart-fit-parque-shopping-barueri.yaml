@@ -42,16 +42,13 @@ mensalidade:
   - nome: Plano Fit
     preco: R$ 139,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
-  - nome: Plano Smart
-    preco: R$ 159,90/mês
-    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis.
   - nome: Plano Black
     preco: R$ 159,90/mês
-    condicoes: Com fidelidade. Adesão de R$ 29,90. Primeiro mês gratuito, segundo o site. Acesso a todas as unidades da rede.
+    condicoes: Com fidelidade. Adesão grátis. Acesso a todas as unidades da rede.
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/parque-shopping-barueri
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-14'
   aviso: O site informa que os valores exibidos são promocionais e remete às condições no próprio site.
 proveniencia:
 - campos:
@@ -71,7 +68,7 @@ pendencias:
 - Aceitação de Wellhub e TotalPass
 analise:
 - Fica dentro do Parque Shopping Barueri, no bairro Nova Aldeinha, entre o centro de Barueri e Alphaville. Abre às 5h e fecha à meia-noite de segunda a sexta; no sábado funciona das 8h às 17h e no domingo e em feriados, das 8h às 14h.
-- O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade; o Black, a R$ 159,90, dá acesso a toda a rede. Estar num shopping tende a facilitar o estacionamento, mas a página da unidade não informa se há convênio para alunos.
+- O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade; o Black, a R$ 159,90 e sem adesão (site em 14/12/2026), dá acesso a toda a rede. Estar num shopping tende a facilitar o estacionamento, mas a página da unidade não informa se há convênio para alunos.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa

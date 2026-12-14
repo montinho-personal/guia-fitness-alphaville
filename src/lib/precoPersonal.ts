@@ -9,9 +9,9 @@ export interface Dados { bases: Record<string, Base>; locais: Local[] }
 export type Formato = 'condominio' | 'academia' | 'domicilio' | 'online';
 export const FORMATOS: Record<Formato, string> = { condominio: 'No condomínio', academia: 'Na academia', domicilio: 'A domicílio', online: 'Online' };
 
-/** Sessões por mês = vezes por semana × 52 ÷ 12, arredondado (2× ≈ 9, 3× ≈ 13). */
 /** Sessões que a referência usa para dividir o pacote mensal de 2 a 3× por semana: 2,5 × 52 ÷ 12, arredondado. */
 export const SESSOES_REF = 11;
+/** Sessões por mês = vezes por semana × 52 ÷ 12, arredondado (2× ≈ 9, 3× ≈ 13). */
 export const sessoesMes = (freq: number) => Math.round((freq * 52) / 12);
 /** Arredondamento único: até R$ 1.000, para a dezena; acima, para a cinquentena. */
 export const arredonda = (v: number) => (v <= 1000 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50);

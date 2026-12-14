@@ -607,10 +607,10 @@ import { precoPlanoRede, adesaoPlanoRede, empatadasNoMenor, adesao } from '../sr
 import { parse as parseYaml } from 'yaml';
 const fichaSF = (id: string) => { const d = parseYaml(readFileSync(`src/data/academias/${id}.yaml`, 'utf8')); return { nome: d.nome as string, planos: d.mensalidade.planos }; };
 const SF = ['smart-fit-barueri-av-zelia', 'smart-fit-barueri-centro', 'smart-fit-carrefour-tambore', 'smart-fit-estrada-das-pitas', 'smart-fit-parque-shopping-barueri', 'smart-fit-sodimac-alphaville'].map(fichaSF);
-test('QA15: Plano Black da Smart Fit sai das fichas (Sodimac em promoção a R$ 139,90)', () => {
+test('QA15: Plano Black da Smart Fit sai das fichas (promoção a R$ 139,90; atualizado na QA16 com os preços de 14/12)', () => {
   const b = precoPlanoRede(SF, 'Plano Black');
   assert.equal(b.todasIguais, false);
-  assert.ok(b.texto.includes('R$ 139,90 na Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'));
+  assert.ok(b.texto.startsWith('custa R$ 139,90 na Smart Fit Barueri Av. Zélia, Smart Fit Barueri Centro e Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'), b.texto);
   const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
   assert.ok(!src.includes('Em todas, o Plano Black custa R$ 159,90'));
 });
@@ -620,8 +620,8 @@ test('QA15: adesão do Plano Black agrupada pelas fichas (grátis na Sodimac e n
   assert.equal(adesao('Com fidelidade.'), null);
   const a = adesaoPlanoRede(SF, 'Plano Black');
   const gratis = a.grupos.find(([k]) => k === 'grátis')![1];
-  assert.deepEqual([...gratis].sort(), ['Smart Fit Estrada das Pitas', 'Smart Fit Sodimac Alphaville']);
-  assert.equal(a.grupos.find(([k]) => k === 'R$ 29,90')![1].length, 4);
+  assert.deepEqual([...gratis].sort(), ['Smart Fit Barueri Av. Zélia', 'Smart Fit Barueri Centro', 'Smart Fit Estrada das Pitas', 'Smart Fit Parque Shopping Barueri', 'Smart Fit Sodimac Alphaville']);
+  assert.deepEqual(a.grupos.find(([k]) => k === 'R$ 29,90')![1], ['Smart Fit Carrefour Hiper Tamboré']);
   assert.ok(!readFileSync('src/pages/academias/precos.astro', 'utf8').includes('R$ 9,90'));
 });
 test('QA15: empate no menor preço cita todas, e a faixa de Alphaville não afirma fidelidade para todas', () => {
@@ -640,4 +640,24 @@ test('QA15: "Leia também" não repete URL e a SIX é comparada com o plano cert
   assert.ok(!src.includes('cerca de dez vezes o preço das academias mais caras'));
   // 3.900 / 599 ≈ 6,5 (plano mensal); 3.900 / 399 ≈ 9,8 (plano de entrada)
   assert.ok(3900 / 599 > 6 && 3900 / 599 < 7 && Math.round(3900 / 399) === 10);
+});
+test('QA16: calculadora de preço explica o pacote de 2 a 3× sobre SESSOES_REF e liga a calculadora de custo', () => {
+  const src = readFileSync('src/pages/ferramentas/calculadora-preco-personal-alphaville.astro', 'utf8');
+  assert.ok(src.includes('base de ${SESSOES_REF} sessões'));
+  assert.ok(src.includes('id="pp-anuncio" aria-live="polite"'));
+  assert.ok(!src.includes('<section class="pp-res" id="pp-res" aria-live'));
+  assert.ok(src.includes('a <a href="/ferramentas/custo-para-treinar-em-alphaville/?personal=1&amp;de=preco-personal">calculadora de custo</a> faz essa conta'));
+});
+test('QA16: calculadora de custo — origem do analytics, exemplo sem eventos falsos, faixa de baixo custo com Bluefit', () => {
+  const src = readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8');
+  assert.ok(src.includes("de && /^[a-z-]{1,30}$/.test(de) ? de"));
+  assert.ok(src.includes('if (!carregando && !jaSimulou') && src.includes('if (!carregando && !jaComparou'));
+  assert.ok(src.includes("['smart-fit-', 'panobianco-', 'bluefit-']"));
+  assert.ok(!src.includes('O guia não publica preço de personal'));
+  assert.ok(src.includes('@media (max-width:374px){.calc .linha2{grid-template-columns:1fr}'));
+});
+test('QA16: textos do site acompanham os preços conferidos em 14/12 (Platinum R$ 154,90; sem Plano Smart no Centro)', () => {
+  for (const f of ['src/content/guias/personal-trainer-panobianco-barueri-centro.md', 'src/content/guias/academia-centro-barueri.md', 'src/content/guias/danca.md', 'src/pages/guias/panobianco-bluefit-ou-gavioes.astro'])
+    assert.ok(!/Platinum[^.]{0,30}139,90|R\$ 139,90 \(sem fidelidade\)|R\$ 119,90 e R\$ 139,90/.test(readFileSync(f, 'utf8')), f);
+  assert.ok(!readFileSync('src/content/guias/personal-trainer-smart-fit-barueri-centro.md', 'utf8').includes('| Plano Smart |'));
 });

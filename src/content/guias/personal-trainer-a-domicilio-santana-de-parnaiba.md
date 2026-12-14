@@ -22,12 +22,12 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-25
+atualizado_em: 2026-12-14
 perguntas:
   - p: "Quanto custa um personal trainer em casa em Santana de Parnaíba?"
     r: "Não há tabela oficial. A calculadora de preço de personal do guia mostra uma faixa de referência editorial para o município, por aula e por mês. Como os trajetos são longos, pergunte se há cobrança extra pela viagem."
   - p: "Quanto custa um personal 2 vezes por semana?"
-    r: "Duas vezes por semana dão cerca de 9 sessões no mês (2 × 52 ÷ 12). O total é o valor da aula no pacote vezes as sessões; a calculadora do guia faz essa conta com a faixa de referência de Santana de Parnaíba."
+    r: "Duas vezes por semana dão cerca de 9 sessões no mês (2 × 52 ÷ 12). Para 2 ou 3 vezes por semana, a referência usa um pacote mensal único, calculado sobre 11 sessões (a média entre as duas frequências); a calculadora de preço de personal do guia mostra essa faixa para Santana de Parnaíba."
   - p: "O treino em casa é eficaz?"
     r: "Pode ser, se tiver progressão ao longo das semanas. A falta de aparelhos limita cargas altas; quando isso pesar, dá para combinar a aula em casa com a sala do condomínio ou uma academia, inclusive no domingo, quando muitas academias de bairro fecham."
   - p: "Vale a pena pagar um personal trainer?"
