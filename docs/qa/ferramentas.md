@@ -9,8 +9,8 @@ achados e o que foi corrigido.
 
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
-| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026 |
-| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
+| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026 |
+| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
@@ -487,3 +487,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Ironberg tem também o Global Mensal a R$ 599,99, acima do recorrente de R$ 599 citado.
 - Ponto do 18 do Forte (OpenStreetMap) a cerca de 217 m do endereço: SIX e 4Perform aparecem "a 200 m" do próprio prédio.
 - Preços da Panobianco e de três Smart Fit de Barueri conferidos em 13/11: fazem 30 dias hoje; reconferir no site oficial.
+
+### Rodada 16 — 14/12/2026: calculadora de custo e calculadora de preço de personal
+
+**Funcional (Playwright, preview local):** custo com os 3 tipos de local, busca (vazia, acento, HTML injetado, Enter), as 3 formas de pagar, 25 casos de valor em dinheiro, frequência e botões −/+, os chips de custo extra, comparação de até 3 opções com os 4 critérios, teclado, URL (ids inválidos, `exemplo`, `beneficio`, `__proto__`), 360 px; preço com as 100 combinações local × formato × frequência (todas batem com as tabelas da página), URL inválida e XSS. Sem erro de JavaScript; 70 links internos com 200.
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px):** estouro, área de toque, `inputmode`, contraste, foco e ordem do Tab, setas nos rádios, nomes acessíveis, erros ligados ao campo, `aria-live`, headings.
+**Cálculos e fontes:** fórmulas de custo (mensal, à vista, por ida, 1º mês, ano), faixas de personal contra `preco-personal.json`, e os preços das fichas usados pelas calculadoras, reconferidos nos sites oficiais em 14/12.
+
+**Erros achados e corrigidos:**
+- Preço de personal: o cartão de 2× e 3× dizia "cerca de 13 sessões", mas o pacote é o mesmo para 2 e 3× e sai da aula × 11 (decisão de 07/12). O cartão, a resposta direta e a pergunta de 3× agora dizem "pacote de referência… base de 11 sessões". Guias de iniciantes e de domicílio em Santana de Parnaíba alinhados.
+- Custo: "O guia não publica preço de personal" (pergunta frequente e bloco do Montinho) contradizia a calculadora de preço; agora aponta para ela.
+- Custo: a faixa "baixo custo" não incluía a Bluefit e mostrava o nome da unidade, não da rede; agora inclui `bluefit-` e usa a rede.
+- Fichas com preço vencido (30 dias): Smart Fit Centro e Av. Zélia com Black a R$ 139,90 por 12 meses (promoção, depois R$ 159,90) e adesão grátis; Parque Shopping com Black R$ 159,90 sem adesão; Plano Smart sumiu das três páginas. Panobianco Platinum foi de R$ 139,90 para R$ 154,90 (Orange R$ 119,90 em promoção "prorrogada até 14/12"). NitroGym sem mudança (data atualizada). Os textos fixos de 9 páginas que citavam os valores antigos foram corrigidos.
+- Preços das academias: quando o maior grupo do Plano Black era o da promoção, a nota "(promoção; depois, R$ 159,90)" sumia e as unidades viravam "3 unidades"; `precoPlanoRede` agora nomeia as unidades e a promoção em todos os grupos.
+- Custo, analytics: a origem virava "direta" para `artigo`, `preco-personal`, `hyrox` e outras; agora aceita qualquer origem curta em minúsculas.
+- Custo, analytics: `?exemplo=1` disparava `calculadora_simulacao` e `calculadora_comparacao` sem ação do visitante; agora só depois da primeira mudança.
+- Custo, celular: a 320 px o número do contador ficava com 8 a 22 px (sumia em "aulas com personal"); abaixo de 375 px os pares de campos passam a uma coluna (contador com 160 px).
+- Custo: borda dos campos com 1,35:1 (WCAG 1.4.11); agora #8A8170, 3,85:1. "Ver todos os números lado a lado" com 17 px de altura; agora com padding.
+- Preço: a seção inteira de resultado era `aria-live` (cerca de 600 caracteres relidos a cada toque); agora um resumo curto em `.so-leitor`, e a lista de dicas não é refeita quando não muda. No formato "Na academia", "calculadora de custo" virou link.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA16, 3 testes; 2 testes da QA15 atualizados para os preços de 14/12). Resultado: 189 testes passam; `npm run verificar` com 0 erros, 159 avisos.
+
+**Pendente (decisão do Renato ou dado):**
+- Arena 18 não aparece na lista inicial da calculadora de custo (só as 13 com preço publicado; ela aparece primeiro ao digitar). Fixar no topo com o selo?
+- Recarregar a calculadora de custo perde frequência, valores e cartões manuais (a URL guarda só ids, personal, benefício e exemplo).
+- Menores: valor em formato americano ("1,234.56") aceito sem aviso; plano continua marcado depois de editar o valor; matrícula aparece "→ R$ 0,00/mês" no detalhe; no modo benefício a pendência diz "Mensalidade"; aula avulsa e por aula no pacote com a mesma faixa em `preco-personal.json` (conferir o dado); alvos de toque entre 29 e 43 px (acima do mínimo de 24 px).
+- Estrada das Pitas, Carrefour e Sodimac: preços não reconferidos nesta rodada.

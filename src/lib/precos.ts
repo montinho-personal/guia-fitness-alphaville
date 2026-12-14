@@ -29,7 +29,8 @@ export function precoPlanoRede(unidades: UnidadePreco[], plano: string) {
   if (grupos.length === 1) return { todasIguais: true, texto: `custa ${grupos[0][0]} em todas`, grupos };
   const partes = grupos.map(([preco, nomes], i) => {
     const promo = xs.find((x) => x.k === preco && x.depois)?.depois;
-    return i === 0 ? `custa ${preco} em ${nomes.length === 1 ? nomes[0] : `${nomes.length} unidades`}` : `${preco} na ${lista(nomes)}${promo ? ` (promoção; depois, ${promo})` : ''}`;
+    // Cada grupo diz as unidades e, se for promoção, o preço depois dela (antes, o 1º grupo perdia a nota).
+    return `${i === 0 ? 'custa ' : ''}${preco} na ${lista(nomes)}${promo ? ` (promoção; depois, ${promo})` : ''}`;
   });
   return { todasIguais: false, texto: `${partes[0]}; ${partes.slice(1).join('; ')}`, grupos };
 }

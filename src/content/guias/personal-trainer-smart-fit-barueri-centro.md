@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-14
 ---
 
 > **Transparência.** O Guia Fitness Alphaville pertence ao Montinho, que dá aulas como personal em Barueri. O bloco assinado por ele, lá embaixo, é propaganda.
@@ -43,8 +43,7 @@ A [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/) fica na Av. V
 | Sábado | 8h às 17h |
 | Domingo e feriados | 8h às 14h |
 | Plano Fit | R$ 139,90/mês com fidelidade, só esta unidade |
-| Plano Smart | R$ 159,90/mês com fidelidade, adesão grátis |
-| Plano Black | R$ 159,90/mês, adesão de R$ 29,90, rede inteira |
+| Plano Black | R$ 139,90/mês nos primeiros 12 meses (depois R$ 159,90), adesão grátis, rede inteira |
 | TotalPass | a partir do TP 1+, R$ 89,90 |
 | Estacionamento | não consta na fonte |
 

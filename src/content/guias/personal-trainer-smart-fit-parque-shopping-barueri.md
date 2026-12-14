@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-14
 ---
 
 > **Transparência.** Este guia é feito pelo Montinho, personal com alunos em Barueri. O destaque dele no fim do texto é publicidade.
@@ -55,7 +55,7 @@ A fonte lista só musculação e não traz horários de turmas. Para sessões ac
 
 Nos dias úteis, a unidade abre às 5h e só fecha à meia-noite, o que abre espaço para sessões tarde da noite. Sábado tem funcionamento das 8h às 17h; domingo e feriados, das 8h às 14h.
 
-No site, a mensalidade do Fit é R$ 139,90 no regime de fidelidade, sem adesão, e só dá acesso a este endereço. O Smart está em R$ 159,90. O Black, com o mesmo valor mensal, pede R$ 29,90 na adesão, abre toda a rede e, segundo a página, tem o primeiro mês grátis. Sem fidelidade, Fit e Smart custam R$ 20 a mais. Os valores são promocionais, avisa a rede. A ficha não confirma Wellhub nem TotalPass aqui. No orçamento, inclua o profissional e uma possível taxa de acesso dele. Veja a [tabela de preços](/academias/precos/).
+No site, a mensalidade do Fit é R$ 139,90 no regime de fidelidade, sem adesão, e só dá acesso a este endereço. O Black, que abre toda a rede, custa R$ 159,90, também sem adesão (página conferida em 14/12/2026, que já não lista o Plano Smart). Sem fidelidade, o Fit custa R$ 20 a mais. Os valores são promocionais, avisa a rede. A ficha não confirma Wellhub nem TotalPass aqui. No orçamento, inclua o profissional e uma possível taxa de acesso dele. Veja a [tabela de preços](/academias/precos/).
 
 ![Montinho, personal trainer em Barueri, em selfie no espelho de um restaurante de praia](../../assets/montinho/montinho-personal-trainer-praia-espelho.jpg)
 
