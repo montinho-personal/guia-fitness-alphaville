@@ -414,7 +414,7 @@ test('QA9: Hyrox ressincroniza a divisão ao voltar, grava o plano calculado e a
   const salva = hx.slice(hx.indexOf('const salvaUrl'), hx.indexOf('const inicio'));
   assert.ok(!/meta\.value|ritmo\.value|trans\.value/.test(salva) && /ultimo\.txt/.test(salva));
   const erro = hx.slice(hx.indexOf('function mostraErro'), hx.indexOf('function render'));
-  assert.ok(/closest\('details'\)[\s\S]*\.open = true[\s\S]*campo\.focus\(\)/.test(erro));
+  assert.ok(/closest\('details'\)[\s\S]*\.open = true[\s\S]*campo\.focus\(/.test(erro));
 });
 
 // QA10 (08/12/2026): condomínio e academia perto de casa ou do trabalho.
@@ -436,7 +436,7 @@ test('QA10: caminho limpa a URL no erro e com localização; os dois resultados 
   assert.ok(/addEventListener\('change', \(\) => \{ if \(!res\.hidden\) buscar\(false\)/.test(cm));
   assert.ok(/\.cm-check input \{[^}]*flex-shrink: 0/.test(cm));
   const tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
-  assert.ok(/addEventListener\('change'[^\n]*if \(!res\.hidden\) calcular\(false\)/.test(tc));
+  assert.ok(/addEventListener\('change'[^\n]*if \(!res\.hidden\) \{? ?calcular\(false\)/.test(tc));
   assert.ok(/\.tc-res \.tc-bt:focus-visible \{ outline-color: #FF8A33/.test(tc));
 });
 
@@ -660,4 +660,46 @@ test('QA16: textos do site acompanham os preços conferidos em 14/12 (Platinum R
   for (const f of ['src/content/guias/personal-trainer-panobianco-barueri-centro.md', 'src/content/guias/academia-centro-barueri.md', 'src/content/guias/danca.md', 'src/pages/guias/panobianco-bluefit-ou-gavioes.astro'])
     assert.ok(!/Platinum[^.]{0,30}139,90|R\$ 139,90 \(sem fidelidade\)|R\$ 119,90 e R\$ 139,90/.test(readFileSync(f, 'utf8')), f);
   assert.ok(!readFileSync('src/content/guias/personal-trainer-smart-fit-barueri-centro.md', 'utf8').includes('| Plano Smart |'));
+});
+
+// QA rodada 17 (15/12/2026): calculadora Hyrox e treino no condomínio.
+import { avaliar as avaliarTC } from '../src/lib/treinoCondominio.ts';
+test('QA17: veredito adaptado só cita o elástico quando ele foi marcado', () => {
+  const r = avaliarTC(['barra', 'banco'], 3, 'treina');
+  assert.equal(r.veredito, 'adaptado');
+  assert.ok(!r.resumo.includes('elástico'), r.resumo);
+  const e = avaliarTC(['elasticos'], 3, 'treina');
+  assert.ok(e.resumo.includes('(como o elástico)'), e.resumo);
+});
+test('QA17: FAQs do condomínio não contradizem a ferramenta (puxar com kettlebell ou polia; halteres e kettlebell no topo)', () => {
+  const src = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(!src.includes('sem um elástico, uma fita de suspensão, uma barra fixa ou um par de halteres'));
+  assert.ok(src.includes('halteres, kettlebell, polia ou barra com anilhas'));
+  assert.ok(src.includes('um jogo de halteres com várias cargas ou um kettlebell'));
+});
+import { LIMITES as LIM_HX } from '../src/lib/hyrox.ts';
+test('QA17: Hyrox recusa estação e transições acima de 30:00 (antes saía plano de 1667h)', () => {
+  assert.equal(LIM_HX.estacaoMax, 1800);
+  const a = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 0, estacoesSeg: [99999, 1, 1, 1, 1, 1, 1, 1] }, EH);
+  assert.equal(a.ok, false); assert.match(a.erro!, /no máximo 30 minutos. Confira os tempos das estações/);
+  const b = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 1e21 }, EH);
+  assert.equal(b.ok, false); assert.match(b.erro!, /transições, somadas/);
+  assert.equal(plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 1800 }, EH).ok, true);
+});
+test('QA17: erro na Hyrox limpa o plano antigo; dias da URL do condomínio validados', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(hx.includes("if (ultimo) { ultimo = null; history.replaceState"));
+  const tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(!tc.includes("[value=\"${p0.get('dias')}\"]"));
+  assert.ok(tc.includes('(DIAS_OK as readonly number[]).includes(dv)'));
+});
+test('QA17: acessibilidade da Hyrox e do condomínio (erro junto ao campo, sem região ao vivo gigante, anúncio no condomínio)', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(!hx.includes('id="hx-cargas" aria-live'));
+  assert.ok(hx.includes("(campo.closest('label') ?? campo).after(erro)"));
+  assert.ok(hx.includes('e.preventDefault(); limpaErro();'));
+  assert.ok(!hx.includes('aria-describedby="hx-meta-a"'));
+  const tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(tc.includes('id="tc-anuncio" aria-live="polite"'));
+  assert.match(readFileSync('src/styles/global.css', 'utf8'), /input\[type=search\]\{[^}]*border:1px solid #8A8170/);
 });
