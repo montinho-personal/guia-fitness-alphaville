@@ -1,0 +1,104 @@
+nome: 'Centro de Treinamento Workout'
+regiao: barueri
+bairro: 'Jardim Barueri'
+tipo: box
+resumo: 'Centro de treinamento na Av. Brasil, no Jardim Barueri, com cross training, bike indoor, GAP e aulas de alta intensidade em faixas de manhã, almoço e noite; Silver no Wellhub.'
+endereco: 'Av. Brasil, 154 - Jardim Barueri, Barueri - SP, 06411-310'
+geo:
+  lat: -23.4990154
+  lng: -46.8755021
+horario:
+  seg:
+  - 05:30-09:30
+  - 12:00-13:00
+  - 16:00-22:00
+  ter:
+  - 05:30-09:30
+  - 12:00-13:00
+  - 16:00-22:00
+  qua:
+  - 05:30-09:30
+  - 12:00-13:00
+  - 16:00-22:00
+  qui:
+  - 05:30-09:30
+  - 12:00-13:00
+  - 16:00-22:00
+  sex:
+  - 05:30-09:30
+  - 12:00-13:00
+  - 16:00-21:00
+  sab:
+  - 07:30-10:30
+  dom:
+  - 09:00-10:30
+modalidades:
+- cross-training
+- bike
+- funcional
+atividades_listadas:
+- 'Crosstrain'
+- 'Queima de gordura'
+- 'Glúteos, abdômen e pernas (GAP)'
+- 'Aula de pula corda'
+- 'Body Jam'
+- 'Cycling indoor'
+- 'Treino em circuito'
+- 'Barre training'
+- 'Aeróbica de alto impacto'
+comodidades:
+- 'Ar condicionado'
+- 'Armários'
+- 'Vestiário'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Crosstrain", "Queima de gordura", "Glúteos, abdômen e pernas (GAP)", "Aula de pula corda", "Body Jam", "Cycling indoor", "Treino em circuito", "Barre training", "Aeróbica de alto impacto"]
+  musculacao: false
+  conferido_em: '2026-12-15'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/centro-de-treinamento-workout/
+mensalidade: null
+site: https://ctworkout.smallpage.com.br
+telefone: '(11) 95477-1634'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do centro de treinamento no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/centro-de-treinamento-workout/
+  conferido_em: '2026-12-15'
+  nivel: fonte-publica
+divergencias:
+- 'Endereço: o Wellhub dá Av. Brasil, 154; o mapa do Google, na busca "crossfit barueri" de 14/12/2026, mostrava "CT Workout Barueri" na Av. Brasil, 80. São números próximos na mesma avenida; confirme o número na chegada.'
+- 'Horário: o Wellhub lista faixas de funcionamento (manhã, almoço e fim de tarde até a noite), não a grade de cada aula.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Grade por aula
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica o CT Workout em Barueri?
+  r: 'Na Av. Brasil, 154, no Jardim Barueri, segundo o Wellhub (15/12/2026). O mapa do Google mostra o número 80 da mesma avenida.'
+- p: O CT Workout é box de CrossFit?
+  r: 'O Wellhub lista cross training ("Crosstrain"), não CrossFit com afiliação. Também lista bike indoor, GAP, treino em circuito, barre, body jam, pula corda e aeróbica de alto impacto.'
+- p: Qual o horário do CT Workout?
+  r: 'De segunda a sexta, das 5h30 às 9h30, das 12h às 13h e das 16h às 22h (na sexta, até 21h). No sábado, das 7h30 às 10h30, e no domingo, das 9h às 10h30. Horário do Wellhub, conferido em 15/12/2026.'
+- p: O CT Workout aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, conferido em 15/12/2026). A nota na página era 4,95, com 182 avaliações.'
+analise:
+- 'É um centro de aulas em grupo, não uma academia de treino livre: cross training, bike indoor e aulas de alta intensidade, em três faixas por dia útil.'
+- 'Abre no domingo de manhã: entre os boxes de Barueri com ficha no guia, só ele e a Unika CF têm aula no domingo.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-15'
+atualizado_em: '2026-12-15'

@@ -1,0 +1,95 @@
+nome: 'Dance Studio Alphaville'
+regiao: alphaville
+bairro: 'Melville Empresarial II'
+tipo: estudio
+resumo: 'Estúdio de dança na Rua Vicente de Carvalho, 187, no Melville Empresarial II, com body ballet e ritmos em turmas de uma hora nos dias úteis; Silver+ no Wellhub.'
+endereco: 'R. Vicente de Carvalho, 187 - Melville Empresarial II, Barueri - SP, 06485-360'
+geo:
+  lat: -23.4826367
+  lng: -46.8475191
+horario:
+  seg:
+  - 08:40-09:40
+  - 11:30-12:30
+  ter:
+  - 07:30-08:30
+  - 09:30-10:30
+  - 17:30-18:30
+  - 19:30-20:30
+  qua:
+  - 08:40-09:40
+  - 10:40-11:40
+  - 11:45-12:40
+  qui:
+  - 07:30-08:30
+  - 09:30-10:30
+  - 19:30-20:30
+  sex:
+  - 08:40-09:40
+  - 11:30-12:30
+  sab: []
+  dom: []
+horario_status:
+  sab: fechado
+  dom: fechado
+modalidades:
+- danca
+atividades_listadas:
+- 'Ballet fitness'
+- 'Ritmos'
+comodidades:
+- 'Ar condicionado'
+- 'Bebedouro'
+- 'Mini bar'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Ballet fitness", "Ritmos"]
+  musculacao: false
+  conferido_em: '2026-12-15'
+  plano_minimo: Silver+
+  preco_plano: R$ 199,99
+  url: https://wellhub.com/pt-br/search/partners/dance-studio-alphaville-e874fef5-23d1-42af-8923-1f974109a037/
+mensalidade: null
+site: https://instagram.com/dancestudioalphaville
+telefone: '(11) 99455-4842'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/dance-studio-alphaville-e874fef5-23d1-42af-8923-1f974109a037/
+  conferido_em: '2026-12-15'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o Wellhub lista faixas de aula de uma hora, não o horário de porta aberta. Fora delas, não há aula listada.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Grade por modalidade (body ballet ou ritmos em cada faixa)
+perguntas:
+- p: Onde fica o Dance Studio Alphaville?
+  r: 'Na Rua Vicente de Carvalho, 187, no Melville Empresarial II, em Barueri, segundo o Wellhub (15/12/2026).'
+- p: Que aulas tem no Dance Studio Alphaville?
+  r: 'O Wellhub lista ballet fitness e ritmos. O texto da página descreve o body ballet, que mistura movimentos do ballet clássico com exercícios de postura, alongamento e força.'
+- p: Qual o horário do Dance Studio Alphaville?
+  r: 'As turmas são de manhã nos dias úteis (a partir das 7h30 na terça e na quinta, 8h40 nos outros dias), com aulas à noite na terça (17h30 e 19h30) e na quinta (19h30). Sábado e domingo, fechado. Horário do Wellhub, conferido em 15/12/2026.'
+- p: O Dance Studio Alphaville aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver+ (R$ 199,99 por mês, conferido em 15/12/2026). A nota na página era 4,98, com 44 avaliações.'
+analise:
+- 'É um estúdio de aula marcada, não uma academia de treino livre: as turmas de uma hora concentram-se de manhã, com duas noites na semana (terça e quinta).'
+- 'Para quem trabalha no Alphaville Empresarial, as aulas das 11h30 e 11h45 cabem no horário de almoço.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-15'
+atualizado_em: '2026-12-15'

@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-15
 perguntas:
   - p: "Onde fica o CrossFit Barueri?"
     r: "Em Alphaville, apesar do nome: na Av. Juruá, 307, no Alphaville Industrial, em Barueri. O site do box escreve Alameda Juruá; Wellhub e TotalPass, Av. Juruá. É o mesmo número da SkyFit Alphaville."
@@ -106,6 +106,7 @@ No box, o treino do dia é o mesmo para a turma, e o coach adapta a carga e o mo
 
 - [Unika CF Barueri](/academias/unika-cf-barueri/): Rua da Prata, 102, Jardim dos Camargos, com CrossFit infantil e aula no domingo de manhã.
 - [CT Thunderfit](/academias/ct-thunderfit-barueri/): Rua Mar Morto, 125, Jardim Regina Alice, com cross training e levantamento de peso, com agendamento.
+- [Centro de Treinamento Workout](/academias/ct-workout-barueri/): Av. Brasil, 154, Jardim Barueri, com cross training, bike indoor e aulas de alta intensidade; abre também no domingo de manhã (Wellhub, 15/12/2026).
 - [Academia Impacto](/academias/impacto-barueri/): Rua Bélgica, 32, Vila Engenho Novo, academia com cross training, musculação e lutas.
 - Em Alphaville, na Alameda Araguaia: [BlackSheep Alphaville](/academias/blacksheep-alphaville/) ([personal no BlackSheep](/guias/personal-trainer-blacksheep-alphaville/)) e [Templo SA](/academias/templo-sa-alphaville/) ([personal no Templo SA](/guias/personal-trainer-templo-sa-alphaville/)).
 
