@@ -13,7 +13,7 @@ cta_texto: "O Montinho não dá aula de dança. Ele é personal e trabalha forç
 cta_destino: /personal-trainer-alphaville
 lista_titulo: "Academias com aula de dança na região"
 lista_modalidades: [danca]
-lista_ids: [arena-18-alphaville, bodytech-iguatemi-alphaville, skyfit-alphaville, bluefit-alphaville, 24h-premium-alphaville, scelta-alphaville, six-alphaville, voifit-alphaville, gavioes-24h-alphaville, boa-forma-barueri, xandu-barueri, panobianco-barueri-centro, panobianco-capitao-francisco, impacto-barueri, meta-fit-jardim-sao-luis, allp-fit-fazendinha, mattos-fitness-fazendinha]
+lista_ids: [arena-18-alphaville, dance-studio-alphaville, bodytech-iguatemi-alphaville, skyfit-alphaville, bluefit-alphaville, 24h-premium-alphaville, scelta-alphaville, six-alphaville, voifit-alphaville, gavioes-24h-alphaville, boa-forma-barueri, xandu-barueri, panobianco-barueri-centro, panobianco-capitao-francisco, impacto-barueri, meta-fit-jardim-sao-luis, allp-fit-fazendinha, mattos-fitness-fazendinha]
 fontes:
   - titulo: "Busca de dança do Wellhub em Barueri (lida em 24/11/2026)"
     url: "https://wellhub.com/pt-br/search/sp/barueri/danca/?term=danca"
@@ -47,7 +47,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-20
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-15
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de dança nem tem relação com as academias citadas; o bloco dele no rodapé é publicidade. A Arena 18, onde ele atende, aparece primeiro na lista como destaque da casa.
@@ -98,7 +98,7 @@ A grade de aulas coletivas muda com frequência, e as fichas registram que a aca
 
 ## Escolas de dança
 
-Nas buscas por aula de dança em Alphaville aparecem escolas como Dance Studio Alphaville, Stage Dance Center e Andressa Rodrigues Escola de Dança, além das turmas do Alphaville Tênis Clube. O guia ainda não tem fichas delas, com endereço, horário e preço conferidos em fonte própria. Se você faz aula em alguma, conte pelo [formulário de correção](/correcoes/).
+Nas buscas por aula de dança em Alphaville aparece o [Dance Studio Alphaville](/academias/dance-studio-alphaville/), na Rua Vicente de Carvalho, 187, no Melville Empresarial II. Ele tem ficha pelo Wellhub (15/12/2026): body ballet e ritmos em turmas de uma hora, quase todas de manhã nos dias úteis, com aulas à noite na terça e na quinta, a partir do Silver+ (R$ 199,99). Aparecem também Stage Dance Center e Andressa Rodrigues Escola de Dança, além das turmas do Alphaville Tênis Clube; dessas, o guia ainda não tem fichas com endereço, horário e preço conferidos em fonte própria. Se você faz aula em alguma, conte pelo [formulário de correção](/correcoes/).
 
 ### Estúdios de dança e pole no Wellhub
 
