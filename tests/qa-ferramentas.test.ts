@@ -661,3 +661,19 @@ test('QA16: textos do site acompanham os preços conferidos em 14/12 (Platinum R
     assert.ok(!/Platinum[^.]{0,30}139,90|R\$ 139,90 \(sem fidelidade\)|R\$ 119,90 e R\$ 139,90/.test(readFileSync(f, 'utf8')), f);
   assert.ok(!readFileSync('src/content/guias/personal-trainer-smart-fit-barueri-centro.md', 'utf8').includes('| Plano Smart |'));
 });
+
+// QA rodada 17 (15/12/2026): calculadora Hyrox e treino no condomínio.
+import { avaliar as avaliarTC } from '../src/lib/treinoCondominio.ts';
+test('QA17: veredito adaptado só cita o elástico quando ele foi marcado', () => {
+  const r = avaliarTC(['barra', 'banco'], 3, 'treina');
+  assert.equal(r.veredito, 'adaptado');
+  assert.ok(!r.resumo.includes('elástico'), r.resumo);
+  const e = avaliarTC(['elasticos'], 3, 'treina');
+  assert.ok(e.resumo.includes('(como o elástico)'), e.resumo);
+});
+test('QA17: FAQs do condomínio não contradizem a ferramenta (puxar com kettlebell ou polia; halteres e kettlebell no topo)', () => {
+  const src = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(!src.includes('sem um elástico, uma fita de suspensão, uma barra fixa ou um par de halteres'));
+  assert.ok(src.includes('halteres, kettlebell, polia ou barra com anilhas'));
+  assert.ok(src.includes('um jogo de halteres com várias cargas ou um kettlebell'));
+});

@@ -160,7 +160,7 @@ export function avaliar(equip: EquipId[], dias: number, experiencia: 'comecando'
           // O cardio adaptado não tem "teto de carga": a saída é caminhar ou correr na rua.
           const forcaAd = adaptados.filter((p) => p !== 'cardio');
           const cardio = adaptados.includes('cardio') ? ' No cardio, a saída é caminhar ou correr nas ruas do condomínio.' : '';
-          return `Todos os grupos de movimento têm exercício possível.${forcaAd.length ? ` Em ${nomes(forcaAd)}, a saída é o peso do corpo ou o elástico, que funcionam mas têm um teto de carga.` : ''}${cardio}`;
+          return `Todos os grupos de movimento têm exercício possível.${forcaAd.length ? ` Em ${nomes(forcaAd)}, os exercícios possíveis usam o peso do corpo ou pouca carga${eq.has('elasticos') ? ' (como o elástico)' : ''}: funcionam, mas têm um teto de carga.` : ''}${cardio}`;
         })()
       : `Com o que você marcou, não há exercício para ${nomes(faltam)}. O resto dá para treinar; veja abaixo o que resolveria a falta.`;
   const avisos: string[] = [];
