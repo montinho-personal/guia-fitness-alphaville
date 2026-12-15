@@ -677,3 +677,19 @@ test('QA17: FAQs do condomínio não contradizem a ferramenta (puxar com kettleb
   assert.ok(src.includes('halteres, kettlebell, polia ou barra com anilhas'));
   assert.ok(src.includes('um jogo de halteres com várias cargas ou um kettlebell'));
 });
+import { LIMITES as LIM_HX } from '../src/lib/hyrox.ts';
+test('QA17: Hyrox recusa estação e transições acima de 30:00 (antes saía plano de 1667h)', () => {
+  assert.equal(LIM_HX.estacaoMax, 1800);
+  const a = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 0, estacoesSeg: [99999, 1, 1, 1, 1, 1, 1, 1] }, EH);
+  assert.equal(a.ok, false); assert.match(a.erro!, /no máximo 30 minutos. Confira os tempos das estações/);
+  const b = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 1e21 }, EH);
+  assert.equal(b.ok, false); assert.match(b.erro!, /transições, somadas/);
+  assert.equal(plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 1800 }, EH).ok, true);
+});
+test('QA17: erro na Hyrox limpa o plano antigo; dias da URL do condomínio validados', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8');
+  assert.ok(hx.includes("if (ultimo) { ultimo = null; history.replaceState"));
+  const tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(!tc.includes("[value=\"${p0.get('dias')}\"]"));
+  assert.ok(tc.includes('(DIAS_OK as readonly number[]).includes(dv)'));
+});

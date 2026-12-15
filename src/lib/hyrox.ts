@@ -57,7 +57,7 @@ export interface Plano {
   personalizado: boolean; segmentos: Segmento[];
 }
 
-export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, ritmoMax: 15 * 60 };
+export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, ritmoMax: 15 * 60, estacaoMax: 30 * 60, transMax: 30 * 60 };
 
 /**
  * Monta o plano. Sem `estacoesSeg`, o que sobra da meta depois da corrida e das transições é
@@ -69,6 +69,8 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   const vazio: Plano = { ok: false, corridaTotal: 0, transTotal: trans, estacoesTotal: 0, mediaEstacao: 0, mediaLivres: 0, total: 0, diferenca: 0, ritmoMaximo: 0, personalizado: false, segmentos: [] };
   if (!Number.isFinite(e.metaSeg) || e.metaSeg < LIMITES.metaMin || e.metaSeg > LIMITES.metaMax) return { ...vazio, erro: 'Informe uma meta entre 40 minutos e 4 horas.' };
   if (!Number.isFinite(e.ritmoSeg) || e.ritmoSeg < LIMITES.ritmoMin || e.ritmoSeg > LIMITES.ritmoMax) return { ...vazio, erro: 'Informe um ritmo de corrida entre 2:30 e 15:00 por km.' };
+  if (!Number.isFinite(trans) || trans > LIMITES.transMax) return { ...vazio, transTotal: 0, erro: 'As transições, somadas, podem ter no máximo 30 minutos. Diminua as transições.' };
+  if ((e.estacoesSeg ?? []).some((x) => typeof x === 'number' && (!Number.isFinite(x) || x > LIMITES.estacaoMax))) return { ...vazio, erro: 'Cada estação pode ter no máximo 30 minutos. Confira os tempos das estações.' };
   const corridaTotal = N * e.ritmoSeg;
   // Ritmo mais lento que ainda deixa 30 s para cada estação.
   const ritmoMaximo = Math.floor((e.metaSeg - trans - N * 30) / N);

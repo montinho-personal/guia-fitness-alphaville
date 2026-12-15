@@ -138,7 +138,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
 
   <script type="application/json" id="tc-dados" set:html={JSON.stringify({ whats: WHATSAPP, slugs: Object.fromEntries(LOCAIS) })}></script>
   <script>
-    import { avaliar, mensagemCondominio, NIVEL_ROTULO, NOME_PADRAO, NOME_EQUIP, PADROES, type EquipId, type PadraoId } from '../../lib/treinoCondominio';
+    import { avaliar, mensagemCondominio, DIAS_OK, NIVEL_ROTULO, NOME_PADRAO, NOME_EQUIP, PADROES, type EquipId, type PadraoId } from '../../lib/treinoCondominio';
     const J = JSON.parse(document.getElementById('tc-dados')!.textContent!) as { whats: string; slugs: Record<string, string> };
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -180,7 +180,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
     if (p0.has('eq') || p0.has('dias')) {
       const marcados = new Set((p0.get('eq') || '').split(','));
       f.querySelectorAll<HTMLInputElement>('input[name="eq"]').forEach((i) => { i.checked = marcados.has(i.value); });
-      const d = f.querySelector<HTMLInputElement>(`input[name="dias"][value="${p0.get('dias')}"]`); if (d) d.checked = true;
+      // Só valores da lista entram no seletor (aspas na URL quebravam o querySelector).
+      const dv = Number(p0.get('dias')); const d = (DIAS_OK as readonly number[]).includes(dv) ? f.querySelector<HTMLInputElement>(`input[name="dias"][value="${dv}"]`) : null; if (d) d.checked = true;
       if (p0.get('local') === 'casa') $<HTMLSelectElement>('tc-local').value = 'casa';
       const ex = f.querySelector<HTMLInputElement>(`input[name="exp"][value="${p0.get('exp') === 'treina' ? 'treina' : 'comecando'}"]`); if (ex) ex.checked = true;
       const rg = f.elements.namedItem('regiao') as HTMLSelectElement | null; const rv = p0.get('regiao');

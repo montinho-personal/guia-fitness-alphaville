@@ -205,11 +205,15 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       const ruim = m === null ? meta : r === null ? ritmo : t === null ? trans : ests.find((i, k) => i.value.trim() && es[k] === null);
       if (ruim) { mostraErro('Não entendi esse tempo. Use o formato minutos:segundos, como 6:00, ou horas:minutos:segundos na meta, como 1:30:00.', ruim); return null; }
       const p = plano({ metaSeg: m!, ritmoSeg: r!, transSeg: t!, estacoesSeg: es }, J.estacoes);
-      if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
+      // Erro causado pelos tempos das estações vai para a primeira estação preenchida, não para a meta.
+      const estPre = ests.find((i, k) => es[k] !== null && es[k]! > 0);
+      if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /estação|esses tempos/.test(p.erro!) && estPre ? estPre : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
       return { p, ritmo: r!, meta: m!, txt: { meta: meta.value.trim(), ritmo: ritmo.value.trim(), trans: trans.value.trim(), ests: ests.map((i) => i.value.trim()) } };
     }
     function mostraErro(t: string, campo: HTMLElement) {
       erro.textContent = t; erro.hidden = false; res.hidden = true;
+      // Sem plano na tela, nada de anunciar nem guardar na URL o plano antigo (trocar a categoria depois do erro).
+      if (ultimo) { ultimo = null; history.replaceState(null, '', `${location.pathname}?cat=${encodeURIComponent(sel.value)}`); }
       [meta, ritmo, trans, ...ests].forEach((i) => { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', (i.getAttribute('aria-describedby') ?? '').replace(/\s*hx-erro/, '').trim()); });
       campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', `${campo.getAttribute('aria-describedby') ?? ''} hx-erro`.trim());
       const det = campo.closest('details'); if (det) det.open = true; // campo dentro de "detalhes" fechado não recebe foco
