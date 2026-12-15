@@ -11,8 +11,8 @@ achados e o que foi corrigido.
 |---|---|---|---|---|
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026 |
-| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026 |
-| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026 |
+| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026 |
+| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
@@ -513,3 +513,28 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Recarregar a calculadora de custo perde frequência, valores e cartões manuais (a URL guarda só ids, personal, benefício e exemplo).
 - Menores: valor em formato americano ("1,234.56") aceito sem aviso; plano continua marcado depois de editar o valor; matrícula aparece "→ R$ 0,00/mês" no detalhe; no modo benefício a pendência diz "Mensalidade"; aula avulsa e por aula no pacote com a mesma faixa em `preco-personal.json` (conferir o dado); alvos de toque entre 29 e 43 px (acima do mínimo de 24 px).
 - Estrada das Pitas, Carrefour e Sodimac: preços não reconferidos nesta rodada.
+
+### Rodada 17 — 15/12/2026: calculadora Hyrox e treino na academia do condomínio
+
+**Funcional (Playwright, preview local):** Hyrox com 75 combinações de meta, ritmo, transições e estações (vazio, 0, negativo, vírgula e ponto, texto, gigante, limites, formatos livres), formatos, seletor próprio por teclado, atalhos de meta, copiar (com e sem permissão), imprimir, URL (categoria inválida, XSS, recarregar, voltar) e 43 links; condomínio com 22 estados de URL, seletores próprios, mudar equipamentos, imprimir, recarregar e voltar, e 38 links (24 combinações de local × região). Links todos 200; sem NaN nem XSS.
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado, 320 px, axe-core):** estouro, toque, teclado, contraste de texto e bordas, foco e ordem do Tab, setas nos rádios, nomes e descrições acessíveis, erros ligados ao campo, regiões ao vivo, títulos, barra do WhatsApp.
+**Cálculos e fontes:** 14 casos da Hyrox refeitos à mão e lidos na página (tabela, relógio, %, URL, WhatsApp); condomínio com 8 casos e varredura das 65.536 combinações de equipamento contra uma referência independente: 0 divergências. Cargas da Hyrox batem com `hyrox.json`; o site oficial segue bloqueado.
+
+**Erros achados e corrigidos:**
+- Hyrox: depois de um erro, trocar a categoria anunciava "Plano atualizado" com o plano escondido e devolvia o plano antigo à URL. Agora o erro zera o plano e a URL fica só com a categoria.
+- Hyrox: estação e transições sem teto (estação de 99999 s dava plano de 1667h; transições gigantes davam "16666666666666666000h"). Agora no máximo 30 minutos por estação e 30 minutos de transições somadas; o erro das estações vai para a estação preenchida, não para a meta.
+- Condomínio: `?dias="` quebrava o script (seletor CSS inválido) e nada era calculado; agora só 2 a 5 dias entram.
+- Hyrox, celular: a mensagem de erro ficava no fim do formulário, fora da tela ou atrás da barra do WhatsApp (0 px visíveis no iPhone 13); agora vai para logo abaixo do campo culpado e a tela centraliza o campo (296–411 px numa tela de 664). Campo com erro ganha borda vermelha.
+- Hyrox: depois de erro e acerto, o campo seguia `aria-invalid` e ligado ao texto do erro escondido; agora o envio limpa os dois.
+- Hyrox: a lista inteira de cargas era região ao vivo (cerca de 420 caracteres por troca de categoria); agora anuncia só "Cargas: categoria". A dica de cada campo era lida duas vezes (dentro do rótulo e no `aria-describedby`); ficou só no rótulo. `aria-label` da div de atalhos ganhou `role="group"`.
+- Condomínio: mudar um equipamento com o resultado na tela trocava o veredito sem anúncio (WCAG 4.1.3); agora um resumo curto é anunciado.
+- Site inteiro: borda dos campos de texto, busca e seletores nativos com 1,51:1 (WCAG 1.4.11); agora #8A8170, 3,85:1.
+- Condomínio, textos: a pergunta "Treino em casa sem equipamento" dizia que puxar só dá com elástico, fita, barra fixa ou halteres (a ferramenta também usa kettlebell, polia e barra); "O que não pode faltar" punha banco e polia no topo, contra a regra do simulador (halteres e kettlebell); o veredito "adaptado" falava em elástico sem o elástico marcado.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA17, 5 testes; 2 testes antigos ajustados à nova forma do código). Resultado: 194 testes passam; `npm run verificar` com 0 erros, 159 avisos.
+
+**Pendente (decisão do Renato ou dado):**
+- Hyrox: o plano aceita 30 s por estação (inclui SkiErg e remo de 1.000 m), e o erro de ritmo manda "até 7:00" com base nesse piso. Subir o mínimo por estação ou só avisar?
+- Hyrox: "50 m (2 × 25 m)" nos trenós, cargas e regras das categorias seguem sem conferência (hyrox.com e regulamentos bloqueados).
+- Condomínio: afirmações editoriais sem fonte ("as pernas aguentam mais peso", "quem decide é o condomínio pelo regimento").
+- Menores: ritmo "6.50" vale 6:50 e "6.5" vale 6:30; borda das opções não marcadas com 2,54:1 (o texto identifica o controle); a 320 px o seletor "Onde" corta "Na academia do condomínio" e a tabela do plano rola 6 px; grupos de equipamentos sem rótulo ligado; WhatsApp com "simulador de treino em condomínio" no modo "Em casa". O número do WhatsApp está presente no site no ar (sem número só no build local).

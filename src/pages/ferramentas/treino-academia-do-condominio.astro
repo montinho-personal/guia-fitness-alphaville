@@ -73,6 +73,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       </fieldset>
     </form>
 
+    <p class="so-leitor" id="tc-anuncio" aria-live="polite"></p>
     <section class="tc-res" id="tc-res" tabindex="-1" aria-labelledby="tc-res-t" hidden>
       <span class="rotulo">Seu resultado</span>
       <h2 id="tc-res-t"></h2>
@@ -147,7 +148,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
     const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
     let iniciou = false;
     // Resultado na tela acompanha o formulário: mudou um campo, recalcula (sem rolar nem mover o foco).
-    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('treino_condominio_inicio'); } if (!res.hidden) calcular(false); });
+    f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('treino_condominio_inicio'); } if (!res.hidden) { calcular(false); $('tc-anuncio').textContent = `Resultado atualizado: ${$('tc-res-t').textContent}`; } });
 
     function calcular(rolar: boolean) {
       const fd = new FormData(f), eq = fd.getAll('eq').map(String) as EquipId[], dias = Number(fd.get('dias')), exp = String(fd.get('exp')) as 'comecando' | 'treina';

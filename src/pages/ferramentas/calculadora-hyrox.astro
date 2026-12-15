@@ -60,7 +60,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         </div>
         <label class="campo hx-campo"><span class="rotulo">Divisão</span>
           <select id="hx-div" name="div">{D.divisoes.map((d) => <option value={d.id} data-formato={d.formato} selected={d.id === 'open-m'}>{d.nome}</option>)}</select></label>
-        <div class="hx-cargas" id="hx-cargas" aria-live="polite">
+        <div class="hx-cargas" id="hx-cargas">
           <h2 class="hx-sub" id="hx-cargas-t">Cargas do Open masculino</h2>
           <ol class="hx-lista" id="hx-lista">{E.map((e, i) => <li><span class="hx-ord">{i + 1}</span><span class="hx-est"><strong>{e.nome}</strong><small>{e.medida}</small></span><b>{carga(om, e.id) ?? 'sem carga'}</b></li>)}</ol>
           <p class="hx-fonte">Fonte: <a href={D.url} rel="noopener nofollow">{D.fonte}</a>, conferido em {conferido}. Os pesos dos trenós incluem o trenó.</p>
@@ -71,11 +71,11 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <legend><span class="hx-n">2</span> Seu plano de prova</legend>
         <div class="campos c2">
           <label class="campo"><span class="rotulo">Meta de tempo final</span>
-            <input id="hx-meta" name="meta" type="text" autocomplete="off" value="1:30:00" aria-describedby="hx-meta-a"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
+            <input id="hx-meta" name="meta" type="text" autocomplete="off" value="1:30:00"><small id="hx-meta-a">Horas:minutos:segundos. Ex.: 1:30:00</small></label>
           <label class="campo"><span class="rotulo">Ritmo de corrida, por km</span>
-            <input id="hx-ritmo" name="ritmo" type="text" autocomplete="off" value="6:00" aria-describedby="hx-ritmo-a"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
+            <input id="hx-ritmo" name="ritmo" type="text" autocomplete="off" value="6:00"><small id="hx-ritmo-a">Minutos:segundos. Ex.: 6:00</small></label>
         </div>
-        <div class="hx-atalhos" aria-label="Metas comuns">
+        <div class="hx-atalhos" role="group" aria-label="Metas comuns">
           <span class="rotulo">Metas comuns</span>
           {[['1:15:00', '1h15'], ['1:30:00', '1h30'], ['1:45:00', '1h45'], ['2:00:00', '2h']].map(([v, t]) => <button type="button" class="hx-chip" data-meta={v}>{t}</button>)}
         </div>
@@ -83,7 +83,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
         <details class="hx-det">
           <summary>Ajustar transições e o tempo de cada estação</summary>
           <label class="campo hx-campo"><span class="rotulo">Transições, no total (opcional)</span>
-            <input id="hx-trans" name="trans" type="text" autocomplete="off" placeholder="0:00" aria-describedby="hx-trans-a"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
+            <input id="hx-trans" name="trans" type="text" autocomplete="off" placeholder="0:00"><small id="hx-trans-a">Tempo que você quer reservar para ir da pista às estações e voltar. Minutos:segundos.</small></label>
           <p class="hx-dica">Já sabe quanto leva em alguma estação? Preencha só as que souber: as outras dividem o tempo que sobrar.</p>
           <div class="hx-ests">{E.map((e, i) => <label class="campo"><span class="rotulo">{i + 1}. {e.nome.replace(/ \(.*\)/, '')}</span><input class="hx-e" type="text" data-i={i} autocomplete="off" placeholder="min:seg" aria-label={`Tempo no ${e.nome}, em minutos e segundos`}></label>)}</div>
         </details>
@@ -173,7 +173,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     const divisao = () => J.divisoes.find((d) => d.id === sel.value)!;
     const wa = (d: Divisao | null, m?: number, r?: number) => `https://wa.me/${J.whats}?text=${encodeURIComponent(mensagemHyrox(d, m, r))}`;
     type Calc = { p: Plano; ritmo: number; meta: number; txt: { meta: string; ritmo: string; trans: string; ests: string[] } };
-    let ultimo: Calc | null = null, iniciou = false, sincronizando = false;
+    let ultimo: Calc | null = null, iniciou = false, sincronizando = false, anunciaCargas = false;
     // Endereço do plano: categoria, meta, ritmo, transições e os tempos por estação que a pessoa informou.
     const salvaUrl = () => {
       // Grava o que foi calculado (retrato em ultimo.txt), não o que está digitado agora nos campos.
@@ -196,7 +196,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       $('hx-cargas-t').textContent = `Cargas: ${rotuloDivisao(d)}`;
       $('hx-lista').innerHTML = J.estacoes.map((e, i) => `<li><span class="hx-ord">${i + 1}</span><span class="hx-est"><strong>${esc(e.nome)}</strong><small>${esc(e.medida)}</small></span><b>${esc(carga(d, e.id) ?? 'sem carga')}</b></li>`).join('');
       $<HTMLAnchorElement>('hx-wa2').href = wa(d);
+      // Anúncio curto: antes, a lista inteira das cargas (cerca de 420 caracteres) era região ao vivo.
       if (ultimo) { render(); salvaUrl(); $('hx-anuncio').textContent = `Plano atualizado: ${$('hx-res-t').textContent}`; }
+      else if (anunciaCargas) $('hx-anuncio').textContent = `Cargas: ${rotuloDivisao(d)}`;
     }
     function ler(): Calc | null {
       const m = paraSegundos(meta.value, 'prova'), r = paraSegundos(ritmo.value, 'ritmo');
@@ -210,14 +212,20 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /estação|esses tempos/.test(p.erro!) && estPre ? estPre : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
       return { p, ritmo: r!, meta: m!, txt: { meta: meta.value.trim(), ritmo: ritmo.value.trim(), trans: trans.value.trim(), ests: ests.map((i) => i.value.trim()) } };
     }
+    function limpaErro() {
+      erro.hidden = true;
+      [meta, ritmo, trans, ...ests].forEach((i) => { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', (i.getAttribute('aria-describedby') ?? '').replace(/\s*hx-erro/, '').trim()); if (!i.getAttribute('aria-describedby')) i.removeAttribute('aria-describedby'); });
+    }
     function mostraErro(t: string, campo: HTMLElement) {
+      // A mensagem vai para logo abaixo do campo culpado, para aparecer na tela junto com o foco.
+      (campo.closest('label') ?? campo).after(erro);
       erro.textContent = t; erro.hidden = false; res.hidden = true;
       // Sem plano na tela, nada de anunciar nem guardar na URL o plano antigo (trocar a categoria depois do erro).
       if (ultimo) { ultimo = null; history.replaceState(null, '', `${location.pathname}?cat=${encodeURIComponent(sel.value)}`); }
       [meta, ritmo, trans, ...ests].forEach((i) => { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', (i.getAttribute('aria-describedby') ?? '').replace(/\s*hx-erro/, '').trim()); });
       campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', `${campo.getAttribute('aria-describedby') ?? ''} hx-erro`.trim());
       const det = campo.closest('details'); if (det) det.open = true; // campo dentro de "detalhes" fechado não recebe foco
-      campo.focus();
+      campo.focus({ preventScroll: true }); (campo.closest('label') ?? campo).scrollIntoView({ block: 'center' });
     }
     function render() {
       if (!ultimo) return;
@@ -241,7 +249,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     sel.addEventListener('change', () => { if (sincronizando) return; inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });
     document.querySelectorAll<HTMLButtonElement>('.hx-chip').forEach((b) => b.addEventListener('click', () => { meta.value = b.dataset.meta!; inicio(); f.requestSubmit(); }));
     f.addEventListener('submit', (e) => {
-      e.preventDefault(); erro.hidden = true;
+      e.preventDefault(); limpaErro();
       const x = ler(); if (!x) return;
       ultimo = x; render(); res.hidden = false; res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' });
       salvaUrl();
@@ -271,6 +279,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       const r = f.querySelector<HTMLInputElement>('input[name="formato"]:checked');
       if (r) { formato(r.value, true); sincronizando = true; sel.dispatchEvent(new Event('change')); sincronizando = false; }
     });
+    anunciaCargas = true;
   </script>
 </Base>
 
@@ -344,4 +353,6 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx table.dados.hx-pesos th small { font-weight: 400; color: var(--cinza, #4b5563); }
   @media (min-width: 720px) { .hx .hx-mt-bts { grid-template-columns: auto 1fr; align-items: center; gap: 18px; } .hx .hx-wa { display: inline-flex; padding-left: 22px; padding-right: 22px; } }
   @media print { .hx .hx-res { background: #fff; color: #000; padding: 0; } .hx .hx-res h2, .hx .hx-t tbody th, .hx .hx-nums b, .hx .hx-t td b { color: #000; } .hx .hx-nums div, .hx .hx-aviso { background: #fff; border: 1px solid #999; } .hx .hx-t tr.hx-c th, .hx .hx-t tr.hx-c td, .hx .hx-nums small, .hx .hx-t thead th, .hx .hx-t tbody th small { color: #333; } .hx .resposta, .hx .prosa, .hx .perguntas, .hx .leia-tambem, .hx .cab-pag .linha-fina { display: none; } }
+  .hx [aria-invalid=true]{border-color:#B42318;border-width:2px}
+  .hx .hx-erro{margin:8px 0 0}
 </style>

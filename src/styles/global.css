@@ -157,7 +157,7 @@ table.dados .nao{color:var(--cinza)}
 .campos>*{min-width:0}
 label.campo{display:block}
 label.campo>span{display:block;margin-bottom:5px;color:var(--cinza)}
-select,input[type=text],input[type=search]{width:100%;font-family:var(--display);font-size:16px;font-weight:600;padding:12px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff;color:var(--tinta)}
+select,input[type=text],input[type=search]{width:100%;font-family:var(--display);font-size:16px;font-weight:600;padding:12px;border:1px solid #8A8170;border-radius:var(--raio);background:#fff;color:var(--tinta)}
 select{padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101B2D' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
 .chips legend{padding:0;margin-bottom:8px;color:var(--cinza)}
