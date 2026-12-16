@@ -27,7 +27,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-16
 ---
 
 > **Transparência.** O Montinho, personal que trabalha em Alphaville, edita este guia. O quadro com o serviço dele, lá embaixo, é propaganda.
@@ -65,7 +65,7 @@ As academias de residencial variam bastante. Algumas têm só esteira, bicicleta
 
 Se o seu objetivo pede cargas que a sala do condomínio não oferece, dá para combinar os dois formatos: parte da semana em casa, parte numa academia. Três opções com ficha no guia entram nessa conta:
 
-- [Ironberg](/academias/ironberg-alphaville/), na Estrada da Aldeinha: só musculação, aberta 24 horas e com estacionamento gratuito de mais de 1.000 vagas. É uma das raras academias que explicam em público o acesso do personal externo: a casa cobra dele uma taxa fixa, com valor revelado só na unidade.
+- [Ironberg](/academias/ironberg-alphaville/), na Estrada da Aldeinha: só musculação, aberta 24 horas e com estacionamento gratuito de mais de 1.000 vagas. É uma das raras academias que explicam em público o acesso do personal externo: a casa cobra dele uma taxa fixa de R$ 1.000 por mês, segundo a ficha do guia.
 - [Gaviões 24h](/academias/gavioes-24h-alphaville/), na Avenida Juruá: funciona 24 horas de segunda a sábado; no domingo, as fontes divergem.
 - [Arena 18](/academias/arena-18-alphaville/), no Melville Empresarial: abre até as 18h no domingo. **Relação comercial:** o Montinho atende alunos lá.
 

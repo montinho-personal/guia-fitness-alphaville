@@ -1,0 +1,77 @@
+nome: 'Studio Corpore Aldeia'
+regiao: barueri
+bairro: 'Aldeia da Serra'
+tipo: estudio
+resumo: 'Estúdio de pilates na Av. Mirim, 56, na Aldeia da Serra, aberto das 7h às 21h nos dias úteis e no sábado de manhã; no Wellhub, só a partir do Diamond+.'
+endereco: 'Av. Mirim, 56 - sala 2 - Aldeia da Serra, Barueri - SP, 06429-140'
+geo:
+  lat: -23.4905343
+  lng: -46.9559821
+horario:
+  seg:
+  - 07:00-21:00
+  ter:
+  - 07:00-21:00
+  qua:
+  - 07:00-21:00
+  qui:
+  - 07:00-21:00
+  sex:
+  - 07:00-19:00
+  sab:
+  - 07:00-12:00
+  dom: []
+horario_status:
+  dom: fechado
+modalidades:
+- pilates
+atividades_listadas:
+- 'Pilates'
+comodidades:
+- 'Ar condicionado'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates"]
+  musculacao: false
+  conferido_em: '2026-12-16'
+  plano_minimo: Diamond+
+  preco_plano: R$ 779,99
+  url: https://wellhub.com/pt-br/search/partners/studio-corpore-aldeia-aldeia-da-serra/
+mensalidade: null
+site: https://www.instagram.com/studiocorporealdeia/
+telefone: '(11) 99785-9409'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do estúdio no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/studio-corpore-aldeia-aldeia-da-serra/
+  conferido_em: '2026-12-16'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- Grade de aulas e tipo de pilates (aparelho ou solo)
+- TotalPass
+perguntas:
+- p: Onde fica o Studio Corpore Aldeia?
+  r: 'Na Av. Mirim, 56, sala 2, na Aldeia da Serra, do lado de Barueri, segundo o Wellhub (16/12/2026).'
+- p: Qual o horário do Studio Corpore Aldeia?
+  r: 'Das 7h às 21h de segunda a quinta, das 7h às 19h na sexta e das 7h ao meio-dia no sábado. No domingo, fechado. Horário do Wellhub, conferido em 16/12/2026.'
+- p: O Studio Corpore Aldeia aceita Wellhub?
+  r: 'Aceita, mas só a partir do Diamond+, de R$ 779,99 por mês (16/12/2026), um dos planos mais caros do agregador. Para pilates frequente, vale comparar com o preço do pacote direto no estúdio.'
+analise:
+- 'É, até aqui, a única ficha do guia dentro da Aldeia da Serra: as academias do bairro que aparecem no mapa do Google não têm fonte própria aberta para conferência.'
+- 'Só pilates, sem musculação. A entrada pelo Wellhub é alta (Diamond+), bem acima do Silver, que dá acesso à maioria das academias da região.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-16'
+atualizado_em: '2026-12-16'
