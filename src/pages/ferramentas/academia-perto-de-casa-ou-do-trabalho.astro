@@ -228,7 +228,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       if (ben) partes.push('Só as que informam plano do Wellhub ou do TotalPass.');
       if (!musc) partes.push('Inclui boxes e estúdios.');
       if (soPreco) partes.push('Só as que publicam a mensalidade.');
-      if (!total && an.maisPertoCasa) partes.push(`A mais próxima de onde você sai é ${an.maisPertoCasa.lugar.nome}, a cerca de ${distTexto(an.maisPertoCasa.dCasa)}. ${dicaSemResultado(an.maisPertoCasa.dCasa, raio, !!q || ben || soPreco)}`);
+      if (!total && an.maisPertoRota) { const m = an.maisPertoRota; partes.push(`${m.onde === 'caminho' ? `A mais perto da rota é ${m.item.lugar.nome}, com desvio de cerca de` : `A mais próxima de onde você ${m.onde === 'casa' ? 'sai' : 'vai'} é ${m.item.lugar.nome}, a cerca de`} ${distTexto(m.d)}. ${dicaSemResultado(m.d, raio, !!q || ben || soPreco)}`); }
       $('cm-resumo').textContent = partes.join(' ');
       $('cm-grupos').innerHTML = bloco(B ? 'Perto de onde você sai' : 'As mais próximas', `Até ${distTexto(raio)} em linha reta.`, an.casa, 'casa') + bloco('Perto de onde você vai', `Até ${distTexto(raio)} em linha reta.`, an.trabalho, 'trabalho') + bloco('No caminho', `Desvio de até ${distTexto(raio)} em relação ao trajeto direto.`, an.caminho, 'caminho');
       const arena = J.U.find((u) => u.destaque);

@@ -232,10 +232,12 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     // ---------- modo "Qual plano cobre as duas?" ----------
     const porId = (id: string) => J.academias.find((a) => a.id === id);
     const sa = $('par-a') as HTMLSelectElement, sb = $('par-b') as HTMLSelectElement, sm = $('par-mod') as HTMLSelectElement;
+    let avisoSem = ''; // QA 18: academia que veio do comparador sem Wellhub nem TotalPass não tem opção no seletor; o motivo aparece aqui
     function comparar(registrar = true) {
       const a = porId(sa.value), b = porId(sb.value); const out = $('par-res');
       const urlPar = () => { const q = new URLSearchParams({ modo: 'par' }); if (a) q.set('a', a.id); if (b) q.set('b', b.id); if (sm.value !== 'musculacao') q.set('mod', sm.value); history.replaceState(null, '', `?${q}`); };
-      if (!a || !b) { out.innerHTML = '<p class="nota-pq">Escolha as duas unidades.</p>'; urlPar(); return; }
+      if (!a || !b) { out.innerHTML = `${avisoSem}<p class="nota-pq">Escolha as duas unidades.</p>`; urlPar(); return; }
+      avisoSem = '';
       if (a.id === b.id) { out.innerHTML = '<p class="nota-pq">Escolha duas unidades diferentes.</p>'; urlPar(); return; }
       const mod = sm.value; const rot = J.mods[mod].toLowerCase();
       const cards = (['Wellhub', 'TotalPass'] as Beneficio[]).map((bn) => {
@@ -262,10 +264,16 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
     // ---------- estado inicial pela URL ----------
     opcoesPlano(p.get('plano') || '');
-    if (p.get('mod') && J.mods[p.get('mod')!]) { selMod.value = p.get('mod')!; sm.value = p.get('mod')!; }
+    if (p.get('mod') && Object.hasOwn(J.mods, p.get('mod')!)) { selMod.value = p.get('mod')!; sm.value = p.get('mod')!; }
     if (p.get('reg') && document.querySelector(`button[data-reg="${CSS.escape(p.get('reg')!)}"]`)) { reg = p.get('reg')!; document.querySelectorAll('[data-reg]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.reg === reg)); }); }
     if (p.get('modo') === 'par' || (p.get('a') && p.get('b'))) {
-      if (porId(p.get('a') || '')) sa.value = p.get('a')!; if (porId(p.get('b') || '')) sb.value = p.get('b')!;
+      const sem: string[] = [];
+      for (const [sel, k] of [[sa, 'a'], [sb, 'b']] as const) {
+        const id = p.get(k) || '', ac = porId(id);
+        if (!ac) continue;
+        if ([...sel.options].some((o) => o.value === id)) sel.value = id; else sem.push(ac.nome);
+      }
+      if (sem.length) avisoSem = `<p class="par-nao">${sem.map(esc).join(' e ')} não ${sem.length > 1 ? 'aparecem' : 'aparece'} no Wellhub nem no TotalPass pelas fichas do guia. Escolha outra unidade para comparar.</p>`;
       abrir(1);
       if (p.get('de') === 'comparador') ev('beneficio_aberto', { origem: 'comparador' });
     } else abrir(0);
