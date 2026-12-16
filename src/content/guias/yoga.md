@@ -29,7 +29,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-17
-atualizado_em: 2026-11-18
+atualizado_em: 2026-12-16
 perguntas:
   - p: "Onde fazer yoga em Alphaville?"
     r: "Estúdios com ficha no guia: Essência Prem, na Praça dos Gerânios, no Centro Comercial Alphaville, e Espaço Renata Sanches, no Alpha Square Mall, na Av. Sagitário. Entre as academias, SIX, Gaviões 24h e 24h Premium têm yoga na grade."
@@ -40,7 +40,7 @@ perguntas:
   - p: "Tem hatha yoga em Barueri?"
     r: "Sim. O Yogar Barueri, na Rua Damião Fernandes, perto do centro, dá aulas de hatha yoga e yoga restaurativa de segunda a quinta. Em Alphaville, o Essência Prem também lista hatha yoga."
   - p: "Dá para fazer yoga pelo Wellhub ou TotalPass em Alphaville?"
-    r: "Sim. No Wellhub, o Yogar Barueri entra pelo Silver+ (R$ 199,99 por mês) e o Essência Prem e o Espaço Renata Sanches pelo Gold (R$ 319,99). No TotalPass, o Essência Prem e o Khora Alphaville entram pelo TP 4 (R$ 299,90)."
+    r: "Sim. No Wellhub, o Yogar Barueri entra pelo Silver+ (R$ 199,99 por mês) e o Essência Prem e o Espaço Renata Sanches pelo Gold (R$ 319,99). No TotalPass, o Essência Prem entra pelo TP 3 (R$ 199,90) e o Khora Alphaville pelo TP 4 (R$ 299,90)."
   - p: "Tem yoga no sábado ou no domingo em Alphaville?"
     r: "Nos estúdios, só de manhã no sábado: Essência Prem das 8h ao meio-dia e Espaço Renata Sanches das 10h ao meio-dia. No domingo, nenhum estúdio conferido tem horário confirmado; a SIX abre das 8h às 14h, mas confira se há aula de yoga."
   - p: "A Yoga Alphaville de Salvador ou de Nova Lima é a mesma?"
@@ -79,7 +79,7 @@ No estúdio, a turma é menor e a aula costuma ter um estilo definido, como hath
 | Lugar | Wellhub | TotalPass |
 |---|---|---|
 | Yogar Barueri | Silver+ (R$ 199,99) | não consta |
-| Essência Prem | Gold (R$ 319,99) | TP 4 (R$ 299,90) |
+| Essência Prem | Gold (R$ 319,99) | TP 3 (R$ 199,90) |
 | Espaço Renata Sanches | Gold (R$ 319,99) | não consta |
 | Khora Alphaville | não consta | TP 4 (R$ 299,90) |
 

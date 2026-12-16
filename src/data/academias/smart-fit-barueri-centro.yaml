@@ -40,12 +40,12 @@ comodidades:
 agregadores:
 - nome: TotalPass
   situacao: confirmada
-  planos: ["TP 1+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7", "TP 2", "TP 2+"]
+  planos: ["TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Musculação", "indoor bike", "Ginástica", "Smart Box"]
   musculacao: true
-  conferido_em: '2026-11-17'
-  plano_minimo: TP 1+
-  preco_plano: R$ 89,90
+  conferido_em: '2026-12-16'
+  plano_minimo: TP 2
+  preco_plano: R$ 119,90
   url: https://totalpass.com/br/academias/smart-fit-barrueri-centro/
 mensalidade:
   valor: a partir de R$ 139,90
@@ -94,7 +94,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-16'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

@@ -28,6 +28,8 @@ export interface Analise<T extends Lugar> {
   casa: Item<T>[]; trabalho: Item<T>[]; caminho: Item<T>[];
   /** A mais próxima de cada ponto, mesmo fora do raio: para a mensagem de "nada dentro do raio". */
   maisPertoCasa: Item<T> | null; maisPertoTrabalho: Item<T> | null;
+  /** A que entraria primeiro se a distância aumentasse, olhando os dois pontos e o desvio (QA 18): `d` é a distância que decide. */
+  maisPertoRota: { item: Item<T>; d: number; onde: 'casa' | 'trabalho' | 'caminho' } | null;
 }
 
 const destaquePrimeiro = <T extends Lugar>(xs: Item<T>[]) => xs.slice().sort((a, b) => Number(!!b.lugar.destaque) - Number(!!a.lugar.destaque));
@@ -52,6 +54,12 @@ export function analisar<T extends Lugar>(casa: Ponto, trabalho: Ponto | null, l
     trajeto: trabalho ? distKm(casa, trabalho) : null,
     casa: destaquePrimeiro(gCasa), trabalho: destaquePrimeiro(gTrab), caminho: destaquePrimeiro(gCam),
     maisPertoCasa: porCasa[0] ?? null, maisPertoTrabalho: porTrab[0] ?? null,
+    maisPertoRota: itens.reduce<Analise<T>['maisPertoRota']>((m, x) => {
+      const opc: [number, 'casa' | 'trabalho' | 'caminho'][] = [[x.dCasa, 'casa']];
+      if (x.dTrabalho !== null) opc.push([x.dTrabalho, 'trabalho'], [x.desvio!, 'caminho']);
+      const [d, onde] = opc.reduce((a, b) => (b[0] < a[0] ? b : a));
+      return !m || d < m.d ? { item: x, d, onde } : m;
+    }, null),
   };
 }
 

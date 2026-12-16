@@ -34,6 +34,11 @@ export function cobreModalidade(e: EntradaBen, mod: string): boolean | null {
   return e.atividades.some((x) => m.re.test(x));
 }
 
+/** QA 18: a página do benefício lista musculação, mas a ficha não conta o lugar como academia de musculação (estúdio ou box). */
+export function listaMasNaoConta(e: EntradaBen | null | undefined, mod: string): boolean {
+  return !!e && mod === 'musculacao' && e.musculacao === false && (e.atividades ?? []).some((x) => MODS_BEN.musculacao.re.test(x));
+}
+
 export type EstadoCob = 'confirmada' | 'outra-modalidade' | 'nao-aceita' | 'a-confirmar';
 
 /** Situação da unidade no benefício e na modalidade. Sem entrada na ficha: a confirmar (não "não aceita"). */
@@ -83,7 +88,7 @@ export function planoComum(a: EntradaBen[], b: EntradaBen[], ben: Beneficio, mod
   }
   // Primeiro o que torna a dupla incompatível nas duas unidades; só depois o que deixa pendente (a ordem não muda o resultado).
   for (const [c, n] of [[ca, nomes[0]], [cb, nomes[1]]] as const) {
-    if (c.estado === 'outra-modalidade') return { tipo: 'incompativel', motivo: `${n} aceita o ${ben}, mas a página do benefício não lista ${rot}.` };
+    if (c.estado === 'outra-modalidade') return { tipo: 'incompativel', motivo: listaMasNaoConta(c.e, mod) ? `${n} aceita o ${ben}, e a página do benefício cita musculação, mas o guia não conta o lugar como academia de musculação (é estúdio ou box).` : `${n} aceita o ${ben}, mas a página do benefício não lista ${rot}.` };
   }
   for (const [c, n] of [[ca, nomes[0]], [cb, nomes[1]]] as const) {
     if (c.estado === 'a-confirmar') return { tipo: 'pendente', motivo: c.e ? `A página do ${ben} de ${n} não detalha as atividades.` : `${n} não aparece no catálogo do ${ben} conferido pelo guia; confirme no aplicativo.` };

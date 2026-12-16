@@ -703,3 +703,54 @@ test('QA17: acessibilidade da Hyrox e do condomínio (erro junto ao campo, sem r
   assert.ok(tc.includes('id="tc-anuncio" aria-live="polite"'));
   assert.match(readFileSync('src/styles/global.css', 'utf8'), /input\[type=search\]\{[^}]*border:1px solid #8A8170/);
 });
+
+// ---------- QA 18 (16/12/2026): academia perto de casa ou do trabalho e buscador Wellhub e TotalPass ----------
+import { analisar as analisarQA18, dicaSemResultado as dicaQA18 } from '../src/lib/caminho.ts';
+
+test('QA18: sem resultado com dois pontos, a dica olha o ponto mais perto de uma academia (não só a saída)', () => {
+  const casa = { lat: -23.40, lng: -46.95 }, trab = { lat: -23.50, lng: -46.85 };
+  const lugares = [{ id: 'x', nome: 'X', lat: -23.503, lng: -46.853 }, { id: 'y', nome: 'Y', lat: -23.39, lng: -46.96 }] as any;
+  const an = analisarQA18(casa as any, trab as any, lugares, 0.2);
+  assert.equal(an.casa.length + an.trabalho.length + an.caminho.length, 0);
+  assert.equal(an.maisPertoRota!.item.lugar.id, 'x');
+  assert.equal(an.maisPertoRota!.onde, 'trabalho');
+  assert.ok(an.maisPertoRota!.d < 0.5);
+  assert.equal(dicaQA18(an.maisPertoRota!.d, 0.2, true), 'Aumente a distância para vê-la.');
+  // Sem destino, continua sendo a mais próxima da saída.
+  const so = analisarQA18(casa as any, null, lugares, 0.2);
+  assert.equal(so.maisPertoRota!.onde, 'casa');
+  assert.equal(so.maisPertoRota!.item.lugar.id, 'y');
+  const pg = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
+  assert.ok(pg.includes('an.maisPertoRota') && !pg.includes('dicaSemResultado(an.maisPertoCasa'));
+});
+
+test('QA18: buscador de benefícios ignora mod com nome de propriedade e explica academia sem benefício vinda do comparador', () => {
+  const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.ok(wt.includes("Object.hasOwn(J.mods, p.get('mod')!)") && !wt.includes("J.mods[p.get('mod')!]"));
+  assert.ok(wt.includes('avisoSem') && wt.includes('não ${sem.length > 1'));
+  assert.ok(!/<th scope="row">\{planos\.\w+\.planos\[i\]\?\.\[0\] \?\? ''\}<\/th>/.test(wt), 'cabeçalho de linha vazio na tabela de planos');
+  assert.ok(wt.includes('<div class="par-card"><h3>'), 'cartão do modo par sem pular de h2 para h4');
+});
+
+test('QA18: acessibilidade do caminho (anúncio da busca refeita, erro some ao corrigir) e seletor sem corte', () => {
+  const pg = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
+  assert.ok(pg.includes('id="cm-anuncio" aria-live="polite"'));
+  assert.ok(pg.includes('else if (!erro.hidden) limparErro()'));
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  const sv = css.match(/\n\.sel-valor\{[^}]*\}/)![0];
+  assert.ok(!sv.includes('nowrap') && sv.includes('line-clamp:3'));
+});
+
+test('QA18: unidade que o benefício lista com musculação, mas a ficha não conta, não vira "não lista musculação"', async () => {
+  const { planoComum, listaMasNaoConta } = await import('../src/lib/beneficios.ts');
+  const estudio = [{ nome: 'Wellhub', situacao: 'confirmada', plano_minimo: 'Silver+', atividades: ['Musculação', 'Pilates'], musculacao: false }] as any;
+  const academia = [{ nome: 'Wellhub', situacao: 'confirmada', plano_minimo: 'Silver', atividades: ['Musculação'], musculacao: true }] as any;
+  assert.equal(listaMasNaoConta(estudio[0], 'musculacao'), true);
+  assert.equal(listaMasNaoConta(estudio[0], 'pilates'), false);
+  assert.equal(listaMasNaoConta({ ...estudio[0], atividades: ['Pilates'] }, 'musculacao'), false);
+  const r = planoComum(estudio, academia, 'Wellhub', 'musculacao', ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold'], ['Estúdio', 'Academia']);
+  assert.equal(r.tipo, 'incompativel');
+  assert.ok(r.tipo === 'incompativel' && /cita musculação/.test(r.motivo) && !/não lista/.test(r.motivo));
+  const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.ok(wt.includes("listaMasNaoConta(l.e, 'musculacao')") && wt.includes('listaMasNaoConta(c.e, mod)'));
+});

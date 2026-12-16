@@ -34,7 +34,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-11
-atualizado_em: 2026-12-11
+atualizado_em: 2026-12-16
 perguntas:
   - p: "Onde fica a Cruz Preta, em Barueri?"
     r: "O Trevo da Cruz Preta fica na Vila Pindorama, segundo o OpenStreetMap. A SkyFit da Estrada dos Romeiros fica a cerca de 60 metros dele, e a Panobianco da Av. Capitão Francisco César, a pouco mais de 200 metros. Nas buscas, academias da Vila Pindorama e do Jardim Regina Alice aparecem como \"da Cruz Preta\"."
@@ -43,7 +43,7 @@ perguntas:
   - p: "A Panobianco da Cruz Preta aceita Wellhub?"
     r: "Aceita. A Panobianco Capitão Francisco, na Av. Capitão Francisco César, 225, entra no Wellhub pelo Basic (R$ 69,99). Abre das 5h à meia-noite de segunda a quinta, das 7h às 22h na sexta, das 8h às 17h no sábado e das 8h às 14h no domingo."
   - p: "A SkyFit da Cruz Preta aceita TotalPass?"
-    r: "Aceita. A SkyFit Estrada dos Romeiros entra pelo TP 1+ do TotalPass (R$ 89,90) e pelo Basic+ do Wellhub (R$ 99,99). É a academia mais próxima do trevo, no número 1565 da Estrada dos Romeiros."
+    r: "Aceita. A SkyFit Estrada dos Romeiros entra pelo TP 2 do TotalPass (R$ 119,90) e pelo Basic+ do Wellhub (R$ 99,99). É a academia mais próxima do trevo, no número 1565 da Estrada dos Romeiros."
   - p: "Quanto custa academia na Cruz Preta?"
     r: "Nenhuma das academias da região publica a mensalidade da unidade; o preço sai na recepção ou no site de cada rede. Pelo Wellhub, a entrada mais barata é o Basic (R$ 69,99), que inclui Academia Corpus, Panobianco Capitão Francisco, On Force e BodyUp."
 ---
@@ -56,7 +56,7 @@ O Trevo da Cruz Preta fica na Vila Pindorama, segundo o OpenStreetMap. Pelas coo
 
 | Lugar | Endereço | Dias úteis | Sábado | Domingo | Benefício |
 |---|---|---|---|---|---|
-| [SkyFit Estrada dos Romeiros](/academias/skyfit-estrada-dos-romeiros/) | Estrada dos Romeiros, 1565 | 5h às 23h | 8h às 17h | 8h às 14h | Basic+ (R$ 99,99) ou TP 1+ (R$ 89,90) |
+| [SkyFit Estrada dos Romeiros](/academias/skyfit-estrada-dos-romeiros/) | Estrada dos Romeiros, 1565 | 5h às 23h | 8h às 17h | 8h às 14h | Basic+ (R$ 99,99) ou TP 2 (R$ 119,90) |
 | [Academia Corpus](/academias/corpus-vila-pindorama/) | R. Tibiriçá, 26 | 5h às 23h | 8h às 14h | Fechada | Basic (R$ 69,99) |
 | [Panobianco Capitão Francisco](/academias/panobianco-capitao-francisco/) | Av. Capitão Francisco César, 225 | 5h à meia-noite | 8h às 17h | 8h às 14h | Basic (R$ 69,99) |
 

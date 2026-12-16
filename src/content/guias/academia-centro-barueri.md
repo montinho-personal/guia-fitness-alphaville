@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-07
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-16
 perguntas:
   - p: "Qual é o valor da mensalidade da Panobianco em Barueri?"
     r: "No site, a rede anuncia o Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses e sem adesão, e o Platinum a R$ 154,90, sem fidelidade. A própria Panobianco pede para confirmar a disponibilidade dos planos em cada unidade; o guia não confirmou o valor praticado na Barueri Centro. Conferido em 14/12/2026."
@@ -72,7 +72,7 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 | Academia | Dias úteis | Sábado | Domingo | Preço publicado | Wellhub | TotalPass |
 |---|---|---|---|---|---|---|
 | Panobianco | 5h às 23h59 (sexta até 23h) | 8h às 17h | 8h às 14h | R$ 119,90 (rede) | Basic | — |
-| Smart Fit | 5h às 23h59 | 8h às 17h | 8h às 14h | R$ 139,90 | — | TP 1+ |
+| Smart Fit | 5h às 23h59 | 8h às 17h | 8h às 14h | R$ 139,90 | — | TP 2 |
 | Primax | 6h às 22h | 7h às 13h | Fechada | Não publica | Basic+ | TP 2 |
 | Texfit | 5h às 22h | 8h às 16h | 10h às 14h | Não publica | Silver+ | — |
 
@@ -84,7 +84,7 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 
 **Aulas além do salão:** a Panobianco tem lutas, power bike, aulas de dança e área infantil na lista da página. A Primax tem pilates, zumba, forró, axé e HIIT. A Texfit lista pilates, pole dance, bike e dança. A Smart Fit tem musculação, bike e ginástica.
 
-**Benefício da empresa:** com Wellhub Basic, só a Panobianco entra; com Basic+, também a Primax; a Texfit pede Silver+. No TotalPass, a Smart Fit entra pelo TP 1+ e a Primax pelo TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+**Benefício da empresa:** com Wellhub Basic, só a Panobianco entra; com Basic+, também a Primax; a Texfit pede Silver+. No TotalPass, a Smart Fit e a Primax entram pelo TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 Para comparar Panobianco com outras redes da cidade, há o guia [Panobianco, Bluefit ou Gaviões](/guias/panobianco-bluefit-ou-gavioes/), e os preços de todas as academias estão em [preços das academias](/academias/precos/).
 

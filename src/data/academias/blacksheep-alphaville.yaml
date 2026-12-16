@@ -45,9 +45,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Cross training", "Hyrox", "Treino funcional", "Treino Híbrido"]
+  atividades: ["Cross training", "Hyrox", "Musculação", "Treino funcional"]
   musculacao: false
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-16'
   plano_minimo: Gold+
   preco_plano: R$ 439,99
   url: https://wellhub.com/pt-br/search/partners/blacksheep-alphaville-alphaville-industrial-barueri/
@@ -121,6 +121,7 @@ proveniencia:
   conferido_em: '2026-12-08'
   nivel: fonte-publica
 divergencias:
+- 'Musculação: em 16/12/2026 a página do Wellhub passou a incluir "Musculação" nas atividades; o guia continua contando o lugar como box, não como academia de musculação, até conferir se há sala de musculação aberta ao aluno do benefício.'
 - 'Horário: o site oficial (página HYROX em Alphaville) dá sábado e domingo das 8h às 10h30; o Wellhub, das 9h às 10h30; o TotalPass, de segunda a quinta até 21h e sexta até 20h. O guia segue o site oficial.'
 - 'Telefone: o site oficial e o TotalPass dão (11) 98836-5137, que é o WhatsApp da unidade; o Wellhub, (11) 97642-8929.'
 horario_fonte:
@@ -140,7 +141,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-08'
+atualizado_em: '2026-12-16'
 acesso_avulso:
 - tipo: aula-experimental
   nome: Aula experimental de HYROX

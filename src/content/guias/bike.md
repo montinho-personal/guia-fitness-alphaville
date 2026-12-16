@@ -33,7 +33,7 @@ perguntas:
   - p: "Quanto custa uma aula no Studio Velocity em Alphaville?"
     r: "O guia não conseguiu conferir. O site do Velocity não abriu na conferência de 06/12/2026, e o estúdio não aparece no Wellhub. Pergunte o valor da aula avulsa e dos pacotes direto ao estúdio."
   - p: "Dá para fazer spinning pelo Wellhub ou TotalPass?"
-    r: "Dá. No Wellhub, a entrada mais barata com bike é a Academia Xandu (Starter, R$ 39,99), seguida das duas Panobianco (Basic, R$ 69,99). Os estúdios pedem planos maiores: Studio Cardiobike no Silver e Soul Ride no Gold. No TotalPass, a Smart Fit Barueri Centro entra pelo TP 1+ (R$ 89,90) e a Meta Fit, em Santana de Parnaíba, pelo TP 2 (R$ 119,90)."
+    r: "Dá. No Wellhub, a entrada mais barata com bike é a Academia Xandu (Starter, R$ 39,99), seguida das duas Panobianco (Basic, R$ 69,99). Os estúdios pedem planos maiores: Studio Cardiobike no Silver e Soul Ride no Gold. No TotalPass, a Smart Fit Barueri Centro e a Meta Fit, em Santana de Parnaíba, entram pelo TP 2 (R$ 119,90)."
   - p: "Quantas aulas de spinning devo fazer por semana?"
     r: "Não existe um número único. A Organização Mundial da Saúde recomenda a adultos de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 de atividade vigorosa, e treino de força em dois ou mais dias. Uma aula de bike costuma ser vigorosa; quantas cabem na sua semana depende do resto do treino e da recuperação."
   - p: "Tem spinning no domingo em Alphaville?"
@@ -49,7 +49,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-06
-atualizado_em: 2026-12-13
+atualizado_em: 2026-12-16
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de bike nem tem relação com os estúdios citados. A Arena 18 aparece primeiro na lista porque é onde ele atende; o bloco dele no rodapé é publicidade.
@@ -88,7 +88,7 @@ Na academia, a aula de bike está incluída na mensalidade. Entre as que publica
 
 No estúdio, a cobrança costuma ser por aula ou pacote. Nenhum dos dois estúdios com ficha publica esse valor numa fonte que o guia conseguiu abrir; pergunte o preço da aula avulsa antes de fechar um pacote.
 
-Pelos agregadores, a bike mais barata do Wellhub está na Xandu (plano Starter, R$ 39,99 por mês) e nas Panobianco (Basic, R$ 69,99). No TotalPass, a Smart Fit Barueri Centro entra pelo TP 1+ (R$ 89,90). A [página de Wellhub e TotalPass](/academias/wellhub-totalpass/) mostra o plano de cada lugar.
+Pelos agregadores, a bike mais barata do Wellhub está na Xandu (plano Starter, R$ 39,99 por mês) e nas Panobianco (Basic, R$ 69,99). No TotalPass, a Smart Fit Barueri Centro entra pelo TP 2 (R$ 119,90). A [página de Wellhub e TotalPass](/academias/wellhub-totalpass/) mostra o plano de cada lugar.
 
 ## Primeira aula de spinning: o que levar
 

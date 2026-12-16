@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-16
 perguntas:
   - p: "Qual o horário da Academia Impacto, no Engenho Novo?"
     r: "Pela ficha do guia, das 5h às 22h de segunda a sexta e das 8h às 14h no sábado; no domingo, fecha. Ela fica na Rua Bélgica, 32."
@@ -83,7 +83,7 @@ perguntas:
 
 ## Perto dali: Estrada dos Romeiros e Jardim Regina Alice
 
-- A [SkyFit Estrada dos Romeiros](/academias/skyfit-estrada-dos-romeiros/), no número 1565, abre das 5h às 23h nos dias úteis e também no domingo, e entra pelo TP 1+ do TotalPass ou pelo Basic+ do Wellhub.
+- A [SkyFit Estrada dos Romeiros](/academias/skyfit-estrada-dos-romeiros/), no número 1565, abre das 5h às 23h nos dias úteis e também no domingo, e entra pelo TP 2 do TotalPass ou pelo Basic+ do Wellhub.
 - A [On Force Academia](/academias/on-force-regina-alice/), na Rua Vereador José Vieira, 367, no Jardim Regina Alice, abre das 5h30 às 23h nos dias úteis, tem bike e entra pelo Basic.
 
 ## Antes de fechar

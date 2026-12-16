@@ -1,8 +1,8 @@
 ---
 titulo: "Personal trainer na Smart Fit Barueri Centro: horário e custo"
-descricao: "Smart Fit da Av. Vinte e Seis de Março: aberta das 5h à meia-noite, com bike, TotalPass a partir do TP 1+ e regra da rede para personal de fora."
+descricao: "Smart Fit da Av. Vinte e Seis de Março: aberta das 5h à meia-noite, com bike, TotalPass a partir do TP 2 e regra da rede para personal de fora."
 h1: "Personal trainer na Smart Fit Barueri Centro"
-resposta: "A Smart Fit Barueri Centro não informa se aceita profissional trazido pelo aluno, e a eventual taxa também não aparece nas fontes: tudo isso se resolve na unidade. Ela funciona das 5h à meia-noite nos dias úteis, tem indoor bike na grade e entra no TotalPass a partir do plano TP 1+, de R$ 89,90."
+resposta: "A Smart Fit Barueri Centro não informa se aceita profissional trazido pelo aluno, e a eventual taxa também não aparece nas fontes: tudo isso se resolve na unidade. Ela funciona das 5h à meia-noite nos dias úteis, tem indoor bike na grade e entra no TotalPass a partir do plano TP 2, de R$ 119,90."
 cluster: D
 secao: guias
 palavra_chave: personal trainer smart fit barueri centro
@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-16
 ---
 
 > **Transparência.** O Guia Fitness Alphaville pertence ao Montinho, que dá aulas como personal em Barueri. O bloco assinado por ele, lá embaixo, é propaganda.
@@ -44,7 +44,7 @@ A [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/) fica na Av. V
 | Domingo e feriados | 8h às 14h |
 | Plano Fit | R$ 139,90/mês com fidelidade, só esta unidade |
 | Plano Black | R$ 139,90/mês nos primeiros 12 meses (depois R$ 159,90), adesão grátis, rede inteira |
-| TotalPass | a partir do TP 1+, R$ 89,90 |
+| TotalPass | a partir do TP 2, R$ 119,90 |
 | Estacionamento | não consta na fonte |
 
 ![Antes e depois do Montinho, personal trainer em Barueri: acima do peso na juventude e, hoje, com o corpo definido pela musculação](../../assets/montinho/montinho-antes-depois-praia-academia.jpg)
@@ -65,7 +65,7 @@ O site oferece um medidor de ocupação da unidade em tempo real. Para quem vai 
 
 ## Quanto sai no fim do mês
 
-O caminho mais barato registrado na ficha é o TotalPass, a partir de R$ 89,90 no TP 1+. Pela própria Smart Fit, o Fit sai a R$ 139,90 mensais com fidelidade e prende você a esta academia; sem fidelidade, são R$ 20 a mais. Quem quer circular por outras unidades precisa do Black. A rede informa que os preços exibidos são promocionais.
+O caminho mais barato registrado na ficha é o TotalPass, a partir de R$ 119,90 no TP 2. Pela própria Smart Fit, o Fit sai a R$ 139,90 mensais com fidelidade e prende você a esta academia; sem fidelidade, são R$ 20 a mais. Quem quer circular por outras unidades precisa do Black. A rede informa que os preços exibidos são promocionais.
 
 Sobre essa base, some o pagamento do seu personal e a taxa de acesso que a academia talvez cobre dele. Para comparar, use a [tabela de preços](/academias/precos/), o resumo sobre [Wellhub e TotalPass](/academias/wellhub-totalpass/) e o comparativo [Smart Fit ou Gaviões](/guias/smart-fit-ou-gavioes/).
 

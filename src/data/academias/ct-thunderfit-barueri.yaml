@@ -50,10 +50,10 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["20 min Workout", "Cross training", "Levantamento de peso"]
+  atividades: ["Cross training", "Levantamento de peso", "Musculação"]
   musculacao: false
   condicoes: ["É necessário agendamento para participar das atividades, segundo o Wellhub."]
-  conferido_em: '2026-12-13'
+  conferido_em: '2026-12-16'
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/ct-thunderfit/
@@ -74,6 +74,7 @@ proveniencia:
   conferido_em: '2026-12-13'
   nivel: fonte-publica
 divergencias:
+- 'Musculação: em 16/12/2026 a página do Wellhub passou a incluir "Musculação" nas atividades; o guia continua contando o lugar como box, não como academia de musculação, até conferir se há sala de musculação aberta ao aluno do benefício.'
 - 'Endereço: o Wellhub dá o mesmo endereço e o mesmo ponto no mapa do CT Cícero Costha (muay thai e boxe), na Rua Mar Morto, 125. São páginas, telefones e atividades diferentes; o guia trata como dois negócios no mesmo endereço (13/12/2026).'
 - 'Horário: o Wellhub lista faixas de aula de uma hora (6h às 9h, 12h às 13h e 17h às 21h nos dias úteis; 8h30 às 11h no sábado). A ficha junta as faixas seguidas; fora delas, não há aula listada.'
 pendencias:
@@ -96,4 +97,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-13'
-atualizado_em: '2026-12-13'
+atualizado_em: '2026-12-16'

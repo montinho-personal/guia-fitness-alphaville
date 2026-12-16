@@ -7,7 +7,7 @@ import LeiaTambem from '../../components/LeiaTambem.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import planos from '../../data/planos-agregadores.json';
 import { academias, urlAcademia, REGIOES, dataLonga, dataCurta, dataIso, type Academia } from '../../lib/dados';
-import { BENEFICIOS, MODS_BEN, cobreModalidade, planosQueAcessam, type Beneficio, type EntradaBen } from '../../lib/beneficios';
+import { BENEFICIOS, MODS_BEN, cobreModalidade, listaMasNaoConta, planosQueAcessam, type Beneficio, type EntradaBen } from '../../lib/beneficios';
 import { politicaPE } from '../../lib/personal';
 
 const URL_PAG = '/academias/wellhub-totalpass/';
@@ -108,7 +108,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                       <span class="bn-local">{d.bairro} · {REGIOES[d.regiao].nome}</span>
                       <span class="bn-plano">A partir do <strong>{l.e.plano_minimo}</strong>{PRECO[ben][l.e.plano_minimo] && <> · R$ {PRECO[ben][l.e.plano_minimo]}/mês de referência</>}</span>
                     </div>
-                    <p class="bn-mod" data-musc={l.mods.includes('musculacao') ? '1' : '0'}>{l.mods.includes('musculacao') ? 'Musculação incluída' : 'Sem musculação na lista do benefício'}{l.mods.filter((m) => m !== 'musculacao').length > 0 && <> · também {l.mods.filter((m) => m !== 'musculacao').map((m) => MODS_BEN[m].rotulo.toLowerCase()).join(', ')}</>}</p>
+                    <p class="bn-mod" data-musc={l.mods.includes('musculacao') ? '1' : '0'}>{l.mods.includes('musculacao') ? 'Musculação incluída' : listaMasNaoConta(l.e, 'musculacao') ? 'O benefício cita musculação, mas o guia não conta o lugar como academia de musculação' : 'Sem musculação na lista do benefício'}{l.mods.filter((m) => m !== 'musculacao').length > 0 && <> · também {l.mods.filter((m) => m !== 'musculacao').map((m) => MODS_BEN[m].rotulo.toLowerCase()).join(', ')}</>}</p>
                     {(l.e.nota || (l.e.condicoes ?? []).length > 0) && <ul class="bn-cond">{l.e.nota && <li>{l.e.nota}</li>}{(l.e.condicoes ?? []).map((c) => <li>{c}</li>)}</ul>}
                     {ben === 'TotalPass' && l.e.planos && <p class="bn-planos">Planos que dão acesso: {l.acessam.join(', ')}</p>}
                     <p class="bn-meta">Conferido em {l.e.conferido_em ? dataCurta(new Date(l.e.conferido_em as any)) : dataCurta(l.ben === 'TotalPass' ? confTP : conf)} · <a href={l.e.url} rel="nofollow noopener" target="_blank">página da unidade no {ben}</a></p>
@@ -152,7 +152,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       <table class="dados">
         <caption>Preço mensal de referência exibido nas páginas de parceiros, consultadas em {confTexto}. O valor final depende do acordo com a sua empresa.</caption>
         <thead><tr><th scope="col">Wellhub</th><th scope="col">Por mês</th><th scope="col">TotalPass</th><th scope="col">Por mês</th></tr></thead>
-        <tbody>{Array.from({ length: Math.max(planos.wellhub.planos.length, planos.totalpass.planos.length) }, (_, i) => <tr><th scope="row">{planos.wellhub.planos[i]?.[0] ?? ''}</th><td>{planos.wellhub.planos[i] ? `R$ ${planos.wellhub.planos[i][1]}` : ''}</td><th scope="row">{planos.totalpass.planos[i]?.[0] ?? ''}</th><td>{planos.totalpass.planos[i] ? `R$ ${planos.totalpass.planos[i][1]}` : ''}</td></tr>)}</tbody>
+        <tbody>{Array.from({ length: Math.max(planos.wellhub.planos.length, planos.totalpass.planos.length) }, (_, i) => <tr>{planos.wellhub.planos[i] ? <th scope="row">{planos.wellhub.planos[i][0]}</th> : <td></td>}<td>{planos.wellhub.planos[i] ? `R$ ${planos.wellhub.planos[i][1]}` : ''}</td>{planos.totalpass.planos[i] ? <th scope="row">{planos.totalpass.planos[i][0]}</th> : <td></td>}<td>{planos.totalpass.planos[i] ? `R$ ${planos.totalpass.planos[i][1]}` : ''}</td></tr>)}</tbody>
       </table>
     </div>
     <div class="prosa">
@@ -172,7 +172,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
   <script type="application/json" id="bn-dados" set:html={JSON.stringify({ academias: dadosJS, ordem: ORDEM, mods: Object.fromEntries(Object.entries(MODS_BEN).map(([k, m]) => [k, m.rotulo])) })}></script>
   <script>
-    import { planoComum, cobertura, type Beneficio, type EntradaBen } from '../../lib/beneficios';
+    import { planoComum, cobertura, listaMasNaoConta, type Beneficio, type EntradaBen } from '../../lib/beneficios';
     type A = { id: string; nome: string; bairro: string; reg: string; regNome: string; url: string; tipo: string; ags: EntradaBen[] };
     const J = JSON.parse(document.getElementById('bn-dados')!.textContent!) as { academias: A[]; ordem: Record<Beneficio, string[]>; mods: Record<string, string> };
     const ev = (n: string, d: Record<string, string>) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
@@ -232,18 +232,20 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     // ---------- modo "Qual plano cobre as duas?" ----------
     const porId = (id: string) => J.academias.find((a) => a.id === id);
     const sa = $('par-a') as HTMLSelectElement, sb = $('par-b') as HTMLSelectElement, sm = $('par-mod') as HTMLSelectElement;
+    let avisoSem = ''; // QA 18: academia que veio do comparador sem Wellhub nem TotalPass não tem opção no seletor; o motivo aparece aqui
     function comparar(registrar = true) {
       const a = porId(sa.value), b = porId(sb.value); const out = $('par-res');
       const urlPar = () => { const q = new URLSearchParams({ modo: 'par' }); if (a) q.set('a', a.id); if (b) q.set('b', b.id); if (sm.value !== 'musculacao') q.set('mod', sm.value); history.replaceState(null, '', `?${q}`); };
-      if (!a || !b) { out.innerHTML = '<p class="nota-pq">Escolha as duas unidades.</p>'; urlPar(); return; }
+      if (!a || !b) { out.innerHTML = `${avisoSem}<p class="nota-pq">Escolha as duas unidades.</p>`; urlPar(); return; }
+      avisoSem = '';
       if (a.id === b.id) { out.innerHTML = '<p class="nota-pq">Escolha duas unidades diferentes.</p>'; urlPar(); return; }
       const mod = sm.value; const rot = J.mods[mod].toLowerCase();
       const cards = (['Wellhub', 'TotalPass'] as Beneficio[]).map((bn) => {
         const r = planoComum(a.ags, b.ags, bn, mod, J.ordem[bn], [a.nome, b.nome]);
-        const linha = (x: A) => { const c = cobertura(x.ags, bn, mod); return `<li><strong>${esc(x.nome)}:</strong> ${c.e && c.estado === 'confirmada' ? `a partir do ${esc(c.e.plano_minimo)}${(c.e.condicoes ?? []).length || c.e.nota ? ` <small>(${esc([c.e.nota, ...(c.e.condicoes ?? [])].filter(Boolean).join(' '))})</small>` : ''}` : c.estado === 'outra-modalidade' ? `aceita o ${bn}, sem ${esc(rot)} na lista` : c.estado === 'nao-aceita' ? 'não aceita, segundo a fonte' : 'a confirmar'}</li>`; };
+        const linha = (x: A) => { const c = cobertura(x.ags, bn, mod); return `<li><strong>${esc(x.nome)}:</strong> ${c.e && c.estado === 'confirmada' ? `a partir do ${esc(c.e.plano_minimo)}${(c.e.condicoes ?? []).length || c.e.nota ? ` <small>(${esc([c.e.nota, ...(c.e.condicoes ?? [])].filter(Boolean).join(' '))})</small>` : ''}` : c.estado === 'outra-modalidade' ? (listaMasNaoConta(c.e, mod) ? `aceita o ${bn}; cita musculação, mas o guia não conta como academia de musculação` : `aceita o ${bn}, sem ${esc(rot)} na lista`) : c.estado === 'nao-aceita' ? 'não aceita, segundo a fonte' : 'a confirmar'}</li>`; };
         const topo = r.tipo === 'comum' ? `<p class="par-ok">✓ O <strong>${esc(r.plano)}</strong> cobre as duas${r.planos.length > 1 ? `; ${esc(r.planos.slice(1).join(', '))} também` : ''}.</p>`
           : r.tipo === 'incompativel' ? `<p class="par-nao">✕ Nenhum plano cobre as duas. ${esc(r.motivo)}</p>` : `<p class="par-pend">? Comparação pendente. ${esc(r.motivo)}</p>`;
-        return `<div class="par-card"><h4>${bn === 'Wellhub' ? 'Wellhub (Gympass)' : 'TotalPass'}</h4>${topo}<ul>${linha(a)}${linha(b)}</ul></div>`;
+        return `<div class="par-card"><h3>${bn === 'Wellhub' ? 'Wellhub (Gympass)' : 'TotalPass'}</h3>${topo}<ul>${linha(a)}${linha(b)}</ul></div>`;
       });
       out.innerHTML = `<div class="par-grade">${cards.join('')}</div><p class="par-links"><a href="/ferramentas/comparador/?a=${a.id}&b=${b.id}" data-evento="clique_comparador" data-ref="beneficios">Comparar horário e estrutura das duas</a> · <a href="/ferramentas/custo-para-treinar-em-alphaville/?a=${a.id}&b=${b.id}&de=beneficios" data-evento="clique_calculadora" data-ref="beneficios-par">Simular o custo</a></p>`;
       if (registrar) ev('beneficio_comparacao', { modalidade: mod });
@@ -262,10 +264,16 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
     // ---------- estado inicial pela URL ----------
     opcoesPlano(p.get('plano') || '');
-    if (p.get('mod') && J.mods[p.get('mod')!]) { selMod.value = p.get('mod')!; sm.value = p.get('mod')!; }
+    if (p.get('mod') && Object.hasOwn(J.mods, p.get('mod')!)) { selMod.value = p.get('mod')!; sm.value = p.get('mod')!; }
     if (p.get('reg') && document.querySelector(`button[data-reg="${CSS.escape(p.get('reg')!)}"]`)) { reg = p.get('reg')!; document.querySelectorAll('[data-reg]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.reg === reg)); }); }
     if (p.get('modo') === 'par' || (p.get('a') && p.get('b'))) {
-      if (porId(p.get('a') || '')) sa.value = p.get('a')!; if (porId(p.get('b') || '')) sb.value = p.get('b')!;
+      const sem: string[] = [];
+      for (const [sel, k] of [[sa, 'a'], [sb, 'b']] as const) {
+        const id = p.get(k) || '', ac = porId(id);
+        if (!ac) continue;
+        if ([...sel.options].some((o) => o.value === id)) sel.value = id; else sem.push(ac.nome);
+      }
+      if (sem.length) avisoSem = `<p class="par-nao">${sem.map(esc).join(' e ')} não ${sem.length > 1 ? 'aparecem' : 'aparece'} no Wellhub nem no TotalPass pelas fichas do guia. Escolha outra unidade para comparar.</p>`;
       abrir(1);
       if (p.get('de') === 'comparador') ev('beneficio_aberto', { origem: 'comparador' });
     } else abrir(0);
@@ -314,7 +322,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
   .par-grade{display:grid;gap:12px}
   @media(min-width:700px){.par-grade{grid-template-columns:1fr 1fr}}
   .par-card{background:#fff;border:1px solid #E3DDCF;border-radius:16px;padding:14px 16px}
-  .par-card h4{margin:0 0 8px;font-size:17px}
+  .par-card h3{margin:0 0 8px;font-size:17px}
   .par-card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
   .par-ok,.par-nao,.par-pend{margin:0;font:700 16px/1.35 var(--display);padding:10px 12px;border-radius:10px}
   .par-ok{background:#E3F2E8;color:#1E5631}.par-nao{background:#FBE9E7;color:#8E2A1A}.par-pend{background:#FFF4E0;color:#7A4A0B}
