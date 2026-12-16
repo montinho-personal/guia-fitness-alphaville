@@ -740,3 +740,17 @@ test('QA18: acessibilidade do caminho (anúncio da busca refeita, erro some ao c
   const sv = css.match(/\n\.sel-valor\{[^}]*\}/)![0];
   assert.ok(!sv.includes('nowrap') && sv.includes('line-clamp:3'));
 });
+
+test('QA18: unidade que o benefício lista com musculação, mas a ficha não conta, não vira "não lista musculação"', async () => {
+  const { planoComum, listaMasNaoConta } = await import('../src/lib/beneficios.ts');
+  const estudio = [{ nome: 'Wellhub', situacao: 'confirmada', plano_minimo: 'Silver+', atividades: ['Musculação', 'Pilates'], musculacao: false }] as any;
+  const academia = [{ nome: 'Wellhub', situacao: 'confirmada', plano_minimo: 'Silver', atividades: ['Musculação'], musculacao: true }] as any;
+  assert.equal(listaMasNaoConta(estudio[0], 'musculacao'), true);
+  assert.equal(listaMasNaoConta(estudio[0], 'pilates'), false);
+  assert.equal(listaMasNaoConta({ ...estudio[0], atividades: ['Pilates'] }, 'musculacao'), false);
+  const r = planoComum(estudio, academia, 'Wellhub', 'musculacao', ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold'], ['Estúdio', 'Academia']);
+  assert.equal(r.tipo, 'incompativel');
+  assert.ok(r.tipo === 'incompativel' && /cita musculação/.test(r.motivo) && !/não lista/.test(r.motivo));
+  const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.ok(wt.includes("listaMasNaoConta(l.e, 'musculacao')") && wt.includes('listaMasNaoConta(c.e, mod)'));
+});

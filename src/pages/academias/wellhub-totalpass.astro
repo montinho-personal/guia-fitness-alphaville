@@ -7,7 +7,7 @@ import LeiaTambem from '../../components/LeiaTambem.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import planos from '../../data/planos-agregadores.json';
 import { academias, urlAcademia, REGIOES, dataLonga, dataCurta, dataIso, type Academia } from '../../lib/dados';
-import { BENEFICIOS, MODS_BEN, cobreModalidade, planosQueAcessam, type Beneficio, type EntradaBen } from '../../lib/beneficios';
+import { BENEFICIOS, MODS_BEN, cobreModalidade, listaMasNaoConta, planosQueAcessam, type Beneficio, type EntradaBen } from '../../lib/beneficios';
 import { politicaPE } from '../../lib/personal';
 
 const URL_PAG = '/academias/wellhub-totalpass/';
@@ -108,7 +108,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                       <span class="bn-local">{d.bairro} · {REGIOES[d.regiao].nome}</span>
                       <span class="bn-plano">A partir do <strong>{l.e.plano_minimo}</strong>{PRECO[ben][l.e.plano_minimo] && <> · R$ {PRECO[ben][l.e.plano_minimo]}/mês de referência</>}</span>
                     </div>
-                    <p class="bn-mod" data-musc={l.mods.includes('musculacao') ? '1' : '0'}>{l.mods.includes('musculacao') ? 'Musculação incluída' : 'Sem musculação na lista do benefício'}{l.mods.filter((m) => m !== 'musculacao').length > 0 && <> · também {l.mods.filter((m) => m !== 'musculacao').map((m) => MODS_BEN[m].rotulo.toLowerCase()).join(', ')}</>}</p>
+                    <p class="bn-mod" data-musc={l.mods.includes('musculacao') ? '1' : '0'}>{l.mods.includes('musculacao') ? 'Musculação incluída' : listaMasNaoConta(l.e, 'musculacao') ? 'O benefício cita musculação, mas o guia não conta o lugar como academia de musculação' : 'Sem musculação na lista do benefício'}{l.mods.filter((m) => m !== 'musculacao').length > 0 && <> · também {l.mods.filter((m) => m !== 'musculacao').map((m) => MODS_BEN[m].rotulo.toLowerCase()).join(', ')}</>}</p>
                     {(l.e.nota || (l.e.condicoes ?? []).length > 0) && <ul class="bn-cond">{l.e.nota && <li>{l.e.nota}</li>}{(l.e.condicoes ?? []).map((c) => <li>{c}</li>)}</ul>}
                     {ben === 'TotalPass' && l.e.planos && <p class="bn-planos">Planos que dão acesso: {l.acessam.join(', ')}</p>}
                     <p class="bn-meta">Conferido em {l.e.conferido_em ? dataCurta(new Date(l.e.conferido_em as any)) : dataCurta(l.ben === 'TotalPass' ? confTP : conf)} · <a href={l.e.url} rel="nofollow noopener" target="_blank">página da unidade no {ben}</a></p>
@@ -172,7 +172,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
   <script type="application/json" id="bn-dados" set:html={JSON.stringify({ academias: dadosJS, ordem: ORDEM, mods: Object.fromEntries(Object.entries(MODS_BEN).map(([k, m]) => [k, m.rotulo])) })}></script>
   <script>
-    import { planoComum, cobertura, type Beneficio, type EntradaBen } from '../../lib/beneficios';
+    import { planoComum, cobertura, listaMasNaoConta, type Beneficio, type EntradaBen } from '../../lib/beneficios';
     type A = { id: string; nome: string; bairro: string; reg: string; regNome: string; url: string; tipo: string; ags: EntradaBen[] };
     const J = JSON.parse(document.getElementById('bn-dados')!.textContent!) as { academias: A[]; ordem: Record<Beneficio, string[]>; mods: Record<string, string> };
     const ev = (n: string, d: Record<string, string>) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
@@ -242,7 +242,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       const mod = sm.value; const rot = J.mods[mod].toLowerCase();
       const cards = (['Wellhub', 'TotalPass'] as Beneficio[]).map((bn) => {
         const r = planoComum(a.ags, b.ags, bn, mod, J.ordem[bn], [a.nome, b.nome]);
-        const linha = (x: A) => { const c = cobertura(x.ags, bn, mod); return `<li><strong>${esc(x.nome)}:</strong> ${c.e && c.estado === 'confirmada' ? `a partir do ${esc(c.e.plano_minimo)}${(c.e.condicoes ?? []).length || c.e.nota ? ` <small>(${esc([c.e.nota, ...(c.e.condicoes ?? [])].filter(Boolean).join(' '))})</small>` : ''}` : c.estado === 'outra-modalidade' ? `aceita o ${bn}, sem ${esc(rot)} na lista` : c.estado === 'nao-aceita' ? 'não aceita, segundo a fonte' : 'a confirmar'}</li>`; };
+        const linha = (x: A) => { const c = cobertura(x.ags, bn, mod); return `<li><strong>${esc(x.nome)}:</strong> ${c.e && c.estado === 'confirmada' ? `a partir do ${esc(c.e.plano_minimo)}${(c.e.condicoes ?? []).length || c.e.nota ? ` <small>(${esc([c.e.nota, ...(c.e.condicoes ?? [])].filter(Boolean).join(' '))})</small>` : ''}` : c.estado === 'outra-modalidade' ? (listaMasNaoConta(c.e, mod) ? `aceita o ${bn}; cita musculação, mas o guia não conta como academia de musculação` : `aceita o ${bn}, sem ${esc(rot)} na lista`) : c.estado === 'nao-aceita' ? 'não aceita, segundo a fonte' : 'a confirmar'}</li>`; };
         const topo = r.tipo === 'comum' ? `<p class="par-ok">✓ O <strong>${esc(r.plano)}</strong> cobre as duas${r.planos.length > 1 ? `; ${esc(r.planos.slice(1).join(', '))} também` : ''}.</p>`
           : r.tipo === 'incompativel' ? `<p class="par-nao">✕ Nenhum plano cobre as duas. ${esc(r.motivo)}</p>` : `<p class="par-pend">? Comparação pendente. ${esc(r.motivo)}</p>`;
         return `<div class="par-card"><h3>${bn === 'Wellhub' ? 'Wellhub (Gympass)' : 'TotalPass'}</h3>${topo}<ul>${linha(a)}${linha(b)}</ul></div>`;

@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-16
 ---
 
 > **Transparência.** Montinho, personal com atendimento em Barueri, cuida da edição deste guia. Encerrando a página há um convite dele, com caráter de anúncio. As informações sobre academias valem para quem treina com qualquer profissional.
@@ -58,7 +58,7 @@ Um detalhe útil para quem precisa responder mensagens entre uma série e outra:
 
 ## Passo 4: confira o benefício da empresa
 
-O agregador pode cobrir a academia e deixar só o personal na sua conta. Os níveis variam bastante em Barueri. A Panobianco entra no Wellhub desde o nível Basic, e a Impacto desde o Basic+. Na Smart Fit do Centro, o TotalPass vale do TP 1+ para cima. Já as fichas das unidades Smart Fit da Avenida Zélia e do Parque Shopping não listam nenhum dos dois. Compare na página de [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+O agregador pode cobrir a academia e deixar só o personal na sua conta. Os níveis variam bastante em Barueri. A Panobianco entra no Wellhub desde o nível Basic, e a Impacto desde o Basic+. Na Smart Fit do Centro, o TotalPass vale do TP 2 para cima. Já as fichas das unidades Smart Fit da Avenida Zélia e do Parque Shopping não listam nenhum dos dois. Compare na página de [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ![Montinho, personal trainer para executivos em Barueri, de boné em frente ao espelho de uma academia](../../assets/montinho/montinho-personal-trainer-espelho-academia.jpg)
 

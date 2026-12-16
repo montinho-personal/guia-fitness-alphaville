@@ -13,8 +13,8 @@ achados e o que foi corrigido.
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
-| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026 |
-| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026 |
+| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026 |
+| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
@@ -538,3 +538,28 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Hyrox: "50 m (2 × 25 m)" nos trenós, cargas e regras das categorias seguem sem conferência (hyrox.com e regulamentos bloqueados).
 - Condomínio: afirmações editoriais sem fonte ("as pernas aguentam mais peso", "quem decide é o condomínio pelo regimento").
 - Menores: ritmo "6.50" vale 6:50 e "6.5" vale 6:30; borda das opções não marcadas com 2,54:1 (o texto identifica o controle); a 320 px o seletor "Onde" corta "Na academia do condomínio" e a tabela do plano rola 6 px; grupos de equipamentos sem rótulo ligado; WhatsApp com "simulador de treino em condomínio" no modo "Em casa". O número do WhatsApp está presente no site no ar (sem número só no build local).
+
+### Rodada 18 — 16/12/2026: academia perto de casa ou do trabalho e buscador Wellhub e TotalPass
+
+**Especialistas:**
+- **QA funcional** (Playwright, build local): no caminho, os 5 raios com os filtros, 10 casos de horário com relógio fixo (véspera de Natal, fim de semana, 23h30, 3h, virada do ano), 13 links compartilhados válidos e inválidos, localização permitida, fora da região e negada, WhatsApp em 6 estados e 108 links internos. No buscador, 468 combinações do modo plano e 40 pares do modo "qual plano cobre as duas", comparados com conta própria; 17 URLs; 426 links internos. Sem erro de JS.
+- **Mobile e acessibilidade** (Pixel 7, iPhone 13 e 320 px, axe-core 4.14): largura, texto cortado nos seletores, área de toque, contraste de texto, borda e foco, ordem de Tab, nomes acessíveis, regiões ao vivo e foco depois de cada ação.
+- **Auditor de cálculos:** 9 casos do caminho refeitos com haversine próprio (0 divergências; tabela estática de 41 pontos igual), 10 pares e 5 filtros do buscador refeitos à mão, preços dos planos contra o JSON, e as páginas de parceiro do Wellhub (115) e do TotalPass lidas de novo.
+
+**Erros corrigidos:**
+- Caminho: sem resultado com dois pontos, a dica olhava só o ponto de saída ("Mesmo na maior distância, ela fica de fora", com a Ironberg a 450 m do destino). Nova `maisPertoRota` em `src/lib/caminho.ts`, que olha saída, destino e desvio.
+- Caminho (acessibilidade): a busca refeita ao mudar um campo não era anunciada; agora `#cm-anuncio` (`aria-live`) diz a contagem nova. O erro antigo e o `aria-invalid` ficavam na tela depois de corrigido o campo; agora somem na mudança.
+- Seletor do site (todas as páginas): o valor era cortado com reticências e sumia o bairro que separa unidades da mesma rede (54 de 123 opções cortadas no Pixel 7 no modo par). Agora quebra em até 3 linhas. Resolve também o pendente "seletor corta texto a 320 px" da rodada 10.
+- Buscador: link do comparador com academia sem benefício (Fábrica Premium) deixava o seletor em branco, sem explicação. Agora o seletor mostra "Escolha" e a página diz que a academia não aparece no Wellhub nem no TotalPass.
+- Buscador: `?mod=__proto__` ou `constructor` quebrava a página (erro de JS). Agora usa `Object.hasOwn`.
+- Buscador: unidade que o Wellhub lista com musculação, mas o guia classifica como estúdio ou box (UP Physio, BlackSheep, CT Thunderfit), aparecia como "sem musculação na lista do benefício". Agora a página diz que o benefício cita musculação e o guia não conta o lugar como academia de musculação.
+- Buscador (acessibilidade): cartão do modo par pulava de h2 para h4 (agora h3); cabeçalho de linha vazio na tabela de planos (agora célula comum).
+- Dados (páginas do TotalPass, 16/12/2026): Smart Fit Barueri Centro e SkyFit Estrada dos Romeiros passaram do TP 1+ (R$ 89,90) para o TP 2 (R$ 119,90); Essência Prem, do TP 4 para o TP 3 (R$ 199,90); Pilates Leoene Amorim aceita do TP 4 ao TP 7 (a ficha listava só TP 4 e TP 5, e sumia dos filtros TP 5+ a TP 7). Fichas e 8 textos corrigidos (bike, yoga, Centro de Barueri, Engenho Novo, Cruz Preta, personal na Smart Fit Centro, personal para executivos em Barueri, Panobianco, Bluefit ou Gaviões). BlackSheep e CT Thunderfit: lista de atividades do Wellhub atualizada, com divergência registrada.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA18): `maisPertoRota` com dois pontos e com um; `listaMasNaoConta` e o motivo do par; `Object.hasOwn`, aviso de academia sem benefício, cabeçalhos; anúncio, erro que some e seletor sem corte. Antes das correções falhavam (a função nova não existia e as checagens de código não batiam). `npm test`: 198 passam. `npm run verificar`: 0 erros, 158 avisos (159 na base do dia), 128 pendências. Reteste no navegador (iPhone 13): dica certa, aviso da Fábrica Premium, sem erro com `mod=__proto__`, seletores sem corte, anúncio "Resultado atualizado: 4 academias na sua rota", Leoene no filtro TP 6.
+
+**Pendente:**
+- Decisão do Renato: BlackSheep e CT Thunderfit (boxes) passaram a ter "Musculação" na lista do Wellhub. O guia segue sem contá-las como academia de musculação, como a UP Physio; contar muda as contagens do buscador (53 com musculação no Wellhub).
+- Não conferível aqui: preços do Wellhub do Gold para cima (página de planos montada no navegador).
+- Menores: "E mais N" do caminho não tem "ver todas"; horário "dia útil, 19h" não mostra a data avaliada quando não é hoje nem amanhã; `?a=` inválido fica na barra; link com A = B rola até o formulário ao carregar; caixas de marcar com 22 × 22 (rótulo de 44 px resolve o toque); dica do destino sem `aria-describedby`; abas sem Home e End; `#par-res` anuncia o bloco inteiro; bordas dos botões não marcados com 1,2:1; "))" duplicado na mensalidade da BlackSheep; URLs do Wellhub de CT Guerreiros, Double Dragon e Team Cruz redirecionam (308).
+
