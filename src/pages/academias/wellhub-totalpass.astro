@@ -152,7 +152,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       <table class="dados">
         <caption>Preço mensal de referência exibido nas páginas de parceiros, consultadas em {confTexto}. O valor final depende do acordo com a sua empresa.</caption>
         <thead><tr><th scope="col">Wellhub</th><th scope="col">Por mês</th><th scope="col">TotalPass</th><th scope="col">Por mês</th></tr></thead>
-        <tbody>{Array.from({ length: Math.max(planos.wellhub.planos.length, planos.totalpass.planos.length) }, (_, i) => <tr><th scope="row">{planos.wellhub.planos[i]?.[0] ?? ''}</th><td>{planos.wellhub.planos[i] ? `R$ ${planos.wellhub.planos[i][1]}` : ''}</td><th scope="row">{planos.totalpass.planos[i]?.[0] ?? ''}</th><td>{planos.totalpass.planos[i] ? `R$ ${planos.totalpass.planos[i][1]}` : ''}</td></tr>)}</tbody>
+        <tbody>{Array.from({ length: Math.max(planos.wellhub.planos.length, planos.totalpass.planos.length) }, (_, i) => <tr>{planos.wellhub.planos[i] ? <th scope="row">{planos.wellhub.planos[i][0]}</th> : <td></td>}<td>{planos.wellhub.planos[i] ? `R$ ${planos.wellhub.planos[i][1]}` : ''}</td>{planos.totalpass.planos[i] ? <th scope="row">{planos.totalpass.planos[i][0]}</th> : <td></td>}<td>{planos.totalpass.planos[i] ? `R$ ${planos.totalpass.planos[i][1]}` : ''}</td></tr>)}</tbody>
       </table>
     </div>
     <div class="prosa">
@@ -243,7 +243,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
         const linha = (x: A) => { const c = cobertura(x.ags, bn, mod); return `<li><strong>${esc(x.nome)}:</strong> ${c.e && c.estado === 'confirmada' ? `a partir do ${esc(c.e.plano_minimo)}${(c.e.condicoes ?? []).length || c.e.nota ? ` <small>(${esc([c.e.nota, ...(c.e.condicoes ?? [])].filter(Boolean).join(' '))})</small>` : ''}` : c.estado === 'outra-modalidade' ? `aceita o ${bn}, sem ${esc(rot)} na lista` : c.estado === 'nao-aceita' ? 'não aceita, segundo a fonte' : 'a confirmar'}</li>`; };
         const topo = r.tipo === 'comum' ? `<p class="par-ok">✓ O <strong>${esc(r.plano)}</strong> cobre as duas${r.planos.length > 1 ? `; ${esc(r.planos.slice(1).join(', '))} também` : ''}.</p>`
           : r.tipo === 'incompativel' ? `<p class="par-nao">✕ Nenhum plano cobre as duas. ${esc(r.motivo)}</p>` : `<p class="par-pend">? Comparação pendente. ${esc(r.motivo)}</p>`;
-        return `<div class="par-card"><h4>${bn === 'Wellhub' ? 'Wellhub (Gympass)' : 'TotalPass'}</h4>${topo}<ul>${linha(a)}${linha(b)}</ul></div>`;
+        return `<div class="par-card"><h3>${bn === 'Wellhub' ? 'Wellhub (Gympass)' : 'TotalPass'}</h3>${topo}<ul>${linha(a)}${linha(b)}</ul></div>`;
       });
       out.innerHTML = `<div class="par-grade">${cards.join('')}</div><p class="par-links"><a href="/ferramentas/comparador/?a=${a.id}&b=${b.id}" data-evento="clique_comparador" data-ref="beneficios">Comparar horário e estrutura das duas</a> · <a href="/ferramentas/custo-para-treinar-em-alphaville/?a=${a.id}&b=${b.id}&de=beneficios" data-evento="clique_calculadora" data-ref="beneficios-par">Simular o custo</a></p>`;
       if (registrar) ev('beneficio_comparacao', { modalidade: mod });
@@ -314,7 +314,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
   .par-grade{display:grid;gap:12px}
   @media(min-width:700px){.par-grade{grid-template-columns:1fr 1fr}}
   .par-card{background:#fff;border:1px solid #E3DDCF;border-radius:16px;padding:14px 16px}
-  .par-card h4{margin:0 0 8px;font-size:17px}
+  .par-card h3{margin:0 0 8px;font-size:17px}
   .par-card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
   .par-ok,.par-nao,.par-pend{margin:0;font:700 16px/1.35 var(--display);padding:10px 12px;border-radius:10px}
   .par-ok{background:#E3F2E8;color:#1E5631}.par-nao{background:#FBE9E7;color:#8E2A1A}.par-pend{background:#FFF4E0;color:#7A4A0B}

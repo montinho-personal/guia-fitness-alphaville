@@ -106,6 +106,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       <span class="rotulo cor-marca">Resultado</span>
       <h2 id="cm-res-t"></h2>
       <p id="cm-resumo"></p>
+      <p class="so-leitor" id="cm-anuncio" aria-live="polite"></p>
       <div id="cm-grupos"></div>
       <p class="cm-aviso">Distância em linha reta entre as coordenadas do OpenStreetMap. Ruas, portarias e trânsito mudam o trajeto real: confira no seu aplicativo de mapas. Horários conferidos na fonte de cada ficha.</p>
       <aside class="cm-mt nao-imprime" aria-labelledby="cm-mt-t">
@@ -237,11 +238,14 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       res.hidden = false;
       // Localização do aparelho não vai para o endereço (é coordenada); o resto da busca vai, sem deixar a busca anterior.
       { const p = new URLSearchParams(); if (A.id !== 'geo') { p.set('a', A.id); if (B && B.id !== 'geo') p.set('b', B.id); if (raio !== 1.6) p.set('r', String(raio)); const qv = $<HTMLSelectElement>('cm-q').value; if (qv) p.set('q', qv); if (ben) p.set('ben', '1'); if (!musc) p.set('tudo', '1'); if (soPreco) p.set('preco', '1'); } history.replaceState(null, '', A.id === 'geo' ? location.pathname : `${location.pathname}?${p}`); }
+      // Refeita por mudança de campo (sem mover o foco): anuncia só a contagem nova, curta, para o leitor de tela.
+      $('cm-anuncio').textContent = rolar ? '' : `Resultado atualizado: ${$('cm-res-t').textContent}.`;
       if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' }); ev('academia_caminho_busca', { modo: B ? 'dois-pontos' : 'um-ponto', origem: A.id, destino: B ? B.id : '', raio_km: raio, quando: $<HTMLSelectElement>('cm-q').value || 'qualquer', resultados: total }); }
     }
     f.addEventListener('submit', (e) => { e.preventDefault(); buscar(true); });
     // Resultado na tela acompanha o formulário: mudou um campo, refaz a busca (sem rolar nem mover o foco).
-    f.addEventListener('change', () => { if (!res.hidden) buscar(false); });
+    f.addEventListener('change', () => { if (!res.hidden) buscar(false); else if (!erro.hidden) limparErro(); });
+    // Sem resultado na tela, mexer no campo apaga o erro antigo (ele volta no próximo envio, se ainda valer).
     $('cm-geo').addEventListener('click', () => {
       if (!navigator.geolocation) { geoMsg.textContent = 'Este navegador não informa a localização. Escolha um ponto da lista.'; return; }
       geoMsg.textContent = 'Aguardando a permissão do navegador…';
