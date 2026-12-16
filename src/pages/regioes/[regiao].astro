@@ -95,6 +95,10 @@ const perguntasBarueri = (() => {
   out.push({ p: 'A SkyFit fica em Barueri?', r: 'Sim. A SkyFit com ficha no guia fica na Av. Juruá, 307, no Alphaville Industrial, que pertence a Barueri. Por isso ela aparece na região de Alphaville e Tamboré.' });
   return out;
 })();
+// Pauta, parte 2 (16/12/2026): "Smart Fit Santana de Parnaíba", conferido no mapa do site da Smart Fit.
+const perguntasSantana = regiao !== 'santana-de-parnaiba' ? [] : [
+  { p: 'Tem Smart Fit em Santana de Parnaíba?', r: 'Não. O mapa do site oficial da Smart Fit, conferido em 16/12/2026, não lista unidade no município. As unidades chamadas "Fazendinha" e "Shopping Aldeia da Serra" ficam em Curitiba (PR) e em Serra (ES). As mais perto do lado de Santana ficam em Alphaville, em Barueri: a Smart Fit Sodimac Alphaville e a do Carrefour Hiper Tamboré, ambas com ficha no guia.' },
+];
 const META: Record<RegiaoId, { titulo: string; descricao: string; h1: string; fina: string }> = {
   alphaville: { titulo: 'Academia em Alphaville: opções, preços e horários por bairro', descricao: `Academias em Alphaville, Tamboré e 18 do Forte: ${xs.length} opções por bairro, com endereço, horário, preço publicado, Wellhub e TotalPass. Gaviões, Ironberg, SIX e mais.`, h1: 'Academias em Alphaville e Tamboré: onde treinar', fina: 'Alphaville Industrial, Empresarial 18 do Forte, o entorno do Iguatemi e o Tamboré, bairro a bairro.' },
   barueri: { titulo: 'Academia em Barueri: centro, preços e perto das estações', descricao: `Academias em Barueri fora de Alphaville: ${xs.length} opções no centro, em Bethaville, no Parque Shopping e no sul, com horários, preços e distância das estações.`, h1: 'Academias em Barueri: onde treinar', fina: 'Centro, Bethaville, Parque Shopping, sul de Barueri e Vila Engenho Novo, para quem mora ou trabalha fora dos bairros de Alphaville.' },
@@ -241,6 +245,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
     <FerramentasContexto itens={ferramentas} />
     <Perguntas itens={perguntasAlpha} titulo="Perguntas frequentes sobre academias em Alphaville" />
     <Perguntas itens={perguntasBarueri} titulo="Perguntas frequentes sobre academias em Barueri" id="perguntas-barueri" />
+    <Perguntas itens={perguntasSantana} titulo="Perguntas frequentes sobre academias em Santana de Parnaíba" id="perguntas-santana" />
     {regiao === 'alphaville' && <section class="bloco fino"><Mantem pagina={`regiao-${regiao}`} compacta titulo="Converse com um personal em Alphaville" texto="O Montinho Personal Trainer, que mantém este guia, atende presencialmente em academias e condomínios de Alphaville e Tamboré." /></section>}
   </div>
 </Base>
