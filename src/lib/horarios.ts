@@ -80,6 +80,7 @@ export type Resultado =
 const MOTIVO_TXT: Record<string, string> = {
   'sem-horario': 'Horário deste dia a confirmar',
   'feriado-padrao': 'Horário padrão de feriados; a data precisa de confirmação',
+  'madrugada-a-confirmar': 'O treino passa da meia-noite, e o horário do dia seguinte precisa de confirmação',
   'feriado-sem-horario': 'Horário do feriado a confirmar',
   'excecao-a-confirmar': 'Horário especial da data a confirmar',
 };
@@ -119,7 +120,12 @@ export function avaliar(u: UnidadeHorario, data: string, inicio: number, duracao
       : { tipo: 'incompativel', motivo: ant ? 'fecha-antes' : 'fechada', fecha: ant?.[1], horarioDia, feriado: fer };
   }
   // A janela passa da meia-noite e o dia seguinte não está confirmado: não dá para afirmar.
-  if (fim > 1440 && bloco[1] >= 1440 && amanha.tipo === 'a-confirmar' && bloco[1] === 1440) return { tipo: 'a-confirmar', motivo: amanha.motivo, feriado: amanha.feriado };
+  // QA 19: só fica "a confirmar" se o dia seguinte puder começar à meia-noite. Se a grade dele (de feriado ou da semana)
+  // abre mais tarde, a academia fecha à meia-noite de qualquer jeito: "fecha antes".
+  if (fim > 1440 && bloco[1] === 1440 && amanha.tipo === 'a-confirmar') {
+    const grade = amanha.faixas?.length ? amanha.faixas : (u.horario[diaDaSemana(somaDias(data, 1))] ?? []).map(faixaMin);
+    if (!grade.length || grade.some(([a]) => a === 0)) return { tipo: 'a-confirmar', motivo: 'madrugada-a-confirmar', faixas: amanha.faixas, feriado: amanha.feriado };
+  }
   const entrada = hoje.tipo === 'aberta' ? hoje.entrada : undefined;
   if (entrada !== undefined && inicio > entrada) return { tipo: 'incompativel', motivo: 'entrada', entrada, fecha: bloco[1], horarioDia, feriado: fer };
   if (fim > bloco[1]) return { tipo: 'incompativel', motivo: 'fecha-antes', fecha: bloco[1], horarioDia, feriado: fer };

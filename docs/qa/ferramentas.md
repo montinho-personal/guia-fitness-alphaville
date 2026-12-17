@@ -15,8 +15,8 @@ achados e o que foi corrigido.
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
-| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026 |
-| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026 |
+| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026 |
+| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
@@ -562,4 +562,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Decisão do Renato: BlackSheep e CT Thunderfit (boxes) passaram a ter "Musculação" na lista do Wellhub. O guia segue sem contá-las como academia de musculação, como a UP Physio; contar muda as contagens do buscador (53 com musculação no Wellhub).
 - Não conferível aqui: preços do Wellhub do Gold para cima (página de planos montada no navegador).
 - Menores: "E mais N" do caminho não tem "ver todas"; horário "dia útil, 19h" não mostra a data avaliada quando não é hoje nem amanhã; `?a=` inválido fica na barra; link com A = B rola até o formulário ao carregar; caixas de marcar com 22 × 22 (rótulo de 44 px resolve o toque); dica do destino sem `aria-describedby`; abas sem Home e End; `#par-res` anuncia o bloco inteiro; bordas dos botões não marcados com 1,2:1; "))" duplicado na mensalidade da BlackSheep; URLs do Wellhub de CT Guerreiros, Double Dragon e Team Cruz redirecionam (308).
+
+### Rodada 19 — 17/12/2026: academias abertas (domingo e 24h) e diária e aula experimental
+
+**Especialistas:**
+- **QA funcional** (Playwright, relógio fixo em 17/12/2026): 2.970 buscas do motor de horários contra um simulador próprio, minuto a minuto (20 datas de 17/12 a 05/01, feriados de 2027, vésperas, 19 horários, 3 durações, 4 regiões), 0 divergências; 1.728 checagens de disponibilidade da diária, 0 divergências; atalhos, ajustes, cerca de 47 URLs inválidas, as 64 opções do WhatsApp e 229 links internos (200). Sem erro de JS.
+- **Mobile e acessibilidade** (Pixel 7, iPhone 13 e 320 px, axe-core WCAG 2.2 AA): axe sem violação nas duas páginas; largura, texto cortado, toque, contraste, foco, Tab, rótulos, regiões ao vivo.
+- **Auditor de cálculos:** lógica refeita em Python a partir das fichas (domingo, Natal, 1º/01, 23h30, faixas contíguas, 24h), contagens e listas do texto, `compararDiaria` (Ironberg empata em 5 idas, NitroGym em 7), 18 preços; NitroGym, Ironberg, Smart Fit Centro, Arena 18, CrossFit Barueri e G13 conferidos na fonte; feriados contra as leis e os decretos de Barueri.
+
+**Erros corrigidos:**
+- Dado: o Decreto nº 10.507/2026 de Barueri (feriados de 2027) já estava no portal da prefeitura; faltavam 26/3 (Paixão e aniversário), 27/5 (Corpus Christi) e 24/6 (São João Batista). Entraram em `feriados.json`; textos da página e `docs/horarios.md` atualizados.
+- Motor (`src/lib/horarios.ts`): na véspera de feriado às 23h30, academia que fecha à meia-noite e só reabre de manhã aparecia "a confirmar" (com o texto do feriado numa quinta comum). Agora "fecha antes"; só fica "a confirmar" quem pode seguir aberto de madrugada (24h), com motivo próprio: "O treino passa da meia-noite, e o horário do dia seguinte precisa de confirmação".
+- Diária (`src/lib/acesso.ts`): Ironberg em 24/12 às 23h15 dizia "a confirmar"; o Day Pass vence às 23h59, então "não cabe 1 hora de treino" vem antes.
+- Abertas: `?data=2027-02-30` apagava a data (agora vira hoje, com `dataValidaFutura`); data passada passava pelos botões de ajuste e pela troca de região (agora toda busca valida); o filtro `?ids=` (link "Horários" da diária) ficava preso sem aviso (agora aparece "Mostrando só a academia do link · Ver todas as academias" e os atalhos limpam o filtro); "Treino de 45 min" aparecia com treino de 30 e aumentava a duração (agora só quando encurta).
+- Diária: "Ver todas" na lista vazia deixava o foco no `body` (agora vai para o resumo); "1 idas no mês" no anúncio; no empate exato, "custam o mesmo" e "a partir de N idas o plano compensa" se contradiziam (agora N + 1).
+- Seletor do site: a quebra em até 3 linhas da rodada 18 (`overflow-wrap:anywhere`) partia palavras a 320 px ("Alphavi/lle e/Tamb…"). Agora quebra entre palavras, e os campos das duas ferramentas ficam em 1 coluna abaixo de 360 px.
+
+**Testes novos** (`tests/qa-ferramentas.test.ts`, QA19): véspera de feriado com e sem grade de feriado e com 24h; diária que vence antes do "a confirmar"; feriados de Barueri 2027; data inexistente, data passada, filtro do link, 45 min; foco, plural, empate e seletor. Antes das correções falhavam (o motor dava "a confirmar", os feriados não existiam). `npm test`: 203 passam. `npm run verificar`: 0 erros, 158 avisos (mesma base), 128 pendências. Reteste no iPhone 13 com relógio fixo: data de hoje no lugar de 30/02, aviso do filtro, sem botão de 45 min com 30, véspera com o motivo novo, Ironberg "não cabe".
+
+**Pendente:**
+- Santana de Parnaíba: calendário de feriados municipais segue sem fonte oficial (site da prefeitura com proteção anti-robô; um agregador não oficial aponta 14/11).
+- Ironberg: o site mostra o Global Anual a R$ 399,99; a ficha registra "Fidelidade 12 meses R$ 399,00" pela confirmação do Renato (divergência já registrada na ficha); "inclusive nos feriados" não aparece no HTML estático atual.
+- Smart Fit (central de ajuda, passe diário) e Bluefit: fontes bloqueadas ou montadas por JavaScript.
+- 24/12 e 31/12: o guia usa o horário normal de dia útil; se as redes reduzem o horário nessas vésperas, não deu para conferir.
+- Dados a conferir na próxima revisão das fichas: MaxFit terça "7h às 12h e 12h às 22h" (provável 14h; já pendente desde a rodada 11) e Equilíbrio e Movimento sexta "18:00-19:49".
+- Menores: só a região refaz a busca sozinha; atalho "Domingo" num domingo à noite mostra o próprio dia; "Fecham mais tarde" com o destaque antes da ordem de horário; `?hora=07:05:30` aceito; diária grava `?modo=diaria` sem interação e mantém `?mod=__proto__` na URL; filtro de modalidade da URL dispara evento na carga; data e hora nativas a 320 px cortam o valor na emulação (conferir em aparelho real); erro de data só pelo balão nativo; troca para "Quero testar" sem anúncio; foco fica no botão de enviar na Abertas; build local sem `PUBLIC_WHATSAPP` gera `wa.me/` vazio (produção conferida: número presente); falha latente do motor quando o dia está a confirmar e o início vem da véspera (nenhuma ficha afetada).
 

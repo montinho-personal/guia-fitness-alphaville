@@ -18,6 +18,12 @@
       "abrangencia": "nacional"
     },
     {
+      "data": "2027-03-26",
+      "nome": "Paixão de Cristo e aniversário de Barueri",
+      "abrangencia": "municipal",
+      "municipio": "Barueri"
+    },
+    {
       "data": "2027-04-21",
       "nome": "Tiradentes",
       "abrangencia": "nacional"
@@ -26,6 +32,18 @@
       "data": "2027-05-01",
       "nome": "Dia do Trabalho",
       "abrangencia": "nacional"
+    },
+    {
+      "data": "2027-05-27",
+      "nome": "Corpus Christi",
+      "abrangencia": "municipal",
+      "municipio": "Barueri"
+    },
+    {
+      "data": "2027-06-24",
+      "nome": "São João Batista, padroeiro de Barueri",
+      "abrangencia": "municipal",
+      "municipio": "Barueri"
     },
     {
       "data": "2027-07-09",
@@ -65,10 +83,6 @@
   ],
   "municipais_pendentes": [
     {
-      "municipio": "Barueri",
-      "motivo": "O decreto de 2027 ainda não estava publicado no portal da prefeitura em 18/11/2026. Pelos decretos de 2016 e de 2026, Paixão (sexta-feira santa), Corpus Christi e São João Batista (24/6) costumam ser feriado municipal; entram quando o decreto sair (em 2027, Corpus Christi cai em 27/5)."
-    },
-    {
       "municipio": "Santana de Parnaíba",
       "motivo": "O site da prefeitura bloqueia acesso automático (proteção anti-robô) e o calendário oficial não pôde ser lido em 18/11/2026."
     }
@@ -81,6 +95,14 @@
       "url": "https://portal.barueri.sp.gov.br/cidadao/conheca-barueri/feriados-municipais-de-barueri",
       "conferido_em": "2026-11-18",
       "nota": "Feriados municipais do decreto (Paixão em 3/4, Corpus Christi em 4/6 e São João Batista em 24/6) já passaram; de 20/11/2026 ao fim do ano só há feriados nacionais. Pontos facultativos e dias sem expediente valem para as repartições, não para as academias."
+    },
+    {
+      "municipio": "Barueri",
+      "ano": 2027,
+      "fonte": "Decreto municipal nº 10.507, de 10 de novembro de 2026 (dias sem expediente em 2027)",
+      "url": "https://portal.barueri.sp.gov.br/arquivos/sites/sadm/feriados2027/10507_2026_Calendario_de_Feriados_2027.pdf",
+      "conferido_em": "2026-12-17",
+      "nota": "Feriados municipais: Paixão de Cristo e aniversário do município (26/3), Corpus Christi (27/5) e São João Batista (24/6). Endoenças (25/3), Carnaval, Servidor Público (28/10) e Todos os Santos (1/11) são ponto facultativo; 24/12, 31/12 e as pontes são dia sem expediente nas repartições, não feriado."
     }
   ]
 }

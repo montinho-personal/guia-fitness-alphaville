@@ -291,8 +291,8 @@ select.sel-nativo{display:none !important}
 .sel-btn[aria-expanded="true"]{border-color:var(--tinta);box-shadow:0 0 0 2px var(--tinta)}
 .sel-btn.sel-vago .sel-valor{color:var(--cinza);font-weight:500}
 .sel-btn:disabled{opacity:.55;cursor:not-allowed}
-/* QA 18 (16/12/2026): o valor quebra em até 3 linhas em vez de cortar com reticências (o bairro que separa unidades da mesma rede sumia). */
-.sel-valor{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* QA 18 (16/12/2026): o valor quebra em até 3 linhas em vez de cortar com reticências (o bairro que separa unidades da mesma rede sumia). QA 19: quebra entre palavras, não no meio delas. */
+.sel-valor{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;white-space:normal;overflow-wrap:break-word;min-width:0}
 dialog.sel-folha{padding:0;border:0;background:transparent;color:var(--tinta);width:100%;max-width:100%;height:100%;max-height:100%;margin:0;overflow:hidden}
 dialog.sel-folha::backdrop{background:rgba(16,27,45,.6)}
 dialog.sel-folha[open]{display:flex;align-items:flex-end;justify-content:center}

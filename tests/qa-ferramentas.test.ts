@@ -754,3 +754,65 @@ test('QA18: unidade que o benefício lista com musculação, mas a ficha não co
   const wt = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
   assert.ok(wt.includes("listaMasNaoConta(l.e, 'musculacao')") && wt.includes('listaMasNaoConta(c.e, mod)'));
 });
+
+// ---------- QA 19 (17/12/2026): academias abertas e diária e aula experimental ----------
+import { avaliar as avaliarQA19, min as minQA19, type Feriado as FeriadoQA19 } from '../src/lib/horarios.ts';
+
+test('QA19: véspera de feriado às 23h30, quem fecha à meia-noite e só reabre de manhã "fecha antes" (não "a confirmar")', () => {
+  const sem = { seg: ['05:00-23:59'], ter: ['05:00-23:59'], qua: ['05:00-23:59'], qui: ['05:00-23:59'], sex: ['05:00-23:59'], sab: ['08:00-17:00'], dom: ['08:00-14:00'] };
+  const NATAL: FeriadoQA19[] = [{ data: '2026-12-25', nome: 'Natal', abrangencia: 'nacional' }];
+  const comGrade = { horario: sem, municipio: 'Barueri', horario_feriados: { faixas: ['08:00-14:00'] } } as any;
+  const r1 = avaliarQA19(comGrade, '2026-12-24', minQA19('23:30'), 60, NATAL);
+  assert.equal(r1.tipo, 'incompativel'); assert.equal(r1.tipo === 'incompativel' && r1.motivo, 'fecha-antes');
+  const semGrade = { horario: sem, municipio: 'Barueri' } as any;
+  const r2 = avaliarQA19(semGrade, '2026-12-24', minQA19('23:30'), 60, NATAL);
+  assert.equal(r2.tipo === 'incompativel' && r2.motivo, 'fecha-antes');
+  // 24 horas: o feriado pode manter a madrugada aberta; continua "a confirmar".
+  const h24 = { horario: Object.fromEntries(Object.keys(sem).map((d) => [d, ['00:00-23:59']])), municipio: 'Barueri' } as any;
+  assert.equal(avaliarQA19(h24, '2026-12-24', minQA19('23:30'), 60, NATAL).tipo, 'a-confirmar');
+  // Dentro do horário, na véspera, continua compatível.
+  assert.equal(avaliarQA19(comGrade, '2026-12-24', minQA19('22:00'), 60, NATAL).tipo, 'compativel');
+});
+
+test('QA19: feriados municipais de Barueri em 2027 (Decreto 10.507/2026) e textos sem "decreto não publicado"', () => {
+  const F = JSON.parse(readFileSync('src/data/feriados.json', 'utf8'));
+  const bar = F.feriados.filter((f: any) => f.municipio === 'Barueri' && f.data.startsWith('2027')).map((f: any) => f.data);
+  assert.deepEqual(bar, ['2027-03-26', '2027-05-27', '2027-06-24']);
+  assert.ok(!F.municipais_pendentes.some((x: any) => x.municipio === 'Barueri'));
+  assert.ok(!readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8').includes('entra quando a prefeitura publicar'));
+});
+
+test('QA19: acessibilidade e região nas duas ferramentas; empate da diária sem contradição', () => {
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.ok(ab.includes('d.checkValidity()) buscar(\'regiao\')'));
+  assert.ok(/@media \(max-width: 359px\) \{ \.ab \.ab-campos/.test(ab));
+  const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
+  assert.ok(av.includes('id="av-resumo" aria-live="polite" tabindex="-1"') && av.includes('aplicar(); resumo.focus();'));
+  assert.ok(av.includes('r.empatam ? r.idasParaEmpatar + 1'));
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  assert.ok(/\n\.sel-valor\{[^}]*overflow-wrap:break-word/.test(css));
+});
+
+test('QA19: véspera de feriado — diária que vence às 23h59 diz "não cabe" antes do "a confirmar"; motivo próprio da madrugada', async () => {
+  const { disponibilidade } = await import('../src/lib/acesso.ts');
+  const { avaliar, textoMotivo } = await import('../src/lib/horarios.ts');
+  const h24 = { horario: Object.fromEntries(['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'].map((d) => [d, ['00:00-23:59']])), municipio: 'Barueri', horario_feriados: { faixas: ['00:00-23:59'] } } as any;
+  const NATAL = [{ data: '2026-12-25', nome: 'Natal', abrangencia: 'nacional' }] as any;
+  const r = avaliar(h24, '2026-12-24', 23 * 60 + 15, 60, NATAL);
+  assert.equal(r.tipo === 'a-confirmar' && r.motivo, 'madrugada-a-confirmar');
+  assert.match(textoMotivo('madrugada-a-confirmar'), /dia seguinte/);
+  const d = disponibilidade(h24, { vale_ate: '23:59' } as any, '2026-12-24', 23 * 60 + 15, 60, NATAL);
+  assert.equal(d.tipo, 'diaria-vence');
+  // Sem limite de diária, continua a confirmar.
+  assert.equal(disponibilidade(h24, {} as any, '2026-12-24', 23 * 60 + 15, 60, NATAL).tipo, 'a-confirmar');
+});
+
+test('QA19: academias abertas — data inexistente vira hoje, data passada barrada em toda busca, filtro do link visível, 45 min só quando encurta', () => {
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.ok(ab.includes('dataValidaFutura(dv, agoraSP().data)'));
+  assert.ok(ab.includes("(el('data') as HTMLInputElement).checkValidity()) { (el('data') as HTMLInputElement).reportValidity()"));
+  assert.ok(ab.includes('class="ab-filtro"') && ab.includes('ids = []; // QA 19'));
+  assert.ok(ab.includes("(dur > 45 ? '<button type=\"button\" data-aj=\"curto\">"));
+  const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
+  assert.ok(av.includes("el('idas').value === '1' ? 'ida' : 'idas'"));
+});

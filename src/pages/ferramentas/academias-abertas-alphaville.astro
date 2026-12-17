@@ -155,7 +155,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       <h2>Feriados: como funcionam as exceções</h2>
       <p>Para cada data, o buscador segue esta ordem: primeiro o horário oficial publicado para aquela data; depois, a grade genérica de feriados da academia, mostrada como "horário padrão de feriados" e marcada como a confirmar; sem nenhuma das duas, "Horário do feriado a confirmar". Hoje {comPadraoFeriado.length} unidades publicam grade de feriados: {comPadraoFeriado.map((x) => `${x.nome} (${faixasTexto(x.horario_feriados!.faixas.map(faixaMin))})`).join('; ')}.</p>
       {proximoFeriado && <p>O próximo feriado no calendário do guia é {proximoFeriado.nome.toLowerCase().startsWith('dia') ? 'o ' : ''}{proximoFeriado.nome}, em {new Date(proximoFeriado.data + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' })}. Use o atalho "Feriados" para ver o que cada academia informa.</p>}
-      <p>Feriados municipais: o calendário de Barueri para 2026 (Decreto nº 10.264/2025) foi conferido, e não há mais feriado municipal no ano; o de 2027 entra quando a prefeitura publicar o decreto. O calendário de Santana de Parnaíba ainda não pôde ser conferido. Num feriado municipal ainda não listado, confirme o horário direto com a academia.</p>
+      <p>Feriados municipais: os calendários de Barueri para 2026 (Decreto nº 10.264/2025) e 2027 (Decreto nº 10.507/2026) foram conferidos: não há mais feriado municipal em 2026, e em 2027 são três, Paixão de Cristo com o aniversário da cidade (26/3), Corpus Christi (27/5) e São João Batista (24/6). O calendário de Santana de Parnaíba ainda não pôde ser conferido. Num feriado municipal ainda não listado, confirme o horário direto com a academia.</p>
     </div>
 
     <VideoMontinho id="DiH1OzIR6Yk" titulo="Proteja o seu objetivo: a brecha que te faz recomeçar" pagina="academias-abertas" />
@@ -166,6 +166,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
 
   <script type="application/json" id="ab-dados" set:html={dadosJson}></script>
   <script>
+    import { dataValidaFutura } from '../../lib/acesso';
     import { avaliar, situacaoNoDia, diaDaSemana, faixasTexto, hora, asHora, textoMotivo, min, type Feriado, type Resultado } from '../../lib/horarios';
     const J = JSON.parse(document.getElementById('ab-dados')!.textContent!);
     const U = J.U as any[], FER = J.feriados as Feriado[];
@@ -206,7 +207,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     const ferValeAqui = (x: any, reg: string) => x.abrangencia !== 'municipal' || !reg || U.some((u) => u.regiao === reg && u.municipio === x.municipio);
     function buscar(origem: string) {
       const data = el('data').value, horaV = el('hora').value, dur = Number(el('dur').value), reg = el('regiao').value;
-      if (!data) { el('data').focus(); return; }
+      if (!data || !(el('data') as HTMLInputElement).checkValidity()) { (el('data') as HTMLInputElement).reportValidity(); el('data').focus(); return; } // QA 19: data vazia ou passada não chega à lista por nenhum caminho
       let xs = U.filter((x) => !reg || x.regiao === reg);
       if (ids.length) xs = xs.filter((x) => ids.includes(x.id));
       const dia = diaDaSemana(data);
@@ -235,7 +236,9 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} ${fimTxt}`;
         resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} ${fimTxt}.`;
       }
-      lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button><button type="button" data-aj="curto">Treino de 45 min</button><button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
+      const avisoIds = ids.length ? `<li class="ab-filtro"><p>Mostrando só ${ids.length === 1 ? 'a academia' : `as ${ids.length} academias`} do link. <button type="button" data-aj="todas-acad">Ver todas as academias</button></p></li>` : ''; // QA 19
+      lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button>' + (dur > 45 ? '<button type="button" data-aj="curto">Treino de 45 min</button>' : '') + '<button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
+      if (avisoIds) lista.insertAdjacentHTML('afterbegin', avisoIds);
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';
       resumo.textContent += avisoPadrao;
       pendentes.unshift(...padrao);
@@ -255,6 +258,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (v === 'tarde') { el('data').value = proximoComHora(util, '22:00'); el('hora').value = '22:00'; el('dur').value = '60'; }
       if (v === 'h24') { el('data').value = proximoComHora(util, '02:00'); el('hora').value = '02:00'; el('dur').value = '60'; }
       if (v === 'feriado') { const p = FER.find((x) => x.data >= hoje && ferValeAqui(x, el('regiao').value)); el('data').value = p ? p.data : hoje; el('hora').value = ''; }
+      ids = []; // QA 19: atalho é uma busca nova, sem o filtro de academias que veio no link
       if (registrar) ev('abertas_atalho', { atalho: v });
       buscar('atalho:' + v);
     }
@@ -288,13 +292,13 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     } else if (p.get('atalho')) atalho(p.get('atalho')!, false);
     else if (p.get('data')) {
       // Data que já passou vira hoje; duração fora da lista volta para 60 min.
-      const dv = p.get('data')!; el('data').value = /^\d{4}-\d{2}-\d{2}$/.test(dv) && dv >= agoraSP().data ? dv : agoraSP().data;
+      const dv = p.get('data')!; el('data').value = dataValidaFutura(dv, agoraSP().data) ? dv : agoraSP().data; // QA 19: 2027-02-30 também vira hoje
       if (p.get('hora')) el('hora').value = p.get('hora')!;
       const dz = p.get('dur'); el('dur').value = dz && el('dur').querySelector(`option[value="${CSS.escape(dz)}"]`) ? dz : '60'; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
     else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
     else { el('data').value = proximo((d) => diaDaSemana(d) === 'dom'); if (p.get('regiao') && el('regiao').value) buscar('link:regiao'); }
     // Com um resultado na tela, trocar a região refaz a busca (como no buscador de benefícios).
-    el('regiao').addEventListener('change', () => { if (el('data').value) buscar('regiao'); });
+    el('regiao').addEventListener('change', () => { const d = el('data') as HTMLInputElement; if (d.value && d.checkValidity()) buscar('regiao'); }); // QA 19: data passada recusada pela validação não volta pela troca de região
   </script>
 </Base>
 
@@ -306,6 +310,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-atalhos button[aria-pressed="true"] { background: #111827; color: #fff; }
   .ab .ab-atalhos button:focus-visible, .ab .ab-ajustes button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-campos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 359px) { .ab .ab-campos { grid-template-columns: minmax(0, 1fr); } } /* QA 19: a 320 px o seletor de região cortava o texto */
   @media (min-width: 760px) { .ab .ab-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .ab .ab-campos .campo { min-width: 0; }
   .ab .ab-campos input, .ab .ab-campos select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }
@@ -332,5 +337,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-pend-m { color: #8a4b00; }
   .ab .ab-vazio { padding: 16px; border: 1px solid var(--linha, #d8dee8); border-radius: 12px; background: #fff; }
   .ab .ab-ajustes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ab .ab-filtro p { margin: 0; padding: 12px 14px; border: 1px dashed #8A8170; border-radius: 12px; background: #fff; }
+  .ab .ab-filtro button { min-height: 44px; margin-left: 6px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
+  .ab .ab-filtro button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-ajustes button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
 </style>
