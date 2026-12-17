@@ -155,7 +155,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       <h2>Feriados: como funcionam as exceções</h2>
       <p>Para cada data, o buscador segue esta ordem: primeiro o horário oficial publicado para aquela data; depois, a grade genérica de feriados da academia, mostrada como "horário padrão de feriados" e marcada como a confirmar; sem nenhuma das duas, "Horário do feriado a confirmar". Hoje {comPadraoFeriado.length} unidades publicam grade de feriados: {comPadraoFeriado.map((x) => `${x.nome} (${faixasTexto(x.horario_feriados!.faixas.map(faixaMin))})`).join('; ')}.</p>
       {proximoFeriado && <p>O próximo feriado no calendário do guia é {proximoFeriado.nome.toLowerCase().startsWith('dia') ? 'o ' : ''}{proximoFeriado.nome}, em {new Date(proximoFeriado.data + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' })}. Use o atalho "Feriados" para ver o que cada academia informa.</p>}
-      <p>Feriados municipais: o calendário de Barueri para 2026 (Decreto nº 10.264/2025) foi conferido, e não há mais feriado municipal no ano; o de 2027 entra quando a prefeitura publicar o decreto. O calendário de Santana de Parnaíba ainda não pôde ser conferido. Num feriado municipal ainda não listado, confirme o horário direto com a academia.</p>
+      <p>Feriados municipais: os calendários de Barueri para 2026 (Decreto nº 10.264/2025) e 2027 (Decreto nº 10.507/2026) foram conferidos: não há mais feriado municipal em 2026, e em 2027 são três, Paixão de Cristo com o aniversário da cidade (26/3), Corpus Christi (27/5) e São João Batista (24/6). O calendário de Santana de Parnaíba ainda não pôde ser conferido. Num feriado municipal ainda não listado, confirme o horário direto com a academia.</p>
     </div>
 
     <VideoMontinho id="DiH1OzIR6Yk" titulo="Proteja o seu objetivo: a brecha que te faz recomeçar" pagina="academias-abertas" />
@@ -294,7 +294,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
     else { el('data').value = proximo((d) => diaDaSemana(d) === 'dom'); if (p.get('regiao') && el('regiao').value) buscar('link:regiao'); }
     // Com um resultado na tela, trocar a região refaz a busca (como no buscador de benefícios).
-    el('regiao').addEventListener('change', () => { if (el('data').value) buscar('regiao'); });
+    el('regiao').addEventListener('change', () => { const d = el('data') as HTMLInputElement; if (d.value && d.checkValidity()) buscar('regiao'); }); // QA 19: data passada recusada pela validação não volta pela troca de região
   </script>
 </Base>
 
@@ -306,6 +306,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-atalhos button[aria-pressed="true"] { background: #111827; color: #fff; }
   .ab .ab-atalhos button:focus-visible, .ab .ab-ajustes button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-campos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 359px) { .ab .ab-campos { grid-template-columns: minmax(0, 1fr); } } /* QA 19: a 320 px o seletor de região cortava o texto */
   @media (min-width: 760px) { .ab .ab-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .ab .ab-campos .campo { min-width: 0; }
   .ab .ab-campos input, .ab .ab-campos select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }

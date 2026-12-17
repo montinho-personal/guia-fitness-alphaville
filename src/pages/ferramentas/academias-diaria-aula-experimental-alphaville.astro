@@ -88,7 +88,7 @@ const dataBR = (d: Date) => dataLonga(d);
         </div>
         <label class="av-check"><input type="checkbox" name="preco"> Só com preço confirmado</label>
       </form>
-      <p class="av-resumo" id="av-resumo" aria-live="polite">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
+      <p class="av-resumo" id="av-resumo" aria-live="polite" tabindex="-1">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
       <ul class="av-lista" id="av-lista-diaria">
         {ordem(diariasMusc).map(({ a, o, k }) => {
           const m = mensalDe(a);
@@ -232,7 +232,7 @@ const dataBR = (d: Date) => dataLonga(d);
         const comp = li.querySelector<HTMLElement>('[data-comp]')!, cent = Number(li.dataset.cent), mensal = Number(li.dataset.mensal), taxa = Number(li.dataset.taxa || 0);
         if (cent && mensal) {
           const r = compararDiaria(cent, idas, mensal, taxa);
-          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.idasParaEmpatar} idas, o plano compensa.`;
+          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.empatam ? r.idasParaEmpatar + 1 : r.idasParaEmpatar} idas, o plano compensa.`;
         } else comp.textContent = '';
       }
       resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} ${abertas === 1 ? 'vale' : 'valem'} nesse horário, com a academia aberta.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
@@ -246,7 +246,7 @@ const dataBR = (d: Date) => dataLonga(d);
     const anuncio = document.getElementById('av-anuncio')!;
     f.addEventListener('change', (e) => { aplicar(); if ((e.target as HTMLElement).getAttribute('name') === 'idas') anuncio.textContent = `Comparação refeita para ${el('idas').value} idas no mês.`; });
     f.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
-    vazio.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-aj]')) { el('regiao').value = ''; (el('preco') as HTMLInputElement).checked = false; aplicar(); } });
+    vazio.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-aj]')) { el('regiao').value = ''; (el('preco') as HTMLInputElement).checked = false; aplicar(); resumo.focus(); } }); // QA 19: o botão some com a lista vazia; o foco vai para o resumo
 
     // Teste: filtro de modalidade
     const itensT = [...document.querySelectorAll<HTMLLIElement>('#av-lista-teste .av-item')];
@@ -293,6 +293,7 @@ const dataBR = (d: Date) => dataLonga(d);
   .av .av-filtro button { min-height: 44px; font-weight: 600; }
   .av .av-form { margin: 10px 0 12px; padding: 16px; border: 1px solid var(--linha, #d8dee8); border-radius: 14px; background: #fff; }
   .av .av-campos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 359px) { .av .av-campos { grid-template-columns: minmax(0, 1fr); } } /* QA 19: a 320 px o seletor de região cortava o texto */
   @media (min-width: 760px) { .av .av-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .av .av-campos input, .av .av-campos select, .av .av-montinho select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }
   .av .av-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; min-height: 32px; font-size: 16px; }
