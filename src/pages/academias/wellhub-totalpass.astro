@@ -11,7 +11,7 @@ import { BENEFICIOS, MODS_BEN, cobreModalidade, listaMasNaoConta, planosQueAcess
 import { politicaPE } from '../../lib/personal';
 
 const URL_PAG = '/academias/wellhub-totalpass/';
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-11-17') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-17') };
 const ORDEM: Record<Beneficio, string[]> = { Wellhub: planos.wellhub.planos.map(([p]) => p), TotalPass: planos.totalpass.planos.map(([p]) => p) };
 const PRECO: Record<Beneficio, Record<string, string>> = { Wellhub: Object.fromEntries(planos.wellhub.planos), TotalPass: Object.fromEntries(planos.totalpass.planos) };
 const ORDEM_REG: Record<string, number> = { alphaville: 0, barueri: 1, 'santana-de-parnaiba': 2 };
@@ -69,6 +69,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
     <div class="resposta"><span class="rotulo">Resposta direta</span>
       <p>Em Alphaville e no Tamboré, {conta('Wellhub', 'musculacao', 'alphaville')} academias com musculação estão no Wellhub (o antigo Gympass) e {conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass, segundo as fichas do guia. Cada uma exige um plano mínimo: no Wellhub, por exemplo, {lista(minMusc('Wellhub').slice(0, 3))}; no TotalPass, {lista(minMusc('TotalPass').slice(0, 3))}. Em Barueri e Santana de Parnaíba há mais {conta('Wellhub', 'musculacao') - conta('Wellhub', 'musculacao', 'alphaville')} no Wellhub e {conta('TotalPass', 'musculacao') - conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass.</p>
+      <p>Qual compensa mais? Depende da academia que você vai usar, não do nome do benefício. Pelas fichas do guia, as três Bluefit da região estão só no Wellhub; as Smart Fit e a Ironberg, só no TotalPass; a Gaviões 24h, nos dois. Escolha o benefício em que entra a sua academia e, se quiser variar de lugar, compare as unidades com musculação na região: {conta('Wellhub', 'musculacao')} no Wellhub e {conta('TotalPass', 'musculacao')} no TotalPass.</p>
     </div>
 
     <section class="bn" id="bn" aria-labelledby="bn-t">
