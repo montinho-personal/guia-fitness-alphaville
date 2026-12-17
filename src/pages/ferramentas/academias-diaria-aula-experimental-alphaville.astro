@@ -244,7 +244,7 @@ const dataBR = (d: Date) => dataLonga(d);
       if (origem !== 'inicio') ev('acesso_diaria_busca', { regiao: reg || 'todas', com_hora: data && horaV ? 1 : 0, so_preco: soPreco ? 1 : 0, idas, resultados: n });
     }
     const anuncio = document.getElementById('av-anuncio')!;
-    f.addEventListener('change', (e) => { aplicar(); if ((e.target as HTMLElement).getAttribute('name') === 'idas') anuncio.textContent = `Comparação refeita para ${el('idas').value} idas no mês.`; });
+    f.addEventListener('change', (e) => { aplicar(); if ((e.target as HTMLElement).getAttribute('name') === 'idas') anuncio.textContent = `Comparação refeita para ${el('idas').value} ${el('idas').value === '1' ? 'ida' : 'idas'} no mês.`; });
     f.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
     vazio.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-aj]')) { el('regiao').value = ''; (el('preco') as HTMLInputElement).checked = false; aplicar(); resumo.focus(); } }); // QA 19: o botão some com a lista vazia; o foco vai para o resumo
 

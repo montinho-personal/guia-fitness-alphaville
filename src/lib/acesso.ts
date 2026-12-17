@@ -53,6 +53,9 @@ export type Disponibilidade =
  */
 export function disponibilidade(u: UnidadeHorario, o: Oferta, data: string, inicio: number, duracao: number, feriados: Feriado[]): Disponibilidade {
   const r = avaliar(u, data, inicio, duracao, feriados);
+  // QA 19: o limite da diária vale antes de qualquer dúvida sobre o dia seguinte (véspera de feriado às 23h15 não cabe 1 hora).
+  const limite = o.vale_ate ? (([h, m]) => h * 60 + m + 1)(o.vale_ate.split(':').map(Number)) : null;
+  if (r.tipo === 'a-confirmar' && limite !== null && r.motivo === 'madrugada-a-confirmar' && inicio + duracao > limite) return { tipo: 'diaria-vence', fecha: limite, valeAte: o.vale_ate! };
   if (r.tipo === 'a-confirmar') return { tipo: 'a-confirmar', motivo: r.motivo };
   if (r.tipo === 'incompativel') return { tipo: 'fechada', motivo: r.motivo };
   // Entrada que vence no fim do dia (Day Pass até 23h59): o treino precisa caber antes do limite.

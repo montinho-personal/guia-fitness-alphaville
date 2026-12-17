@@ -792,3 +792,27 @@ test('QA19: acessibilidade e região nas duas ferramentas; empate da diária sem
   const css = readFileSync('src/styles/global.css', 'utf8');
   assert.ok(/\n\.sel-valor\{[^}]*overflow-wrap:break-word/.test(css));
 });
+
+test('QA19: véspera de feriado — diária que vence às 23h59 diz "não cabe" antes do "a confirmar"; motivo próprio da madrugada', async () => {
+  const { disponibilidade } = await import('../src/lib/acesso.ts');
+  const { avaliar, textoMotivo } = await import('../src/lib/horarios.ts');
+  const h24 = { horario: Object.fromEntries(['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'].map((d) => [d, ['00:00-23:59']])), municipio: 'Barueri', horario_feriados: { faixas: ['00:00-23:59'] } } as any;
+  const NATAL = [{ data: '2026-12-25', nome: 'Natal', abrangencia: 'nacional' }] as any;
+  const r = avaliar(h24, '2026-12-24', 23 * 60 + 15, 60, NATAL);
+  assert.equal(r.tipo === 'a-confirmar' && r.motivo, 'madrugada-a-confirmar');
+  assert.match(textoMotivo('madrugada-a-confirmar'), /dia seguinte/);
+  const d = disponibilidade(h24, { vale_ate: '23:59' } as any, '2026-12-24', 23 * 60 + 15, 60, NATAL);
+  assert.equal(d.tipo, 'diaria-vence');
+  // Sem limite de diária, continua a confirmar.
+  assert.equal(disponibilidade(h24, {} as any, '2026-12-24', 23 * 60 + 15, 60, NATAL).tipo, 'a-confirmar');
+});
+
+test('QA19: academias abertas — data inexistente vira hoje, data passada barrada em toda busca, filtro do link visível, 45 min só quando encurta', () => {
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.ok(ab.includes('dataValidaFutura(dv, agoraSP().data)'));
+  assert.ok(ab.includes("(el('data') as HTMLInputElement).checkValidity()) { (el('data') as HTMLInputElement).reportValidity()"));
+  assert.ok(ab.includes('class="ab-filtro"') && ab.includes('ids = []; // QA 19'));
+  assert.ok(ab.includes("(dur > 45 ? '<button type=\"button\" data-aj=\"curto\">"));
+  const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
+  assert.ok(av.includes("el('idas').value === '1' ? 'ida' : 'idas'"));
+});

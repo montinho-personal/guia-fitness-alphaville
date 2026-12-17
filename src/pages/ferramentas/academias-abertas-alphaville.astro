@@ -166,6 +166,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
 
   <script type="application/json" id="ab-dados" set:html={dadosJson}></script>
   <script>
+    import { dataValidaFutura } from '../../lib/acesso';
     import { avaliar, situacaoNoDia, diaDaSemana, faixasTexto, hora, asHora, textoMotivo, min, type Feriado, type Resultado } from '../../lib/horarios';
     const J = JSON.parse(document.getElementById('ab-dados')!.textContent!);
     const U = J.U as any[], FER = J.feriados as Feriado[];
@@ -206,7 +207,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     const ferValeAqui = (x: any, reg: string) => x.abrangencia !== 'municipal' || !reg || U.some((u) => u.regiao === reg && u.municipio === x.municipio);
     function buscar(origem: string) {
       const data = el('data').value, horaV = el('hora').value, dur = Number(el('dur').value), reg = el('regiao').value;
-      if (!data) { el('data').focus(); return; }
+      if (!data || !(el('data') as HTMLInputElement).checkValidity()) { (el('data') as HTMLInputElement).reportValidity(); el('data').focus(); return; } // QA 19: data vazia ou passada não chega à lista por nenhum caminho
       let xs = U.filter((x) => !reg || x.regiao === reg);
       if (ids.length) xs = xs.filter((x) => ids.includes(x.id));
       const dia = diaDaSemana(data);
@@ -235,7 +236,9 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} ${fimTxt}`;
         resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} ${fimTxt}.`;
       }
-      lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button><button type="button" data-aj="curto">Treino de 45 min</button><button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
+      const avisoIds = ids.length ? `<li class="ab-filtro"><p>Mostrando só ${ids.length === 1 ? 'a academia' : `as ${ids.length} academias`} do link. <button type="button" data-aj="todas-acad">Ver todas as academias</button></p></li>` : ''; // QA 19
+      lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button>' + (dur > 45 ? '<button type="button" data-aj="curto">Treino de 45 min</button>' : '') + '<button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
+      if (avisoIds) lista.insertAdjacentHTML('afterbegin', avisoIds);
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';
       resumo.textContent += avisoPadrao;
       pendentes.unshift(...padrao);
@@ -255,6 +258,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (v === 'tarde') { el('data').value = proximoComHora(util, '22:00'); el('hora').value = '22:00'; el('dur').value = '60'; }
       if (v === 'h24') { el('data').value = proximoComHora(util, '02:00'); el('hora').value = '02:00'; el('dur').value = '60'; }
       if (v === 'feriado') { const p = FER.find((x) => x.data >= hoje && ferValeAqui(x, el('regiao').value)); el('data').value = p ? p.data : hoje; el('hora').value = ''; }
+      ids = []; // QA 19: atalho é uma busca nova, sem o filtro de academias que veio no link
       if (registrar) ev('abertas_atalho', { atalho: v });
       buscar('atalho:' + v);
     }
@@ -288,7 +292,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     } else if (p.get('atalho')) atalho(p.get('atalho')!, false);
     else if (p.get('data')) {
       // Data que já passou vira hoje; duração fora da lista volta para 60 min.
-      const dv = p.get('data')!; el('data').value = /^\d{4}-\d{2}-\d{2}$/.test(dv) && dv >= agoraSP().data ? dv : agoraSP().data;
+      const dv = p.get('data')!; el('data').value = dataValidaFutura(dv, agoraSP().data) ? dv : agoraSP().data; // QA 19: 2027-02-30 também vira hoje
       if (p.get('hora')) el('hora').value = p.get('hora')!;
       const dz = p.get('dur'); el('dur').value = dz && el('dur').querySelector(`option[value="${CSS.escape(dz)}"]`) ? dz : '60'; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
     else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
@@ -333,5 +337,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-pend-m { color: #8a4b00; }
   .ab .ab-vazio { padding: 16px; border: 1px solid var(--linha, #d8dee8); border-radius: 12px; background: #fff; }
   .ab .ab-ajustes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ab .ab-filtro p { margin: 0; padding: 12px 14px; border: 1px dashed #8A8170; border-radius: 12px; background: #fff; }
+  .ab .ab-filtro button { min-height: 44px; margin-left: 6px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
+  .ab .ab-filtro button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-ajustes button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
 </style>
