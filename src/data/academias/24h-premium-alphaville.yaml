@@ -87,6 +87,15 @@ agregadores:
   plano_minimo: Gold+
   preco_plano: R$ 439,99
   url: https://wellhub.com/pt-br/search/partners/academia-24h-premium-alphaville-industrial-barueri/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 5+", "TP 6", "TP 7"]
+  atividades: ["Zumba", "Ritmos", "Pilates", "Musculação", "Bike Indoor", "Alongamento", "Yoga", "Ginástica", "Core 360", "Boxe", "Muay Thai"]
+  musculacao: true
+  conferido_em: '2026-12-18'
+  plano_minimo: TP 5+
+  preco_plano: R$ 499,90
+  url: https://totalpass.com/br/academias/academia-24h-health-club/
 mensalidade: null
 site: https://www.instagram.com/academia24healthclub/
 telefone: (11) 4191-3515
@@ -102,27 +111,37 @@ proveniencia:
   url: https://wellhub.com/pt-br/search/partners/academia-24h-premium-alphaville-industrial-barueri/
   conferido_em: '2026-11-13'
   nivel: fonte-publica
+- campos:
+  - agregadores
+  - horario
+  fonte: Página da unidade no TotalPass ("Academia 24horas Health Club - Alphaville", mesmo endereço e telefone)
+  url: https://totalpass.com/br/academias/academia-24h-health-club/
+  conferido_em: '2026-12-18'
+  nivel: fonte-publica
 divergencias:
-- O nome da academia indica 24 horas; o horário publicado no Wellhub vai das 5h às 23h em dias úteis.
+- O nome da academia indica 24 horas; o horário publicado no Wellhub e no TotalPass vai das 5h às 23h em dias úteis.
+- 'Nome: o Wellhub chama a unidade de "Academia 24h Premium"; o TotalPass, de "Academia 24horas Health Club - Alphaville". Endereço (Alameda Grajaú, 525) e telefone são os mesmos nas duas páginas (conferido em 18/12/2026).'
 pendencias:
 - Confirmar se há funcionamento 24 horas para alunos diretos
 - Mensalidade direta da academia
 perguntas:
 - p: A academia 24h Premium abre 24 horas?
-  r: 'Não, apesar do nome. Pelo Wellhub, abre das 5h às 23h de segunda a sexta, das 7h às 15h no sábado e das 8h às 14h no domingo.'
+  r: 'Não, apesar do nome. Pelo Wellhub e pelo TotalPass, abre das 5h às 23h de segunda a sexta, das 7h às 15h no sábado e das 8h às 14h no domingo.'
 - p: Onde fica a academia 24h Premium?
-  r: 'Na Alameda Grajaú, 525, no Alphaville Industrial, em Barueri. O Instagram ligado à unidade é o da 24 Health Club.'
+  r: 'Na Alameda Grajaú, 525, no Alphaville Industrial, em Barueri. O Instagram ligado à unidade é o da 24 Health Club, e o TotalPass a lista como Academia 24horas Health Club.'
 - p: Quanto custa a academia 24h Premium?
-  r: 'A academia não publica mensalidade nas fontes consultadas. Pelo Wellhub, exige o plano Gold+, de R$ 439,99 por mês, um dos mais altos entre as academias do guia.'
+  r: 'A academia não publica mensalidade nas fontes consultadas. Pelo Wellhub, exige o plano Gold+, de R$ 439,99 por mês, um dos mais altos entre as academias do guia; pelo TotalPass, o TP 5+, de R$ 499,90.'
+- p: A academia 24h de Alphaville aceita TotalPass?
+  r: 'Sim. A unidade da Alameda Grajaú aparece no TotalPass como "Academia 24horas Health Club - Alphaville", a partir do plano TP 5+, de R$ 499,90 por mês (conferido em 18/12/2026). No Wellhub, exige o Gold+, de R$ 439,99.'
 - p: Quais modalidades a 24h Premium oferece?
   r: 'Além da musculação, a grade listada inclui boxe, jiu-jitsu, muay thai, bike, yoga e pilates de solo.'
 analise:
 - O nome sugere funcionamento ininterrupto, mas o horário listado no Wellhub é das 5h às 23h de segunda a sexta, das 7h às 15h no sábado e das 8h às 14h no domingo. Se você procura uma academia para treinar de madrugada, confirme com a unidade antes.
-- 'A estrutura informada é extensa: áreas de musculação, pesos livres, cardio e funcional, cafeteria, loja, elevador e espaço de coworking. A grade inclui boxe, jiu-jitsu, muay thai, bike, yoga e pilates. No Wellhub, o acesso exige o plano Gold+, um dos mais altos entre as academias do guia (Platinum e Diamond aparecem em poucas fichas).'
+- 'A estrutura informada é extensa: áreas de musculação, pesos livres, cardio e funcional, cafeteria, loja, elevador e espaço de coworking. A grade inclui boxe, jiu-jitsu, muay thai, bike, yoga e pilates. No Wellhub, o acesso exige o plano Gold+, um dos mais altos entre as academias do guia (Platinum e Diamond aparecem em poucas fichas); no TotalPass, o TP 5+.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-18'

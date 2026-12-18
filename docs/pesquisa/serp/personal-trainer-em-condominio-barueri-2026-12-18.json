@@ -1,0 +1,101 @@
+{
+ "busca": "personal trainer condomínio barueri",
+ "data": "2026-12-18",
+ "pagina": "/guias/personal-trainer-em-condominio-barueri/",
+ "parametros": {
+  "google_domain": "google.com.br",
+  "hl": "pt-br",
+  "gl": "br",
+  "device": "mobile",
+  "location": "Barueri,State of Sao Paulo,Brazil"
+ },
+ "autocompletar": [],
+ "pessoas_tambem_perguntam": [
+  "Qual o valor de 1 hora de personal trainer?",
+  "Tem academia em condomínio?",
+  "Quanto custa um personal trainer em Alphaville?",
+  "Onde fazer volei em Barueri?"
+ ],
+ "outras_pesquisas": [
+  "Personal trainer barueri",
+  "Personal trainer alphaville",
+  "Personal trainer osasco",
+  "Personal trainer preço"
+ ],
+ "visao_de_ia": {
+  "apareceu": true,
+  "texto": null,
+  "fontes": [],
+  "nota": "Veio só com page_token; a segunda chamada respondeu que o token tinha expirado (validade de 1 minuto). Busca não repetida, pela regra de não repetir busca no mesmo dia."
+ },
+ "mapa": [
+  {
+   "posicao": 2,
+   "titulo": "Vinicius Cardoso Personal Trainer",
+   "tipo": "Personal trainer",
+   "nota": 5,
+   "avaliacoes": 5
+  },
+  {
+   "posicao": 3,
+   "titulo": "Rafael Varela Personal Trainer Alphaville",
+   "tipo": "Personal trainer",
+   "nota": 5,
+   "avaliacoes": 15
+  },
+  {
+   "posicao": 4,
+   "titulo": "Personal Trainer Alphaville - Manuela Mergian",
+   "tipo": "Personal trainer",
+   "nota": 5,
+   "avaliacoes": 17
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Personal trainer em Barueri - 68 profissionais a partir de R$124/h",
+   "url": "https://www.superprof.com.br/aulas/personal-trainer/barueri/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Personal trainer em Barueri: o treino começa na primeira aula. O trabalho é acompanhar o que vem depois.",
+   "url": "https://www.montinhopersonal.com.br/personal-trainer-barueri"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Encontre seu personal trainer em Barueri, SP",
+   "url": "https://www.treinar.me/personal-trainer/sp/barueri"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Fernando Mayer | Personal Trainer em Barueri-SP",
+   "url": "https://conecta.fitness/fernandomayer"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Professores de personal trainer em Barueri - (Página 2 de 2)",
+   "url": "https://www.superprof.com.br/aulas/personal-trainer/barueri/2/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Personal Trainers em Barueri",
+   "url": "https://www.suasaulasparticulares.com.br/professores-personal-trainer/barueri"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Bruna | Personal Trainer e Consultoria On-line (@brunatrin_personal) · Barueri, SP",
+   "url": "https://www.instagram.com/brunatrin_personal/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Personal Trainer em Barueri | Rafael Figueiredo",
+   "url": "https://rafaelpersonaltrainer.com.br/personal-trainer-em-barueri/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Academia Smart Fit Estrada das Pitas | Barueri - SP",
+   "url": "https://www.smartfit.com.br/academias/estrada-das-pitas"
+  }
+ ]
+}

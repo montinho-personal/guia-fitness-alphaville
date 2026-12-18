@@ -62,6 +62,7 @@ const perguntasAlpha = (() => {
   if (h24.length) out.push({ p: 'Qual academia de Alphaville abre 24 horas?', r: `${h24.map((a) => `${a.data.nome} (${end(a)})`).join(' e ')} ${h24.length > 1 ? 'são as academias' : 'é a academia'} do guia com horário publicado de 24 horas.` });
   const ib = ach('ironberg-alphaville');
   if (ib?.data.mensalidade) out.push({ p: 'Quanto custa a mensalidade da Ironberg Alphaville?', r: `${ib.data.mensalidade.resumo} Os planos publicados pela rede são: ${ib.data.mensalidade.planos.map((x) => `${x.nome}, ${x.preco}`).join('; ')}.` });
+  if (ib) out.push({ p: 'Qual é a maior academia em Alphaville?', r: `Pela área declarada, a ${ib.data.nome}, na ${end(ib)}: a página oficial da unidade informa 32.000 metros quadrados, só de musculação, aberta 24 horas. As outras academias com ficha no guia não publicam a área, então não há como montar um ranking completo de tamanho.` });
   const gv = ach('gavioes-24h-alphaville');
   if (gv) { const w = agregador(gv, 'Wellhub'), t = agregador(gv, 'TotalPass'); out.push({ p: 'Quanto custa a Academia Gaviões Alphaville?', r: `A Gaviões não publica mensalidade nem diária. Pelos agregadores, entra a partir ${[w && `do ${w.plano_minimo} do Wellhub (${w.preco_plano})`, t && `do ${t.plano_minimo} do TotalPass (${t.preco_plano})`].filter(Boolean).join(' e ')}.` }); }
   const six = ach('six-alphaville');
