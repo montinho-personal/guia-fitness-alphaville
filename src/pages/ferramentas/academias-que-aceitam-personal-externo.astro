@@ -46,7 +46,7 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
     </header>
 
     <div class="resposta"><span class="rotulo">Em resumo</span>
-      <p>Das {lista.length} academias com ficha no guia em Alphaville, Tamboré, Barueri e Santana de Parnaíba, {conta('aceita') + conta('aceita-com-condicoes')} têm aceitação de personal externo confirmada, por fonte pública da rede ou por quem atende na unidade{aceitam.length ? `: ${porRede(aceitam)}` : ''}. {conta('nao-aceita') ? `${conta('nao-aceita')} não aceitam. ` : ''}As outras {conta('a-confirmar')} não publicam a regra e aparecem como "a confirmar", com o canal oficial para perguntar. Taxa de personal muda de academia para academia e, em algumas, quem paga é o profissional.</p>
+      <p>Das {lista.length} academias com ficha no guia em Alphaville, Tamboré, Barueri e Santana de Parnaíba, {conta('aceita') + conta('aceita-com-condicoes')} têm aceitação de personal externo confirmada, por fonte pública da rede ou por informação do Montinho, que mantém este guia{aceitam.length ? `: ${porRede(aceitam)}` : ''}. {conta('nao-aceita') ? `${conta('nao-aceita')} não aceitam. ` : ''}As outras {conta('a-confirmar')} não publicam a regra e aparecem como "a confirmar", com o canal oficial para perguntar. Taxa de personal muda de academia para academia e, em algumas, quem paga é o profissional.</p>
     </div>
 
     <section class="pe" id="pe" aria-labelledby="pe-t">
@@ -106,7 +106,7 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
       <p><em>Exemplo fictício, só para mostrar a conta:</em> se a academia cobrasse R$ 10 por ida do aluno e você treinasse com o personal 8 vezes por mês, a taxa somaria R$ 80 por mês. Se a mesma taxa fosse paga pelo profissional, ela não entraria na sua conta, mas poderia estar embutida no preço dele. A <a href="/ferramentas/custo-para-treinar-em-alphaville/">calculadora de custo</a> separa essas situações para não contar duas vezes.</p>
 
       <h2>Como a política foi verificada</h2>
-      <p>Cada cartão usa fonte pública da própria academia ou da rede (página oficial, regulamento ou comunicado) ou a informação de quem atende na unidade, identificada no cartão; é o caso da Arena 18, onde o Montinho, que mantém este guia, atende alunos. Uma regra da rede só é aplicada à unidade quando a fonte indica que vale para ela. Quando as fontes divergem, ou a resposta depende de perguntar na unidade, o cartão fica como "a confirmar" e mostra o canal oficial. Taxa sem valor publicado aparece como pendente, nunca como gratuita. Última verificação: {ultima ? dataCurta(ultima) : 'em andamento'}. Viu algo diferente na sua unidade? <a href="/correcoes/">Envie a correção com a fonte</a>.</p>
+      <p>Cada cartão usa fonte pública da própria academia ou da rede (página oficial, regulamento ou comunicado) ou a informação de quem atende na unidade, identificada no cartão; é o caso da Arena 18, onde o Montinho, que mantém este guia, atende alunos, e da taxa de personal da Ironberg Alphaville, confirmada por ele em 10/12/2026. Uma regra da rede só é aplicada à unidade quando a fonte indica que vale para ela. Quando as fontes divergem, ou a resposta depende de perguntar na unidade, o cartão fica como "a confirmar" e mostra o canal oficial. Taxa sem valor publicado aparece como pendente, nunca como gratuita. Última verificação: {ultima ? dataCurta(ultima) : 'em andamento'}. Viu algo diferente na sua unidade? <a href="/correcoes/">Envie a correção com a fonte</a>.</p>
 
       <h2>Antes de contratar o personal</h2>
       <ul>
@@ -162,19 +162,19 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
     chips('reg', (v) => { reg = v; });
     chips('st', (v) => { st = v; });
     q.addEventListener('input', () => { aplicar(); clearTimeout(tBusca); tBusca = window.setTimeout(() => ev('personal_externo_filtro', { filtro: 'busca' }), 1200); });
-    const reg0 = new URLSearchParams(location.search).get('reg');
+    // Lê os três filtros da URL antes de aplicar: aplicar() regrava a URL (QA20).
+    const p0 = new URLSearchParams(location.search);
+    const reg0 = p0.get('reg'), st0 = p0.get('st');
+    let mudou = !!q0;
     if (reg0 && document.querySelector(`button[data-reg="${CSS.escape(reg0)}"]`)) {
-      reg = reg0;
+      reg = reg0; mudou = true;
       document.querySelectorAll('button[data-reg]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.reg === reg0)));
-      aplicar();
     }
-    const st0 = new URLSearchParams(location.search).get('st');
     if (st0 && document.querySelector(`button[data-st="${CSS.escape(st0)}"]`)) {
-      st = st0;
+      st = st0; mudou = true;
       document.querySelectorAll('button[data-st]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.st === st0)));
-      aplicar();
     }
-    if (q0) aplicar();
+    if (mudou) aplicar();
     document.getElementById('pe-limpar')!.addEventListener('click', () => {
       q.value = ''; reg = ''; st = '';
       document.querySelectorAll('[data-reg],[data-st]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String(!(x as HTMLElement).dataset.reg && !(x as HTMLElement).dataset.st)); });
@@ -189,9 +189,9 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
   @media(min-width:900px){.pe-filtros{position:sticky;top:0;z-index:5}}
   .pe-rotulo{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
   .pe-busca input{width:100%;font:600 17px/1.2 var(--display);padding:13px 14px;border:1.5px solid #6B7280;border-radius:12px;background:#fff;color:var(--tinta)}
-  .pe-busca input:focus{border-color:var(--alameda);box-shadow:0 0 0 3px rgba(27,79,156,.18);outline:none}
+  .pe-busca input:focus{border-color:var(--alameda);outline:3px solid var(--alameda);outline-offset:2px}
   .pe-chips{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:-6px;scrollbar-width:none}
-  .pe-chips button{flex:none;border:1.5px solid #E3DDCF;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
+  .pe-chips button{flex:none;border:1.5px solid #8A8172;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
   .pe-chips button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
   .pe-conta{margin:0;font:600 13px var(--display);color:var(--cinza)}
   .pe-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}

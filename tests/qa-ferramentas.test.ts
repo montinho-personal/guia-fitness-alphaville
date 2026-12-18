@@ -816,3 +816,26 @@ test('QA19: academias abertas — data inexistente vira hoje, data passada barra
   const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
   assert.ok(av.includes("el('idas').value === '1' ? 'ida' : 'idas'"));
 });
+
+test('QA20: personal externo lê região e situação da URL antes de aplicar (aplicar() regrava a URL)', () => {
+  const src = readFileSync(new URL('../src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', import.meta.url), 'utf8');
+  const ini = src.slice(src.indexOf("chips('st'"));
+  const leSt = ini.search(/get\('st'\)|st0 = p0\.get\('st'\)/);
+  const primeiroAplicar = ini.search(/^\s*(if \(mudou\) )?aplicar\(\);$/m);
+  assert.ok(leSt >= 0 && primeiroAplicar >= 0);
+  assert.ok(leSt < primeiroAplicar, 'o parâmetro st precisa ser lido antes do primeiro aplicar()');
+});
+
+test('QA20: presencial ou online esconde o resultado antigo quando uma resposta muda', () => {
+  const src = readFileSync(new URL('../src/pages/ferramentas/personal-presencial-ou-online.astro', import.meta.url), 'utf8');
+  assert.match(src, /f\.addEventListener\('change', \(\) => \{[^\n]*res\.hidden = true/);
+});
+
+test('QA20: textos da regra (presencial com diferença pequena) e da origem da informação do Montinho', () => {
+  const po = readFileSync(new URL('../src/pages/ferramentas/personal-presencial-ou-online.astro', import.meta.url), 'utf8');
+  assert.match(po, /a diferença pequena vira indicação do presencial/);
+  assert.match(po, /de 2 a 3× por semana/);
+  const pe = readFileSync(new URL('../src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(pe, /ou por quem atende na unidade\{/);
+  assert.match(pe, /Ironberg Alphaville, confirmada por ele em 10\/12\/2026/);
+});
