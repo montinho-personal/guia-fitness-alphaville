@@ -17,8 +17,8 @@ achados e o que foi corrigido.
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
-| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026 |
-| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026 |
+| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026 |
+| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026 |
@@ -587,4 +587,22 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - 24/12 e 31/12: o guia usa o horário normal de dia útil; se as redes reduzem o horário nessas vésperas, não deu para conferir.
 - Dados a conferir na próxima revisão das fichas: MaxFit terça "7h às 12h e 12h às 22h" (provável 14h; já pendente desde a rodada 11) e Equilíbrio e Movimento sexta "18:00-19:49".
 - Menores: só a região refaz a busca sozinha; atalho "Domingo" num domingo à noite mostra o próprio dia; "Fecham mais tarde" com o destaque antes da ordem de horário; `?hora=07:05:30` aceito; diária grava `?modo=diaria` sem interação e mantém `?mod=__proto__` na URL; filtro de modalidade da URL dispara evento na carga; data e hora nativas a 320 px cortam o valor na emulação (conferir em aparelho real); erro de data só pelo balão nativo; troca para "Quero testar" sem anúncio; foco fica no botão de enviar na Abertas; build local sem `PUBLIC_WHATSAPP` gera `wa.me/` vazio (produção conferida: número presente); falha latente do motor quando o dia está a confirmar e o início vem da véspera (nenhuma ficha afetada).
+
+### Rodada 20 — 18/12/2026: academias que aceitam personal externo e personal presencial ou online
+
+**Funcional (Playwright, build local):** cerca de 373 mil verificações nas 41.472 combinações do presencial ou online contra uma implementação independente (0 divergências), mais 82 na interface; no personal externo, 365 verificações: 58 cartões contra os YAML, 20 combinações de filtros, 13 buscas, parâmetros inválidos e injetados, teclado, voltar do navegador, 143 links internos (200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** axe sem violações nas duas páginas e nos três aparelhos; sem rolagem lateral em nenhum estado; 40 a 70 Tabs por página com medida do foco; contraste calculado; área de toque; legend e aria-live.
+**Cálculos e fontes:** 9 casos refeitos à mão no presencial ou online e 150 sorteados (0 divergências); 30 combinações de preço por local e frequência conferidas com a fonte (Personal por Perto, acessível); contagens do personal externo (58, 13 com condições, 45 a confirmar) e os 58 cartões recalculados do YAML (0 divergências); regras de Bluefit, Panobianco e Smart Fit conferidas nas fontes. Sem CREF, CONFEF nem Alpha DL.
+
+**Erros achados e corrigidos:**
+- Personal externo: abrir a URL com região e situação juntas (`?reg=barueri&st=aceita-com-condicoes`, ou voltar do navegador com os dois filtros) perdia a situação: 33 cartões em vez de 7 e o `st` apagado da URL. O primeiro `aplicar()` regravava a URL antes de o `st` ser lido. Agora os três filtros são lidos antes; teste QA20 em `tests/qa-ferramentas.test.ts` (falhava no código antigo). Conferido: 7 academias, os dois chips marcados, URL mantida.
+- Personal externo: o resumo dizia que as 13 têm aceitação "por fonte pública da rede ou por quem atende na unidade", mas a Ironberg vem de informação do Montinho; o resumo e "Como a política foi verificada" passaram a dizer isso.
+- Presencial ou online: depois de ver o resultado, mudar uma resposta deixava o resultado antigo na tela; agora ele some até o novo envio (teste QA20).
+- Presencial ou online: "Como o teste chega ao resultado" não explicava a regra de 03/12 (começando, dor, muita dúvida ou não treina sozinho, com diferença pequena → presencial); a tabela e a pergunta do preço diziam "3× por semana" para uma faixa que vale de 2 a 3×.
+- Acessibilidade: contorno de foco das opções do teste em #FF6A00 (2,87:1) virou #111827 com halo; o campo de busca do personal externo tinha `outline:none` (foco quase invisível) e ganhou contorno de 3 px; a mensagem "Falta responder esta pergunta." passou a entrar no `aria-describedby` da pergunta (e sai quando ela é respondida); links de "Próximos passos" com mais área de toque; borda dos chips de #E3DDCF (1,2:1) para #8A8172.
+
+**Pendente (depende de fonte ou de decisão do Renato):**
+- Gaviões (site oficial 403) e site da Ironberg Alphaville (conteúdo em host bloqueado): sem conferir se citam regra de personal.
+- O cartão da Ironberg liga a "Informação do Montinho" ao site da unidade, que não mostra a regra nem o valor: manter o link ou tirar?
+- Menores: o link de preço do híbrido para quem está "fora da região" usa `formato=condominio`; o build local sem `PUBLIC_WHATSAPP` gera `wa.me/` sem número (produção tem a variável); valor de rádio adulterado pelo DevTools é aceito; nome da academia no cartão com 23 px de altura.
 
