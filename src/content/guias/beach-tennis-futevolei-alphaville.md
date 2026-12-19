@@ -27,6 +27,8 @@ video:
 perguntas:
   - p: "Onde jogar beach tennis em Alphaville?"
     r: "Com ficha no guia: Arena 18 (Rua Mario Quintana, 144), Estação Alphaville (Alameda Araguaia, 444), Prainha Tamboré (Alameda Araguaia, 3628), Arena Soccer Grass (Av. Piraíba, 434) e, do lado de Santana de Parnaíba, Ravenna Beach Tennis (Alameda Europa, 1321) e Arena Tamboré (Alameda América, 440)."
+  - p: "Onde jogar vôlei de praia em Barueri?"
+    r: "Entre as arenas com ficha no guia, cinco listam vôlei. Em Barueri: Arena 18 (Rua Mario Quintana, 144, no Melville Empresarial), Estação Alphaville (Alameda Araguaia, 444, com vôlei de praia) e Arena Soccer Grass (Av. Piraíba, 434). Do lado de Santana de Parnaíba: Arena Tamboré (Alameda América, 440) e Ravenna Beach Tennis (Alameda Europa, 1321). Antes de ir, pergunte se há turma com professor ou só aluguel de quadra."
   - p: "Qual arena de beach tennis aceita Wellhub em Alphaville?"
     r: "Todas as seis com ficha estão no Wellhub. A entrada mais barata é a Prainha Tamboré, pelo Silver+; Ravenna, Arena Tamboré e Arena 18 pedem Gold; a Arena Soccer Grass, Gold+; e a Estação Alphaville, Diamond."
   - p: "Qual arena de beach tennis aceita TotalPass?"
@@ -39,7 +41,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-16
+atualizado_em: 2026-12-19
 ---
 
 > **Transparência.** O Montinho, personal trainer que mantém este guia, atende alunos na Arena 18, a academia em destaque nesta página. É uma relação comercial; os dados abaixo vêm das fontes públicas listadas no fim.
