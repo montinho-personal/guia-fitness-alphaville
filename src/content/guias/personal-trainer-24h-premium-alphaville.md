@@ -2,7 +2,7 @@
 titulo: "Personal na Academia 24h Premium: regra, horário real e custo"
 descricao: "Treinar com personal na Academia 24h Premium, no Alphaville Industrial: horário real publicado, estrutura, plano Gold+ do Wellhub e o que perguntar."
 h1: "Personal trainer na Academia 24h Premium"
-resposta: "A Academia 24h Premium, na Alameda Grajaú, 525, no Alphaville Industrial, não publica regra para personal de fora; a ficha só mostra personal trainer entre os serviços da casa. Apesar do nome, o horário no Wellhub é das 5h às 23h nos dias úteis, das 7h às 15h no sábado e das 8h às 14h no domingo. Para sessões de madrugada, Gaviões 24h e Ironberg publicam 24 horas."
+resposta: "A Academia 24h Premium, na Alameda Grajaú, 525, no Alphaville Industrial, não publica regra para personal de fora; a ficha só mostra personal trainer entre os serviços da casa. Apesar do nome, o horário no Wellhub e no TotalPass é das 5h às 23h nos dias úteis, das 7h às 15h no sábado e das 8h às 14h no domingo. Para sessões de madrugada, Gaviões 24h e Ironberg publicam 24 horas."
 cluster: D
 secao: guias
 palavra_chave: personal trainer academia 24h premium alphaville
@@ -17,6 +17,8 @@ lista_ids: [24h-premium-alphaville]
 fontes:
   - titulo: "Página da unidade no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/academia-24h-premium-alphaville-industrial-barueri/"
+  - titulo: "Página da unidade no TotalPass (Academia 24horas Health Club - Alphaville), conferida em 18/12/2026"
+    url: "https://totalpass.com/br/academias/academia-24h-health-club/"
 video:
   id: CgPDOWBXh8k
   titulo: "Eu pesava 40 kg a mais e achava que ia ser pra sempre"
@@ -26,16 +28,18 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-24
+atualizado_em: 2026-12-19
 perguntas:
   - p: "Posso levar meu personal na Academia 24h Premium?"
     r: "A academia não publica regra para personal de fora. A ficha só lista personal trainer entre os serviços da casa. Pergunte na recepção ou pelo telefone (11) 4191-3515 se o profissional externo é aceito, se há taxa e quem a paga."
   - p: "A Academia 24h Premium abre 24 horas?"
-    r: "Não pelo Wellhub: das 5h às 23h de segunda a sexta, das 7h às 15h no sábado e das 8h às 14h no domingo. Entre as academias do guia, só a Gaviões 24h e a Ironberg publicam funcionamento 24 horas."
+    r: "Não. Pelo Wellhub e pelo TotalPass, abre das 5h às 23h de segunda a sexta, das 7h às 15h no sábado e das 8h às 14h no domingo. Entre as academias do guia, só a Gaviões 24h e a Ironberg publicam funcionamento 24 horas."
+  - p: "A Academia 24h Premium aceita TotalPass?"
+    r: "Sim. A unidade da Alameda Grajaú, 525, aparece no TotalPass como Academia 24horas Health Club, a partir do TP 5+, de R$ 499,90 por mês (conferido em 18/12/2026). No Wellhub, a entrada é o Gold+, de R$ 439,99. O personal de fora continua sendo uma conversa com a recepção."
   - p: "Como funciona uma academia 24 horas?"
     r: "A porta fica aberta o dia todo, e a entrada de madrugada costuma ser por catraca ou aplicativo, com equipe menor nesse período. Antes de marcar sessão com personal às 3h, pergunte quem fica na sala e se o profissional de fora pode entrar nesse horário."
   - p: "Quanto custa treinar com personal 3 vezes por semana na 24h Premium?"
-    r: "São duas contas. A academia não publica mensalidade; pelo Wellhub, exige o Gold+, de R$ 439,99 por mês. O personal cobra à parte, e três vezes por semana dão cerca de 13 sessões no mês; a calculadora de preço de personal do guia mostra a faixa de referência. Se houver taxa para personal externo, ela entra por cima."
+    r: "São duas contas. A academia não publica mensalidade; pelo Wellhub, exige o Gold+, de R$ 439,99 por mês, e pelo TotalPass, o TP 5+, de R$ 499,90. O personal cobra à parte, e três vezes por semana dão cerca de 13 sessões no mês; a calculadora de preço de personal do guia mostra a faixa de referência. Se houver taxa para personal externo, ela entra por cima."
 ---
 
 > **Transparência.** O responsável por este site, o Montinho, atua como personal em Alphaville; o anúncio dele fica no pé da página, separado do texto. As informações abaixo saem da [ficha da academia](/academias/24h-premium-alphaville/) e servem para qualquer profissional.
@@ -72,7 +76,7 @@ Para quem treina acompanhado, a lista de espaços ajuda: áreas de musculação,
 
 ## Quanto entra na conta
 
-Valor de mensalidade direta: não divulgado. Pelo Wellhub, a entrada exige o Gold+ (R$ 439,99), o nível mais alto do Wellhub exigido no guia, o mesmo da BlackSheep e da Tecfit. Em cima disso vêm os honorários de quem acompanha você e, se existir, a cobrança da academia pelo acesso de personal externo. Para estimar a parte do personal, a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/) dá a faixa de referência por aula e por mês, conforme quantas vezes você treina na semana. Compare com outras opções em [preços das academias](/academias/precos/) e em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+Valor de mensalidade direta: não divulgado. Pelo Wellhub, a entrada exige o Gold+ (R$ 439,99), o nível mais alto do Wellhub exigido no guia, o mesmo da BlackSheep e da Tecfit. No TotalPass, onde a unidade aparece como Academia 24horas Health Club, a entrada é o TP 5+ (R$ 499,90), conferido em 18/12/2026. Em cima disso vêm os honorários de quem acompanha você e, se existir, a cobrança da academia pelo acesso de personal externo. Para estimar a parte do personal, a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/) dá a faixa de referência por aula e por mês, conforme quantas vezes você treina na semana. Compare com outras opções em [preços das academias](/academias/precos/) e em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ![Montinho, personal trainer em Alphaville, de boné em frente ao espelho de uma academia](../../assets/montinho/montinho-personal-trainer-espelho-academia.jpg)
 
