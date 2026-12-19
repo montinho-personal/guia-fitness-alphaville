@@ -2,7 +2,7 @@
 titulo: "Personal trainer no BlackSheep Alphaville: aula, Hyrox e custo"
 descricao: "BlackSheep Alphaville com personal trainer: diferença entre aula com coach e sessão individual, horários do box, tabela da rede e o que perguntar antes."
 h1: "Personal trainer no BlackSheep Alphaville"
-resposta: "O BlackSheep Alphaville é um box de cross training na Alameda Araguaia, 122, que o site da rede apresenta como HYROX Training Club oficial. A página dele no Wellhub lista personal trainer entre as comodidades, mas o guia não encontrou regra publicada para profissional de fora: pergunte ao box antes. Abre das 6h às 20h30 de segunda a quinta, até 19h30 na sexta e das 8h às 10h30 no fim de semana. Entra no Wellhub a partir do Gold+ e no TotalPass a partir do TP 4."
+resposta: "O BlackSheep Alphaville é um box de cross training na Alameda Araguaia, 122, que o site da rede apresenta como HYROX Training Club oficial. A página dele no Wellhub lista personal trainer entre as comodidades, mas o guia não encontrou regra publicada para profissional de fora: pergunte ao box antes. Abre das 6h às 20h30 de segunda a quinta, até 19h30 na sexta e das 8h às 10h30 no fim de semana. Entra no Wellhub a partir do Gold+ e no TotalPass a partir do TP 5."
 cluster: D
 secao: guias
 palavra_chave: personal trainer blacksheep alphaville
@@ -29,7 +29,7 @@ perguntas:
   - p: "Quais são os horários de HYROX no BlackSheep Alphaville?"
     r: "Pelo site da rede: segunda e quarta às 6h e 18h30; terça às 7h15 e 19h30; quinta às 6h, 7h15, 12h15, 16h30, 17h30 e 19h30; sexta às 6h, em turma mista com Cross; domingo às 8h. Cada aula dura uma hora. Nos outros horários, a unidade tem Cross e Cross LPO."
   - p: "O BlackSheep Alphaville aceita TotalPass?"
-    r: "Aceita. A página da unidade no TotalPass lista Hyrox e Cross Training a partir do plano TP 4, de R$ 299,90 por mês. No Wellhub, a entrada é pelo Gold+, de R$ 439,99. O valor pago pelo funcionário pode mudar conforme o acordo da empresa."
+    r: "Aceita. A página da unidade no TotalPass lista Hyrox e Cross Training a partir do plano TP 5, de R$ 399,90 por mês (conferido em 19/12/2026). No Wellhub, a entrada é pelo Gold+, de R$ 439,99. O valor pago pelo funcionário pode mudar conforme o acordo da empresa."
   - p: "Quanto custa treinar no BlackSheep Alphaville?"
     r: "A tabela é da rede inteira: ilimitado a R$ 480 por mês em contrato trimestral, semestral ou anual; mês de teste a R$ 400 para novos alunos; pacotes de 5, 10 e 20 aulas a R$ 325, R$ 500 e R$ 900; e drop in, uma aula, a R$ 75. Personal trainer é cobrado à parte, pelo profissional."
   - p: "Dá para fazer aula experimental no BlackSheep Alphaville?"
@@ -45,7 +45,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-19
 ---
 
 > **Transparência.** A edição deste guia fica a cargo do Montinho, que trabalha com treino individual em Alphaville. O quadro que promove o trabalho dele, lá embaixo, é publicidade.
@@ -104,7 +104,7 @@ O BlackSheep é dos poucos locais do guia com preço publicado, e a tabela vale 
 | Pacote de 20 aulas | R$ 900 | R$ 45 por aula |
 | Drop in | R$ 75 | uma aula |
 
-Pelos agregadores, o caminho mais barato é o TotalPass, que libera Hyrox e Cross Training a partir do TP 4, de R$ 299,90 por mês. No Wellhub, a entrada exige o Gold+, de R$ 439,99. Com personal, a conta cresce com o honorário dele e com qualquer taxa que o box cobre de quem vem de fora. A [tabela de preços](/academias/precos/) ajuda a comparar com as outras academias da região.
+Pelos agregadores, o caminho mais barato é o TotalPass, que libera Hyrox e Cross Training a partir do TP 5, de R$ 399,90 por mês, contra R$ 439,99 do Gold+ no Wellhub. No Wellhub, a entrada exige o Gold+, de R$ 439,99. Com personal, a conta cresce com o honorário dele e com qualquer taxa que o box cobre de quem vem de fora. A [tabela de preços](/academias/precos/) ajuda a comparar com as outras academias da região.
 
 ## Aula experimental
 

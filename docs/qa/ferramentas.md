@@ -19,8 +19,8 @@ achados e o que foi corrigido.
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
-| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026 |
-| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026 |
+| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026 |
+| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026 |
 | 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15) | 06/12/2026, 13/12/2026 |
@@ -605,4 +605,23 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Gaviões (site oficial 403) e site da Ironberg Alphaville (conteúdo em host bloqueado): sem conferir se citam regra de personal.
 - O cartão da Ironberg liga a "Informação do Montinho" ao site da unidade, que não mostra a regra nem o valor: manter o link ou tirar?
 - Menores: o link de preço do híbrido para quem está "fora da região" usa `formato=condominio`; o build local sem `PUBLIC_WHATSAPP` gera `wa.me/` sem número (produção tem a variável); valor de rádio adulterado pelo DevTools é aceito; nome da academia no cartão com 23 px de altura.
+
+### Rodada 21 — 19/12/2026: qual academia combina com você e comparador de academias
+
+**Funcional (Playwright, build local):** cerca de 36 mil verificações: 4.712 combinações do teste (regiões × horários × necessidades × Wellhub, modalidades × planos e 3.000 sorteadas) contra uma implementação independente (0 diferenças); as 128 academias do comparador × 13 linhas contra os YAML (0 diferenças); seletor, chips, teclado, URL com valores inválidos e injetados, voltar do navegador, copiar link, 82 links internos (200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** axe sem violações nas duas páginas e nos três aparelhos; sem rolagem lateral com 2 e 3 academias e com os nomes mais longos; contraste calculado; foco e ordem do Tab; seletor pelo teclado; tabela com th/scope e caption.
+**Cálculos e fontes:** recálculo independente das 128 fichas (0 divergências); 8 casos do teste e 6 do comparador refeitos à mão; plano mínimo e preço conferidos nas 152 páginas de parceiro do Wellhub e do TotalPass (149 iguais; Bodytech e Unika já tinham nota; BlackSheep mudou). Sem CREF, CONFEF nem Alpha DL.
+
+**Erros achados e corrigidos:**
+- BlackSheep Alphaville: o TotalPass passou de TP 4 (R$ 299,90) para TP 5 (R$ 399,90), conferido na página do TotalPass em 19/12/2026. Ficha e textos de `hyrox-alphaville`, `crossfit` e `personal-trainer-blacksheep-alphaville` atualizados.
+- Bodytech Iguatemi: no Silver+ o Wellhub só libera horários restritos (todos os horários a partir do Gold), mas o teste dizia "Entra no seu plano" e o comparador mostrava só "Silver+". Novo campo `todos_horarios_a_partir` no agregador; o comparador mostra a ressalva e o teste diz "só em horários restritos" para Silver+ (teste QA21).
+- Comparador: Ironberg e BlackSheep mostravam o preço da rede como se fosse da unidade; agora levam "(preço da rede)", como a Panobianco (teste QA21).
+- Qual academia: com mais de 6 empatadas, o resumo dizia "as 6 primeiras", mas a página mostrava 7 cartões (o destaque da casa); agora cita o destaque, também quando ele fica fora da contagem de quem atende (teste QA21).
+- Comparador: o link do nome da academia, meio escondido na rolagem lateral, recebia o foco sem rolar (5 px visíveis em 320 px); agora a tabela rola até o item focado (teste QA21). Links do cabeçalho com mais área de toque; o resultado do teste ganhou `aria-describedby` no resumo.
+- Artigo da 24h Premium: dizia que o Gold+ é "o nível mais alto do Wellhub exigido no guia"; há fichas com Platinum, Diamond e Diamond+. Agora "um dos mais altos".
+
+**Pendente (decisão do Renato):**
+- Essência Prem: o TotalPass lista domingo das 6h ao meio-dia e a ficha não conta o domingo (escolha registrada nas divergências). Marcar o domingo como "a confirmar", como na Gaviões?
+- Link do teste com critérios na URL (de artigos) preenche o formulário mas não mostra o resultado até clicar; montar o resultado sozinho?
+- Menores: iPhone emulado no Chromium (sem WebKit) e sem leitor de tela real.
 

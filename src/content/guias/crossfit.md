@@ -24,7 +24,7 @@ perguntas:
   - p: "Onde tem CrossFit em Barueri?"
     r: "Na cidade de Barueri, fora de Alphaville, a Unika CF fica na Rua da Prata, 102, no Jardim dos Camargos. A CrossFit Barueri, apesar do nome, fica em Alphaville, na Av. Juruá, 307."
   - p: "CrossFit aceita Wellhub e TotalPass?"
-    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA, CrossFit Barueri e BlackSheep a partir do TP 4, Unika CF do TP 3 e OdinCross do TP 2."
+    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, BlackSheep do TP 5, Unika CF do TP 3 e OdinCross do TP 2."
   - p: "Tem CrossFit no domingo em Alphaville?"
     r: "O Templo SA lista domingo das 9h às 10h30, o BlackSheep das 8h às 10h30 (pelo site da rede) e a Unika CF das 9h às 10h. A CrossFit Barueri não lista domingo."
   - p: "Tem CrossFit infantil em Barueri?"
@@ -39,7 +39,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-19
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não é coach de CrossFit nem tem relação com os boxes citados; o bloco dele no rodapé é publicidade.
@@ -51,7 +51,7 @@ Os três ficam no Alphaville Industrial, a poucos minutos um do outro. O [Templo
 | Box | Dias úteis | Fim de semana | Wellhub | TotalPass |
 |---|---|---|---|---|
 | CrossFit Barueri | 6h às 22h30 (sexta até 21h30) | sábado 7h ao meio-dia | Gold | TP 4 |
-| BlackSheep Alphaville | 6h às 20h30 (sexta até 19h30) | sábado e domingo 8h às 10h30 | Gold+ | TP 4 |
+| BlackSheep Alphaville | 6h às 20h30 (sexta até 19h30) | sábado e domingo 8h às 10h30 | Gold+ | TP 5 |
 | Templo SA | manhã até 13h e fim de tarde | sábado e domingo 9h às 10h30 | Gold | TP 4 |
 
 Os horários vêm dos agregadores e mostram a janela de aulas, não porta aberta o dia todo. Peça a grade de turmas antes de se matricular.

@@ -181,8 +181,13 @@ export function paraFerramentas(lista: Academia[]) {
     comodidades: a.data.comodidades,
     wellhub: agregador(a, 'Wellhub')?.plano_minimo ?? null,
     wellhubNivel: agregador(a, 'Wellhub') ? nivelWellhub(agregador(a, 'Wellhub')!.plano_minimo) : null,
+    // QA21: plano mínimo com horário restrito (ex.: Bodytech no Silver+); a partir deste plano, todos os horários.
+    wellhubTodos: agregador(a, 'Wellhub')?.todos_horarios_a_partir ?? null,
+    wellhubTodosNivel: agregador(a, 'Wellhub')?.todos_horarios_a_partir ? nivelWellhub(agregador(a, 'Wellhub')!.todos_horarios_a_partir!) : null,
     totalpass: agregador(a, 'TotalPass')?.plano_minimo ?? null,
     mensalidade: a.data.mensalidade?.valor ?? null,
+    // QA21: valor publicado pela rede, não pela unidade.
+    mensalidadeRede: a.data.mensalidade?.abrangencia === 'rede',
     conferido: dataCurta(conferidoEm(a)),
   }));
 }

@@ -72,6 +72,8 @@ const academias = defineCollection({
       preco_plano: z.string(),
       url: z.string().url(),
       nota: z.string().optional(),
+      // Plano a partir do qual o acesso vale em todos os horários, quando o plano mínimo tem horário restrito (QA21).
+      todos_horarios_a_partir: z.string().optional(),
       planos: z.array(z.string()).optional(),
       atividades: z.array(z.string()).optional(),
       musculacao: z.boolean().optional(),
