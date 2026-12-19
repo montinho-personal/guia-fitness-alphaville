@@ -38,7 +38,7 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
       <p style="margin:12px 0 0;font-size:15px;color:var(--cinza)">Suas respostas não saem do seu aparelho.</p>
     </form>
 
-    <section class="bloco fino" id="resultado" aria-labelledby="res-t" tabindex="-1" hidden>
+    <section class="bloco fino" id="resultado" aria-labelledby="res-t" aria-describedby="res-resumo" tabindex="-1" hidden>
       <div class="cab"><h2 id="res-t">Resultado</h2></div>
       <p id="res-resumo" class="contagem"></p>
       <div class="cartoes" id="res-lista"></div>
@@ -81,7 +81,7 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
         if (r) crit.push(['Fica na região escolhida', function (d) { return d.regiao === r; }]);
         if (m) crit.push(['Lista ' + M[m], function (d) { return d.modalidades.indexOf(m) > -1; }]);
         [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }, k === 'h24' ? function (d) { return d.h24dias ? ROT.h24 + ' (' + d.h24dias + ')' : ''; } : null]); });
-        if (w !== '') crit.push(['Entra no seu plano do Wellhub', function (d) { return d.wellhubNivel !== null && d.wellhubNivel <= Number(w); }]);
+        if (w !== '') crit.push(['Entra no seu plano do Wellhub', function (d) { return d.wellhubNivel !== null && d.wellhubNivel <= Number(w); }, function (d) { return d.wellhubTodosNivel !== null && d.wellhubNivel !== null && d.wellhubNivel <= Number(w) && Number(w) < d.wellhubTodosNivel ? 'Entra no seu plano do Wellhub, só em horários restritos (todos os horários a partir do ' + d.wellhubTodos + ')' : ''; }]);
         if (!crit.length) { resumo.textContent = 'Você não marcou nenhum critério. Marque ao menos um, ou veja todas as academias no guia.'; lista.innerHTML = '<p><a class="link-forte" href="/academias/">Ver todas as academias no guia</a></p>'; sec.hidden = false; sec.focus(); return; }
         var xs = D.map(function (d) { var rs = crit.map(function (c) { return [(c[2] && c[2](d)) || c[0], c[1](d)]; }); return { d: d, rs: rs, n: rs.filter(function (x) { return x[1]; }).length }; })
           .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
@@ -90,8 +90,8 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
         var perto = todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; });
         var mostra = perto.slice(0, 6);
         resumo.textContent = todos.length
-          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : '.')
-          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. ' + (perto.length > 6 ? perto.length + ' empatam mais perto, com ' + perto[0].n + ' de ' + crit.length + '; abaixo, as 6 primeiras em ordem alfabética. Marque menos critérios para afinar.' : 'Estas são as que chegam mais perto.')) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
+          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : (dest && mostra.indexOf(dest) < 0 ? '. O primeiro cartão é o destaque da casa, fora dessa conta.' : '.'))
+          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. ' + (perto.length > 6 ? perto.length + ' empatam mais perto, com ' + perto[0].n + ' de ' + crit.length + '; abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa' : '') + '. Marque menos critérios para afinar.' : 'Estas são as que chegam mais perto.')) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
         if (dest) mostra = [dest].concat(mostra.filter(function (x) { return x !== dest; }));
         lista.innerHTML = mostra.map(function (x) {
           return '<article class="cartao' + (x.d.destaque ? ' cartao-destaque' : '') + '">' + (x.d.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '<span class="rotulo cor-marca">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + '</span><h3><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a></h3>' +

@@ -56,6 +56,8 @@ const dados = paraFerramentas(todas);
     (function () {
       var J = JSON.parse(document.getElementById('dados').textContent), D = J.dados, M = J.mods;
       var f = document.getElementById('cmp'), res = document.getElementById('cmp-res'), vazio = document.getElementById('cmp-vazio'), acoes = document.getElementById('cmp-acoes');
+      // QA21: link de cabeçalho meio escondido na rolagem lateral recebia foco sem rolar.
+      res.addEventListener('focusin', function (e) { var t = e.target; if (t && t !== res && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
       var p = new URLSearchParams(location.search);
       ['a', 'b', 'c'].forEach(function (k) { var v = p.get(k); if (v && D.some(function (d) { return d.id === v; })) f.elements[k].value = v; });
       function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -70,9 +72,9 @@ const dados = paraFerramentas(todas);
         ['Estacionamento', function (d) { return sn(d.estacionamento); }],
         ['Itens de acessibilidade', function (d) { return sn(d.acessivel); }],
         ['Estrutura informada', function (d) { return d.comodidades.length ? esc(d.comodidades.join(', ')) : '<span class="nao">Não informada</span>'; }],
-        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) : '<span class="nao">—</span>'; }],
+        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) + (d.wellhubTodos ? ' <span class="incerto">(horário restrito; todos os horários a partir do ' + esc(d.wellhubTodos) + ')</span>' : '') : '<span class="nao">—</span>'; }],
         ['TotalPass a partir de', function (d) { return d.totalpass ? esc(d.totalpass) : '<span class="nao">—</span>'; }],
-        ['Mensalidade direta', function (d) { return d.mensalidade ? esc(d.mensalidade) : '<span class="incerto">não confirmada</span>'; }],
+        ['Mensalidade direta', function (d) { return d.mensalidade ? esc(d.mensalidade) + (d.mensalidadeRede && !/rede/i.test(d.mensalidade) ? ' <span class="incerto">(preço da rede)</span>' : '') : '<span class="incerto">não confirmada</span>'; }],
         ['Dados conferidos em', function (d) { return esc(d.conferido); }]
       ];
       function render() {

@@ -839,3 +839,32 @@ test('QA20: textos da regra (presencial com diferença pequena) e da origem da i
   assert.doesNotMatch(pe, /ou por quem atende na unidade\{/);
   assert.match(pe, /Ironberg Alphaville, confirmada por ele em 10\/12\/2026/);
 });
+
+test('QA21: Bodytech no Wellhub Silver+ leva a ressalva de horário restrito (ficha, dados, comparador e teste)', () => {
+  const y = readFileSync(new URL('../src/data/academias/bodytech-iguatemi-alphaville.yaml', import.meta.url), 'utf8');
+  assert.match(y, /plano_minimo: Silver\+\n[\s\S]*todos_horarios_a_partir: Gold/);
+  const dados = readFileSync(new URL('../src/lib/dados.ts', import.meta.url), 'utf8');
+  assert.match(dados, /wellhubTodos: agregador\(a, 'Wellhub'\)\?\.todos_horarios_a_partir/);
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.match(cmp, /horário restrito; todos os horários a partir do/);
+  const qa = readFileSync(new URL('../src/pages/ferramentas/qual-academia.astro', import.meta.url), 'utf8');
+  assert.match(qa, /só em horários restritos/);
+});
+
+test('QA21: o resumo do qual academia conta o cartão do destaque quando ele fica fora da contagem', () => {
+  const qa = readFileSync(new URL('../src/pages/ferramentas/qual-academia.astro', import.meta.url), 'utf8');
+  assert.match(qa, /as 6 primeiras em ordem alfabética' \+ \(dest && mostra\.indexOf\(dest\) < 0 \? ', depois do destaque da casa' : ''\)/);
+  assert.match(qa, /O primeiro cartão é o destaque da casa, fora dessa conta/);
+});
+
+test('QA21: o comparador rola até o item focado dentro da tabela', () => {
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.match(cmp, /res\.addEventListener\('focusin'[^\n]*scrollIntoView\(\{ block: 'nearest', inline: 'nearest' \}\)/);
+});
+
+test('QA21: o comparador marca "(preço da rede)" quando a mensalidade é da rede', () => {
+  const cmp = readFileSync(new URL('../src/pages/ferramentas/comparador.astro', import.meta.url), 'utf8');
+  assert.match(cmp, /d\.mensalidadeRede && !\/rede\/i\.test\(d\.mensalidade\) \? ' <span class="incerto">\(preço da rede\)<\/span>'/);
+  const dados = readFileSync(new URL('../src/lib/dados.ts', import.meta.url), 'utf8');
+  assert.match(dados, /mensalidadeRede: a\.data\.mensalidade\?\.abrangencia === 'rede'/);
+});
