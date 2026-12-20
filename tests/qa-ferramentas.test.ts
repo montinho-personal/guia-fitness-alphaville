@@ -868,3 +868,26 @@ test('QA21: o comparador marca "(preço da rede)" quando a mensalidade é da red
   const dados = readFileSync(new URL('../src/lib/dados.ts', import.meta.url), 'utf8');
   assert.match(dados, /mensalidadeRede: a\.data\.mensalidade\?\.abrangencia === 'rede'/);
 });
+
+test('QA22: o checklist relê o armazenamento antes de gravar, recusa array e compartilha o endereço limpo', () => {
+  const ck = readFileSync(new URL('../src/pages/ferramentas/checklist.astro', import.meta.url), 'utf8');
+  assert.match(ck, /Array\.isArray\(v\) \|\| typeof v !== 'object'/);
+  assert.match(ck, /addEventListener\('change', function \(\) \{ salvo = ler\(\);/);
+  assert.match(ck, /window\.addEventListener\('storage'/);
+  assert.match(ck, /var limpo = location\.origin \+ location\.pathname;/);
+  assert.doesNotMatch(ck, /location\.href/);
+});
+
+test('QA22: a FAQ da perto-de diz que a Bodytech fica no Shopping Iguatemi Alphaville, como a ficha', () => {
+  const pd = readFileSync(new URL('../src/pages/academias/perto-de.astro', import.meta.url), 'utf8');
+  assert.match(pd, /No Shopping Iguatemi Alphaville fica a Bodytech/);
+  const bt = readFileSync(new URL('../src/data/academias/bodytech-iguatemi-alphaville.yaml', import.meta.url), 'utf8');
+  assert.match(bt, /Shopping Iguatemi Alphaville/);
+});
+
+test('QA22: o aviso do compartilhar quebra o endereço, não vira maiúsculas e fica na tela; limpar pede confirmação', () => {
+  const ck = readFileSync(new URL('../src/pages/ferramentas/checklist.astro', import.meta.url), 'utf8');
+  assert.match(ck, /<span id="ck-ok" class="cor-marca"[^>]*overflow-wrap:anywhere/);
+  assert.match(ck, /avisa\('Não deu para copiar\. O endereço é ' \+ limpo, true\)/);
+  assert.match(ck, /if \(n && !window\.confirm\(/);
+});

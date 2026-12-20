@@ -26,7 +26,7 @@ let n = 0;
         <button class="btn peq" type="button" id="ck-imprimir">Imprimir <i aria-hidden="true"></i></button>
         <button class="btn sec peq" type="button" id="ck-compartilhar">Compartilhar</button>
         <button class="btn sec peq" type="button" id="ck-limpar">Limpar marcações</button>
-        <span id="ck-ok" class="rotulo cor-marca" role="status" style="align-self:center"></span>
+        <span id="ck-ok" class="cor-marca" role="status" style="align-self:center;min-width:0;max-width:100%;overflow-wrap:anywhere;font-weight:600"></span>
       </p>
     </header>
     <form id="ck" class="prosa">
@@ -49,18 +49,21 @@ let n = 0;
   <script is:inline>
     (function () {
       var CH = 'ota-checklist', cs = [].slice.call(document.querySelectorAll('#ck input')), cont = document.getElementById('ck-cont'), ok = document.getElementById('ck-ok');
-      var salvo = {}; try { salvo = JSON.parse(localStorage.getItem(CH) || '{}') || {}; } catch (e) {} if (typeof salvo !== 'object') salvo = {};
+      function ler() { var v = {}; try { v = JSON.parse(localStorage.getItem(CH) || '{}') || {}; } catch (e) {} return (Array.isArray(v) || typeof v !== 'object') ? {} : v; }
+      var salvo = ler();
       function atual() { var n = cs.filter(function (c) { return c.checked; }).length; cont.textContent = n + ' de ' + cs.length + ' conferidos'; }
-      cs.forEach(function (c) { c.checked = !!salvo[c.id]; c.addEventListener('change', function () { salvo[c.id] = c.checked; try { localStorage.setItem(CH, JSON.stringify(salvo)); } catch (e) {} atual(); }); });
+      cs.forEach(function (c) { c.checked = !!salvo[c.id]; c.addEventListener('change', function () { salvo = ler(); salvo[c.id] = c.checked; try { localStorage.setItem(CH, JSON.stringify(salvo)); } catch (e) {} atual(); }); });
       atual();
-      var tAviso; function avisa(t) { ok.textContent = t; clearTimeout(tAviso); tAviso = setTimeout(function () { ok.textContent = ''; }, 6000); }
+      window.addEventListener('storage', function (e) { if (e.key !== CH && e.key !== null) return; salvo = ler(); cs.forEach(function (c) { c.checked = !!salvo[c.id]; }); atual(); });
+      var tAviso; function avisa(t, fica) { ok.textContent = t; clearTimeout(tAviso); if (!fica) tAviso = setTimeout(function () { ok.textContent = ''; }, 6000); }
       document.getElementById('ck-imprimir').addEventListener('click', function () { window.print(); });
-      document.getElementById('ck-limpar').addEventListener('click', function () { cs.forEach(function (c) { c.checked = false; }); salvo = {}; try { localStorage.removeItem(CH); } catch (e) {} atual(); });
+      document.getElementById('ck-limpar').addEventListener('click', function () { var n = cs.filter(function (c) { return c.checked; }).length; if (n && !window.confirm('Desmarcar os ' + n + ' itens conferidos?')) return; cs.forEach(function (c) { c.checked = false; }); salvo = {}; try { localStorage.removeItem(CH); } catch (e) {} atual(); });
       document.getElementById('ck-compartilhar').addEventListener('click', function () {
-        var d = { title: document.title, url: location.href };
+        var limpo = location.origin + location.pathname;
+        var d = { title: document.title, url: limpo };
         if (navigator.share) navigator.share(d).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { avisa('Link copiado'); }, function () { avisa('Não deu para copiar. O endereço é ' + location.href); });
-        else avisa('Para compartilhar, copie o endereço: ' + location.href);
+        else if (navigator.clipboard) navigator.clipboard.writeText(limpo).then(function () { avisa('Link copiado'); }, function () { avisa('Não deu para copiar. O endereço é ' + limpo, true); });
+        else avisa('Para compartilhar, copie o endereço: ' + limpo, true);
         if (window.otaEvento) otaEvento('checklist_compartilhado');
       });
     })();

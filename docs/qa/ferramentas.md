@@ -21,8 +21,8 @@ achados e o que foi corrigido.
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
-| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026 |
-| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026 |
+| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026 |
+| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026 |
 | 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15) | 06/12/2026, 13/12/2026 |
 
 ## Registro das rodadas
@@ -625,3 +625,22 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Link do teste com critérios na URL (de artigos) preenche o formulário mas não mostra o resultado até clicar; montar o resultado sozinho?
 - Menores: iPhone emulado no Chromium (sem WebKit) e sem leitor de tela real.
 
+
+### Rodada 22 — 20/12/2026: checklist de visita e academia perto de... (shoppings e estações)
+
+**Funcional (Playwright, build local):** cerca de 380 verificações: os 27 itens do checklist (clique, teclado, recarregar, limpar, voltar do navegador, imprimir em PDF, compartilhar com e sem permissão, armazenamento adulterado, duas abas); na perto-de, conta independente (haversine) dos 9 pontos × 128 fichas, com raio de 2,5 km, corte em 6 com empates, resumo de horário e "posição aproximada": as 62 linhas e as 9 contagens iguais à página; 26 links internos no checklist e 76 na perto-de (todos 200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** axe (WCAG 2.2 AA) sem violações nas duas páginas; sem rolagem lateral em todos os estados; área de toque das linhas do checklist (52 a 109 px de altura); contraste calculado; foco e ordem do Tab; 5 `fieldset` com `legend`; contador com `aria-live`; âncoras "Ir para" com o título visível.
+**Cálculos e fontes:** distâncias refeitas em Python; coordenadas dos 9 pontos conferidas no Nominatim (8 idênticas a objetos do OSM; o ponto das calçadas fica dentro do Centro Comercial, sem objeto nomeado); geo de 5 fichas conferida nas páginas do Wellhub e do TotalPass; checklist sem número, preço, lei ou academia a conferir; sem CREF, CONFEF nem Alpha DL.
+
+**Erros achados e corrigidos:**
+- Perto-de: a pergunta "Qual academia fica dentro de shopping…" não citava a Bodytech, que fica no Shopping Iguatemi Alphaville segundo o site da Bodytech (ficha) e aparece a 50 m do shopping na própria página (teste QA22; a pergunta também vai no JSON-LD).
+- Checklist: com duas abas abertas, uma apagava as marcações da outra; agora relê o armazenamento antes de gravar e acompanha o evento `storage`. Valor salvo como array fazia as marcações deixarem de ser salvas, sem aviso; agora é descartado (teste QA22). Conferido: duas abas somam ck3, ck5 e ck7.
+- Checklist: "Compartilhar" copiava o endereço com parâmetros e âncora (utm, lixo); agora usa o endereço limpo da página.
+- Checklist: o aviso "Não deu para copiar. O endereço é …" estourava a largura no iPhone e em 320 px (rolagem lateral), saía em maiúsculas e sumia em 6 s; agora quebra o endereço, fica em caixa normal e não some quando traz o endereço (teste QA22). Conferido no iPhone 13: largura 390 = tela.
+- Checklist: "Limpar marcações" apagava tudo sem confirmação (pendente desde a rodada 14 e apontado de novo para uso no celular, andando pela academia); agora pergunta "Desmarcar os N itens conferidos?" quando há marcações (teste QA22).
+- Yogar Barueri: estava com posição aproximada pela rua, mas fica no mesmo endereço da CT Don Combat (R. Damião Fernandes, 105), cuja posição vem da página do Wellhub; passou a usar essa posição e saiu o "posição aproximada".
+
+**Pendente (fonte ou decisão do Renato):**
+- Campo `bairro` diferente do endereço da fonte: Ironberg ("Aldeinha" × "Jardim Santa Cecília"), Bodytech ("Alphaville" × "Alphaville Industrial"), Inspire Pilates ("Alphaville Comercial" × "Alphaville"). Alinhar ao endereço ou manter o nome usado no guia?
+- Perto-de: com km arredondado a uma casa, o empate pode inchar a lista (Parque Shopping com 11 academias em "1,7 km"); a data "Atualizado em" não muda quando as fichas mudam.
+- Menores: botão "Seguir @montinho_personal" (componente compartilhado `Instagram.astro`) encosta na borda em 320 px com espaçamento de texto aumentado (WCAG 1.4.12); openstreetmap.org e overpass bloqueados (forma dos polígonos não conferida); iPhone emulado no Chromium.
