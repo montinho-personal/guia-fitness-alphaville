@@ -25,6 +25,8 @@ fontes:
 perguntas:
   - p: "Tem academia ao ar livre em Barueri?"
     r: "Sim. Segundo a Prefeitura, o Parque Taddeo Cananéia (Rua Chico Mendes, 237, Parque Imperial; todos os dias, das 6h às 18h) e o Parque da Juventude (todos os dias, das 6h às 18h) têm academia ao ar livre, e o Parque Linear, à margem do Tietê no Jardim dos Camargos, tem praças de ginástica e fica aberto 24 horas. O uso é livre e gratuito."
+  - p: "Como se chama academia de rua?"
+    r: "O nome mais comum é academia ao ar livre: aparelhos de ginástica fixos em praças e parques, de uso livre e sem matrícula. Em Barueri, a Prefeitura chama de praças de ginástica os aparelhos do Parque Linear, e de academia ao ar livre os do Parque Taddeo Cananéia e do Parque da Juventude."
   - p: "Tem academia de graça em Barueri?"
     r: "Tem. Segundo a Prefeitura, a musculação é oferecida de graça a toda a população em duas academias próprias: a Academia de Força Mauro Corrêa, dentro do Ginásio José Corrêa, no Centro, e a Academia de Musculação do Complexo Esportivo do Jardim Silveira."
   - p: "Quais esportes são gratuitos em Barueri?"
@@ -45,7 +47,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-20
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-20
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer que atende em Barueri e região. O bloco dele, no fim da página, é publicidade da casa e está separado das informações da Prefeitura.
