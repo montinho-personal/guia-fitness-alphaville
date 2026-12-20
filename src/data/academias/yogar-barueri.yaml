@@ -5,8 +5,8 @@ tipo: estudio
 resumo: Estúdio de hatha yoga e yoga restaurativa na Rua Damião Fernandes, perto do centro de Barueri, com aulas de segunda a quinta e Wellhub pelo Silver+.
 endereco: Rua Damião Fernandes, 105, sala 01 - Vila Sargento José de Paula, Barueri - SP, 06404-000
 geo:
-  lat: -23.5096368
-  lng: -46.8722617
+  lat: -23.50977
+  lng: -46.872646
 horario:
   seg:
   - 07:00-20:30
@@ -52,9 +52,9 @@ proveniencia:
   nivel: fonte-publica
 - campos:
   - geo
-  fonte: OpenStreetMap, trecho da Rua Damião Fernandes (posição aproximada pela rua)
-  url: https://www.openstreetmap.org/
-  conferido_em: '2026-11-17'
+  fonte: Mesmo endereço da CT Don Combat (R. Damião Fernandes, 105), com a posição publicada na página da CT Don Combat no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/ct-don-combat-vila-sargento-jose-de-paula/
+  conferido_em: '2026-12-20'
   nivel: fonte-publica
 divergencias: []
 pendencias:
