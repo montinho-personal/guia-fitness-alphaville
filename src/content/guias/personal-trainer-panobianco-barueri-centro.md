@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Panobianco Barueri Centro: custo e regras"
 descricao: "Panobianco Barueri Centro: plano da rede a R$ 119,90, Wellhub Basic, personal e nutricionista listados, o que perguntar sobre personal externo e horários."
 h1: "Personal trainer na Panobianco Barueri Centro"
-resposta: "A Panobianco Barueri Centro está entre as entradas mais baratas do guia: Wellhub a partir do plano Basic, de R$ 69,99, e plano da rede anunciado a R$ 119,90 com fidelidade. A unidade lista personal trainer e nutricionista, e o SAC da rede diz que as unidades permitem levar o próprio personal; regras e taxa ficam para confirmar na recepção."
+resposta: "A Panobianco Barueri Centro está entre as entradas mais baratas do guia: Wellhub a partir do plano Basic, de R$ 69,99, e plano da rede anunciado a R$ 134,90 com fidelidade. A unidade lista personal trainer e nutricionista, e o SAC da rede diz que as unidades permitem levar o próprio personal; regras e taxa ficam para confirmar na recepção."
 cluster: D
 secao: guias
 palavra_chave: personal trainer panobianco barueri centro
@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Este site sai do trabalho do Montinho, personal que atende também na cidade de Barueri. Embaixo, a caixa com o serviço dele é conteúdo publicitário.
@@ -37,7 +37,7 @@ atualizado_em: 2026-12-14
 
 Quem paga personal costuma olhar primeiro para o preço da academia, porque as duas contas se somam. Aqui a [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/) se destaca. O site da rede anuncia:
 
-- **Plano Orange**: R$ 119,90 por mês, fidelidade de 12 meses, cobrança recorrente no cartão, sem adesão e com até 4 acessos mensais a outras unidades;
+- **Plano Orange**: R$ 134,90 por mês, fidelidade de 12 meses, cobrança recorrente no cartão, sem adesão e com até 4 acessos mensais a outras unidades;
 - **Plano Platinum**: R$ 154,90 por mês, sem fidelidade, sem adesão e sem taxa de cancelamento, com acesso a toda a rede, exceto Select e CT.
 
 A própria rede avisa que os planos dependem de cada unidade, e o guia ainda não confirmou o valor praticado neste endereço. Pelo Wellhub, a entrada é o plano Basic, de R$ 69,99, um dos degraus mais baratos do agregador entre as fichas do guia. Os números de outras academias estão na [página de preços](/academias/precos/), e a comparação de agregadores fica em [Wellhub e TotalPass](/academias/wellhub-totalpass/).

@@ -89,11 +89,11 @@ agregadores:
   preco_plano: R$ 69,99
   url: https://wellhub.com/pt-br/search/partners/panobianco-barueri-centro-centro/
 mensalidade:
-  valor: a partir de R$ 119,90 (preço da rede)
-  resumo: Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses, no preço anunciado pela rede.
+  valor: a partir de R$ 134,90 (preço da rede)
+  resumo: Plano Orange a R$ 134,90 por mês, com fidelidade de 12 meses, no preço anunciado pela rede.
   planos:
   - nome: Plano Orange
-    preco: R$ 119,90/mês
+    preco: R$ 134,90/mês
     condicoes: Fidelidade de 12 meses, cobrança recorrente no cartão, sem taxa de adesão. Até 4 acessos mensais a outras unidades.
   - nome: Plano Platinum
     preco: R$ 154,90/mês
@@ -101,8 +101,8 @@ mensalidade:
   abrangencia: rede
   fonte: Site oficial da Panobianco (página inicial)
   url: https://www.panobiancoacademia.com.br/
-  conferido_em: '2026-12-14'
-  aviso: A rede pede que se verifique a disponibilidade dos planos em cada unidade. Em 14/12/2026, o site chamava o Orange anual de promoção "prorrogada até 14/12", com o preço de 2026; o valor pode mudar. O valor praticado na unidade Barueri Centro não foi confirmado.
+  conferido_em: '2026-12-21'
+  aviso: A rede pede que se verifique a disponibilidade dos planos em cada unidade. Até 14/12/2026, o site anunciava o Orange a R$ 119,90 em promoção; em 21/12/2026, o preço passou a R$ 134,90. O valor praticado na unidade Barueri Centro não foi confirmado.
 site: https://www.panobiancoacademia.com.br/barueri-centro
 telefone: (11) 91775-7019
 proveniencia:
@@ -129,7 +129,7 @@ perguntas:
 - p: Tem Panobianco em Barueri?
   r: 'Sim, duas com ficha no guia: a Barueri Centro, na Rua José Maria Balieiro, 267, e a Capitão Francisco, na Av. Capitão Francisco César, 225, na Vila Pindorama.'
 - p: Qual é o valor da mensalidade da Panobianco em Barueri?
-  r: 'A rede anuncia o Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses, e o Platinum a R$ 154,90, sem fidelidade (site da rede em 14/12/2026). A rede pede que se confirme a disponibilidade em cada unidade; o valor praticado em Barueri não foi confirmado.'
+  r: 'A rede anuncia o Plano Orange a R$ 134,90 por mês, com fidelidade de 12 meses, e o Platinum a R$ 154,90, sem fidelidade (site da rede em 21/12/2026). A rede pede que se confirme a disponibilidade em cada unidade; o valor praticado em Barueri não foi confirmado.'
 - p: Qual o horário da Panobianco Barueri Centro?
   r: 'Das 5h à meia-noite de segunda a quinta, das 5h às 23h na sexta, das 8h às 17h no sábado e das 8h às 14h no domingo.'
 - p: A Panobianco aceita Gympass (Wellhub)?
@@ -140,7 +140,7 @@ perguntas:
   r: '(11) 91775-7019, segundo a ficha do guia.'
 analise:
 - Abre das 5h às 23h59 de segunda a quinta e até 23h na sexta. Funciona também no sábado, das 8h às 17h, e no domingo, das 8h às 14h.
-- A lista de estrutura da página é a mais longa entre as academias de Barueri reunidas aqui, com área infantil, elevador, itens de acessibilidade e nutricionista. No Wellhub, o acesso começa no plano Basic, ao menos dois níveis abaixo do exigido pelas unidades de rede de Alphaville. No site, a rede anuncia o Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses, e o Platinum a R$ 139,90, sem fidelidade.
+- A lista de estrutura da página é a mais longa entre as academias de Barueri reunidas aqui, com área infantil, elevador, itens de acessibilidade e nutricionista. No Wellhub, o acesso começa no plano Basic, ao menos dois níveis abaixo do exigido pelas unidades de rede de Alphaville. No site, a rede anuncia o Plano Orange a R$ 134,90 por mês, com fidelidade de 12 meses, e o Platinum a R$ 154,90, sem fidelidade.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa

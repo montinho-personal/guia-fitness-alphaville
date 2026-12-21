@@ -11,7 +11,7 @@ import VideoMontinho from '../../components/VideoMontinho.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, agregador, urlAcademia, faixasDia, dataLonga, dataIso } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-16'), atualizado: new Date('2026-12-08') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-16'), atualizado: new Date('2026-12-21') };
 const ids = ['smart-fit-barueri-centro', 'smart-fit-parque-shopping-barueri', 'smart-fit-barueri-av-zelia', 'smart-fit-estrada-das-pitas', 'smart-fit-sodimac-alphaville', 'smart-fit-carrefour-tambore'];
 const todas = await academias();
 const sf = ids.map((id) => todas.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a);
@@ -69,11 +69,11 @@ const __todasDestaque = await __academias();
         <li><strong>Mora na região sul de Barueri:</strong> <a href={urlAcademia(zelia)}>Av. Zélia</a>, no Parque dos Camargos. Nos feriados fica aberta até as 17h.</li>
         <li><strong>Mora no Parque Viana, também na região sul:</strong> <a href={urlAcademia(pitas)}>Estrada das Pitas</a>, a cerca de 2 km da Av. Zélia, segundo o site da rede. Abre às 5h30 e lista estacionamento entre as comodidades. As outras academias do bairro estão em <a href="/guias/academia-parque-viana-barueri/">academia no Parque Viana</a>.</li>
         <li><strong>Trabalha no Alphaville Industrial:</strong> <a href={urlAcademia(sodimac)}>Sodimac Alphaville</a>, no 2º pavimento do estacionamento da Sodimac, na Alameda Araguaia. Lista aulas de HIIT e abdominais e tem o Plano Fit a R$ 129,90, sem adesão.</li>
-        <li><strong>Prefere o Tamboré:</strong> <a href={urlAcademia(carrefour)}>Carrefour Hiper Tamboré</a>, a cerca de 800 metros da Sodimac, na mesma alameda. O Fit custa o mesmo que na Sodimac, R$ 129,90, mas com adesão de R$ 29,90.</li>
+        <li><strong>Prefere o Tamboré:</strong> <a href={urlAcademia(carrefour)}>Carrefour Hiper Tamboré</a>, a cerca de 800 metros da Sodimac, na mesma alameda. O Fit custa o mesmo que na Sodimac, R$ 129,90, também com adesão grátis.</li>
       </ul>
 
       <h2>Fit, Smart ou Black</h2>
-      <p>Nas unidades de Barueri, o Plano Fit dá acesso só à unidade escolhida. No Carrefour Hiper Tamboré e na Sodimac Alphaville, o Fit custa R$ 129,90; no Carrefour, com adesão de R$ 29,90. O Smart aparece na Estrada das Pitas (R$ 159,90) e na Sodimac Alphaville (R$ 149,90); nas páginas do Centro, da Av. Zélia e do Parque Shopping, conferidas em 14/12/2026, ele não aparece mais. O Black, a R$ 159,90 por mês (no Centro, na Av. Zélia e na Sodimac, R$ 139,90 nos primeiros 12 meses), libera todas as unidades da rede, o que faz sentido para quem alterna entre a academia perto de casa e a perto do trabalho. Sem fidelidade, Fit e Smart custam R$ 20 a mais por mês. O site avisa que os valores são promocionais. Compare com as outras academias da cidade na <a href="/academias/precos/">tabela de preços</a>.</p>
+      <p>Nas unidades de Barueri, o Plano Fit dá acesso só à unidade escolhida. No Carrefour Hiper Tamboré e na Sodimac Alphaville, o Fit custa R$ 129,90, com adesão grátis. O Plano Smart não aparece mais em nenhuma das seis páginas (Estrada das Pitas, Sodimac e Carrefour conferidas em 21/12/2026). O Black, a R$ 159,90 por mês (no Centro, na Av. Zélia, na Sodimac e no Carrefour, R$ 139,90 nos primeiros 12 meses), libera todas as unidades da rede, o que faz sentido para quem alterna entre a academia perto de casa e a perto do trabalho. Sem fidelidade, o Fit custa R$ 20 a mais por mês. O site avisa que os valores são promocionais. Compare com as outras academias da cidade na <a href="/academias/precos/">tabela de preços</a>.</p>
 
       <h2>Domingo e feriado</h2>
       <p>No domingo, as seis seguem o padrão da rede: das 8h às 14h. Depois disso, só outras academias. A lista completa está em <a href="/ferramentas/academias-abertas-alphaville/">academias abertas no domingo</a>. Para a madrugada, nenhuma Smart Fit da região serve; veja <a href="/ferramentas/academias-abertas-alphaville/">academias 24 horas</a>.</p>

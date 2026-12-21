@@ -45,22 +45,19 @@ agregadores:
   url: https://totalpass.com/br/academias/smart-fit-carrefour-hiper-tambore/
 mensalidade:
   valor: a partir de R$ 129,90
-  resumo: Plano Fit a R$ 129,90 por mês com fidelidade, com adesão de R$ 29,90.
+  resumo: Plano Fit a R$ 129,90 por mês com fidelidade, sem taxa de adesão.
   planos:
   - nome: Plano Fit
     preco: R$ 129,90/mês
-    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão de R$ 29,90. Primeiro mês gratuito, segundo o site.
-  - nome: Plano Smart
-    preco: R$ 149,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis.
   - nome: Plano Black
-    preco: R$ 159,90/mês
-    condicoes: Com fidelidade. Adesão de R$ 29,90. Primeiro mês gratuito, segundo o site. Acesso a todas as unidades da rede.
+    preco: R$ 139,90/mês
+    condicoes: Promoção de 12% por 12 meses; depois, R$ 159,90 por mês. Com fidelidade. Adesão grátis. Acesso a todas as unidades da rede.
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/carrefour-hiper-tambore
-  conferido_em: '2026-11-16'
-  aviso: O site informa que os valores exibidos são promocionais.
+  conferido_em: '2026-12-21'
+  aviso: O site informa que os valores exibidos são promocionais. Até a conferência de 16/11/2026, o site cobrava adesão de R$ 29,90, dava o primeiro mês grátis no Fit e no Black e vendia o Plano Smart; em 21/12/2026 nada disso aparece mais.
 proveniencia:
 - campos:
   - endereco
@@ -86,7 +83,7 @@ pendencias:
 - Telefone (o site não publica)
 analise:
 - 'Fica no Carrefour Hiper Tamboré, na Alameda Araguaia, 2751, a menos de 1 km da unidade da Sodimac, na mesma alameda. Apesar do nome Tamboré, o endereço oficial é Alphaville Industrial. Funciona das 6h às 23h nos dias úteis, das 8h às 17h no sábado e nos feriados e das 8h às 14h no domingo.'
-- 'Tem o Plano Fit mais barato entre as Smart Fit com ficha no guia: R$ 129,90 por mês com fidelidade, contra R$ 139,90 nas unidades de Barueri, mas cobra adesão de R$ 29,90, que lá é grátis. No TotalPass, entra pelo TP 2.'
+- 'Tem o Plano Fit mais barato entre as Smart Fit com ficha no guia: R$ 129,90 por mês com fidelidade, contra R$ 139,90 nas unidades de Barueri, com adesão grátis (conferido em 21/12/2026). No TotalPass, entra pelo TP 2.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa

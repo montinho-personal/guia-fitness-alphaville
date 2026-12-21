@@ -13,7 +13,7 @@ import CartaoAcademia from '../../components/CartaoAcademia.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import { academias, MODALIDADES, agregador, urlAcademia, dataLonga, dataIso, temComodidade, horasSemana } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-11-17') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-21') };
 const todas = await academias();
 const sf = todas.find((a) => a.id === 'smart-fit-sodimac-alphaville')!;
 const gv = todas.find((a) => a.id === 'gavioes-24h-alphaville')!;
@@ -70,7 +70,7 @@ const __todasDestaque = await __academias();
       <p>Um cuidado: o guia ainda não confirmou como a Gaviões funciona de madrugada. Em academias 24 horas é comum a equipe ser reduzida nesse período.</p>
 
       <h2>Preço: um lado conhecido, outro não</h2>
-      <p>A Smart Fit publica os preços no site. Nesta unidade, o Plano Smart custa R$ 149,90 por mês com fidelidade e o Black, que dá acesso a toda a rede, R$ 159,90. As outras Smart Fit da região têm ainda o Plano Fit: R$ 139,90 nas unidades de Barueri e R$ 129,90, com adesão de R$ 29,90, no Carrefour Hiper Tamboré, também na Alameda Araguaia.</p>
+      <p>A Smart Fit publica os preços no site. Nesta unidade, o Plano Fit custa R$ 129,90 por mês com fidelidade e o Black, que dá acesso a toda a rede, R$ 139,90 nos primeiros 12 meses (depois, R$ 159,90), os dois com adesão grátis. Nas outras Smart Fit da região, o Fit sai a R$ 139,90 nas unidades de Barueri e a R$ 129,90 no Carrefour Hiper Tamboré, também na Alameda Araguaia (sites das unidades em 21/12/2026).</p>
       <p>A Gaviões não publica mensalidade nem diária; a página da unidade leva a uma plataforma de matrícula. Para comparar de verdade, peça o valor na recepção e coloque ao lado dos números acima.</p>
       <p>Se você usa agregador, a conta é outra: a Gaviões entra no Wellhub a partir do plano {agregador(gv, 'Wellhub')?.plano_minimo} e no TotalPass a partir do {agregador(gv, 'TotalPass')?.plano_minimo}; a Smart Fit, no TotalPass a partir do {agregador(sf, 'TotalPass')?.plano_minimo}. Veja o que cada plano custa em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 

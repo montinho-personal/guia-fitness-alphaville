@@ -2,7 +2,7 @@
 titulo: "Personal trainer em condomínio em Barueri: treino no prédio"
 descricao: "Personal no prédio onde você mora em Barueri: perguntas para o síndico, sala compacta, horário de quem usa trem e academias do centro como apoio."
 h1: "Personal trainer em condomínio em Barueri"
-resposta: "Em Barueri, o personal pode dar aula na academia do seu prédio quando a administração do condomínio libera a entrada dele; cada edifício tem a sua regra. A referência de preço do guia para Barueri vai de R$ 40 a R$ 250 por aula, o que dá de R$ 440 a R$ 2.750 por mês no pacote de 2 a 3 vezes por semana. No prédio não há mensalidade de academia nem taxa de personal externo. Se a sala ficar pequena, a Arena 18 e as academias do centro, com mensalidades a partir de R$ 119,90, completam a semana."
+resposta: "Em Barueri, o personal pode dar aula na academia do seu prédio quando a administração do condomínio libera a entrada dele; cada edifício tem a sua regra. A referência de preço do guia para Barueri vai de R$ 40 a R$ 250 por aula, o que dá de R$ 440 a R$ 2.750 por mês no pacote de 2 a 3 vezes por semana. No prédio não há mensalidade de academia nem taxa de personal externo. Se a sala ficar pequena, a Arena 18 e as academias do centro, com mensalidades a partir de R$ 134,90, completam a semana."
 cluster: D
 secao: guias
 palavra_chave: personal trainer em condomínio barueri
@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-18
+atualizado_em: 2026-12-21
 ---
 > **Transparência.** Este guia leva a assinatura do Montinho, um dos personais que atendem em Barueri. A apresentação do trabalho dele, ao fim da leitura, é um anúncio.
 
@@ -93,7 +93,7 @@ Quatro estações da Linha 8-Diamante da CPTM ficam na cidade: Barueri, Antônio
 Para objetivos que pedem mais carga ou variedade, uma academia pode entrar em alguns dias da semana:
 
 - [Arena 18](/academias/arena-18-alphaville/), no Melville Empresarial, em Barueri: abre das 5h às 23h nos dias úteis e das 8h às 18h no domingo, e pede cadastro do personal na unidade. **Relação comercial:** o Montinho atende alunos lá.
-- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/): Plano Orange anunciado pela rede a R$ 119,90 por mês, com fidelidade de 12 meses. A rede manda verificar na unidade as regras para personal.
+- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/): Plano Orange anunciado pela rede a R$ 134,90 por mês, com fidelidade de 12 meses. A rede manda verificar na unidade as regras para personal.
 - [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/): Plano Fit a R$ 139,90 por mês com fidelidade, sem taxa de adesão. Pelas normas da rede, o personal externo precisa de autorização e contrato, e só atende alunos matriculados.
 - [Bluefit Barueri](/academias/bluefit-barueri/), no Bethaville: planos a partir de R$ 169,90 no site oficial. O personal se cadastra na unidade e contrata o plano da rede para profissionais.
 

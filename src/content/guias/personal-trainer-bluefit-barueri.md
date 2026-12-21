@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-10
+atualizado_em: 2026-12-21
 perguntas:
   - p: "A Bluefit Barueri aceita Gympass (Wellhub)?"
     r: "Aceita. A unidade da Av. Trindade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês (conferido em 10/12/2026), o mesmo patamar da Bluefit Alphaville."
@@ -102,7 +102,7 @@ Diferente da unidade de Alphaville, a de Barueri não mostra o Plano Blue, de R$
 
 ## Se a Bluefit não fechar a conta
 
-- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/): aceita Wellhub desde o Basic (R$ 69,99), e a rede anuncia plano de R$ 119,90 com fidelidade. Leia sobre [personal na Panobianco](/guias/personal-trainer-panobianco-barueri-centro/).
+- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/): aceita Wellhub desde o Basic (R$ 69,99), e a rede anuncia plano de R$ 134,90 com fidelidade. Leia sobre [personal na Panobianco](/guias/personal-trainer-panobianco-barueri-centro/).
 - [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/): preço publicado de R$ 139,90 no plano mais simples, com fidelidade. Há também um [texto sobre personal lá](/guias/personal-trainer-smart-fit-barueri-centro/).
 - [CT Don Combat](/academias/ct-don-combat-barueri/): centro de lutas que também lista personal trainer. Mais em [personal no CT Don Combat](/guias/personal-trainer-ct-don-combat-barueri/).
 

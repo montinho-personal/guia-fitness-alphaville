@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-10
+atualizado_em: 2026-12-21
 perguntas:
   - p: "Quanto custa personal trainer a domicílio em Barueri?"
     r: "Não há tabela oficial. A calculadora de preço de personal do guia mostra uma faixa de referência editorial para Barueri, por aula e por mês, conforme quantas vezes você treina na semana. Pergunte também se o deslocamento entra no preço."
@@ -75,7 +75,7 @@ Apartamento tem pouco lugar para guardar coisa. O profissional normalmente traz 
 
 ## Centro de Barueri como reforço
 
-Dá para somar uma academia às aulas no apartamento sem estourar o orçamento. Segundo o levantamento de [preços](/academias/precos/) do guia, os planos de entrada com fidelidade anunciados no centro vão de R$ 119,90 a R$ 139,90 por mês:
+Dá para somar uma academia às aulas no apartamento sem estourar o orçamento. Segundo o levantamento de [preços](/academias/precos/) do guia, os planos de entrada com fidelidade anunciados no centro vão de R$ 134,90 a R$ 139,90 por mês:
 
 - **[Panobianco Barueri Centro](/academias/panobianco-barueri-centro/)**, que cita personal trainer na própria ficha;
 - **[Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/)**, que em dias úteis fecha só às 23h59;

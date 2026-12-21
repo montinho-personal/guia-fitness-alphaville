@@ -2,7 +2,7 @@
 titulo: "Academia no Centro de Barueri: Panobianco, Smart Fit e mais"
 descricao: "Academias e estúdios do Centro de Barueri: Panobianco, Smart Fit, Texfit e Primax, com horário, domingo, mensalidade publicada e plano do Wellhub e TotalPass."
 h1: "Academia no Centro de Barueri: onde treinar"
-resposta: "O Centro de Barueri tem quatro academias de musculação com ficha no guia: Panobianco Barueri Centro, na Rua José Maria Balieiro; Smart Fit Barueri Centro e Primax, na Avenida Vinte e Seis de Março; e Texfit, na Rua João Acácio de Almeida. Panobianco, Smart Fit e Texfit abrem também no domingo. Só a Panobianco e a Smart Fit publicam preço: a Panobianco anuncia o Plano Orange a R$ 119,90 por mês na rede, e a Smart Fit, o Plano Fit a R$ 139,90 por mês na unidade, os dois com fidelidade. Há ainda dois estúdios de pilates no bairro e, a poucas quadras, um centro de lutas e um estúdio de yoga na Rua Damião Fernandes."
+resposta: "O Centro de Barueri tem quatro academias de musculação com ficha no guia: Panobianco Barueri Centro, na Rua José Maria Balieiro; Smart Fit Barueri Centro e Primax, na Avenida Vinte e Seis de Março; e Texfit, na Rua João Acácio de Almeida. Panobianco, Smart Fit e Texfit abrem também no domingo. Só a Panobianco e a Smart Fit publicam preço: a Panobianco anuncia o Plano Orange a R$ 134,90 por mês na rede, e a Smart Fit, o Plano Fit a R$ 139,90 por mês na unidade, os dois com fidelidade. Há ainda dois estúdios de pilates no bairro e, a poucas quadras, um centro de lutas e um estúdio de yoga na Rua Damião Fernandes."
 cluster: B
 secao: guias
 palavra_chave: academia centro barueri
@@ -40,10 +40,10 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-07
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-21
 perguntas:
   - p: "Qual é o valor da mensalidade da Panobianco em Barueri?"
-    r: "No site, a rede anuncia o Plano Orange a R$ 119,90 por mês, com fidelidade de 12 meses e sem adesão, e o Platinum a R$ 154,90, sem fidelidade. A própria Panobianco pede para confirmar a disponibilidade dos planos em cada unidade; o guia não confirmou o valor praticado na Barueri Centro. Conferido em 14/12/2026."
+    r: "No site, a rede anuncia o Plano Orange a R$ 134,90 por mês, com fidelidade de 12 meses e sem adesão, e o Platinum a R$ 154,90, sem fidelidade. A própria Panobianco pede para confirmar a disponibilidade dos planos em cada unidade; o guia não confirmou o valor praticado na Barueri Centro. Conferido em 14/12/2026."
   - p: "Quanto custa a Smart Fit Barueri Centro?"
     r: "O Plano Fit, que dá acesso só a esta unidade, custa R$ 139,90 por mês com fidelidade, sem adesão; sem fidelidade, são R$ 20 a mais. O Plano Black, que libera todas as unidades da rede, sai por R$ 139,90 nos primeiros 12 meses (promoção de 12%) e R$ 159,90 depois, sem adesão. O site avisa que os valores são promocionais. Conferido em 14/12/2026."
   - p: "Existe Smart Fit 24 horas em Barueri?"
@@ -71,7 +71,7 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 
 | Academia | Dias úteis | Sábado | Domingo | Preço publicado | Wellhub | TotalPass |
 |---|---|---|---|---|---|---|
-| Panobianco | 5h às 23h59 (sexta até 23h) | 8h às 17h | 8h às 14h | R$ 119,90 (rede) | Basic | — |
+| Panobianco | 5h às 23h59 (sexta até 23h) | 8h às 17h | 8h às 14h | R$ 134,90 (rede) | Basic | — |
 | Smart Fit | 5h às 23h59 | 8h às 17h | 8h às 14h | R$ 139,90 | — | TP 2 |
 | Primax | 6h às 22h | 7h às 13h | Fechada | Não publica | Basic+ | TP 2 |
 | Texfit | 5h às 22h | 8h às 16h | 10h às 14h | Não publica | Silver+ | — |
@@ -80,7 +80,7 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 
 ## Qual escolher
 
-**Preço publicado e domingo:** Panobianco e Smart Fit são as únicas que mostram preço no site, e as duas abrem no fim de semana inteiro. A Panobianco anuncia o menor valor (R$ 119,90 no Plano Orange, preço da rede, com fidelidade de 12 meses); a Smart Fit publica o preço da própria unidade (R$ 139,90 no Plano Fit, que só dá acesso a ela). Se você quer treinar também em outras unidades, compare o Platinum da Panobianco (R$ 154,90, sem fidelidade) com o Black da Smart Fit (R$ 139,90 nos primeiros 12 meses e R$ 159,90 depois, com fidelidade).
+**Preço publicado e domingo:** Panobianco e Smart Fit são as únicas que mostram preço no site, e as duas abrem no fim de semana inteiro. A Panobianco anuncia o menor valor (R$ 134,90 no Plano Orange, preço da rede, com fidelidade de 12 meses); a Smart Fit publica o preço da própria unidade (R$ 139,90 no Plano Fit, que só dá acesso a ela). Se você quer treinar também em outras unidades, compare o Platinum da Panobianco (R$ 154,90, sem fidelidade) com o Black da Smart Fit (R$ 139,90 nos primeiros 12 meses e R$ 159,90 depois, com fidelidade).
 
 **Aulas além do salão:** a Panobianco tem lutas, power bike, aulas de dança e área infantil na lista da página. A Primax tem pilates, zumba, forró, axé e HIIT. A Texfit lista pilates, pole dance, bike e dança. A Smart Fit tem musculação, bike e ginástica.
 

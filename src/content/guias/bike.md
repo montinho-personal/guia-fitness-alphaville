@@ -29,7 +29,7 @@ perguntas:
   - p: "Onde fazer spinning em Barueri?"
     r: "Fora de Alphaville, listam bike as duas Panobianco (Centro e Capitão Francisco), a Smart Fit Barueri Centro, a Texfit, no Centro, a Boa Forma, no Jardim Alberto, e a Xandu, no Jardim Florida. A Texfit apresenta a bike como estúdio dentro da academia."
   - p: "Qual o valor de uma aula de spinning?"
-    r: "Nas academias da lista, a aula de bike entra na mensalidade, sem cobrança à parte: a Panobianco publica planos a partir de R$ 119,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. Os estúdios cobram por aula ou pacote, mas nem a Soul Ride nem o Studio Cardiobike publicam o valor numa fonte que o guia conseguiu conferir; pelo Wellhub, entram a partir do Gold (R$ 319,99) e do Silver (R$ 149,99), respectivamente."
+    r: "Nas academias da lista, a aula de bike entra na mensalidade, sem cobrança à parte: a Panobianco publica planos a partir de R$ 134,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. Os estúdios cobram por aula ou pacote, mas nem a Soul Ride nem o Studio Cardiobike publicam o valor numa fonte que o guia conseguiu conferir; pelo Wellhub, entram a partir do Gold (R$ 319,99) e do Silver (R$ 149,99), respectivamente."
   - p: "Quanto custa uma aula no Studio Velocity em Alphaville?"
     r: "O guia não conseguiu conferir. O site do Velocity não abriu na conferência de 06/12/2026, e o estúdio não aparece no Wellhub. Pergunte o valor da aula avulsa e dos pacotes direto ao estúdio."
   - p: "Dá para fazer spinning pelo Wellhub ou TotalPass?"
@@ -49,7 +49,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-06
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de bike nem tem relação com os estúdios citados. A Arena 18 aparece primeiro na lista porque é onde ele atende; o bloco dele no rodapé é publicidade.
@@ -84,7 +84,7 @@ Nos bairros, a [Boa Forma](/academias/boa-forma-barueri/), no Jardim Alberto, e 
 
 ## Quanto custa fazer spinning
 
-Na academia, a aula de bike está incluída na mensalidade. Entre as que publicam preço, a Panobianco anuncia planos a partir de R$ 119,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. A [página de preços](/academias/precos/) tem os valores de cada uma, com a data da conferência.
+Na academia, a aula de bike está incluída na mensalidade. Entre as que publicam preço, a Panobianco anuncia planos a partir de R$ 134,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. A [página de preços](/academias/precos/) tem os valores de cada uma, com a data da conferência.
 
 No estúdio, a cobrança costuma ser por aula ou pacote. Nenhum dos dois estúdios com ficha publica esse valor numa fonte que o guia conseguiu abrir; pergunte o preço da aula avulsa antes de fechar um pacote.
 

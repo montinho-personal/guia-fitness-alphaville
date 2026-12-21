@@ -9,7 +9,7 @@ achados e o que foi corrigido.
 
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
-| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026 |
+| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
@@ -23,7 +23,7 @@ achados e o que foi corrigido.
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026 |
-| 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15) | 06/12/2026, 13/12/2026 |
+| 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15, QA23) | 06/12/2026, 13/12/2026, 21/12/2026 |
 
 ## Registro das rodadas
 
@@ -644,3 +644,25 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Campo `bairro` diferente do endereço da fonte: Ironberg ("Aldeinha" × "Jardim Santa Cecília"), Bodytech ("Alphaville" × "Alphaville Industrial"), Inspire Pilates ("Alphaville Comercial" × "Alphaville"). Alinhar ao endereço ou manter o nome usado no guia?
 - Perto-de: com km arredondado a uma casa, o empate pode inchar a lista (Parque Shopping com 11 academias em "1,7 km"); a data "Atualizado em" não muda quando as fichas mudam.
 - Menores: botão "Seguir @montinho_personal" (componente compartilhado `Instagram.astro`) encosta na borda em 320 px com espaçamento de texto aumentado (WCAG 1.4.12); openstreetmap.org e overpass bloqueados (forma dos polígonos não conferida); iPhone emulado no Chromium.
+
+### Rodada 23 — 21/12/2026: preços das academias e calculadora de custo
+
+**Funcional (Playwright, build local):** cerca de 430 verificações: as 13 linhas com preço e as 115 sem preço da página de preços contra os YAML, os 9 FAQs e o JSON-LD; na calculadora, os 3 tipos de local, a busca, os 34 planos das 13 academias, valores limite, +/−, os modos à vista, incluído e benefício, 3 opções, os 4 critérios, 25 variações de URL, impressão; 174 links internos (todos 200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 e 320 px):** axe sem violações nas duas páginas (também depois do fluxo inteiro e no modo benefício); sem rolagem lateral em nenhum estado; `inputmode="decimal"` e fonte de 20 px nos campos de valor; tabelas com th/scope; contraste calculado; ordem do Tab.
+**Cálculos e fontes:** 13 casos da calculadora refeitos à mão (mensal, à vista, 1º mês grátis, matrícula, personal por aula e por mês, benefício, custo por ida, taxa anual, 1, 3 e 5 vezes); preços conferidos nos sites oficiais (Panobianco, as 6 Smart Fit, Ironberg, Bluefit, BlackSheep, NitroGym) e agregadores no Wellhub e no TotalPass. Sem CREF, CONFEF nem Alpha DL.
+
+**Erros achados e corrigidos:**
+- Panobianco: o Plano Orange passou de R$ 119,90 (promoção até 14/12) para R$ 134,90 no site da rede (conferido em 21/12/2026). Ficha, página de preços e 16 páginas atualizadas; a ficha também dizia "Platinum a R$ 139,90" na análise (é R$ 154,90).
+- Smart Fit Carrefour Hiper Tamboré (ficha de 16/11): sem adesão, sem primeiro mês grátis, sem Plano Smart; Black em promoção a R$ 139,90 por 12 meses (depois R$ 159,90). Ficha e textos de preços, Smart Fit em Barueri, Smart Fit ou Gaviões atualizados; o 1º mês do Fit na calculadora passa de R$ 29,90 para R$ 129,90.
+- Plano Smart saiu das páginas da Estrada das Pitas e da Sodimac: tirado das fichas, do artigo de personal na Sodimac e das comparações.
+- Página de preços: com a mudança, a mais barata virou um empate de três (Bluefit Tamboré, sem fidelidade; Smart Fit Carrefour e Sodimac, com fidelidade), e o texto fixo dizia "com fidelidade" para uma só. Agora o empate e a fidelidade saem das fichas (teste QA23). O texto fixo da adesão do Carrefour saiu.
+- Página de preços: a pergunta de jiu-jitsu dizia que o guia não tem ficha da Gracie Barra, mas listava a Gracie Barra Vila Universal; agora diz que não há ficha de uma Gracie Barra em Alphaville.
+- Calculadora: "Primeiro mês a R$ 9,90" (e a R$ 49,90) da Bluefit era ignorado; agora entra no 1º mês e no ano (Gold na Bluefit Tamboré: 1º mês R$ 9,90, ano R$ 1.878,80, conferido no preview). "Matrícula grátis" passa a contar como R$ 0. O "+" dos meses do plano à vista passava de 36. A NitroGym aparecia "a partir de R$ 289" (plano de fim de semana); agora R$ 389. A Arena 18 ganhou o selo "Destaque · publicidade da casa" na busca (teste QA23).
+- Calculadora, acessibilidade: o erro de valor não era anunciado (o anúncio dizia só "valor pendente"); agora entra no anúncio. A busca de academia anuncia quantas foram encontradas. Os campos de valor ganharam o contorno de foco do site.
+- Calculadora: a frase "os estúdios costumam pedir a partir do Gold do Wellhub" não batia com as fichas (o mais comum é o Silver; 37 de 61 pedem Silver+ ou menos).
+
+**Pendente (decisão do Renato ou dado):**
+- Ironberg: o site da unidade mostra o Global Anual a R$ 399,99 por mês e o Global Mensal a R$ 599,99; a ficha tem a tabela confirmada pelo Renato em 10/12 (R$ 399, 499 e 599, matrícula R$ 120). Trocar para os valores do site da unidade?
+- Descrição do artigo de personal na Panobianco (R$ 119,90) e do de personal na Sodimac (Plano Smart): só proposta.
+- Calculadora: a data "conferido" vem da proveniência, não de `mensalidade.conferido_em` (13/11 × 14/12); validação no meio da digitação ("100,"); total "+ ?" com valor inválido; trocar o modo reaproveita o valor; plano escolhido se perde ao recarregar; impressão sem estilo próprio; busca sem papel de combobox (o anúncio do número de resultados resolve o essencial); bordas de cartão com 1,2 a 1,8:1.
+- Bluefit Barueri: o site mostra "1º mês grátis" no Gold e a ficha diz "promocional": reconferir na próxima rodada da ficha.

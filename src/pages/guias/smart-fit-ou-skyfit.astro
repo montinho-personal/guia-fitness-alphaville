@@ -13,7 +13,7 @@ import CartaoAcademia from '../../components/CartaoAcademia.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import { academias, MODALIDADES, agregador, urlAcademia, dataLonga, dataIso, horasSemana, type Academia } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-11-17') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-17'), atualizado: new Date('2026-12-21') };
 const todas = await academias();
 const sf = todas.find((a) => a.id === 'smart-fit-sodimac-alphaville')!;
 const sk = todas.find((a) => a.id === 'skyfit-alphaville')!;
@@ -76,7 +76,7 @@ const __todasDestaque = await __academias();
 
     <div class="prosa">
       <h2>Preço: um publica, o outro não</h2>
-      <p>A Smart Fit mostra os planos no site: na Sodimac, {sf.data.mensalidade?.planos.map((x) => `${x.nome} a ${x.preco}`).join(' e ')}, ambos com fidelidade; sem fidelidade, o Plano Smart custa R$ 20 a mais por mês. O Black dá acesso a todas as unidades da rede. A SkyFit diz no site que os planos são sem fidelidade, mas o valor da unidade de Alphaville só aparece no fluxo de matrícula. Para comparar, peça o valor na recepção da SkyFit e coloque ao lado dos números da Smart Fit.</p>
+      <p>A Smart Fit mostra os planos no site: na Sodimac, {sf.data.mensalidade?.planos.map((x) => `${x.nome} a ${x.preco}`).join(' e ')}, ambos com fidelidade; sem fidelidade, o Plano Fit custa R$ 20 a mais por mês. O Black dá acesso a todas as unidades da rede. A SkyFit diz no site que os planos são sem fidelidade, mas o valor da unidade de Alphaville só aparece no fluxo de matrícula. Para comparar, peça o valor na recepção da SkyFit e coloque ao lado dos números da Smart Fit.</p>
       <p>Com agregador, a SkyFit sai na frente: entra no TotalPass pelo {tsk?.plano_minimo}, de {tsk?.preco_plano} por mês, e no Wellhub pelo {wsk?.plano_minimo}, de {wsk?.preco_plano}. A Smart Fit da Sodimac está no TotalPass a partir do {tsf?.plano_minimo}, de {tsf?.preco_plano}, {wsf ? `e no Wellhub a partir do ${wsf.plano_minimo}.` : 'e não aparece no Wellhub.'} Os valores de cada plano estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Aulas e estrutura</h2>

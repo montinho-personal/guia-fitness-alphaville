@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-14
-atualizado_em: 2026-11-16
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer que atende em Barueri. A chamada dele, no fim da página, é publicidade da casa.
@@ -51,7 +51,7 @@ atualizado_em: 2026-11-16
 
 Quem contrata personal para treinar em academia paga duas coisas: a mensalidade e o profissional. Algumas academias ainda cobram uma taxa do personal externo, que acaba repassada ao aluno. Por isso, em Barueri, a academia barata costuma ser a escolha racional: sobra mais orçamento para o acompanhamento.
 
-Na [tabela de preços](/academias/precos/) do guia, as mensalidades publicadas no centro de Barueri ficam na faixa de R$ 120 a R$ 140 com fidelidade: Panobianco Barueri Centro a partir de R$ 119,90 e Smart Fit Barueri Centro a R$ 139,90, segundo os sites das redes.
+Na [tabela de preços](/academias/precos/) do guia, as mensalidades publicadas no centro de Barueri ficam na faixa de R$ 135 a R$ 140 com fidelidade: Panobianco Barueri Centro a partir de R$ 134,90 e Smart Fit Barueri Centro a R$ 139,90, segundo os sites das redes.
 
 ![Antes e depois do Montinho, personal trainer que atende em Barueri: sem treino e acima do peso à esquerda, definido pela musculação à direita](../../assets/montinho/montinho-antes-depois-praia-academia.jpg)
 

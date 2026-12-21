@@ -16,7 +16,7 @@ const lista = todas.map((a) => {
   const m = a.data.mensalidade;
   const f = fonteMensalidade(a);
   return {
-    id: a.id, nome: a.data.nome, rede: a.data.rede ?? null, bairro: a.data.bairro, regiaoNome: REGIOES[a.data.regiao].nome, url: urlAcademia(a),
+    id: a.id, nome: a.data.nome, destaque: !!a.data.montinho_atende, rede: a.data.rede ?? null, bairro: a.data.bairro, regiaoNome: REGIOES[a.data.regiao].nome, url: urlAcademia(a),
     planos: m ? planosMensais(m.planos as { nome: string; preco: string; condicoes: string }[]) : [],
     fonte: m ? m.fonte : null, fonteUrl: m ? m.url : null,
     conferido: f ? dataCurta(f.conferido_em) : dataCurta(conferidoEm(a)),
@@ -134,7 +134,7 @@ const perguntas = [
       <p>Faixas dos planos mensais publicados nas fichas do guia, do mais barato ao mais caro, com e sem fidelidade. Planos só de fim de semana ficam de fora. Não incluem matrícula, estacionamento nem personal; para isso serve a calculadora acima.</p>
       <ul>
         {TIPOS.filter((x) => x.f).map((x) => <li><strong>{x.t}:</strong> {x.f!.min === x.f!.max ? reais(x.f!.min) : `de ${reais(x.f!.min)} a ${reais(x.f!.max)}`} por mês ({x.f!.nomes.join(', ')}). {x.obs}</li>)}
-        <li><strong>Wellness club e estúdios:</strong> SIX, estúdios de pilates, yoga e funcional não publicam mensalidade nas fontes conferidas. Nos agregadores, os estúdios costumam pedir planos a partir do Gold do Wellhub ou do TP 4 do TotalPass; veja <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</li>
+        <li><strong>Wellness club e estúdios:</strong> SIX, estúdios de pilates, yoga e funcional não publicam mensalidade nas fontes conferidas. Nos agregadores, o plano mínimo mais comum entre os estúdios é o Silver do Wellhub (há do Basic ao Diamond+) e, no TotalPass, o TP 4; veja <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</li>
       </ul>
 
       <h2>Exemplo de simulação</h2>
@@ -183,10 +183,10 @@ const perguntas = [
 
   <script type="application/json" id="calc-dados" set:html={JSON.stringify(lista)}></script>
   <script>
-    import { calcular, cenarioVazio, maisBarato, limitePasso, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
+    import { calcular, cenarioVazio, maisBarato, limitePasso, planoRegular, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
 
-    type Plano = { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean };
-    type Acad = { id: string; nome: string; bairro: string; regiaoNome: string; url: string; planos: Plano[]; fonte: string | null; fonteUrl: string | null; conferido: string; abrangencia: string | null; estacionamento: string[]; ags: { nome: string; plano_minimo: string; preco_plano: string }[]; pe: { status: string; taxaExterno: 'nao' | 'valor' | 'pendente'; taxaExternoModo?: 'mes' | 'aula' | 'ida'; taxaExternoValor?: string; nota: string; conferido: string | null } };
+    type Plano = { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean; mesPromo?: number | null };
+    type Acad = { id: string; nome: string; destaque?: boolean; bairro: string; regiaoNome: string; url: string; planos: Plano[]; fonte: string | null; fonteUrl: string | null; conferido: string; abrangencia: string | null; estacionamento: string[]; ags: { nome: string; plano_minimo: string; preco_plano: string }[]; pe: { status: string; taxaExterno: 'nao' | 'valor' | 'pendente'; taxaExternoModo?: 'mes' | 'aula' | 'ida'; taxaExternoValor?: string; nota: string; conferido: string | null } };
     type Tipo = '' | 'guia' | 'manual' | 'condominio';
     type Item = { tipo: Tipo; acad: string; plano: string; busca: string; c: Cenario; beneficio?: string };
 
@@ -229,7 +229,7 @@ const perguntas = [
     }
     function escolherPlano(it: Item, idx: string) {
       const p = porId(it.acad)?.planos[Number(idx)]; if (!p) return;
-      it.plano = idx; it.c.acessoModo = 'mensal'; it.c.acessoValor = centParaTxt(p.centavos); it.c.mesGratis = p.mesGratis;
+      it.plano = idx; it.c.acessoModo = 'mensal'; it.c.acessoValor = centParaTxt(p.centavos); it.c.mesGratis = p.mesGratis; it.c.mesPromo = p.mesPromo ?? null;
       if (p.inicial !== null) { it.c.inicial = 'valor'; it.c.inicialValor = centParaTxt(p.inicial); } else { it.c.inicial = 'nao'; it.c.inicialValor = ''; }
     }
 
@@ -251,7 +251,8 @@ const perguntas = [
       </div>`;
       if (it.tipo === 'guia' && !it.acad) {
         return `${tipos}<div class="busca-ac"><label class="so-leitor" for="c${i}-busca">Buscar academia</label>
-          <input type="search" id="c${i}-busca" data-busca placeholder="Busque pelo nome ou pelo bairro" autocomplete="off" value="${esc(it.busca)}" aria-controls="c${i}-lista">
+          <input type="search" id="c${i}-busca" data-busca placeholder="Busque pelo nome ou pelo bairro" autocomplete="off" value="${esc(it.busca)}" aria-controls="c${i}-lista" aria-describedby="c${i}-busca-n">
+          <p class="so-leitor" id="c${i}-busca-n" aria-live="polite"></p>
           <ul class="ac-lista" id="c${i}-lista">${listaAcad(it.busca)}</ul></div>`;
       }
       if (it.tipo === 'guia' && it.acad) {
@@ -278,7 +279,7 @@ const perguntas = [
       const xs = t ? ACADS.filter((a) => sem(`${a.nome} ${a.bairro} ${a.regiaoNome}`).includes(t)).slice(0, 8) : COM_PRECO;
       const cab = t ? '' : `<li class="ac-cab">Com preço publicado · digite para ver as ${ACADS.length} academias</li>`;
       if (!xs.length) return `<li class="ac-vazio">Nenhuma academia encontrada. Use "Outra academia".</li>`;
-      return cab + xs.map((a) => `<li><button type="button" data-acad="${a.id}"><strong>${esc(a.nome)}</strong><span>${esc(a.bairro)} · ${esc(a.regiaoNome)}</span>${a.planos.length ? `<em>a partir de ${reais(Math.min(...a.planos.map((p) => p.centavos)))}</em>` : ''}</button></li>`).join('');
+      return cab + xs.map((a) => `<li><button type="button" data-acad="${a.id}"><strong>${esc(a.nome)}</strong>${a.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : ''}<span>${esc(a.bairro)} · ${esc(a.regiaoNome)}</span>${a.planos.length ? `<em>a partir de ${reais(Math.min(...(a.planos.filter(planoRegular).length ? a.planos.filter(planoRegular) : a.planos).map((p) => p.centavos)))}</em>` : ''}</button></li>`).join('');
     }
 
     function peNota(it: Item): string {
@@ -386,7 +387,9 @@ const perguntas = [
       tAnuncio = window.setTimeout(() => {
         const partes = itens.map((it, i) => { const r = rs[i]; return `${it.c.nome || `Opção ${i + 1}`}: ${r.mensal !== null ? `${reais(r.mensal)} por mês` : 'valor do mês pendente'}${r.porIda !== null ? `, ${reais(r.porIda)} por treino` : ''}.`; });
         const nota = document.getElementById('resumo-nota')?.textContent?.trim() ?? '';
-        anuncio.textContent = [...partes, itens.length > 1 ? nota : ''].filter(Boolean).join(' ');
+        // Erros de valor entram primeiro no anúncio (o texto do erro fica fora de região ao vivo).
+        const erros = [...raiz.querySelectorAll<HTMLElement>('small.erro')].filter((e) => e.textContent?.trim()).map((e) => { const m = e.textContent!.trim(); return `Erro: ${m}${/[.!?]$/.test(m) ? '' : '.'}`; });
+        anuncio.textContent = [...erros, ...partes, itens.length > 1 ? nota : ''].filter(Boolean).join(' ');
       }, 700);
     }
 
@@ -402,10 +405,10 @@ const perguntas = [
       exemploIntacto = false;
       const t = e.target as HTMLInputElement; const el = t.closest<HTMLElement>('[data-i]'); if (!el) return;
       const i = Number(el.dataset.i), it = itens[i];
-      if (t.hasAttribute('data-busca')) { it.busca = t.value; el.querySelector('.ac-lista')!.innerHTML = listaAcad(t.value); return; }
+      if (t.hasAttribute('data-busca')) { it.busca = t.value; const ul = el.querySelector('.ac-lista')!; ul.innerHTML = listaAcad(t.value); const n = ul.querySelectorAll('[data-acad]').length; const st = el.querySelector('.busca-ac .so-leitor[aria-live]'); if (st) st.textContent = n ? `${n} ${n === 1 ? 'academia encontrada' : 'academias encontradas'}${t.value.trim() ? '' : ' com preço publicado'}.` : 'Nenhuma academia encontrada. Use "Outra academia".'; return; }
       if (!t.dataset.k) return;
       (it.c as any)[t.dataset.k] = t.value;
-      if (t.dataset.k === 'acessoValor') it.c.mesGratis = false;
+      if (t.dataset.k === 'acessoValor') { it.c.mesGratis = false; it.c.mesPromo = null; }
       if (t.dataset.k === 'nome') { const h = el.querySelector('h3'); if (h) h.lastChild!.textContent = t.value || 'Outra academia'; }
       atualizar();
     });
@@ -506,6 +509,7 @@ const perguntas = [
   .calc .moeda input{flex:1;min-width:0;border:0;padding:12px 14px 12px 4px;font:700 20px/1.2 var(--display);color:var(--tinta);background:transparent}
   .calc .moeda:focus-within,.calc .contador:focus-within,.calc .campo-v>input:focus,.calc .busca-ac input:focus{border-color:var(--alameda);box-shadow:0 0 0 3px rgba(27,79,156,.18)}
   .calc .moeda input:focus,.calc .contador input:focus{outline:none}
+  .calc .moeda:has(input:focus-visible),.calc .contador:has(input:focus-visible){outline:3px solid var(--sinal);outline-offset:2px}
   .calc .contador{display:flex;align-items:stretch;border:1.5px solid var(--c-campo);border-radius:12px;overflow:hidden;background:#fff}
   .calc .contador button{width:46px;border:0;background:var(--c-suave);font:700 22px var(--display);color:var(--tinta);cursor:pointer}
   .calc .contador button:hover{background:#EDE8DB}
