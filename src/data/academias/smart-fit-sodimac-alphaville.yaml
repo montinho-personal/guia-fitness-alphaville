@@ -58,16 +58,13 @@ mensalidade:
   - nome: Plano Fit
     preco: R$ 129,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
-  - nome: Plano Smart
-    preco: R$ 149,90/mês
-    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis.
   - nome: Plano Black
     preco: R$ 139,90/mês
     condicoes: Promoção de 12% por 12 meses; depois, R$ 159,90 por mês. Com fidelidade. Adesão grátis. Acesso a todas as unidades da rede.
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/sodimac-alphaville
-  conferido_em: '2026-12-08'
+  conferido_em: '2026-12-21'
   aviso: O site informa que os valores exibidos são promocionais e remete às condições no próprio site.
 proveniencia:
 - campos:

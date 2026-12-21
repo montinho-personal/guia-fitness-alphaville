@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Montinho, personal com atendimento em Barueri, cuida da edição deste guia. Encerrando a página há um convite dele, com caráter de anúncio. As informações sobre academias valem para quem treina com qualquer profissional.
@@ -44,7 +44,7 @@ Se o prédio não tem estrutura, ou se você prefere separar casa e treino, pass
 
 No Centro, a [Smart Fit Barueri Centro](/academias/smart-fit-barueri-centro/) e a [Panobianco](/academias/panobianco-barueri-centro/) funcionam das 5h até 23h59 nos dias de semana (a Panobianco fecha às 23h na sexta). No Bethaville, a [Bluefit Barueri](/academias/bluefit-barueri/) segue o mesmo horário. A [Impacto](/academias/impacto-barueri/), na Vila Engenho Novo, também começa às 5h e fecha às 22h.
 
-Os valores publicados no Centro são próximos: R$ 119,90 na Panobianco e R$ 139,90 na Smart Fit, por mês, ambos com fidelidade. Com diferença tão pequena, o que decide é a academia que fica no caminho entre casa e trabalho. Para quem vai de trem, a Linha 8-Diamante para quatro vezes na cidade, nas estações Barueri, Antônio João, Jardim Belval e Jardim Silveira. Uma academia perto da sua estação pode encurtar o dia. Os preços estão reunidos em [quanto custa academia na região](/academias/precos/).
+Os valores publicados no Centro são próximos: R$ 134,90 na Panobianco e R$ 139,90 na Smart Fit, por mês, ambos com fidelidade. Com diferença tão pequena, o que decide é a academia que fica no caminho entre casa e trabalho. Para quem vai de trem, a Linha 8-Diamante para quatro vezes na cidade, nas estações Barueri, Antônio João, Jardim Belval e Jardim Silveira. Uma academia perto da sua estação pode encurtar o dia. Os preços estão reunidos em [quanto custa academia na região](/academias/precos/).
 
 ## Passo 3: pergunte sobre o personal de fora
 

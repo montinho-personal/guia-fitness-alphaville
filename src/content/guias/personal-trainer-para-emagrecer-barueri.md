@@ -2,7 +2,7 @@
 titulo: "Emagrecer com personal trainer em Barueri: um guia prático"
 descricao: "Perder peso com acompanhamento em Barueri: equívocos comuns, academias do centro com preço publicado, acesso pela Linha 8 da CPTM e treino no prédio."
 h1: "Emagrecer com personal trainer em Barueri"
-resposta: "Em Barueri, dá para combinar personal com uma academia de mensalidade baixa: no centro, Panobianco e Smart Fit publicam planos entre R$ 119,90 e R$ 139,90 com fidelidade, e a Panobianco lista nutricionista e bioimpedância. Quem mora em prédio com espaço fitness pode dispensar a academia. O emagrecimento depende da constância e da alimentação."
+resposta: "Em Barueri, dá para combinar personal com uma academia de mensalidade baixa: no centro, Panobianco e Smart Fit publicam planos entre R$ 134,90 e R$ 139,90 com fidelidade, e a Panobianco lista nutricionista e bioimpedância. Quem mora em prédio com espaço fitness pode dispensar a academia. O emagrecimento depende da constância e da alimentação."
 cluster: D
 secao: guias
 palavra_chave: personal trainer para emagrecer barueri
@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Aviso: o Montinho, que atende como personal em Barueri, é dono deste site, e o bloco final, com os dados para falar com ele, é publicidade.
@@ -55,7 +55,7 @@ O cardápio, porém, não é tarefa dele. Para isso, procure uma nutricionista. 
 
 O centro de Barueri concentra academias de preço publicado baixo. Segundo as fichas e a [tabela de preços](/academias/precos/):
 
-- Panobianco Barueri Centro: R$ 119,90 mensais no plano Orange, com contrato de um ano;
+- Panobianco Barueri Centro: R$ 134,90 mensais no plano Orange, com contrato de um ano;
 - Smart Fit Barueri Centro, na Av. Vinte e Seis de Março: R$ 139,90 no plano Fit, também com fidelidade;
 - Smart Fit Parque Shopping, na Nova Aldeinha: mesmo valor, com bioimpedância.
 

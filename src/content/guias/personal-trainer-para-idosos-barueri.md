@@ -29,7 +29,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** Um personal que atende em Barueri, o Montinho, edita este material. O quadro final, assinado por ele, é peça de divulgação; o restante se sustenta sem ele.
@@ -68,6 +68,6 @@ Barueri tem muitos edifícios residenciais equipados com academia na área comum
 
 ## Quanto custa a academia
 
-Se a escolha for academia, a mensalidade de entrada publicada no centro fica entre R$ 119,90 (Panobianco) e R$ 139,90 (Smart Fit), com fidelidade, conforme a [tabela do guia](/academias/precos/). Some o valor do personal e, se existir, a taxa cobrada pela academia ao profissional externo.
+Se a escolha for academia, a mensalidade de entrada publicada no centro fica entre R$ 134,90 (Panobianco) e R$ 139,90 (Smart Fit), com fidelidade, conforme a [tabela do guia](/academias/precos/). Some o valor do personal e, se existir, a taxa cobrada pela academia ao profissional externo.
 
 A oferta da cidade inteira está resumida na [página de Barueri](/guias/personal-trainer-barueri/). Se contratar alguém ainda parece exagero, vale ler o comparativo [treinar sozinho ou acompanhado](/guias/academia-ou-personal/).

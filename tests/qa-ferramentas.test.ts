@@ -610,7 +610,7 @@ const SF = ['smart-fit-barueri-av-zelia', 'smart-fit-barueri-centro', 'smart-fit
 test('QA15: Plano Black da Smart Fit sai das fichas (promoção a R$ 139,90; atualizado na QA16 com os preços de 14/12)', () => {
   const b = precoPlanoRede(SF, 'Plano Black');
   assert.equal(b.todasIguais, false);
-  assert.ok(b.texto.startsWith('custa R$ 139,90 na Smart Fit Barueri Av. Zélia, Smart Fit Barueri Centro e Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'), b.texto);
+  assert.ok(b.texto.startsWith('custa R$ 139,90 na Smart Fit Barueri Av. Zélia, Smart Fit Barueri Centro, Smart Fit Carrefour Hiper Tamboré e Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'), b.texto); // Carrefour entrou na promoção em 21/12 (QA23)
   const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
   assert.ok(!src.includes('Em todas, o Plano Black custa R$ 159,90'));
 });
@@ -620,8 +620,9 @@ test('QA15: adesão do Plano Black agrupada pelas fichas (grátis na Sodimac e n
   assert.equal(adesao('Com fidelidade.'), null);
   const a = adesaoPlanoRede(SF, 'Plano Black');
   const gratis = a.grupos.find(([k]) => k === 'grátis')![1];
-  assert.deepEqual([...gratis].sort(), ['Smart Fit Barueri Av. Zélia', 'Smart Fit Barueri Centro', 'Smart Fit Estrada das Pitas', 'Smart Fit Parque Shopping Barueri', 'Smart Fit Sodimac Alphaville']);
-  assert.deepEqual(a.grupos.find(([k]) => k === 'R$ 29,90')![1], ['Smart Fit Carrefour Hiper Tamboré']);
+  // Desde 21/12/2026 (QA23) o Carrefour também tem adesão grátis.
+  assert.deepEqual([...gratis].sort(), ['Smart Fit Barueri Av. Zélia', 'Smart Fit Barueri Centro', 'Smart Fit Carrefour Hiper Tamboré', 'Smart Fit Estrada das Pitas', 'Smart Fit Parque Shopping Barueri', 'Smart Fit Sodimac Alphaville']);
+  assert.equal(a.grupos.find(([k]) => k === 'R$ 29,90'), undefined);
   assert.ok(!readFileSync('src/pages/academias/precos.astro', 'utf8').includes('R$ 9,90'));
 });
 test('QA15: empate no menor preço cita todas, e a faixa de Alphaville não afirma fidelidade para todas', () => {
@@ -890,4 +891,33 @@ test('QA22: o aviso do compartilhar quebra o endereço, não vira maiúsculas e 
   assert.match(ck, /<span id="ck-ok" class="cor-marca"[^>]*overflow-wrap:anywhere/);
   assert.match(ck, /avisa\('Não deu para copiar\. O endereço é ' \+ limpo, true\)/);
   assert.match(ck, /if \(n && !window\.confirm\(/);
+});
+
+test('QA23: "Primeiro mês a R$ X" entra no 1º mês e no ano; "Matrícula grátis" vira R$ 0; "+" dos meses para em 36', async () => {
+  const { planosMensais, calcular, cenarioVazio, limitePasso } = await import('../src/lib/custo.ts');
+  const [p] = planosMensais([{ nome: 'Plano Gold', preco: 'R$ 169,90/mês', condicoes: 'Fidelidade de 12 meses. Primeiro mês a R$ 9,90, segundo a página. Matrícula grátis.' }]);
+  assert.equal(p.mesPromo, 990);
+  assert.equal(p.inicial, 0);
+  const c = { ...cenarioVazio('x'), acessoValor: '169,90', mesPromo: 990, freqValor: '3' };
+  const r = calcular(c);
+  assert.equal(r.primeiroMes, 990);
+  assert.equal(r.ano, 990 + 16990 * 11);
+  assert.equal(limitePasso({ freqPeriodo: 'semana', personalAulasPeriodo: 'semana' }, 'avistaMeses'), 36);
+});
+
+test('QA23: preços sem valor fixo de adesão do Carrefour nem fidelidade fixa na mais barata', () => {
+  const pr = readFileSync(new URL('../src/pages/academias/precos.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(pr, /o Carrefour cobra adesão de R\$ 29,90/);
+  assert.match(pr, /const fidelidade = \(a: Academia\)/);
+  assert.match(pr, /empatadasTopo/);
+  assert.doesNotMatch(pr, /não tem fichas de Alliance e Gracie Barra/);
+});
+
+test('QA23: a calculadora anuncia erros de valor e o número de academias da busca', () => {
+  const ck = readFileSync(new URL('../src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', import.meta.url), 'utf8');
+  assert.match(ck, /anuncio\.textContent = \[\.\.\.erros, \.\.\.partes/);
+  assert.match(ck, /academias encontradas/);
+  assert.match(ck, /\.moeda:has\(input:focus-visible\)/);
+  assert.match(ck, /a\.planos\.filter\(planoRegular\)/);
+  assert.match(ck, /Destaque · publicidade da casa/);
 });

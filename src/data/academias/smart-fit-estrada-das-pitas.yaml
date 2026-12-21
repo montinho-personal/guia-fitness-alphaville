@@ -45,16 +45,13 @@ mensalidade:
   - nome: Plano Fit
     preco: R$ 139,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
-  - nome: Plano Smart
-    preco: R$ 159,90/mês
-    condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis.
   - nome: Plano Black
     preco: R$ 159,90/mês
     condicoes: Com fidelidade. Adesão grátis, segundo a página da unidade. Acesso a todas as unidades da rede.
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/estrada-das-pitas
-  conferido_em: '2026-12-08'
+  conferido_em: '2026-12-21'
   aviso: O site informa que os valores exibidos são promocionais.
 proveniencia:
 - campos:

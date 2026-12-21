@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-21
 ---
 
 > **Transparência.** O Guia Fitness Alphaville pertence ao Montinho, que dá aulas como personal em Barueri. O bloco assinado por ele, lá embaixo, é propaganda.
@@ -75,7 +75,7 @@ Sobre essa base, some o pagamento do seu personal e a taxa de acesso que a acade
 
 ## Outras academias no centro e arredores
 
-- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/), onde a ficha registra personal trainer como serviço e que anuncia plano a partir de R$ 119,90 pelo preço da rede ([personal na Panobianco](/guias/personal-trainer-panobianco-barueri-centro/)).
+- [Panobianco Barueri Centro](/academias/panobianco-barueri-centro/), onde a ficha registra personal trainer como serviço e que anuncia plano a partir de R$ 134,90 pelo preço da rede ([personal na Panobianco](/guias/personal-trainer-panobianco-barueri-centro/)).
 - [Academia Xandu](/academias/xandu-barueri/), no Jardim Florida, perto da Prefeitura, com musculação, dança e bike ([personal na Xandu](/guias/personal-trainer-xandu-barueri/)).
 
 Para ver a cidade inteira, leia [a página de personal trainer da cidade](/guias/personal-trainer-barueri/).

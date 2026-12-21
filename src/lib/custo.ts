@@ -38,6 +38,8 @@ export interface Cenario {
   taxaExternoValor: string;
   /** Plano com o primeiro mês grátis (dado da ficha): a mensalidade não entra no 1º mês e entra 11 vezes no ano. */
   mesGratis?: boolean;
+  /** Primeiro mês com preço promocional (dado da ficha, em centavos): entra no 1º mês no lugar da mensalidade. */
+  mesPromo?: number | null;
 }
 
 export const cenarioVazio = (nome = ''): Cenario => ({
@@ -149,6 +151,7 @@ export function calcular(c: Cenario): Resultado {
     if (c.acessoModo === 'mensal') {
       if (v === null) { pend.push('Mensalidade'); comps.push({ chave: 'acesso', rotulo: 'Mensalidade', estado: 'pendente', primeiroMes: null, mensal: null, ano: null }); }
       else if (c.mesGratis) comps.push({ chave: 'acesso', rotulo: 'Mensalidade (1º mês grátis)', estado: v === 0 ? 'zero' : 'ok', primeiroMes: 0, mensal: v, ano: v * 11, nota: 'O plano dá o primeiro mês grátis: a mensalidade não entra no 1º mês e entra 11 vezes no primeiro ano.' });
+      else if (typeof c.mesPromo === 'number' && c.mesPromo < v) comps.push({ chave: 'acesso', rotulo: `Mensalidade (1º mês a ${reais(c.mesPromo)})`, estado: v === 0 ? 'zero' : 'ok', primeiroMes: c.mesPromo, mensal: v, ano: c.mesPromo + v * 11, nota: `O plano cobra ${reais(c.mesPromo)} no primeiro mês: esse valor entra no 1º mês, e a mensalidade cheia entra 11 vezes no primeiro ano.` });
       else comps.push({ chave: 'acesso', rotulo: 'Mensalidade', estado: v === 0 ? 'zero' : 'ok', primeiroMes: v, mensal: v, ano: v * 12 });
     } else {
       let meses = numero('avistaMeses', c.avistaMeses, 'Meses do plano', 36);
@@ -275,12 +278,13 @@ export function maisBarato(rs: Resultado[], criterio: Criterio): { indices: numb
 
 // ---------- Planos publicados nas fichas ----------
 
-export interface PlanoFicha { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean }
+export interface PlanoFicha { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean; mesPromo?: number | null }
 
 /** Teto dos campos de contagem: 14 por semana ou 62 por mês. Também trava o botão "+" da calculadora. */
 export function limitePasso(c: { freqPeriodo: string; personalAulasPeriodo: string }, k: string): number {
   if (k === 'freqValor') return c.freqPeriodo === 'semana' ? 14 : 62;
   if (k === 'personalAulas') return c.personalAulasPeriodo === 'semana' ? 14 : 62;
+  if (k === 'avistaMeses') return 36;
   return Infinity;
 }
 
@@ -292,9 +296,11 @@ export function planosMensais(planos: { nome: string; preco: string; condicoes: 
   return planos.filter((p) => /\/\s*m[eê]s/i.test(p.preco)).map((p) => {
     const v = paraCentavos(p.preco.replace(/\/.*$/, ''));
     const m = p.condicoes.match(/(?:ades[aã]o|matr[ií]cula(?: [úu]nica)?) de (R\$\s?[\d.,]+)/i);
-    const gratis = /ades[aã]o gr[aá]tis|sem taxa de ades[aã]o|sem ades[aã]o/i.test(p.condicoes);
+    const gratis = /(?:ades[aã]o|matr[ií]cula) gr[aá]tis|sem taxa de ades[aã]o|sem ades[aã]o/i.test(p.condicoes);
     const ini = m ? paraCentavos(m[1].replace(/[.,]$/, '')) : gratis ? 0 : null;
     const mesGratis = /primeiro m[eê]s (?:gr[aá]tis|gratuito)/i.test(p.condicoes);
-    return { nome: p.nome, centavos: typeof v === 'number' ? v : 0, inicial: typeof ini === 'number' ? ini : null, condicoes: p.condicoes, mesGratis };
+    const pm = p.condicoes.match(/primeiro m[eê]s a (R\$\s?[\d.,]+)/i);
+    const mp = pm ? paraCentavos(pm[1].replace(/[.,]$/, '')) : null;
+    return { nome: p.nome, centavos: typeof v === 'number' ? v : 0, inicial: typeof ini === 'number' ? ini : null, condicoes: p.condicoes, mesGratis, mesPromo: typeof mp === 'number' ? mp : null };
   }).filter((p) => p.centavos > 0);
 }
