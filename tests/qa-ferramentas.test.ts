@@ -381,7 +381,7 @@ test('QA9: Hyrox com parte das estações preenchida diz a média das livres (5:
   const p = planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [240, null, null, null, 240, null, null, 480] }, HX.estacoes);
   assert.equal(p.mediaLivres, 312);
   assert.equal(p.mediaEstacao, 315);
-  assert.ok(readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8').includes('relogio(p.mediaLivres)'));
+  assert.ok(readFileSync('src/lib/hyrox.ts', 'utf8').includes('relogio(p.mediaLivres)')); // a frase saiu da página para fechamento() na rodada 24
 });
 test('QA9: erro de ritmo lento diz "em até" o ritmo-limite, que é aceito', () => {
   const p = planoHx({ metaSeg: 3600, ritmoSeg: 421 }, HX.estacoes);
@@ -920,4 +920,34 @@ test('QA23: a calculadora anuncia erros de valor e o número de academias da bus
   assert.match(ck, /\.moeda:has\(input:focus-visible\)/);
   assert.match(ck, /a\.planos\.filter\(planoRegular\)/);
   assert.match(ck, /Destaque · publicidade da casa/);
+});
+
+// Rodada 24 (22/12/2026): calculadora Hyrox e calculadora de preço de personal.
+import { fechamento as fechamentoHx, textoPlano as textoPlanoHx, rotuloDivisao as rotuloHx, type DadosHyrox as DHx } from '../src/lib/hyrox.ts';
+const JHX = JSON.parse(readFileSync(new URL('../src/data/hyrox.json', import.meta.url), 'utf8')) as DHx;
+
+test('QA24 hyrox: 8 estações preenchidas que fecham na meta não falam de "estações em branco"', () => {
+  const p = planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: Array(8).fill(315) }, JHX.estacoes);
+  assert.ok(p.ok); assert.equal(p.diferenca, 0); assert.equal(p.livres, 0);
+  const f = fechamentoHx(p, 5400);
+  assert.doesNotMatch(f, /em branco|0:00/);
+  assert.match(f, /fecha exatamente na meta de 1h30min/);
+  // Com estações em branco, a frase continua a mesma de antes.
+  const q = planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [300] }, JHX.estacoes);
+  assert.match(fechamentoHx(q, 5400), /deixou em branco precisam sair em/);
+});
+
+test('QA24 hyrox: texto copiado sem parênteses duplos no nome da estação', () => {
+  const p = planoHx({ metaSeg: 5400, ritmoSeg: 360 }, JHX.estacoes);
+  const t = textoPlanoHx(p, JHX.divisoes[0], 360);
+  assert.doesNotMatch(t, /\)\s*\(/);
+  assert.ok(rotuloHx(JHX.divisoes[0]).length > 0);
+});
+
+test('QA24 hyrox: URL com meta ou ritmo inválidos é limpa e não monta plano padrão', () => {
+  const pg = readFileSync(new URL('../src/pages/ferramentas/calculadora-hyrox.astro', import.meta.url), 'utf8');
+  assert.match(pg, /metaOk && ritmoOk/);
+  assert.match(pg, /history\.replaceState\(null, '', d0 \?/);
+  assert.match(pg, /\.hx-res:focus-visible/);
+  assert.doesNotMatch(pg, /hx-op span \{[^}]*#9aa3b2/i);
 });

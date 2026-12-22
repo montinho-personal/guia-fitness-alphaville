@@ -10,8 +10,8 @@ achados e o que foi corrigido.
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026 |
-| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026 |
-| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026 |
+| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026 |
+| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
@@ -666,3 +666,25 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Descrição do artigo de personal na Panobianco (R$ 119,90) e do de personal na Sodimac (Plano Smart): só proposta.
 - Calculadora: a data "conferido" vem da proveniência, não de `mensalidade.conferido_em` (13/11 × 14/12); validação no meio da digitação ("100,"); total "+ ?" com valor inválido; trocar o modo reaproveita o valor; plano escolhido se perde ao recarregar; impressão sem estilo próprio; busca sem papel de combobox (o anúncio do número de resultados resolve o essencial); bordas de cartão com 1,2 a 1,8:1.
 - Bluefit Barueri: o site mostra "1º mês grátis" no Gold e a ficha diz "promocional": reconferir na próxima rodada da ficha.
+
+### Rodada 24 — 22/12/2026: calculadora de preço de personal e calculadora Hyrox
+
+**Funcional (Playwright, build local):** cerca de 2.330 verificações contra uma conta independente lida dos JSON: as 100 combinações do preço de personal (5 locais × 4 formatos × 5 frequências), tabelas, URL com valores inválidos e injetados, recarregar, voltar, teclado, 31 links internos (200); no Hyrox, 152 planos (meta × ritmo × transições) trecho a trecho, 7 cenários com estações preenchidas, limites de 30:00, leitura de tempo, as 10 divisões e cargas, atalhos, copiar, imprimir, 33 links internos (200). Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400 = zoom 200%, axe):** nenhuma violação do axe; sem rolagem lateral da página; rótulos, foco de 3 px, ordem do Tab, setas nos rádios, aria-live e role=alert conferidos. A borda das opções não marcadas do preço já estava corrigida; a do Hyrox seguia em 2,54:1.
+
+**Cálculos e fontes:** 9 casos do preço de personal refeitos à mão e conferidos na fonte (calculadora do Personal por Perto, faixas de 18/11/2026): tudo igual, inclusive a pergunta nova "Qual o valor de um personal trainer por mês?". 9 casos do Hyrox à mão (bordas 1:00:00 a 7:00 e 7:01, resto de segundos, transições): tudo igual. Cargas batem com `hyrox.json`; hyrox.com segue bloqueado.
+
+**Corrigido:**
+- Hyrox: com as 8 estações preenchidas e a soma igual à meta, a frase dizia "as estações que você deixou em branco precisam sair em 0:00". Agora diz que o total fecha exatamente na meta (frase em `fechamento()` de `src/lib/hyrox.ts`, novo campo `livres`). Teste QA24.
+- Hyrox: endereço com meta ou ritmo inválidos (`?cat=xxx&meta=abc&ritmo=zz`) montava o plano padrão e deixava os parâmetros inválidos no link copiado. Agora só monta com meta e ritmo válidos, reescreve a URL com o que foi usado e limpa a categoria inválida. Teste QA24 e conferência no navegador.
+- Hyrox: texto copiado com parênteses duplos ("Sled Push (empurrar o trenó) (5:15)"); agora "Sled Push (5:15)". Teste QA24.
+- Hyrox: borda das opções não marcadas de #9AA3B2 (2,54:1) para #6B7280 (4,8:1); contorno de foco no resultado quando recebe o foco pelo teclado; a 320 px a tabela do plano cabe sem rolar (254 de 254 px) e os rótulos dos cartões não passam da largura.
+
+**Pendente (decisão do Renato ou dado):**
+- Hyrox: mínimo de 30 s por estação e estações com 1 s aceitas quando preenchidas; "6.50" = 6:50 e "6.5" = 6:30; "45:00" na meta vira 45 horas (a mensagem poderia sugerir "0:45:00"); trocar a categoria refaz o plano com o último valor calculado, não com o digitado; frações de segundo aceitas sem aviso.
+- Hyrox: cargas, distâncias e regras sem conferência (hyrox.com bloqueado).
+- Preço de personal: aula avulsa igual à aula no pacote na fonte (Personal por Perto); taxas de personal externo da Arena 18 e da Ironberg só com a declaração do Montinho.
+- Alvos de toque entre 24 e 29 px fora das ferramentas: "Conversar no WhatsApp" da caixa do Montinho (24 px), "Preferências de cookies" e "Siga o Montinho" no rodapé (25,6 px); acima do mínimo de 24 px.
+- WhatsApp sem número no preview: `PUBLIC_WHATSAPP` não definido no build local (no ar o número aparece).
+
