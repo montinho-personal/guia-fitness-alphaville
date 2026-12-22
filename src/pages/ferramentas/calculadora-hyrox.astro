@@ -162,7 +162,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
 
   <script type="application/json" id="hx-dados" set:html={JSON.stringify({ whats: WHATSAPP, estacoes: E, divisoes: D.divisoes })}></script>
   <script>
-    import { carga, plano, paraSegundos, relogio, porExtenso, textoPlano, mensagemHyrox, rotuloDivisao, type Divisao, type Estacao, type Plano } from '../../lib/hyrox';
+    import { carga, plano, paraSegundos, relogio, porExtenso, textoPlano, fechamento, mensagemHyrox, rotuloDivisao, type Divisao, type Estacao, type Plano } from '../../lib/hyrox';
     const J = JSON.parse(document.getElementById('hx-dados')!.textContent!) as { whats: string; estacoes: Estacao[]; divisoes: Divisao[] };
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -235,9 +235,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       const pc = Math.round((p.corridaTotal / p.total) * 100);
       let l = `Correndo a ${relogio(r)} por km, a corrida ocupa ${pc}% da prova.`;
       if (p.transTotal) l += ` Você reservou ${porExtenso(p.transTotal)} para as transições, divididos pelas 8 estações na coluna do relógio.`;
-      if (p.personalizado && p.diferenca !== 0) l += p.diferenca > 0 ? ` Com os tempos que você informou, o total passa ${porExtenso(p.diferenca)} da meta de ${porExtenso(m)}.` : ` Com os tempos que você informou, sobram ${porExtenso(-p.diferenca)} em relação à meta de ${porExtenso(m)}.`;
-      else if (p.personalizado) l += ` Para fechar em ${porExtenso(m)}, as estações que você deixou em branco precisam sair em ${relogio(p.mediaLivres)}, em média.`;
-      else l += ` Para fechar em ${porExtenso(m)}, cada estação precisa sair em ${relogio(p.mediaEstacao)}, em média.`;
+      l += ` ${fechamento(p, m)}`;
       $('hx-leitura').textContent = l;
       $('hx-tb').innerHTML = p.segmentos.map((s) => { const e = J.estacoes[s.n - 1]; return s.tipo === 'corrida'
         ? `<tr class="hx-c"><th scope="row">Corrida ${s.n}</th><td>1 km</td><td>${relogio(s.dur)}</td><td>${relogio(s.acum)}</td></tr>`
@@ -271,7 +269,10 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     if (p0.get('trans') && paraSegundos(p0.get('trans')!, 'ritmo') !== null) trans.value = p0.get('trans')!;
     ests.forEach((i, k) => { const v = p0.get(`e${k + 1}`); if (v && paraSegundos(v, 'ritmo') !== null) i.value = v; });
     if (p0.get('trans') || ests.some((i) => i.value)) { const det = trans.closest('details'); if (det) det.open = true; }
-    if (p0.get('meta') && p0.get('ritmo')) { const x = ler(); if (x) { ultimo = x; render(); res.hidden = false; } }
+    // Plano compartilhado: só monta com meta e ritmo válidos; a URL é reescrita com o que foi usado (parâmetro inválido não fica no link copiado).
+    const metaOk = !!p0.get('meta') && meta.value === p0.get('meta'), ritmoOk = !!p0.get('ritmo') && ritmo.value === p0.get('ritmo');
+    if (metaOk && ritmoOk) { const x = ler(); if (x) { ultimo = x; render(); res.hidden = false; salvaUrl(); } }
+    else if (location.search) history.replaceState(null, '', d0 ? `${location.pathname}?cat=${d0.id}` : location.pathname);
     // Voltar pelo navegador (bfcache) pode restaurar o rádio de formato sem a lista de divisões combinando: ressincroniza.
 
     window.addEventListener('pageshow', (e) => {
@@ -291,7 +292,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx .hx-ops { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .hx .hx-op { position: relative; display: block; }
   .hx .hx-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .hx .hx-op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #9aa3b2; background: #fff; font-size: 16px; font-weight: 600; }
+  .hx .hx-op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #6b7280; background: #fff; font-size: 16px; font-weight: 600; }
   .hx .hx-op input:checked + span { border-color: #111827; background: #111827; color: #fff; }
   .hx .hx-op input:focus-visible + span, .hx .hx-chip:focus-visible, .hx .hx-det summary:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .hx .hx-bt:focus-visible { outline: 3px solid #FF8A33; outline-offset: 2px; }
@@ -319,6 +320,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx .hx-res { margin: 8px 0 18px; padding: 22px 18px; border-radius: 14px; background: #111827; color: #F5F1E8; scroll-margin-top: 12px; }
   .hx .hx-res[hidden] { display: none; }
   .hx .hx-res:focus { outline: none; }
+  .hx .hx-res:focus-visible { outline: 3px solid #FF8A33; outline-offset: 3px; }
   .hx .hx-res .rotulo { color: #FFB066; }
   .hx .hx-res h2 { color: #fff; margin: 6px 0 12px; font-size: clamp(24px, 6vw, 34px); }
   .hx .hx-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -351,6 +353,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx .hx-mt-bts a:not(.btn) { font-weight: 700; }
   .hx table.dados.hx-pesos { min-width: 520px; }
   .hx table.dados.hx-pesos th small { font-weight: 400; color: var(--cinza, #4b5563); }
+  @media (max-width: 359px) { .hx .hx-res { padding: 18px 12px; } .hx .hx-t th, .hx .hx-t td { padding: 8px 4px; } .hx .hx-t { font-size: 14px; } .hx .hx-nums small { letter-spacing: .02em; } }
   @media (min-width: 720px) { .hx .hx-mt-bts { grid-template-columns: auto 1fr; align-items: center; gap: 18px; } .hx .hx-wa { display: inline-flex; padding-left: 22px; padding-right: 22px; } }
   @media print { .hx .hx-res { background: #fff; color: #000; padding: 0; } .hx .hx-res h2, .hx .hx-t tbody th, .hx .hx-nums b, .hx .hx-t td b { color: #000; } .hx .hx-nums div, .hx .hx-aviso { background: #fff; border: 1px solid #999; } .hx .hx-t tr.hx-c th, .hx .hx-t tr.hx-c td, .hx .hx-nums small, .hx .hx-t thead th, .hx .hx-t tbody th small { color: #333; } .hx .resposta, .hx .prosa, .hx .perguntas, .hx .leia-tambem, .hx .cab-pag .linha-fina { display: none; } }
   .hx [aria-invalid=true]{border-color:#B42318;border-width:2px}

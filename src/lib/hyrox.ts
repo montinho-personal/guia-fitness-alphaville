@@ -52,6 +52,8 @@ export interface Plano {
   corridaTotal: number; transTotal: number; estacoesTotal: number; mediaEstacao: number;
   /** Média só das estações deixadas em branco (as que a calculadora preenche). */
   mediaLivres: number;
+  /** estações deixadas em branco (recebem a média do que sobra) */
+  livres: number;
   total: number; diferenca: number; /** total − meta; negativo = sobra */
   ritmoMaximo: number; /** ritmo que, sozinho, já consumiria a meta inteira */
   personalizado: boolean; segmentos: Segmento[];
@@ -66,7 +68,7 @@ export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, rit
  */
 export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   const trans = Math.max(0, e.transSeg ?? 0);
-  const vazio: Plano = { ok: false, corridaTotal: 0, transTotal: trans, estacoesTotal: 0, mediaEstacao: 0, mediaLivres: 0, total: 0, diferenca: 0, ritmoMaximo: 0, personalizado: false, segmentos: [] };
+  const vazio: Plano = { ok: false, corridaTotal: 0, transTotal: trans, estacoesTotal: 0, mediaEstacao: 0, mediaLivres: 0, livres: 0, total: 0, diferenca: 0, ritmoMaximo: 0, personalizado: false, segmentos: [] };
   if (!Number.isFinite(e.metaSeg) || e.metaSeg < LIMITES.metaMin || e.metaSeg > LIMITES.metaMax) return { ...vazio, erro: 'Informe uma meta entre 40 minutos e 4 horas.' };
   if (!Number.isFinite(e.ritmoSeg) || e.ritmoSeg < LIMITES.ritmoMin || e.ritmoSeg > LIMITES.ritmoMax) return { ...vazio, erro: 'Informe um ritmo de corrida entre 2:30 e 15:00 por km.' };
   if (!Number.isFinite(trans) || trans > LIMITES.transMax) return { ...vazio, transTotal: 0, erro: 'As transições, somadas, podem ter no máximo 30 minutos. Diminua as transições.' };
@@ -100,16 +102,25 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
     acum += transI[i] + durs[i]; segmentos.push({ tipo: 'estacao', n: i + 1, nome: est.nome, dur: Math.round(durs[i]), acum: Math.round(acum) });
   });
   const total = Math.round(acum);
-  return { ok: true, corridaTotal, transTotal: trans, estacoesTotal: Math.round(estacoesTotal), mediaEstacao: Math.round(estacoesTotal / N), mediaLivres: Math.round(media), total, diferenca: total - e.metaSeg, ritmoMaximo, personalizado, segmentos };
+  return { ok: true, corridaTotal, transTotal: trans, estacoesTotal: Math.round(estacoesTotal), mediaEstacao: Math.round(estacoesTotal / N), mediaLivres: Math.round(media), livres, total, diferenca: total - e.metaSeg, ritmoMaximo, personalizado, segmentos };
 }
 
 /** "Individual, Open masculino"; dupla e revezamento já trazem o formato no nome. */
 export const rotuloDivisao = (d: Divisao) => (d.formato === 'individual' ? `Individual, ${d.nome}` : d.nome);
 
 /** Texto do plano para copiar ou mandar a alguém. */
+/** Frase que liga o plano à meta, logo abaixo dos números. */
+export function fechamento(p: Plano, metaSeg: number): string {
+  if (p.personalizado && p.diferenca > 0) return `Com os tempos que você informou, o total passa ${porExtenso(p.diferenca)} da meta de ${porExtenso(metaSeg)}.`;
+  if (p.personalizado && p.diferenca < 0) return `Com os tempos que você informou, sobram ${porExtenso(-p.diferenca)} em relação à meta de ${porExtenso(metaSeg)}.`;
+  if (p.personalizado && p.livres === 0) return `Com os tempos que você informou, o total fecha exatamente na meta de ${porExtenso(metaSeg)}.`;
+  if (p.personalizado) return `Para fechar em ${porExtenso(metaSeg)}, as estações que você deixou em branco precisam sair em ${relogio(p.mediaLivres)}, em média.`;
+  return `Para fechar em ${porExtenso(metaSeg)}, cada estação precisa sair em ${relogio(p.mediaEstacao)}, em média.`;
+}
+
 export function textoPlano(p: Plano, d: Divisao, ritmoSeg: number): string {
   return [`Plano de prova Hyrox · ${rotuloDivisao(d)}`, `Tempo final: ${porExtenso(p.total)} · corrida a ${relogio(ritmoSeg)}/km`,
-    ...p.segmentos.map((s) => `${relogio(s.acum).padStart(7, ' ')}  ${s.nome}${s.tipo === 'estacao' ? ` (${relogio(s.dur)})` : ''}`)].join('\n');
+    ...p.segmentos.map((s) => `${relogio(s.acum).padStart(7, ' ')}  ${s.tipo === 'estacao' ? s.nome.replace(/ \(.*\)/, '') : s.nome}${s.tipo === 'estacao' ? ` (${relogio(s.dur)})` : ''}`)].join('\n');
 }
 
 /** Mensagem do WhatsApp para o Montinho: só o que a pessoa escolheu, sem dado de saúde. */
