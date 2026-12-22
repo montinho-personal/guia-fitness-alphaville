@@ -69,6 +69,6 @@ A Gaviões não divulga mensalidade nem diária: a página da unidade leva a uma
 
 ## Vizinhos no Alphaville Industrial
 
-- [Fast Treino Alphaville](/academias/fast-treino-alphaville/): estúdio de treino em circuito no mesmo número 253 da avenida, com horário listado só das 16h às 20h em dias úteis.
+- [Fast Treino Alphaville](/academias/fast-treino-alphaville/): estúdio de treino guiado de 36 minutos no mesmo número 253 da avenida, no Wellhub e no TotalPass, com horário listado só das 16h às 20h em dias úteis.
 - [SkyFit Alphaville](/academias/skyfit-alphaville/): no número 307, com musculação, cross training e lutas. Veja [personal trainer na SkyFit](/guias/personal-trainer-skyfit-alphaville/).
 - [Smart Fit Sodimac](/academias/smart-fit-sodimac-alphaville/), unidade de rede com tabela de preços no site. A comparação está em [Smart Fit ou Gaviões](/guias/smart-fit-ou-gavioes/).
