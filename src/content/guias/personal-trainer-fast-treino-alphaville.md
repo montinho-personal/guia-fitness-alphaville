@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Fast Treino Alphaville: o que saber"
 descricao: "Fast Treino Alphaville é estúdio de circuito guiado na Av. Juruá. Veja como isso se relaciona com personal, a janela de horário publicada e o que confirmar."
 h1: "Personal trainer na Fast Treino Alphaville"
-resposta: "A Fast Treino Alphaville é um estúdio de treino guiado em circuito, não uma academia de livre uso, e não publica regra sobre personal de fora. O único horário publicado, das 16h às 20h em dias úteis, pode ser apenas a janela do Wellhub."
+resposta: "A Fast Treino Alphaville é um estúdio de treino guiado de 36 minutos, na Av. Juruá, 253, no mesmo endereço da Gaviões 24h: o aluno libera a catraca pelo aplicativo e segue o circuito do dia programado pela unidade. Entra no Wellhub a partir do Silver (R$ 149,99) e no TotalPass a partir do TP 2 (R$ 119,90). Os dois agregadores mostram horário só das 16h às 20h nos dias úteis. O site não publica mensalidade nem regra para personal de fora."
 cluster: D
 secao: guias
 palavra_chave: personal trainer fast treino alphaville
@@ -12,11 +12,26 @@ cta: montinho-contextual
 cta_titulo: "Acompanhamento individual com o Montinho"
 cta_texto: "Para treino um a um em Alphaville, o Montinho atende em casa, no espaço fitness do condomínio, na Arena 18 e em academias cuja regra permita profissional de fora."
 cta_destino: /personal-trainer-alphaville
-lista_titulo: "A ficha da Fast Treino Alphaville no guia"
-lista_ids: [fast-treino-alphaville]
+lista_titulo: "A Fast Treino e o lugar de treino do Montinho"
+lista_ids: [arena-18-alphaville, fast-treino-alphaville]
+perguntas:
+  - p: "A Fast Treino Alphaville aceita TotalPass?"
+    r: "Aceita, a partir do plano TP 2, de R$ 119,90 por mês, segundo a página da unidade no TotalPass conferida em 22/12/2026. A mesma página lista musculação e horário das 16h às 20h, de segunda a sexta."
+  - p: "A Fast Treino aceita Wellhub?"
+    r: "Aceita, a partir do plano Silver, de R$ 149,99 por mês. A página do Wellhub dá nota 4,93 (57 avaliações) e o mesmo horário: das 16h às 20h nos dias úteis."
+  - p: "Quanto tempo dura o treino na Fast Treino?"
+    r: "36 minutos, segundo o site oficial. O aluno escolhe um dos modelos de treino do dia (corpo inteiro, pernas e outros) e segue o circuito programado pela unidade."
+  - p: "Qual é a mensalidade da Fast Treino Alphaville?"
+    r: "O site não publica preço: os passes são comprados pelo aplicativo. Pelos agregadores, a entrada mais barata é o TP 2 do TotalPass, de R$ 119,90 por mês."
+  - p: "Posso levar meu personal trainer para a Fast Treino?"
+    r: "A Fast Treino não publica regra para profissional de fora. Como o treino é um circuito guiado, pergunte pelo telefone (11) 98877-1847 se um personal pode acompanhar o aluno e se há taxa."
 fontes:
+  - titulo: "Site oficial da Fast Treino"
+    url: "https://www.fasttreino.com.br/"
   - titulo: "Página da unidade no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/fast-treino-alphaville-alphaville-industrial/"
+  - titulo: "Página da unidade no TotalPass"
+    url: "https://totalpass.com/br/academias/fast-treino-alphaville/"
 video:
   id: yqPAYRVTe0E
   titulo: "Não existe o treino perfeito"
@@ -26,42 +41,53 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-22
 ---
 
 > **Transparência.** Este site nasceu do trabalho do Montinho, que atua como personal na região; o bloco sobre ele no final é propaganda. Os dados do estúdio vêm da [ficha da Fast Treino Alphaville](/academias/fast-treino-alphaville/).
 
-## Estúdio de circuito não é academia comum
+## Como funciona o treino de 36 minutos
 
-A Fast Treino fica na Av. Juruá, 253, no Alphaville Industrial, no mesmo endereço da Gaviões 24h. A ficha descreve o formato como treino guiado em circuito, com sessões curtas, e lista apenas musculação como modalidade.
+A Fast Treino fica na Av. Juruá, 253, no Alphaville Industrial, no mesmo endereço da Gaviões 24h. No site, a unidade aparece como "Alphaville Show Room", aberta para visitas. A marca tem também unidades na Avenida Paulista e na Faria Lima, em São Paulo.
 
-Isso pesa na pergunta sobre personal. Numa academia de livre uso, o aluno escolhe os aparelhos e o personal monta a sessão. Num estúdio de circuito, o roteiro é conduzido pelo próprio estúdio. Ser guiado num circuito é uma experiência diferente de ter um profissional acompanhando só você, do aquecimento ao último exercício, com o plano ajustado à sua evolução. Os dois formatos não competem entre si e podem até se somar.
+O formato é diferente de uma academia de livre uso. Pelo site oficial:
+
+- o aluno compra o passe e libera a catraca pelo aplicativo;
+- escolhe um dos modelos de treino do dia, como corpo inteiro ou pernas;
+- segue o circuito programado pela unidade, guiado, em 36 minutos;
+- acompanha metas e sequência de treinos no aplicativo.
+
+Isso pesa na pergunta sobre personal. Numa academia comum, o personal monta a sessão e escolhe os aparelhos. Aqui, o roteiro do dia já vem pronto. Ter um profissional acompanhando só você, do aquecimento ao último exercício, com o plano ajustado à sua evolução, é outra experiência. As duas coisas podem se somar: o circuito curto em alguns dias e a sessão individual em outros.
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: adolescente acima do peso e, anos depois, com o físico de quem treina musculação](../../assets/montinho/montinho-antes-depois-adolescencia.jpg)
 
 *Antes e depois do Montinho. Serve de inspiração, não de garantia para quem contrata.*
 
-## Dá para entrar com um treinador particular?
+## Wellhub, TotalPass e horário
 
-A fonte não diz. Não há regra publicada sobre profissional externo, e "Personal trainer" não aparece nas comodidades. Também está pendente a duração das sessões. Antes de pensar em levar alguém, fale com o estúdio pelo (11) 98877-1847 e pergunte:
+| | Wellhub | TotalPass |
+| --- | --- | --- |
+| Plano mínimo | Silver, R$ 149,99 | TP 2, R$ 119,90 |
+| Horário listado | 16h às 20h, seg a sex | 16h às 20h, seg a sex |
+| Fim de semana | não listado | não abre |
 
-- se é permitido que um personal de fora acompanhe o aluno dentro do circuito ou em outro momento;
+Os dois agregadores mostram a mesma janela: das 16h às 20h nos dias úteis. O site oficial não publica horário, então não dá para saber se é o funcionamento inteiro do estúdio ou só o período liberado para quem usa agregador. Até a unidade confirmar, conte com o fim de tarde em dias úteis. O preço direto também não aparece: os passes são vendidos pelo aplicativo. Para comparar com outras academias, veja a [tabela de preços](/academias/precos/) e as [academias no Wellhub e no TotalPass](/academias/wellhub-totalpass/).
+
+## Dá para entrar com um personal?
+
+A fonte não diz. Não há regra publicada sobre profissional de fora. Antes de levar alguém, fale com o estúdio pelo (11) 98877-1847 e pergunte:
+
+- se um personal pode acompanhar o aluno dentro do circuito ou em outro horário;
 - se isso tem custo e quem paga;
-- quanto dura cada sessão e em quais horários ela acontece;
+- em quais horários a unidade funciona fora da janela dos agregadores;
 - se é preciso cadastrar o profissional.
 
-## Quatro horas por dia, ou mais?
-
-O Wellhub mostra a Fast Treino aberta das 16h às 20h, de segunda a sexta, e nada no sábado e no domingo. O guia registra uma dúvida: esse horário pode ser só a janela liberada para quem usa o agregador, e não o funcionamento inteiro do estúdio. Até que a unidade confirme, trate o fim de tarde em dias úteis como o único período garantido.
-
-## Custo: só o agregador está publicado
-
-O valor do plano direto não aparece na fonte. Pelo Wellhub, basta o plano Silver (R$ 149,99) para entrar. Se o estúdio aceitar personal externo, a conta inclui o profissional e uma eventual taxa. Os números das demais ficam na [tabela de preços](/academias/precos/) e as [academias no Wellhub e no TotalPass](/academias/wellhub-totalpass/). A estrutura informada é simples: ar condicionado, armários, vestiário com chuveiro e Wi-Fi.
+A estrutura informada pelos agregadores é simples: ar-condicionado, armários, vestiário com chuveiro e Wi-Fi.
 
 ![Montinho, personal trainer em Alphaville, sorrindo na praia ao lado de coqueiros](../../assets/montinho/montinho-personal-trainer-praia.jpg)
 
 *Montinho, personal trainer que mantém este guia e atende em Alphaville.*
 
-## Vizinhos de Av. Juruá para o treino um a um
+## Vizinhos na Av. Juruá para o treino um a um
 
-Quem quer sessões individuais com mais liberdade de horário tem opções na mesma avenida. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/), no mesmo número, aparece listada como aberta dia e noite, sete dias por semana ([personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/)). A [SkyFit Alphaville](/academias/skyfit-alphaville/), no número 307, abre todos os dias, inclusive domingo das 8h às 14h ([personal na SkyFit](/guias/personal-trainer-skyfit-alphaville/)). Para um panorama da cidade, leia [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).
+Quem quer sessões individuais com mais liberdade de horário tem opções na mesma avenida. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/), no mesmo número, abre 24 horas de segunda a sábado; o domingo está a confirmar, porque as fontes divergem ([personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/)). A [SkyFit Alphaville](/academias/skyfit-alphaville/), no número 307, abre todos os dias, inclusive domingo das 8h às 14h ([personal na SkyFit](/guias/personal-trainer-skyfit-alphaville/)). Para um panorama da cidade, leia [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).

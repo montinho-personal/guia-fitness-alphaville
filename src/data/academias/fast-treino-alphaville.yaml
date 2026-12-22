@@ -3,7 +3,7 @@ regiao: alphaville
 bairro: Alphaville Industrial
 tipo: estudio
 rede: Fast Treino
-resumo: Estúdio de treino em circuito na Av. Juruá, no mesmo endereço da Gaviões 24h.
+resumo: Estúdio de treino guiado em circuito, de 36 minutos, na Av. Juruá, no mesmo endereço da Gaviões 24h; entra no Wellhub (Silver) e no TotalPass (TP 2).
 endereco: Av. Juruá, 253 - Alphaville Industrial, Barueri - SP, 06455-010
 geo:
   lat: -23.500609
@@ -41,6 +41,16 @@ agregadores:
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/fast-treino-alphaville-alphaville-industrial/
+  nota: 4,93 no Wellhub (57 avaliações), conferida em 22/12/2026.
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Musculação"]
+  musculacao: true
+  conferido_em: '2026-12-22'
+  plano_minimo: TP 2
+  preco_plano: R$ 119,90
+  url: https://totalpass.com/br/academias/fast-treino-alphaville/
 mensalidade: null
 site: https://www.fasttreino.com.br/
 telefone: (11) 98877-1847
@@ -56,14 +66,26 @@ proveniencia:
   url: https://wellhub.com/pt-br/search/partners/fast-treino-alphaville-alphaville-industrial/
   conferido_em: '2026-11-13'
   nivel: fonte-publica
+- campos:
+  - agregadores
+  - horario
+  fonte: Página da unidade no TotalPass (mesmo horário de 16h às 20h nos dias úteis)
+  url: https://totalpass.com/br/academias/fast-treino-alphaville/
+  conferido_em: '2026-12-22'
+  nivel: fonte-publica
+- campos:
+  - modalidades
+  fonte: Site oficial da Fast Treino (treino de 36 minutos, check-in na catraca pelo app, modelos do dia programados pela unidade; unidade Alphaville Show Room, Av. Juruá, 253, aberta para visitas)
+  url: https://www.fasttreino.com.br/
+  conferido_em: '2026-12-22'
+  nivel: fonte-publica
 divergencias:
-- O horário de 16h às 20h pode ser apenas a janela de acesso via Wellhub; a fonte não distingue.
+- O horário de 16h às 20h nos dias úteis aparece igual no Wellhub e no TotalPass; o site oficial não publica horário, e pode ser só a janela dos agregadores.
 pendencias:
 - Horário completo de funcionamento
-- Duração da sessão
 - Valor do plano direto
 analise:
-- 'O formato é de treino guiado em circuito, com sessões curtas. O horário publicado no Wellhub é restrito: das 16h às 20h, de segunda a sexta, sem funcionamento listado no fim de semana.'
+- 'O formato é de treino guiado em circuito, de 36 minutos segundo o site oficial, com check-in na catraca pelo aplicativo e o modelo do dia programado pela unidade. O horário publicado no Wellhub é restrito: das 16h às 20h, de segunda a sexta, sem funcionamento listado no fim de semana.'
 - Esse horário pode se referir apenas à janela disponível para usuários do agregador, e não ao funcionamento completo do estúdio. A fonte não esclarece. Confirme com a unidade.
 status: publicado
 status_fatos: fonte-publica-conferida
@@ -71,4 +93,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-22'

@@ -79,7 +79,7 @@ Se a academia já está escolhida, confirme se ela deixa um personal de fora tra
 
 **Relação comercial:** o Montinho dá aulas na Arena 18, localizada no Melville Empresarial.
 
-Para quem trabalha nos polos empresariais, há também um formato curto. A **Fast Treino**, na Avenida Juruá, aparece no Wellhub com treino de musculação de segunda a sexta, das 16h às 20h. Essa janela pode valer só para quem usa o agregador, então confirme o horário completo com o estúdio.
+Para quem trabalha nos polos empresariais, há também um formato curto. A **Fast Treino**, na Avenida Juruá, tem treino guiado de 36 minutos, segundo o site oficial, e aparece no Wellhub e no TotalPass de segunda a sexta, das 16h às 20h. Essa janela pode valer só para quem usa agregador, então confirme o horário completo com o estúdio.
 
 ![Montinho, personal trainer para iniciantes em Alphaville, de costas, em pose de duplo bíceps diante do espelho](../../assets/montinho/montinho-personal-trainer-costas.jpg)
 
