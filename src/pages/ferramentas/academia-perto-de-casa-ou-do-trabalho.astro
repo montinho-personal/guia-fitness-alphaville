@@ -145,7 +145,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
 
   <script type="application/json" id="cm-dados" set:html={JSON.stringify({ U, pontos: PONTOS.map(({ id, nome, lat, lng }) => ({ id, nome, lat, lng })), feriados: FER.feriados, whats: WHATSAPP })}></script>
   <script>
-    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, RAIOS, type Item, type Lugar } from '../../lib/caminho';
+    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, textoMais, RAIOS, type Item, type Lugar } from '../../lib/caminho';
     import { avaliar, diaDaSemana, somaDias, hora, textoMotivo, type Feriado, type UnidadeHorario } from '../../lib/horarios';
     type Un = Lugar & UnidadeHorario & { url: string; tipo: string; preco: string; musc: boolean; bairro: string; lugar: string; e24: boolean; beneficios: string[] };
     const J = JSON.parse(document.getElementById('cm-dados')!.textContent!) as { U: Un[]; pontos: (Lugar)[]; feriados: Feriado[]; whats: string };
@@ -221,7 +221,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       };
       // O destaque da casa abre o grupo, mas não tira do corte nenhuma das 8 mais perto.
       const vis = (xs: Item<Un>[]) => [...xs.filter((x) => x.lugar.destaque), ...xs.filter((x) => !x.lugar.destaque).slice(0, 8)];
-      const bloco = (t: string, sub: string, xs: Item<Un>[], g: string) => (xs.length ? `<section class="cm-g"><h3>${t} <small>${xs.length}</small></h3><p class="cm-sub">${sub}</p><ol class="cm-lista">${vis(xs).map((x) => cartao(x, g)).join('')}</ol>${xs.length > vis(xs).length ? `<p class="cm-mais">E mais ${xs.length - vis(xs).length}: diminua a distância para ver só as mais próximas.</p>` : ''}</section>` : '');
+      const bloco = (t: string, sub: string, xs: Item<Un>[], g: string) => (xs.length ? `<section class="cm-g"><h3>${t} <small>${xs.length}</small></h3><p class="cm-sub">${sub}</p><ol class="cm-lista">${vis(xs).map((x) => cartao(x, g)).join('')}</ol>${xs.length > vis(xs).length ? `<p class="cm-mais">${textoMais(xs.length - vis(xs).length, raio)}</p>` : ''}</section>` : '');
       $('cm-res-t').textContent = total ? `${total} ${total === 1 ? (musc ? 'academia' : 'lugar') : musc ? 'academias' : 'lugares'} ${B ? 'na sua rota' : 'perto do ponto escolhido'}` : 'Nenhuma academia dentro dessa distância';
       const partes = [B ? `Entre ${A.nome} e ${B.nome} são ${distTexto(an.trajeto!)} em linha reta.` : `Ponto: ${A.nome}.`];
       if (q) partes.push(`Horário: ${q.texto}, com 1 hora de treino.${foraHorario ? ` ${foraHorario} ${foraHorario === 1 ? 'ficou' : 'ficaram'} de fora por estar${foraHorario === 1 ? '' : 'em'} fechada${foraHorario === 1 ? '' : 's'} nesse horário.` : ''}`);
@@ -254,6 +254,8 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
         const maisPerto = Math.min(...J.U.map((u) => distKm(c, u)));
         if (maisPerto > 25) { geoMsg.textContent = 'Você parece estar fora da região do guia. Escolha um ponto da lista.'; ev('academia_caminho_geo', { resultado: 'fora' }); return; }
         geo = c; const o = selA.querySelector<HTMLOptionElement>('option[value="geo"]')!; o.hidden = false; selA.value = 'geo';
+        // Valor trocado por código não dispara "change": com resultado na tela, refaz a busca como nos outros campos.
+        if (!res.hidden) buscar(false); else if (!erro.hidden) limparErro();
         geoMsg.textContent = 'Localização usada só neste aparelho, para calcular as distâncias.'; ev('academia_caminho_geo', { resultado: 'ok' });
       }, () => { geoMsg.textContent = 'Não foi possível obter a localização. Escolha um ponto da lista.'; ev('academia_caminho_geo', { resultado: 'negada' }); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });

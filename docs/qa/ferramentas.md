@@ -12,8 +12,8 @@ achados e o que foi corrigido.
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026 |
-| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026 |
-| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026 |
+| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026 |
+| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
@@ -687,4 +687,24 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Preço de personal: aula avulsa igual à aula no pacote na fonte (Personal por Perto); taxas de personal externo da Arena 18 e da Ironberg só com a declaração do Montinho.
 - Alvos de toque entre 24 e 29 px fora das ferramentas: "Conversar no WhatsApp" da caixa do Montinho (24 px), "Preferências de cookies" e "Siga o Montinho" no rodapé (25,6 px); acima do mínimo de 24 px.
 - WhatsApp sem número no preview: `PUBLIC_WHATSAPP` não definido no build local (no ar o número aparece).
+
+### Rodada 25 — 23/12/2026: treino na academia do condomínio e academia perto de casa ou do trabalho
+
+**Funcional (Playwright, build local):** cerca de 177.600 verificações contra implementações independentes: no condomínio, 488 combinações (cada equipamento, os 120 pares, 350 sorteios, dias, experiência, casa ou condomínio, 6 regiões), 0 diferenças; no caminho, 4.748 casos (41 pontos × 5 distâncias × 8 filtros, os 1.640 pares, 1.500 sorteios) e 492 buscas com horário, 0 diferenças; URL com valores inválidos e injetados, recarregar, voltar, teclado, seletor próprio, localização (recusada, fora da região); 52 + 157 links internos (200). Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400 = zoom 200%, axe):** nenhuma violação do axe, sem estouro de largura em nenhum estado. Das pendências: seletor "Onde" a 320 px e tabela que rolava 6 px já estavam resolvidos; seguiam os grupos de equipamentos sem rótulo ligado, as caixas de 22 px e a dica do destino sem ligação.
+
+**Cálculos e fontes:** 6 casos do condomínio refeitos à mão e 6 do caminho (haversine, desvio, grupos, ordem, filtros, horário de domingo), mais a tabela das 3 mais próximas: tudo igual. Fichas conferidas na fonte (Wellhub, TotalPass ou site): Bodytech, Gaviões, VoiFit, Imperius, Arena 18, NitroGym, Smart Fit Sodimac, Fábrica Premium e Ironberg: batem (divergências já registradas nas fichas). Coordenadas dos pontos de referência não conferidas (OpenStreetMap bloqueado).
+
+**Corrigido:**
+- Caminho: "Usar minha localização" com resultado na tela trocava o ponto mas deixava o resultado antigo (14 academias, URL e WhatsApp do ponto anterior) até clicar em Buscar. Agora refaz a busca na hora (no navegador: 14 → 13 academias, URL limpa). Teste QA25.
+- Caminho: no raio mínimo (400 m), o "E mais N" mandava "diminua a distância"; agora sugere os filtros (`textoMais()` em `src/lib/caminho.ts`). Teste QA25.
+- Caminho: dica do destino ("Em geral, o trabalho…") ligada ao botão do seletor por `aria-describedby` (o seletor passa a dica do select para o botão; o erro soma `cm-erro` à dica); caixas de marcar de 22 para 24 px; parênteses dentro de parênteses na pergunta das mensalidades.
+- Condomínio: grupos de equipamentos com `role="group"` e rótulo ligado; borda das opções de #9AA3B2 (2,54:1) para #6B7280; pergunta do personal dizia "pelo regimento interno ou por regra do síndico": agora "pela convenção e pelo regimento interno (Código Civil, art. 1.334, V), que o síndico faz cumprir", como no guia de regras da academia do condomínio. Teste QA25.
+
+**Pendente (decisão do Renato ou dado):**
+- Condomínio: "as pernas chegam lá primeiro / pernas são o primeiro limite" segue como critério editorial, sem fonte (resposta, 2 perguntas, seção e aviso da lib). Manter como opinião do guia ou tirar?
+- Caminho: horário avaliado sem mostrar a data (hoje cai em 24/12, véspera, e 25/12, feriado, sem exceção nas fichas); "E mais N" sem "ver todas"; `?a=` inválido fica na barra; link com A = B rola até o formulário.
+- Condomínio: WhatsApp no modo "Em casa" ainda fala em "simulador de treino em condomínio".
+- Smart Fit Sodimac e VoiFit: o TotalPass diz "a partir do TP 2/TP 2+" no cabeçalho, mas a lista de planos começa no TP 3; as fichas seguem o cabeçalho.
 

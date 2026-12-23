@@ -76,3 +76,10 @@ export function dicaSemResultado(dMaisProxima: number, raio: number, temFiltro: 
   if (temFiltro) return `${raio >= max ? 'Já está na maior distância: t' : 'Mesmo na maior distância, ela fica de fora. T'}ire um dos filtros (horário, benefício ou mensalidade) para ver mais opções.`;
   return `Fica além de ${distTexto(max)}, a maior distância desta ferramenta.`;
 }
+
+/** Rodapé do grupo com mais academias do que as mostradas. No menor raio não há o que diminuir: sugere os filtros. */
+export function textoMais(escondidas: number, raio: number): string {
+  return raio <= Math.min(...RAIOS)
+    ? `E mais ${escondidas}: use os filtros (musculação, benefício ou preço) para ver só as que servem para você.`
+    : `E mais ${escondidas}: diminua a distância para ver só as mais próximas.`;
+}
