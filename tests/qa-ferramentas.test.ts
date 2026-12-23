@@ -985,3 +985,9 @@ test('QA25 condomínio: grupos de equipamentos com rótulo ligado e FAQ do regim
   assert.doesNotMatch(pg, /ou por regra do síndico/);
   assert.doesNotMatch(pg, /tc-op span \{[^}]*#9aa3b2/i);
 });
+test('QA25 caminho: o cabeçalho Permissions-Policy deixa o próprio site pedir a localização', () => {
+  // No ar, "geolocation=()" bloqueava o botão "Usar minha localização" (erro só em produção; o preview local não manda o cabeçalho).
+  const v = readFileSync('vercel.json', 'utf8');
+  assert.match(v, /geolocation=\(self\)/);
+  assert.doesNotMatch(v, /geolocation=\(\)/);
+});
