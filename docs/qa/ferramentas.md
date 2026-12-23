@@ -698,6 +698,7 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 
 **Corrigido:**
 - Caminho: "Usar minha localização" com resultado na tela trocava o ponto mas deixava o resultado antigo (14 academias, URL e WhatsApp do ponto anterior) até clicar em Buscar. Agora refaz a busca na hora (no navegador: 14 → 13 academias, URL limpa). Teste QA25.
+- Caminho, só no ar: o cabeçalho `Permissions-Policy` do `vercel.json` tinha `geolocation=()`, que bloqueia a localização em qualquer navegador; o botão "Usar minha localização" sempre dava "Não foi possível obter a localização" no site publicado (o preview local não manda o cabeçalho). Agora `geolocation=(self)`: só o próprio site pode pedir. Teste QA25.
 - Caminho: no raio mínimo (400 m), o "E mais N" mandava "diminua a distância"; agora sugere os filtros (`textoMais()` em `src/lib/caminho.ts`). Teste QA25.
 - Caminho: dica do destino ("Em geral, o trabalho…") ligada ao botão do seletor por `aria-describedby` (o seletor passa a dica do select para o botão; o erro soma `cm-erro` à dica); caixas de marcar de 22 para 24 px; parênteses dentro de parênteses na pergunta das mensalidades.
 - Condomínio: grupos de equipamentos com `role="group"` e rótulo ligado; borda das opções de #9AA3B2 (2,54:1) para #6B7280; pergunta do personal dizia "pelo regimento interno ou por regra do síndico": agora "pela convenção e pelo regimento interno (Código Civil, art. 1.334, V), que o síndico faz cumprir", como no guia de regras da academia do condomínio. Teste QA25.
