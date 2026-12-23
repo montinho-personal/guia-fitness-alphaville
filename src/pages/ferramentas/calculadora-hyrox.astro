@@ -162,7 +162,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
 
   <script type="application/json" id="hx-dados" set:html={JSON.stringify({ whats: WHATSAPP, estacoes: E, divisoes: D.divisoes })}></script>
   <script>
-    import { carga, plano, paraSegundos, relogio, porExtenso, textoPlano, fechamento, mensagemHyrox, rotuloDivisao, type Divisao, type Estacao, type Plano } from '../../lib/hyrox';
+    import { carga, plano, paraSegundos, LIMITES, relogio, porExtenso, textoPlano, fechamento, mensagemHyrox, rotuloDivisao, type Divisao, type Estacao, type Plano } from '../../lib/hyrox';
     const J = JSON.parse(document.getElementById('hx-dados')!.textContent!) as { whats: string; estacoes: Estacao[]; divisoes: Divisao[] };
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -208,7 +208,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       if (ruim) { mostraErro('Não entendi esse tempo. Use o formato minutos:segundos, como 6:00, ou horas:minutos:segundos na meta, como 1:30:00.', ruim); return null; }
       const p = plano({ metaSeg: m!, ritmoSeg: r!, transSeg: t!, estacoesSeg: es }, J.estacoes);
       // Erro causado pelos tempos das estações vai para a primeira estação preenchida, não para a meta.
-      const estPre = ests.find((i, k) => es[k] !== null && es[k]! > 0);
+      const estPre = ests.find((i, k) => es[k] !== null && es[k]! > 0 && es[k]! < LIMITES.estacaoMin) ?? ests.find((i, k) => es[k] !== null && es[k]! > 0);
       if (!p.ok) { mostraErro(p.erro!, /transições/.test(p.erro!) ? trans : /estação|esses tempos/.test(p.erro!) && estPre ? estPre : /ritmo/i.test(p.erro!) && !/meta entre/.test(p.erro!) ? ritmo : meta); return null; }
       return { p, ritmo: r!, meta: m!, txt: { meta: meta.value.trim(), ritmo: ritmo.value.trim(), trans: trans.value.trim(), ests: ests.map((i) => i.value.trim()) } };
     }

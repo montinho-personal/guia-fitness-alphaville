@@ -682,7 +682,7 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Hyrox: borda das opções não marcadas de #9AA3B2 (2,54:1) para #6B7280 (4,8:1); contorno de foco no resultado quando recebe o foco pelo teclado; a 320 px a tabela do plano cabe sem rolar (254 de 254 px) e os rótulos dos cartões não passam da largura.
 
 **Pendente (decisão do Renato ou dado):**
-- Hyrox: mínimo de 30 s por estação e estações com 1 s aceitas quando preenchidas; "6.50" = 6:50 e "6.5" = 6:30; "45:00" na meta vira 45 horas (a mensagem poderia sugerir "0:45:00"); trocar a categoria refaz o plano com o último valor calculado, não com o digitado; frações de segundo aceitas sem aviso.
+- ~~Hyrox: mínimo de 30 s por estação~~ **Feito em 23/12/2026 (Renato: "Pode subir"):** piso de 1 minuto por estação, na distribuição automática e nos tempos preenchidos (erro "Cada estação precisa de pelo menos 1 minuto", foco na estação curta); 1:00:00 agora aceita ritmo até 6:30 (era 7:00). Teste QA24b. Ainda pendentes: "6.50" = 6:50 e "6.5" = 6:30; "45:00" na meta vira 45 horas (a mensagem poderia sugerir "0:45:00"); trocar a categoria refaz o plano com o último valor calculado, não com o digitado; frações de segundo aceitas sem aviso.
 - Hyrox: cargas, distâncias e regras sem conferência (hyrox.com bloqueado).
 - Preço de personal: aula avulsa igual à aula no pacote na fonte (Personal por Perto); taxas de personal externo da Arena 18 e da Ironberg só com a declaração do Montinho.
 - Alvos de toque entre 24 e 29 px fora das ferramentas: "Conversar no WhatsApp" da caixa do Montinho (24 px), "Preferências de cookies" e "Siga o Montinho" no rodapé (25,6 px); acima do mínimo de 24 px.

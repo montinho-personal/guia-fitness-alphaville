@@ -384,10 +384,10 @@ test('QA9: Hyrox com parte das estações preenchida diz a média das livres (5:
   assert.ok(readFileSync('src/lib/hyrox.ts', 'utf8').includes('relogio(p.mediaLivres)')); // a frase saiu da página para fechamento() na rodada 24
 });
 test('QA9: erro de ritmo lento diz "em até" o ritmo-limite, que é aceito', () => {
-  const p = planoHx({ metaSeg: 3600, ritmoSeg: 421 }, HX.estacoes);
+  const p = planoHx({ metaSeg: 3600, ritmoSeg: 391 }, HX.estacoes);
   assert.equal(p.ok, false);
-  assert.match(p.erro!, /em até 7:00 por km/);
-  assert.equal(planoHx({ metaSeg: 3600, ritmoSeg: 420 }, HX.estacoes).ok, true);
+  assert.match(p.erro!, /em até 6:30 por km/); // era 7:00 com o piso de 30 s (mudou em 23/12/2026)
+  assert.equal(planoHx({ metaSeg: 3600, ritmoSeg: 390 }, HX.estacoes).ok, true);
 });
 test('QA9: contorno de foco legível no resultado escuro e campos de tempo do Hyrox sem teclado decimal', () => {
   const pp = readFileSync('src/pages/ferramentas/calculadora-preco-personal-alphaville.astro', 'utf8');
@@ -950,4 +950,15 @@ test('QA24 hyrox: URL com meta ou ritmo inválidos é limpa e não monta plano p
   assert.match(pg, /history\.replaceState\(null, '', d0 \?/);
   assert.match(pg, /\.hx-res:focus-visible/);
   assert.doesNotMatch(pg, /hx-op span \{[^}]*#9aa3b2/i);
+});
+
+test('QA24b hyrox: piso de 1 minuto por estação (decisão do Renato, 23/12/2026)', () => {
+  // Antes: 1:00:00 a 7:00 deixava 30 s por estação e passava; uma estação de 0:10 preenchida também passava.
+  assert.equal(planoHx({ metaSeg: 3600, ritmoSeg: 420 }, JHX.estacoes).ok, false);
+  const curta = planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [10] }, JHX.estacoes);
+  assert.equal(curta.ok, false); assert.match(curta.erro!, /pelo menos 1 minuto/);
+  assert.equal(planoHx({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [60] }, JHX.estacoes).ok, true);
+  // Distribuição automática nunca fica abaixo de 1 minuto.
+  const p = planoHx({ metaSeg: 3600, ritmoSeg: 390 }, JHX.estacoes);
+  assert.ok(p.ok); assert.ok(p.segmentos.filter((s) => s.tipo === 'estacao').every((s) => s.dur >= 60));
 });

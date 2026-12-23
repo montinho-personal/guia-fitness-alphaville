@@ -59,7 +59,7 @@ export interface Plano {
   personalizado: boolean; segmentos: Segmento[];
 }
 
-export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, ritmoMax: 15 * 60, estacaoMax: 30 * 60, transMax: 30 * 60 };
+export const LIMITES = { metaMin: 40 * 60, metaMax: 4 * 3600, ritmoMin: 150, ritmoMax: 15 * 60, estacaoMin: 60, estacaoMax: 30 * 60, transMax: 30 * 60 };
 
 /**
  * Monta o plano. Sem `estacoesSeg`, o que sobra da meta depois da corrida e das transições é
@@ -73,18 +73,19 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   if (!Number.isFinite(e.ritmoSeg) || e.ritmoSeg < LIMITES.ritmoMin || e.ritmoSeg > LIMITES.ritmoMax) return { ...vazio, erro: 'Informe um ritmo de corrida entre 2:30 e 15:00 por km.' };
   if (!Number.isFinite(trans) || trans > LIMITES.transMax) return { ...vazio, transTotal: 0, erro: 'As transições, somadas, podem ter no máximo 30 minutos. Diminua as transições.' };
   if ((e.estacoesSeg ?? []).some((x) => typeof x === 'number' && (!Number.isFinite(x) || x > LIMITES.estacaoMax))) return { ...vazio, erro: 'Cada estação pode ter no máximo 30 minutos. Confira os tempos das estações.' };
+  if ((e.estacoesSeg ?? []).some((x) => typeof x === 'number' && x > 0 && x < LIMITES.estacaoMin)) return { ...vazio, erro: 'Cada estação precisa de pelo menos 1 minuto. Confira os tempos das estações.' };
   const corridaTotal = N * e.ritmoSeg;
-  // Ritmo mais lento que ainda deixa 30 s para cada estação.
-  const ritmoMaximo = Math.floor((e.metaSeg - trans - N * 30) / N);
+  // Ritmo mais lento que ainda deixa 1 minuto para cada estação (piso decidido pelo Renato em 23/12/2026; era 30 s).
+  const ritmoMaximo = Math.floor((e.metaSeg - trans - N * LIMITES.estacaoMin) / N);
   const proprios = (e.estacoesSeg ?? []).slice(0, N);
   const fixos = proprios.filter((x): x is number => typeof x === 'number' && x > 0);
   const personalizado = fixos.length > 0;
   const restante = e.metaSeg - corridaTotal - trans - fixos.reduce((a, b) => a + b, 0);
   const livres = N - fixos.length;
-  if (livres > 0 && restante < livres * 30) {
+  if (livres > 0 && restante < livres * LIMITES.estacaoMin) {
     return { ...vazio, corridaTotal, ritmoMaximo, personalizado, erro: personalizado
       ? 'Com esses tempos, não sobra tempo para as estações que ficaram em branco. Aumente a meta ou ajuste os tempos.'
-      : trans > 0 && (e.metaSeg - corridaTotal >= livres * 30 || ritmoMaximo < LIMITES.ritmoMin)
+      : trans > 0 && (e.metaSeg - corridaTotal >= livres * LIMITES.estacaoMin || ritmoMaximo < LIMITES.ritmoMin)
         ? `As transições que você reservou (${porExtenso(trans)}) não deixam tempo para as estações. Diminua as transições ou aumente a meta.`
       : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
   }
