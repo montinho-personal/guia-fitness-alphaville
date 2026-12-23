@@ -25,27 +25,29 @@ vitrine:
   intro: "Na Aldeia da Serra o treino acompanhado costuma acontecer em casa ou no condomínio. Os alunos do Montinho abaixo mostram resultados de emagrecimento; o formato de cada caso aparece ao lado do nome."
 perguntas:
   - p: "Quanto custa 1 mês de personal trainer na Aldeia da Serra?"
-    r: "Não há tabela pública para o bairro, e o guia não divulga valores que não pode conferir. Como quase todo treino ali é em casa ou no condomínio, o deslocamento do profissional costuma pesar no preço. Peça o total do mês e pergunte se ele já inclui a ida até o residencial."
+    r: "A referência do guia para o bairro, a mesma de Alphaville, vai de R$ 550 a R$ 3.300 por mês no pacote de 2 a 3 vezes por semana, e de R$ 50 a R$ 300 por aula avulsa. É uma estimativa por perfil de cidade, não pesquisa de preços. Como quase todo treino ali é em casa ou no condomínio, pergunte se o total do mês já inclui a ida até o residencial."
+  - p: "Tem personal trainer mulher na Aldeia da Serra?"
+    r: "Tem. Na busca pelo bairro aparecem perfis de treinadoras em diretórios de personal e em redes sociais, com atendimento em casa, no condomínio e online. O guia de personal feminino na Aldeia da Serra mostra o que combinar antes da primeira aula."
   - p: "Quanto custa um personal 2 vezes por semana na Aldeia da Serra?"
     r: "Com duas aulas por semana, o pacote do mês fica em torno de oito sessões. Compare propostas pelo valor fechado do mês e pela regra de reposição quando chover, já que parte dos treinos pode acontecer ao ar livre."
   - p: "O condomínio cobra taxa do personal na Aldeia da Serra?"
     r: "Depende de cada residencial. Alguns exigem cadastro do profissional na portaria, limitam horários do espaço fitness ou cobram taxa de prestador. Pergunte na administração antes de fechar com o personal."
   - p: "Tem academia na Aldeia da Serra?"
-    r: "O guia não tem ficha de academia dentro da Aldeia da Serra. As opções com ficha mais próximas ficam em Barueri e em Alphaville; o mapa do guia mostra a distância até cada uma."
+    r: "O mapa do Google mostra academias no bairro, mas a única com ficha conferida no guia é o Studio Corpore Aldeia, de pilates, na Av. Mirim. Para musculação com ficha, a mais próxima é a Ironberg, na Estrada da Aldeinha; o mapa do guia mostra a distância até cada uma."
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-14
-atualizado_em: 2026-11-14
+atualizado_em: 2026-12-23
 ---
 
 > **Transparência.** Este guia é do Montinho, personal trainer que atende na Aldeia da Serra. O contato dele aparece no fim da página, marcado como publicidade.
 
 ## Sem academia no bairro, o treino vai até você
 
-A Aldeia da Serra é um conjunto de residenciais cercados de mata, dividido entre Barueri e Santana de Parnaíba. Até a data desta página, o guia não tem ficha de nenhuma academia comercial dentro dela. Se aparecer alguma, ela entra no [mapa](/mapa/) com fonte e data.
+A Aldeia da Serra é um conjunto de residenciais cercados de mata, dividido entre Barueri e Santana de Parnaíba. O mapa do Google mostra academias no bairro, mas a única ficha conferida pelo guia lá dentro é a do [Studio Corpore Aldeia](/academias/studio-corpore-aldeia-da-serra/), de pilates. Se aparecer outra com fonte, ela entra no [mapa](/mapa/) com a data. Para quem prefere treinar com uma mulher, há o guia de [personal feminino na Aldeia da Serra](/guias/personal-trainer-feminino-aldeia-da-serra/).
 
 Na prática, isso inverte a lógica: em vez de procurar uma academia e depois um personal, o morador procura um profissional que vá até a casa ou até o condomínio.
 
