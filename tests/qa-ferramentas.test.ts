@@ -431,7 +431,7 @@ test('QA10: caminho limpa a URL no erro e com localização; os dois resultados 
   const cm = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
   const falha = cm.slice(cm.indexOf('function falha'), cm.indexOf('function buscar'));
   assert.ok(/replaceState\(null, '', location\.pathname\)/.test(falha), 'erro limpa a busca anterior do endereço');
-  assert.ok(/aria-invalid[\s\S]*aria-describedby', 'cm-erro'/.test(falha) && /closest\('\.campo'\)!\.append\(erro\)/.test(falha));
+  assert.ok(/aria-invalid[\s\S]*aria-describedby', `[^`]*cm-erro`/.test(falha)  /* desde a rodada 25, soma cm-erro à dica do campo */ && /closest\('\.campo'\)!\.append\(erro\)/.test(falha));
   assert.ok(/A\.id === 'geo' \? location\.pathname/.test(cm), 'com localização, não grava ?b= sozinho');
   assert.ok(/addEventListener\('change', \(\) => \{ if \(!res\.hidden\) buscar\(false\)/.test(cm));
   assert.ok(/\.cm-check input \{[^}]*flex-shrink: 0/.test(cm));
@@ -961,4 +961,27 @@ test('QA24b hyrox: piso de 1 minuto por estação (decisão do Renato, 23/12/202
   // Distribuição automática nunca fica abaixo de 1 minuto.
   const p = planoHx({ metaSeg: 3600, ritmoSeg: 390 }, JHX.estacoes);
   assert.ok(p.ok); assert.ok(p.segmentos.filter((s) => s.tipo === 'estacao').every((s) => s.dur >= 60));
+});
+
+// Rodada 25 (23/12/2026): treino no condomínio e academia perto de casa ou do trabalho.
+import { textoMais as textoMaisCm } from '../src/lib/caminho.ts';
+test('QA25 caminho: no raio mínimo (400 m) o "E mais N" não manda diminuir a distância', () => {
+  assert.doesNotMatch(textoMaisCm(18, 0.4), /diminua a distância/);
+  assert.match(textoMaisCm(18, 0.4), /E mais 18: use os filtros/);
+  assert.match(textoMaisCm(3, 1.6), /diminua a distância/);
+});
+test('QA25 caminho: "Usar minha localização" refaz a busca que está na tela; dica do destino ligada ao botão', () => {
+  const pg = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
+  const geo = pg.slice(pg.indexOf("$('cm-geo').addEventListener"), pg.indexOf('// Link com estado'));
+  assert.match(geo, /selA\.value = 'geo';[\s\S]*if \(!res\.hidden\) buscar\(false\)/);
+  assert.match(pg, /aria-describedby="cm-b-dica"/);
+  assert.match(readFileSync('src/scripts/seletor.ts', 'utf8'), /sel\.getAttribute\('aria-describedby'\)/);
+  assert.match(pg, /\.cm-check input \{ width: 24px; height: 24px;/);
+});
+test('QA25 condomínio: grupos de equipamentos com rótulo ligado e FAQ do regimento com a fonte', () => {
+  const pg = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.match(pg, /role="group" aria-labelledby=\{`tc-g\$\{gi\}`\}/);
+  assert.match(pg, /art\. 1\.334, V\), que o síndico faz cumprir/);
+  assert.doesNotMatch(pg, /ou por regra do síndico/);
+  assert.doesNotMatch(pg, /tc-op span \{[^}]*#9aa3b2/i);
 });

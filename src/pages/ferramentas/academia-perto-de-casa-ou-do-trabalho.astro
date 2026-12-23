@@ -53,7 +53,7 @@ const perguntas = [
   { p: 'Como a distância é calculada?', r: 'Em linha reta entre as coordenadas, sem considerar ruas, trânsito ou portarias. Na região, com residenciais fechados e avenidas de mão única, o caminho real costuma ser mais longo. Use a distância para montar uma lista curta e confira o trajeto no seu aplicativo de mapas antes de decidir.' },
   { p: 'Tem academia 24 horas perto de mim em Alphaville?', r: `O guia tem ${n24} ${n24 === 1 ? 'academia com ficha que funciona' : 'academias com ficha que funcionam'} 24 horas todos os dias. Escolha o seu ponto e marque um horário: a busca só mostra as que estão abertas naquele dia e hora. Para madrugada e feriados, use também o buscador de academias abertas.` },
   { p: 'Quais academias perto de mim aceitam Wellhub ou TotalPass?', r: `Das ${U.length} fichas do guia, ${nBen} informam plano do Wellhub (antigo Gympass) ou do TotalPass. Marque a opção "Aceita Wellhub ou TotalPass" para ver só essas. O plano mínimo de cada uma está na página de Wellhub e TotalPass.` },
-  { p: 'A busca mostra o valor da mensalidade das academias perto de mim?', r: `Mostra quando a academia publica o preço. Hoje são ${comPreco.length} das ${U.length} fichas: ${comPreco.map((u) => `${u.nome} (${u.preco})`).join('; ')}. Marque "Só com mensalidade publicada" para ver apenas essas. As demais não divulgam valor no site; a página de preços reúne o que cada uma informa e os planos de benefício que dão acesso.` },
+  { p: 'A busca mostra o valor da mensalidade das academias perto de mim?', r: `Mostra quando a academia publica o preço. Hoje são ${comPreco.length} das ${U.length} fichas: ${comPreco.map((u) => `${u.nome}: ${u.preco}`).join('; ')}. Marque "Só com mensalidade publicada" para ver apenas essas. As demais não divulgam valor no site; a página de preços reúne o que cada uma informa e os planos de benefício que dão acesso.` },
   { p: 'Posso usar a minha localização?', r: 'Pode. O botão "Usar minha localização" pede a permissão do navegador e usa a posição só para calcular as distâncias no seu aparelho. Ela não é enviada nem guardada. Se preferir, escolha um ponto da lista.' },
   { p: 'O meu bairro não está na lista. E agora?', r: 'Escolha o ponto mais próximo, como um shopping, uma estação ou o residencial vizinho, ou use a sua localização. O mapa do guia mostra todas as academias com ficha, e a página "perto de você" lista as mais próximas dos pontos de referência.' },
 ];
@@ -83,8 +83,8 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
         </div>
         <div class="campo">
           <label class="rotulo" for="cm-b">Para onde vai (opcional)</label>
-          <select id="cm-b" name="b"><option value="">Só quero perto do primeiro ponto</option>{opcoes().map((o) => <optgroup label={o.g}>{o.ps.map((p) => <option value={p.id}>{p.nome}</option>)}</optgroup>)}</select>
-          <small>Em geral, o trabalho, a escola dos filhos ou a faculdade.</small>
+          <select id="cm-b" name="b" aria-describedby="cm-b-dica"><option value="">Só quero perto do primeiro ponto</option>{opcoes().map((o) => <optgroup label={o.g}>{o.ps.map((p) => <option value={p.id}>{p.nome}</option>)}</optgroup>)}</select>
+          <small id="cm-b-dica">Em geral, o trabalho, a escola dos filhos ou a faculdade.</small>
         </div>
       </div>
       <div class="campos c2">
@@ -145,7 +145,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
 
   <script type="application/json" id="cm-dados" set:html={JSON.stringify({ U, pontos: PONTOS.map(({ id, nome, lat, lng }) => ({ id, nome, lat, lng })), feriados: FER.feriados, whats: WHATSAPP })}></script>
   <script>
-    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, RAIOS, type Item, type Lugar } from '../../lib/caminho';
+    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, textoMais, RAIOS, type Item, type Lugar } from '../../lib/caminho';
     import { avaliar, diaDaSemana, somaDias, hora, textoMotivo, type Feriado, type UnidadeHorario } from '../../lib/horarios';
     type Un = Lugar & UnidadeHorario & { url: string; tipo: string; preco: string; musc: boolean; bairro: string; lugar: string; e24: boolean; beneficios: string[] };
     const J = JSON.parse(document.getElementById('cm-dados')!.textContent!) as { U: Un[]; pontos: (Lugar)[]; feriados: Feriado[]; whats: string };
@@ -178,14 +178,14 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
     const alvo = (sel: HTMLSelectElement) => ((sel as any)._selBtn as HTMLElement | undefined) ?? sel;
     function limparErro() {
       erro.hidden = true;
-      for (const sel of [selA, selB]) { const c = alvo(sel); c.removeAttribute('aria-invalid'); if (c.getAttribute('aria-describedby') === 'cm-erro') c.removeAttribute('aria-describedby'); }
+      for (const sel of [selA, selB]) { const c = alvo(sel); c.removeAttribute('aria-invalid'); const d = (c.getAttribute('aria-describedby') ?? '').replace(/\s*cm-erro/, '').trim(); if (d) c.setAttribute('aria-describedby', d); else c.removeAttribute('aria-describedby'); }
     }
     function falha(msg: string, sel: HTMLSelectElement) {
       const c = alvo(sel);
       sel.closest('.campo')!.append(erro);
       erro.textContent = msg; erro.hidden = false; res.hidden = true;
       history.replaceState(null, '', location.pathname); // sem resultado na tela, o endereço não guarda a busca anterior
-      c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', 'cm-erro');
+      c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', `${(c.getAttribute('aria-describedby') ?? '').replace(/\s*cm-erro/, '')} cm-erro`.trim());
       c.focus(); erro.scrollIntoView({ block: 'nearest' });
     }
     function buscar(rolar: boolean) {
@@ -221,7 +221,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       };
       // O destaque da casa abre o grupo, mas não tira do corte nenhuma das 8 mais perto.
       const vis = (xs: Item<Un>[]) => [...xs.filter((x) => x.lugar.destaque), ...xs.filter((x) => !x.lugar.destaque).slice(0, 8)];
-      const bloco = (t: string, sub: string, xs: Item<Un>[], g: string) => (xs.length ? `<section class="cm-g"><h3>${t} <small>${xs.length}</small></h3><p class="cm-sub">${sub}</p><ol class="cm-lista">${vis(xs).map((x) => cartao(x, g)).join('')}</ol>${xs.length > vis(xs).length ? `<p class="cm-mais">E mais ${xs.length - vis(xs).length}: diminua a distância para ver só as mais próximas.</p>` : ''}</section>` : '');
+      const bloco = (t: string, sub: string, xs: Item<Un>[], g: string) => (xs.length ? `<section class="cm-g"><h3>${t} <small>${xs.length}</small></h3><p class="cm-sub">${sub}</p><ol class="cm-lista">${vis(xs).map((x) => cartao(x, g)).join('')}</ol>${xs.length > vis(xs).length ? `<p class="cm-mais">${textoMais(xs.length - vis(xs).length, raio)}</p>` : ''}</section>` : '');
       $('cm-res-t').textContent = total ? `${total} ${total === 1 ? (musc ? 'academia' : 'lugar') : musc ? 'academias' : 'lugares'} ${B ? 'na sua rota' : 'perto do ponto escolhido'}` : 'Nenhuma academia dentro dessa distância';
       const partes = [B ? `Entre ${A.nome} e ${B.nome} são ${distTexto(an.trajeto!)} em linha reta.` : `Ponto: ${A.nome}.`];
       if (q) partes.push(`Horário: ${q.texto}, com 1 hora de treino.${foraHorario ? ` ${foraHorario} ${foraHorario === 1 ? 'ficou' : 'ficaram'} de fora por estar${foraHorario === 1 ? '' : 'em'} fechada${foraHorario === 1 ? '' : 's'} nesse horário.` : ''}`);
@@ -254,6 +254,8 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
         const maisPerto = Math.min(...J.U.map((u) => distKm(c, u)));
         if (maisPerto > 25) { geoMsg.textContent = 'Você parece estar fora da região do guia. Escolha um ponto da lista.'; ev('academia_caminho_geo', { resultado: 'fora' }); return; }
         geo = c; const o = selA.querySelector<HTMLOptionElement>('option[value="geo"]')!; o.hidden = false; selA.value = 'geo';
+        // Valor trocado por código não dispara "change": com resultado na tela, refaz a busca como nos outros campos.
+        if (!res.hidden) buscar(false); else if (!erro.hidden) limparErro();
         geoMsg.textContent = 'Localização usada só neste aparelho, para calcular as distâncias.'; ev('academia_caminho_geo', { resultado: 'ok' });
       }, () => { geoMsg.textContent = 'Não foi possível obter a localização. Escolha um ponto da lista.'; ev('academia_caminho_geo', { resultado: 'negada' }); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
@@ -283,7 +285,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
   .cm .cm-geo:hover { background: #111827; color: #fff; }
   .cm .cm-geo:focus-visible, .cm .cm-check input:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .cm .cm-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
-  .cm .cm-check input { width: 22px; height: 22px; flex-shrink: 0; accent-color: #C24E00; }
+  .cm .cm-check input { width: 24px; height: 24px; flex-shrink: 0; accent-color: #C24E00; }
   .cm .cm-erro { color: #a11; font-weight: 700; margin: 0; }
   .cm .cm-nota { font-size: 14px; color: var(--cinza, #4b5563); margin: 0; }
   .cm .cm-res { margin: 10px 0 20px; scroll-margin-top: 12px; }

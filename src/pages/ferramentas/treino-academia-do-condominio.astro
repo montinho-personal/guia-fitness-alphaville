@@ -26,7 +26,7 @@ const perguntas = [
   { p: 'Dá para treinar o corpo todo só com halteres?', r: `Dá. Só com halteres há exercício com carga para os quatro grupos de força (empurrar, puxar, agachar e levantar do chão): ${exHalteres.join(', ')}. O abdômen não precisa de equipamento. Com um banco, as opções aumentam. O que os halteres não resolvem é o cardio, que fica por conta de caminhada, corrida ou corda.` },
   { p: 'O que não pode faltar numa academia de condomínio?', r: 'Pelo critério do guia, o que mais amplia o treino é um jogo de halteres com várias cargas ou um kettlebell: sozinhos, cobrem quase todos os movimentos. Um banco regulável soma remada apoiada e supino, e uma estação com polia amplia as opções de puxar. Depois vêm um aparelho de cardio e colchonetes. Aparelhos de perna entram quando há espaço, porque é nas pernas que os halteres ficam leves primeiro.' },
   { p: 'O que fazer quando os pesos do prédio ficam leves?', r: 'Antes de desistir da sala: faça o exercício com uma perna ou um braço de cada vez, desça mais devagar, diminua o descanso e aumente as repetições. Quando nem isso resolver, vale complementar com uma academia, nem que seja uma ou duas vezes por semana.' },
-  { p: 'Personal trainer pode dar aula na academia do condomínio?', r: 'Quem decide é o condomínio, pelo regimento interno ou por regra do síndico: alguns pedem cadastro do profissional, outros limitam horário. Pergunte na administração antes de contratar. As páginas de personal em condomínio do guia explicam o que conferir em cada região.' },
+  { p: 'Personal trainer pode dar aula na academia do condomínio?', r: 'Quem decide é o condomínio, pela convenção e pelo regimento interno (Código Civil, art. 1.334, V), que o síndico faz cumprir: alguns pedem cadastro do profissional, outros limitam horário. Pergunte na administração antes de contratar. As páginas de personal em condomínio do guia explicam o que conferir em cada região.' },
   { p: 'Treino em casa sem equipamento funciona?', r: 'Funciona para começar: agachamento, flexão, elevação de quadril e prancha cobrem bastante coisa. Só não há como treinar o movimento de puxar, que trabalha as costas, sem algum equipamento: elástico, fita de suspensão, barra fixa, halteres, kettlebell, polia ou barra com anilhas.' },
 ];
 const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na academia do condomínio', url: new URL(URL_PAG, Astro.site).href, applicationCategory: 'HealthApplication', operatingSystem: 'Web', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } }];
@@ -48,9 +48,9 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       <fieldset class="tc-bloco">
         <legend><span class="tc-n">1</span> O que tem no espaço?</legend>
         <p class="tc-ajuda">Marque tudo o que existe e está funcionando. Não marcou nada? O resultado mostra o que dá para fazer só com o peso do corpo.</p>
-        {grupos.map((g) => (
-          <div class="tc-grupo">
-            <span class="rotulo">{g}</span>
+        {grupos.map((g, gi) => (
+          <div class="tc-grupo" role="group" aria-labelledby={`tc-g${gi}`}>
+            <span class="rotulo" id={`tc-g${gi}`}>{g}</span>
             <div class="tc-ops">{EQUIPAMENTOS.filter((e) => e.grupo === g).map((e) => <label class="tc-op"><input type="checkbox" name="eq" value={e.id}><span><b>{e.nome}</b>{e.ajuda && <small>{e.ajuda}</small>}</span></label>)}</div>
           </div>
         ))}
@@ -204,7 +204,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
   .tc .tc-ops.tc-curto { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); max-width: 620px; }
   .tc .tc-op { position: relative; display: block; }
   .tc .tc-op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .tc .tc-op span { display: flex; flex-direction: column; justify-content: center; min-height: 54px; height: 100%; padding: 8px 12px 8px 40px; border-radius: 10px; border: 1.5px solid #9aa3b2; background: #fff; position: relative; }
+  .tc .tc-op span { display: flex; flex-direction: column; justify-content: center; min-height: 54px; height: 100%; padding: 8px 12px 8px 40px; border-radius: 10px; border: 1.5px solid #6b7280; background: #fff; position: relative; }
   .tc .tc-op span::before { content: ''; position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -10px; border: 2px solid #6b7280; border-radius: 5px; background: #fff; }
   .tc .tc-op input[type="radio"] + span::before { border-radius: 50%; }
   .tc .tc-op b { font-size: 15.5px; line-height: 1.25; }

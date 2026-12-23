@@ -101,6 +101,8 @@ function melhora(sel: HTMLSelectElement) {
   const rot = rotuloDe(sel);
   // Dentro de <label>, o botão vira o controle do rótulo (vem antes do select). Com <label for>, damos o nome à mão.
   btn.dataset.rot = rot; btn.setAttribute('aria-label', rot);
+  // Dica ligada ao select (aria-describedby) passa para o botão, que é quem recebe o foco.
+  const dica = sel.getAttribute('aria-describedby'); if (dica) btn.setAttribute('aria-describedby', dica);
   (sel as any)._selBtn = btn;
   // O <select> fica escondido: quem chamar sel.focus() (erro de formulário, "Limpar filtros") leva o foco ao botão.
   sel.focus = (o?: FocusOptions) => btn.focus(o);
