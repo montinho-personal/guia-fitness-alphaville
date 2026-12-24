@@ -812,7 +812,7 @@ test('QA19: academias abertas — data inexistente vira hoje, data passada barra
   const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
   assert.ok(ab.includes('dataValidaFutura(dv, agoraSP().data)'));
   assert.ok(ab.includes("(el('data') as HTMLInputElement).checkValidity()) { (el('data') as HTMLInputElement).reportValidity()"));
-  assert.ok(ab.includes('class="ab-filtro"') && ab.includes('ids = []; // QA 19'));
+  assert.ok(ab.includes('class="ab-filtro"') && /ids = \[\];( idsFora = 0;)? \/\/ QA 19/.test(ab));
   assert.ok(ab.includes("(dur > 45 ? '<button type=\"button\" data-aj=\"curto\">"));
   const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
   assert.ok(av.includes("el('idas').value === '1' ? 'ida' : 'idas'"));
@@ -990,4 +990,30 @@ test('QA25 caminho: o cabeçalho Permissions-Policy deixa o próprio site pedir 
   const v = readFileSync('vercel.json', 'utf8');
   assert.match(v, /geolocation=\(self\)/);
   assert.doesNotMatch(v, /geolocation=\(\)/);
+});
+
+// Rodada 26 (24/12/2026): buscador Wellhub e TotalPass e academias abertas.
+import { cobreModalidade as cobreModQA26, type EntradaBen as EBQA26 } from '../src/lib/beneficios.ts';
+test('QA26 buscador: "Fit Dance", "Dance Mix", "Ballet Fitness" contam como dança; "Cycling indoor" como bike', () => {
+  const e = (atividades: string[]) => ({ nome: 'TotalPass', situacao: 'confirmada', atividades } as unknown as EBQA26);
+  assert.equal(cobreModQA26(e(['Fit Dance']), 'danca'), true);
+  assert.equal(cobreModQA26(e(['Ballet Fitness', 'Dance Mix']), 'danca'), true);
+  assert.equal(cobreModQA26(e(['Cycling indoor']), 'bike'), true);
+  assert.equal(cobreModQA26(e(['Musculação']), 'danca'), false);
+});
+test('QA26 buscador: resumo separa "cita musculação mas não conta"; frase das Smart Fit vem das fichas; abas com Home/End', () => {
+  const pg = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
+  assert.match(pg, /data-nc=\{listaMasNaoConta\(l\.e, 'musculacao'\)/);
+  assert.match(pg, /naoConta\.length \? `<strong>Aceitam o/);
+  assert.match(pg, /\{smartTxt\} e a Ironberg, só no TotalPass/);
+  assert.match(pg, /e\.key === 'Home' \|\| e\.key === 'End'/);
+  assert.match(pg, /id="par-anuncio" class="sr-only" aria-live="polite"/);
+  assert.doesNotMatch(pg, /id="par-res" class="par-res" aria-live/);
+});
+test('QA26 abertas: atalho desconhecido é ignorado; lugar do link que não é academia de musculação é avisado', () => {
+  const pg = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8');
+  assert.match(pg, /p\.get\('atalho'\) && f\.querySelector\(`\[data-atalho=/);
+  assert.match(pg, /idsFora = idsLink\.length - ids\.length/);
+  assert.match(pg, /esta busca lista só academias de musculação/);
+  assert.match(pg, /aria-describedby="ab-dica"/);
 });

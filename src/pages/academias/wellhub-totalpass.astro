@@ -35,6 +35,10 @@ const conf = new Date(planos.conferido_em);
 const confTP = new Date(planos.totalpass.conferido_em);
 const confTexto = `${dataLonga(conf)} (Wellhub) e ${dataLonga(confTP)} (TotalPass)`;
 const R = (n: string) => n.replace('.', ',');
+// QA 26: a frase das redes sai das fichas (duas Smart Fit não têm página em nenhum benefício).
+const smart = todas.filter((a) => a.data.rede === 'Smart Fit'), smartTP = smart.filter((a) => ents(a).some((x) => x.nome === 'TotalPass') && !ents(a).some((x) => x.nome === 'Wellhub'));
+const nPt = (n: number) => ['nenhuma', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][n] ?? String(n);
+const smartTxt = smartTP.length === smart.length ? 'as Smart Fit' : `${nPt(smartTP.length)} das ${nPt(smart.length)} Smart Fit`;
 
 // Dados para a parte interativa (o mesmo conteúdo já está no HTML).
 const dadosJS = todas.map((a) => ({ id: a.id, nome: a.data.nome, bairro: a.data.bairro, reg: a.data.regiao, regNome: REGIOES[a.data.regiao].nome, url: urlAcademia(a), tipo: a.data.tipo, ags: ents(a).map((e) => ({ ...e, conferido_em: undefined })) }));
@@ -69,7 +73,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 
     <div class="resposta"><span class="rotulo">Resposta direta</span>
       <p>Em Alphaville e no Tamboré, {conta('Wellhub', 'musculacao', 'alphaville')} academias com musculação estão no Wellhub (o antigo Gympass) e {conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass, segundo as fichas do guia. Cada uma exige um plano mínimo: no Wellhub, por exemplo, {lista(minMusc('Wellhub').slice(0, 3))}; no TotalPass, {lista(minMusc('TotalPass').slice(0, 3))}. Em Barueri e Santana de Parnaíba há mais {conta('Wellhub', 'musculacao') - conta('Wellhub', 'musculacao', 'alphaville')} no Wellhub e {conta('TotalPass', 'musculacao') - conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass.</p>
-      <p>Qual compensa mais? Depende da academia que você vai usar, não do nome do benefício. Pelas fichas do guia, as três Bluefit da região estão só no Wellhub; as Smart Fit e a Ironberg, só no TotalPass; a Gaviões 24h, nos dois. Escolha o benefício em que entra a sua academia e, se quiser variar de lugar, compare as unidades com musculação na região: {conta('Wellhub', 'musculacao')} no Wellhub e {conta('TotalPass', 'musculacao')} no TotalPass.</p>
+      <p>Qual compensa mais? Depende da academia que você vai usar, não do nome do benefício. Pelas fichas do guia, as três Bluefit da região estão só no Wellhub; {smartTxt} e a Ironberg, só no TotalPass; a Gaviões 24h, nos dois. Escolha o benefício em que entra a sua academia e, se quiser variar de lugar, compare as unidades com musculação na região: {conta('Wellhub', 'musculacao')} no Wellhub e {conta('TotalPass', 'musculacao')} no TotalPass.</p>
     </div>
 
     <section class="bn" id="bn" aria-labelledby="bn-t">
@@ -103,7 +107,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                 const d = l.a.data;
                 const peAceita = l.pe.status === 'aceita' || l.pe.status === 'aceita-com-condicoes';
                 return (
-                  <li class={`bn-item${l.a.data.montinho_atende ? ' cartao-destaque' : ''}`} data-ben={ben} data-reg={d.regiao} data-planos={l.acessam.join('|')} data-mods={l.mods.join(' ')} data-mods-conf={l.modsConf.join(' ')} data-id={l.a.id}>{l.a.data.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
+                  <li class={`bn-item${l.a.data.montinho_atende ? ' cartao-destaque' : ''}`} data-ben={ben} data-reg={d.regiao} data-planos={l.acessam.join('|')} data-mods={l.mods.join(' ')} data-mods-conf={l.modsConf.join(' ')} data-nc={listaMasNaoConta(l.e, 'musculacao') ? '1' : '0'} data-id={l.a.id}>{l.a.data.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
                     <div class="bn-cab">
                       <h4><a href={urlAcademia(l.a)} data-evento="clique_academia" data-ref="beneficios">{d.nome}</a></h4>
                       <span class="bn-local">{d.bairro} · {REGIOES[d.regiao].nome}</span>
@@ -138,7 +142,8 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
           <label><span>Perto do trabalho</span><select id="par-b"><option value="">Escolha</option>{todas.filter((a) => ents(a).length).map((a) => <option value={a.id}>{a.data.nome} — {a.data.bairro}</option>)}</select></label>
           <label><span>Modalidade</span><select id="par-mod">{Object.entries(MODS_BEN).map(([k, m]) => <option value={k} selected={k === 'musculacao'}>{m.rotulo}</option>)}</select></label>
         </div>
-        <div id="par-res" class="par-res" aria-live="polite"></div>
+        <div id="par-res" class="par-res"></div>
+        <p id="par-anuncio" class="sr-only" aria-live="polite"></p>
         <p class="nota-pq">Unidades sem Wellhub e sem TotalPass nas fichas do guia não aparecem nesta lista.</p>
       </div>
     </section>
@@ -193,20 +198,21 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       document.querySelectorAll<HTMLElement>('[data-ben][role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ben === ben)));
       let n = 0;
       document.querySelectorAll<HTMLElement>('.bn-grupo').forEach((g) => { g.hidden = g.dataset.grupo !== ben; });
-      const outra: string[] = [], semLista: string[] = [];
+      const outra: string[] = [], semLista: string[] = [], naoConta: string[] = [];
       document.querySelectorAll<HTMLElement>(`.bn-item[data-ben="${ben}"]`).forEach((li) => {
         const okReg = !reg || li.dataset.reg === reg;
         const okPlano = !plano || li.dataset.planos!.split('|').includes(plano);
         const okMod = li.dataset.mods!.split(' ').includes(mod);
         // Sem lista de atividades na página do benefício = a confirmar, não "não lista" (como no modo par).
-        if (okReg && okPlano && !okMod) (li.dataset.modsConf!.split(' ').includes(mod) ? semLista : outra).push(li.querySelector('h4')!.textContent!);
+        // QA 26: a página do benefício cita musculação, mas o guia não conta o lugar (box ou estúdio): grupo próprio, não "não lista".
+        if (okReg && okPlano && !okMod) (li.dataset.modsConf!.split(' ').includes(mod) ? semLista : mod === 'musculacao' && li.dataset.nc === '1' ? naoConta : outra).push(li.querySelector('h4')!.textContent!);
         li.hidden = !(okReg && okPlano && okMod); if (!li.hidden) n++;
       });
       const rot = J.mods[mod].toLowerCase();
       $('bn-conta').textContent = `${n} ${n === 1 ? 'unidade' : 'unidades'} com ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}`;
       const po = document.querySelector<HTMLElement>(`[data-outra="${ben}"]`)!;
-      po.hidden = !outra.length && !semLista.length;
-      po.innerHTML = [outra.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não lista ${esc(rot)}:</strong> ${outra.map(esc).join(', ')}.` : '', semLista.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não detalha as atividades (${esc(rot)} a confirmar):</strong> ${semLista.map(esc).join(', ')}.` : ''].filter(Boolean).join(' ');
+      po.hidden = !outra.length && !semLista.length && !naoConta.length;
+      po.innerHTML = [naoConta.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, e a página do benefício cita ${esc(rot)}, mas o guia não conta o lugar como academia de ${esc(rot)} (box ou estúdio):</strong> ${naoConta.map(esc).join(', ')}.` : '', outra.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não lista ${esc(rot)}:</strong> ${outra.map(esc).join(', ')}.` : '', semLista.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não detalha as atividades (${esc(rot)} a confirmar):</strong> ${semLista.map(esc).join(', ')}.` : ''].filter(Boolean).join(' ');
       $('bn-vazio').hidden = n > 0;
       if (!n) $('bn-vazio-txt').textContent = `Nenhuma unidade confirmada para ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}${reg ? ' nesta região' : ''}. Isso não significa que as academias recusem o plano: pode ser um plano abaixo do mínimo delas ou uma unidade ainda não conferida.`;
       const q = new URLSearchParams(); q.set('b', ben.toLowerCase()); if (plano) q.set('plano', plano); if (mod !== 'musculacao') q.set('mod', mod); if (reg) q.set('reg', reg);
@@ -252,7 +258,12 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       if (registrar) ev('beneficio_comparacao', { modalidade: mod });
       const q = new URLSearchParams({ modo: 'par', a: a.id, b: b.id }); if (mod !== 'musculacao') q.set('mod', mod); history.replaceState(null, '', `?${q}`);
     }
-    [sa, sb, sm].forEach((s) => s.addEventListener('change', () => comparar()));
+    // Leitor de tela ouve só o veredito de cada benefício, não o bloco inteiro (QA 26).
+    const anunciaPar = () => {
+      const out = $('par-res'), cards = [...out.querySelectorAll('.par-card')];
+      $('par-anuncio').textContent = cards.length ? cards.map((c) => `${c.querySelector('h3')?.textContent}: ${c.querySelector('p')?.textContent?.replace(/^[✓✕?]\s*/, '')}`).join(' ') : (out.textContent ?? '').trim();
+    };
+    [sa, sb, sm].forEach((s) => s.addEventListener('change', () => { comparar(); anunciaPar(); }));
 
     // ---------- abas ----------
     const abas = [$('aba-plano'), $('aba-par')], paineis = [$('modo-plano'), $('modo-par')];
@@ -261,7 +272,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
       if (foco) abas[i].focus();
       if (i === 0) aplicar(); else comparar(false);
     }
-    abas.forEach((t, i) => { t.addEventListener('click', () => abrir(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); abrir(1 - i, true); } }); });
+    abas.forEach((t, i) => { t.addEventListener('click', () => abrir(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); abrir(1 - i, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); abrir(e.key === 'Home' ? 0 : abas.length - 1, true); } }); });
 
     // ---------- estado inicial pela URL ----------
     opcoesPlano(p.get('plano') || '');

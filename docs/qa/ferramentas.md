@@ -14,8 +14,8 @@ achados e o que foi corrigido.
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
-| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026 |
-| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026 |
+| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026 |
+| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
@@ -708,4 +708,28 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Caminho: horário avaliado sem mostrar a data (hoje cai em 24/12, véspera, e 25/12, feriado, sem exceção nas fichas); "E mais N" sem "ver todas"; `?a=` inválido fica na barra; link com A = B rola até o formulário.
 - Condomínio: WhatsApp no modo "Em casa" ainda fala em "simulador de treino em condomínio".
 - Smart Fit Sodimac e VoiFit: o TotalPass diz "a partir do TP 2/TP 2+" no cabeçalho, mas a lista de planos começa no TP 3; as fichas seguem o cabeçalho.
+
+### Rodada 26 — 24/12/2026: buscador Wellhub e TotalPass e academias abertas (domingo e 24h)
+
+**Funcional (Playwright, build local):** cerca de 455.500 verificações contra implementações independentes (YAML, `planos-agregadores.json`, `feriados.json`): no buscador, 828 combinações de benefício × plano × modalidade × região e 20.959 duplas no modo "qual plano cobre as duas"; nas abertas, 9.420 buscas (36 datas de 24/12/2026 a 12/01/2027 e os feriados de 2027 × 19 horas × 3 durações × 4 regiões). URL com valores inválidos e injetados, atalhos, ajustes, recarregar; 427 + 171 links internos (200). Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400 = zoom 200%, axe):** nenhuma violação; sem estouro de largura; nenhum alvo abaixo de 24 px. A data e a hora a 320 px já não cortam o valor.
+
+**Cálculos e fontes:** contagens do buscador por plano e região, a resposta direta e o FAQ refeitos à mão (53/22 unidades com musculação, 30/21 em Alphaville): iguais; 7 duplas certas; 9 casos das abertas (domingo, 24h, Natal, Ano-Novo, véspera às 23h30): iguais. 21 páginas de unidade de 13 fichas conferidas no Wellhub e no TotalPass: plano mínimo igual em todas; tabela do TotalPass (TP GO a TP 7) e Gold, Gold+ e Platinum do Wellhub conferidos.
+
+**Corrigido:**
+- Buscador: "Fit Dance", "Dance Mix" e "Ballet Fitness" não contavam como dança (SkyFit Alphaville e Scelta apareciam como "não lista dança" no TotalPass, e a dupla SkyFit + Scelta dava "nenhum plano cobre"); "Cycling indoor" não contava como bike (CT Workout, Holy Spirit). Regex de `MODS_BEN` em `src/lib/beneficios.ts`. Teste QA26.
+- Buscador: o resumo dizia "a página do benefício não lista musculação" para BlackSheep, CT Thunderfit e UP Physio, cuja página do Wellhub cita musculação; agora vão num grupo próprio ("cita musculação, mas o guia não conta o lugar como academia de musculação"), como o cartão. Teste QA26.
+- Buscador: "as Smart Fit e a Ironberg, só no TotalPass" virou "quatro das seis Smart Fit…", calculado das fichas (Estrada das Pitas e Parque Shopping não têm página em nenhum benefício).
+- Buscador: abas com Home e End; `#par-res` deixou de anunciar o bloco inteiro: um aviso curto (`#par-anuncio`) diz só o veredito de cada benefício.
+- Abertas: link do comparador com lugar que não é academia de musculação era descartado sem aviso; agora diz "N lugares do link não aparecem aqui, porque esta busca lista só academias de musculação". `?atalho=` desconhecido é ignorado (antes esvaziava a data e mostrava o aviso de validação). FAQ das 24 horas: "A Academia Gaviões…" (faltava o artigo). Dica ligada aos campos de data e hora; contorno de foco de 3 px no resumo.
+- Fast Treino: a nota de avaliação do Wellhub saiu do campo `nota` do agregador (aparecia como condição de acesso no cartão).
+
+**Pendente (decisão do Renato ou dado):**
+- BlackSheep, CT Thunderfit e UP Physio: contar ou não como academia de musculação (o Wellhub cita musculação). Hoje não contam.
+- "Crosstrain" (CT Workout, The Bravus) fora de "CrossFit e cross training", pela decisão de 27/11 de contar só CrossFit e cross training de verdade; e "Boxing Fit", "Cardio boxing", "Combat" fora de lutas. Incluir?
+- 24/12 e 31/12 seguem a grade normal; sem fonte de horário reduzido nas vésperas, a página não avisa.
+- Fábrica Premium (região Santana de Parnaíba) aparece como "Alphaville" no cartão das abertas, mas some do filtro "Alphaville e Tamboré".
+- Menores: só a região refaz a busca sozinha; "Domingo" num domingo à noite; `?hora=07:05:30` aceito; parâmetros do buscador diferenciam maiúsculas (`?plano=tp 2`); "Fecham mais tarde" com o destaque antes da ordem por horário.
+- Wellhub Starter, Diamond e Diamond+ não conferidos (a página de planos do Wellhub responde "Página não encontrada").
 
