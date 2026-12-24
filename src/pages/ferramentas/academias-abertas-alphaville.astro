@@ -66,7 +66,7 @@ const descricao = 'Veja quais academias de Alphaville, Tamboré e Barueri abrem 
 const perguntas = [
   { p: 'Quais academias abrem domingo em Alphaville?', r: `Com horário de domingo publicado e conferido, em Alphaville e Tamboré: ${lista(domingo.filter((x) => x.lugar === 'Alphaville' || x.lugar === 'Tamboré'))}. O horário mais comum é das 8h às 14h.` },
   { p: 'Quais academias abrem domingo em Barueri?', r: `Na cidade de Barueri, fora de Alphaville: ${lista(domingo.filter((x) => x.lugar === 'Barueri')) || 'nenhuma com ficha no guia'}. As unidades da Smart Fit do Centro e do Parque Shopping abrem das 8h às 14h.` },
-  { p: 'Existe academia 24 horas em Alphaville?', r: `${h24todos.length ? `Com 24 horas confirmadas nos sete dias da grade: ${lista(h24todos)}.` : 'Nenhuma unidade tem 24 horas confirmadas nos sete dias.'}${h24parcial.length ? ` ${lista(h24parcial)} ${h24parcial.length === 1 ? `funciona 24 horas só em parte da semana: ${diasTexto(h24parcial[0].d24)}.` : `funcionam 24 horas só em parte da semana: ${h24parcial.map((x) => `${x.nome}, ${diasTexto(x.d24)}`).join('; ')}.`}` : ''}` },
+  { p: 'Existe academia 24 horas em Alphaville?', r: `${h24todos.length ? `Com 24 horas confirmadas nos sete dias da grade: ${lista(h24todos)}.` : 'Nenhuma unidade tem 24 horas confirmadas nos sete dias.'}${h24parcial.length ? ` ${h24parcial.length === 1 ? 'A ' : ''}${lista(h24parcial)} ${h24parcial.length === 1 ? `funciona 24 horas só em parte da semana: ${diasTexto(h24parcial[0].d24)}.` : `funcionam 24 horas só em parte da semana: ${h24parcial.map((x) => `${x.nome}, ${diasTexto(x.d24)}`).join('; ')}.`}` : ''}` },
   { p: 'Como funciona a academia 24 horas?', r: 'A porta fica aberta a qualquer hora, mas o que funciona de madrugada muda de uma academia para outra. Nas fichas do guia, a Ironberg Alphaville publica 24 horas todos os dias, inclusive em feriados, e é só musculação, sem grade de aulas coletivas. A Gaviões 24h Alphaville aparece com 24 horas de segunda a sábado; o domingo diverge entre Wellhub e TotalPass, e nenhuma das fontes diz se há equipe de madrugada. Antes de contar com o horário, pergunte na recepção se há professor à noite, se as aulas acontecem só em horário comercial e se o feriado segue o horário normal.' },
   { p: 'Tem academia 24 horas em Barueri?', r: 'As opções 24 horas ficam no lado de Alphaville, que pertence a Barueri: a Ironberg, na Estrada da Aldeinha, e a Gaviões 24h, na Av. Juruá. Na cidade de Barueri fora de Alphaville, nenhuma academia com ficha tem horário de 24 horas.' },
   { p: 'Academia abre em feriado?', r: `Depende da unidade. ${comPadraoFeriado.length} academias publicam uma grade genérica para feriados (${lista(comPadraoFeriado)}), que o buscador mostra como "horário padrão de feriados". Ela não garante o horário de uma data específica: confirme na véspera. Nas demais, o horário do feriado fica a confirmar.` },
@@ -104,8 +104,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       <div class="ab-campos">
         <label class="campo"><span class="rotulo">Região</span>
           <select name="regiao"><option value="">Todas</option>{Object.entries(REGIOES).map(([k, v]) => <option value={k}>{k === 'alphaville' ? 'Alphaville e Tamboré' : v.nome}</option>)}</select></label>
-        <label class="campo"><span class="rotulo">Data</span><input type="date" name="data" required></label>
-        <label class="campo"><span class="rotulo">Chego às</span><input type="time" name="hora" step="60"></label>
+        <label class="campo"><span class="rotulo">Data</span><input type="date" name="data" required aria-describedby="ab-dica"></label>
+        <label class="campo"><span class="rotulo">Chego às</span><input type="time" name="hora" step="60" aria-describedby="ab-dica"></label>
         <label class="campo"><span class="rotulo">Vou treinar</span>
           <select name="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hora</option><option value="75">1h15</option><option value="90">1h30</option><option value="120">2 horas</option></select></label>
       </div>
@@ -184,7 +184,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     // Próximo dia que atende ao critério com o horário ainda pela frente (hoje só se a hora não passou).
     const proximoComHora = (pred: (d: string) => boolean, hhmm: string) => { const a = agoraSP(); const d0 = pred(a.data) && a.min < min(hhmm) ? a.data : somaDias(a.data, 1); let d = d0; for (let i = 0; i < 400 && !pred(d); i++) d = somaDias(d, 1); return d; };
     const dataLonga = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
-    let ids: string[] = [];
+    let ids: string[] = [], idsFora = 0;
     const aberta = (fecha: number) => (fecha >= 2880 ? 'Aberta 24 horas.' : fecha > 1440 ? `Aberta até ${hora(fecha)} do dia seguinte.` : `Aberta até ${hora(fecha)}.`);
 
     function links(x: any) {
@@ -236,7 +236,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
         titulo.textContent = `Abertas: ${titDia}, das ${hora(ini)} ${fimTxt}`;
         resumo.textContent = ok.length ? `${ok.length} ${ok.length === 1 ? 'academia fica aberta' : 'academias ficam abertas'} do começo ao fim do seu treino.${incomp ? ` ${incomp === 1 ? 'Outra abre nesse dia, mas não fica aberta' : `Outras ${incomp} abrem nesse dia, mas não ficam abertas`} durante todo o treino.` : ''}` : `Nenhuma academia confirmada fica aberta das ${hora(ini)} ${fimTxt}.`;
       }
-      const avisoIds = ids.length ? `<li class="ab-filtro"><p>Mostrando só ${ids.length === 1 ? 'a academia' : `as ${ids.length} academias`} do link. <button type="button" data-aj="todas-acad">Ver todas as academias</button></p></li>` : ''; // QA 19
+      const fora = idsFora ? ` ${idsFora === 1 ? 'Um lugar do link não aparece' : `${idsFora} lugares do link não aparecem`} aqui, porque esta busca lista só academias de musculação.` : '';
+      const avisoIds = ids.length ? `<li class="ab-filtro"><p>Mostrando só ${ids.length === 1 ? 'a academia' : `as ${ids.length} academias`} do link.${fora} <button type="button" data-aj="todas-acad">Ver todas as academias</button></p></li>` : fora ? `<li class="ab-filtro"><p>${fora.trim()}</p></li>` : ''; // QA 19, QA 26
       lista.innerHTML = ok.join('') || `<li class="ab-vazio"><p>Tente um ajuste:</p><p class="ab-ajustes">${horaV ? '<button type="button" data-aj="cedo">Chegar 1 hora antes</button>' + (dur > 45 ? '<button type="button" data-aj="curto">Treino de 45 min</button>' : '') + '<button type="button" data-aj="sem-hora">Ver o horário do dia</button>' : '<button type="button" data-aj="amanha">Dia seguinte</button>'}${reg ? '<button type="button" data-aj="todas">Todas as regiões</button>' : ''}${ids.length ? '<button type="button" data-aj="todas-acad">Todas as academias</button>' : ''}</p></li>`;
       if (avisoIds) lista.insertAdjacentHTML('afterbegin', avisoIds);
       const avisoPadrao = padrao.length ? ` ${padrao.length} ${padrao.length === 1 ? 'publica' : 'publicam'} horário padrão de feriados: veja abaixo e confirme a data com a academia.` : '';
@@ -258,7 +259,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (v === 'tarde') { el('data').value = proximoComHora(util, '22:00'); el('hora').value = '22:00'; el('dur').value = '60'; }
       if (v === 'h24') { el('data').value = proximoComHora(util, '02:00'); el('hora').value = '02:00'; el('dur').value = '60'; }
       if (v === 'feriado') { const p = FER.find((x) => x.data >= hoje && ferValeAqui(x, el('regiao').value)); el('data').value = p ? p.data : hoje; el('hora').value = ''; }
-      ids = []; // QA 19: atalho é uma busca nova, sem o filtro de academias que veio no link
+      ids = []; idsFora = 0; // QA 19: atalho é uma busca nova, sem o filtro de academias que veio no link
       if (registrar) ev('abertas_atalho', { atalho: v });
       buscar('atalho:' + v);
     }
@@ -272,7 +273,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       if (aj === 'sem-hora') el('hora').value = '';
       if (aj === 'amanha') el('data').value = somaDias(el('data').value, 1);
       if (aj === 'todas') el('regiao').value = '';
-      if (aj === 'todas-acad') ids = [];
+      if (aj === 'todas-acad') { ids = []; idsFora = 0; }
       ev('abertas_ajuste', { ajuste: aj! });
       buscar('ajuste');
       // O botão clicado some com a lista refeita: o foco vai para o resumo, que diz o novo resultado.
@@ -283,19 +284,21 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
     const p = new URLSearchParams(location.search);
     el('data').min = agoraSP().data;
     if (p.get('regiao') && el('regiao').querySelector(`option[value="${CSS.escape(p.get('regiao')!)}"]`)) el('regiao').value = p.get('regiao')!;
-    ids = (p.get('ids') || ['a', 'b', 'c'].map((k) => p.get(k)).filter(Boolean).join(',')).split(',').filter((x) => U.some((u) => u.id === x));
+    const idsLink = (p.get('ids') || ['a', 'b', 'c'].map((k) => p.get(k)).filter(Boolean).join(',')).split(',').filter((x) => /^[a-z0-9-]{1,80}$/.test(x));
+    ids = idsLink.filter((x) => U.some((u) => u.id === x));
+    idsFora = idsLink.length - ids.length; // QA 26: academia do link que não é de musculação (vinda do comparador) não some calada
     if (p.get('agora') === '1') {
       const a = agoraSP(); const m15 = Math.ceil(a.min / 15) * 15;
       el('data').value = a.data; if (m15 >= 1440) { el('data').value = somaDias(a.data, 1); el('hora').value = '00:00'; } else el('hora').value = `${String((m15 / 60) | 0).padStart(2, '0')}:${String(m15 % 60).padStart(2, '0')}`;
       f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
       buscar('link:agora');
-    } else if (p.get('atalho')) atalho(p.get('atalho')!, false);
+    } else if (p.get('atalho') && f.querySelector(`[data-atalho="${CSS.escape(p.get('atalho')!)}"]`)) atalho(p.get('atalho')!, false); // QA 26: atalho desconhecido cai no estado padrão
     else if (p.get('data')) {
       // Data que já passou vira hoje; duração fora da lista volta para 60 min.
       const dv = p.get('data')!; el('data').value = dataValidaFutura(dv, agoraSP().data) ? dv : agoraSP().data; // QA 19: 2027-02-30 também vira hoje
       if (p.get('hora')) el('hora').value = p.get('hora')!;
       const dz = p.get('dur'); el('dur').value = dz && el('dur').querySelector(`option[value="${CSS.escape(dz)}"]`) ? dz : '60'; f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('link'); }
-    else if (ids.length) { el('data').value = agoraSP().data; buscar('link:comparador'); }
+    else if (ids.length || idsFora) { el('data').value = agoraSP().data; buscar('link:comparador'); }
     else { el('data').value = proximo((d) => diaDaSemana(d) === 'dom'); if (p.get('regiao') && el('regiao').value) buscar('link:regiao'); }
     // Com um resultado na tela, trocar a região refaz a busca (como no buscador de benefícios).
     el('regiao').addEventListener('change', () => { const d = el('data') as HTMLInputElement; if (d.value && d.checkValidity()) buscar('regiao'); }); // QA 19: data passada recusada pela validação não volta pela troca de região
@@ -316,6 +319,8 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-campos input, .ab .ab-campos select { width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #6B7280; border-radius: 10px; background: #fff; box-sizing: border-box; }
   .ab .ab-dica { font-size: 14px; color: var(--cinza, #4b5563); margin: 10px 0 14px; }
   .ab .ab-resumo { font-size: 16px; margin: 0 0 14px; }
+  .ab .ab-resumo:focus { outline: none; }
+  .ab .ab-resumo:focus-visible { outline: 3px solid #A84300; outline-offset: 4px; }
   .ab .ab-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .ab .ab-destaque { border: 2px solid #FF6A00 !important; box-shadow: 0 6px 20px rgba(255,106,0,.18); }
   .ab .ab-item { padding: 16px 18px; border: 1px solid var(--linha, #d8dee8); border-radius: 12px; background: #fff; }

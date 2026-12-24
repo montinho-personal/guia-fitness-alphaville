@@ -41,7 +41,6 @@ agregadores:
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/fast-treino-alphaville-alphaville-industrial/
-  nota: 4,93 no Wellhub (57 avaliações), conferida em 22/12/2026.
 - nome: TotalPass
   situacao: confirmada
   planos: ["TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
