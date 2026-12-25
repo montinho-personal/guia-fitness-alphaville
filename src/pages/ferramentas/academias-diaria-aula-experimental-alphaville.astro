@@ -43,14 +43,14 @@ const dados = {
 };
 const confirmadas = diariasMusc.filter((x) => x.o.situacao === 'confirmada');
 const REG_ALPHA = ['alphaville', 'tambore'];
-const listaD = (xs: typeof confirmadas) => xs.map((x) => `${x.a.data.nome} (${precoTexto(x.o)})`).join('; ');
+const listaD = (xs: typeof confirmadas) => xs.map((x) => `${x.a.data.nome} (${precoTexto(x.o).replace(/^A /, 'a ')})`).join('; ');
 const titulo = 'Academias com diária e aula experimental em Alphaville';
 const descricao = 'Onde fazer musculação pagando só uma diária e onde testar antes de contratar em Alphaville, Tamboré e Barueri: preço, regras, reserva e o canal de cada academia.';
 const perguntas = [
   { p: 'Tem academia com diária em Alphaville?', r: `Sim. Com diária de musculação confirmada na fonte oficial, em Alphaville e no Tamboré: ${listaD(confirmadas.filter((x) => REG_ALPHA.includes(x.a.data.regiao)))}.${confirmadas.some((x) => !REG_ALPHA.includes(x.a.data.regiao)) ? ` Fora de Alphaville e do Tamboré: ${listaD(confirmadas.filter((x) => !REG_ALPHA.includes(x.a.data.regiao)))}.` : ''}` },
   { p: 'Quanto custa a diária da NitroGym Tamboré?', r: 'R$ 90 pelo day use, com pagamento direto no local e acesso a todas as áreas da academia, segundo o site da NitroGym. O estacionamento do shopping fica incluso por até 3 horas.' },
   { p: 'A Ironberg Alphaville vende diária?', r: 'Vende. O site da unidade mostra o Day Pass a R$ 120: uma entrada válida até 23h59 do dia de uso, com musculação e, onde houver, aulas de Hyrox e Ironbike com check-in no app. Dá para usar em até 7 dias, contando o dia da compra; passado esse prazo, o valor não é devolvido.' },
-  { p: 'Tem day use na Smart Fit?', r: 'Tem o passe diário, que vale o dia inteiro, com as aulas coletivas da data. A central de ajuda da rede fala em valores a partir de R$ 24,90 (outro artigo da mesma central diz a partir de R$ 29,90): o preço de cada unidade aparece no app ou no totem da recepção. A Smart Fit não faz aula experimental. Alunos Black e ex-alunos com pendência não podem comprar o passe.' },
+  { p: 'Tem day use na Smart Fit?', r: 'Tem o passe diário, que vale o dia inteiro, com as aulas coletivas da data. A central de ajuda da rede fala em valores a partir de R$ 29,90 (artigo conferido em 25/12/2026): o preço de cada unidade aparece no app ou no totem da recepção. A Smart Fit não faz aula experimental. Alunos Black e ex-alunos com pendência não podem comprar o passe.' },
   { p: 'Como é uma aula experimental na academia?', r: 'Depende do lugar. Em box de CrossFit, costuma ser uma aula guiada, às vezes separada da turma, para aprender os movimentos. Em academia premium, muitas vezes é uma visita com apresentação do espaço. Antes de ir, pergunte se dá para treinar musculação, quanto tempo dura e se precisa reservar.' },
   { p: 'Diária ou mensalidade: o que compensa?', r: 'Some as diárias do mês e compare com o plano mensal sem fidelidade. Na NitroGym, por exemplo, 7 diárias de R$ 90 já passam do plano mensal de R$ 589. A ferramenta faz essa conta para a quantidade de idas que você escolher; a matrícula, quando existe, pesa só no primeiro mês.' },
 ];
@@ -67,7 +67,7 @@ const dataBR = (d: Date) => dataLonga(d);
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 24,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
+      <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 29,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
     </div>
 
     <p id="av-anuncio" class="so-leitor" aria-live="polite"></p>
@@ -232,7 +232,7 @@ const dataBR = (d: Date) => dataLonga(d);
         const comp = li.querySelector<HTMLElement>('[data-comp]')!, cent = Number(li.dataset.cent), mensal = Number(li.dataset.mensal), taxa = Number(li.dataset.taxa || 0);
         if (cent && mensal) {
           const r = compararDiaria(cent, idas, mensal, taxa);
-          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.empatam ? r.idasParaEmpatar + 1 : r.idasParaEmpatar} idas, o plano compensa.`;
+          comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.empatam ? r.idasParaEmpatar + 1 : r.idasParaEmpatar} idas, o plano compensa${taxa ? ' (do segundo mês em diante, sem a matrícula)' : ''}.`;
         } else comp.textContent = '';
       }
       resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} ${abertas === 1 ? 'vale' : 'valem'} nesse horário, com a academia aberta.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
@@ -274,7 +274,7 @@ const dataBR = (d: Date) => dataLonga(d);
     el('hora').addEventListener('focus', () => { const h = agoraSP().data; el('data').min = h; if (el('data').value < h) el('data').value = h; });
     if (p.get('regiao') && el('regiao').querySelector(`option[value="${CSS.escape(p.get('regiao')!)}"]`)) el('regiao').value = p.get('regiao')!;
     { const dv = p.get('data'); if (dataValidaFutura(dv, agoraSP().data)) el('data').value = dv!; }
-    if (p.get('hora') && /^\d{2}:\d{2}$/.test(p.get('hora')!)) el('hora').value = p.get('hora')!;
+    if (p.get('hora') && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.get('hora')!)) el('hora').value = p.get('hora')!;
     { const iv = p.get('idas'); if (iv && el('idas').querySelector(`option[value="${CSS.escape(iv)}"]`)) el('idas').value = iv; }
     if (p.get('preco') === '1') (el('preco') as HTMLInputElement).checked = true;
     modo(p.get('modo') === 'teste' ? 'teste' : 'diaria', false);

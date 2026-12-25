@@ -16,8 +16,8 @@ achados e o que foi corrigido.
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
-| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026 |
-| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026 |
+| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026, 25/12/2026 |
+| 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026, 25/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
@@ -733,3 +733,24 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Menores: só a região refaz a busca sozinha; "Domingo" num domingo à noite; `?hora=07:05:30` aceito; parâmetros do buscador diferenciam maiúsculas (`?plano=tp 2`); "Fecham mais tarde" com o destaque antes da ordem por horário.
 - Wellhub Starter, Diamond e Diamond+ não conferidos (a página de planos do Wellhub responde "Página não encontrada").
 
+
+### Rodada 27 — 25/12/2026: diária e aula experimental e academias que aceitam personal externo
+
+**Funcional (Playwright, build local):** 5.666 verificações contra implementação independente dos 128 YAML: na diária, 32 combinações de região × preço confirmado × idas, 10 datas × 21 horários (útil, sábado, domingo, feriados nacional e de Barueri, vésperas), 64 opções do WhatsApp, folha do seletor, 19 URLs; no personal externo, 58 cartões, 380 combinações de região × situação × 19 buscas, 10 URLs. 200 links internos (200) e 91 externos. Sem erro de console. Nenhum erro de lógica.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400, axe):** nenhuma violação do axe; sem estouro; bordas de controle acima de 3:1; foco visível e ordem do Tab corretos; regiões aria-live funcionando.
+
+**Cálculos e fontes:** contagens (58 academias: 13 aceitam com condições, 45 a confirmar; 8 diárias de musculação, 17 testes), filtros, taxas (Arena 18 R$ 400, Ironberg R$ 1.000, declaração do Montinho) e comparação diária × plano (Ironberg compensa a partir de 5 idas; NitroGym, 7) refeitos à mão: iguais. Fontes conferidas: Ironberg, NitroGym, Bluefit (página de atendimento voltou a abrir), Smart Fit (Normas, item 4.3), Panobianco (SAC), CrossFit Barueri, G13, BlackSheep, SIX, Scelta, Tecfit, Fábrica Premium. Sem CREF nem CONFEF.
+
+**Corrigido:**
+- Passe diário da Smart Fit: o artigo citado nas 6 fichas ("A Smart Fit possui passe diário?") diz hoje "a partir de R$ 29,90"; o site mostrava R$ 24,90, de outro artigo que não abre (Cloudflare). Fichas, FAQ e resposta direta da diária e FAQ da página Smart Fit Barueri passam a R$ 29,90, conferido em 25/12/2026. Teste QA27.
+- Diária: "A partir de R$ …" com maiúscula no meio da FAQ; `?hora=25:99` aceito pela validação da URL (agora só 00:00 a 23:59); a conclusão "a partir de N idas, o plano compensa" agora avisa "do segundo mês em diante, sem a matrícula" quando há matrícula (Ironberg). G13 com destino de reserva (o site oferece aula gratuita). Testes QA27.
+- Personal externo: FAQ e texto de "Cadastrar" diziam "contrato com o aluno" e "algumas limitam horários", sem fonte em nenhuma ficha; agora "em algumas redes, contrato do profissional com a academia ou plano próprio para personal" (Smart Fit e Bluefit). Chip focado pelo Tab rola para dentro da faixa (antes ficava quase todo escondido a 320 px e no zoom de 200%). Link do serviço do Montinho com 24 px de altura. Parâmetro inválido (`?reg=__proto__`) sai do link. Testes QA27.
+
+**Pendente:**
+- Feriado (inclusive 25/12): todas as diárias ficam "a confirmar", até em horário que a grade de feriado deixa fechado; a página não mostra as faixas como o buscador de abertas. Melhoria, não erro.
+- "Só com preço confirmado" esconde as Smart Fit ("a partir de"): rótulo pode confundir.
+- Telefone da Bodytech Iguatemi Alphaville com DDD 21 (`bodytech-iguatemi-alphaville.yaml`): pode ser central da rede; fonte (bodytech.my.site.com) bloqueada.
+- Ironberg: ficha com "Fidelidade 12 meses R$ 399,00" e o site com Global Anual R$ 399,99 (já na lista de decisões do Renato sobre preços da Ironberg).
+- Conhecidas, sem mudança: diária grava `?modo=diaria` na carga e `?mod=` filtra disparando evento; Gaviões (403) e Ironberg sem regra de personal na fonte; link "Informação do Montinho" da Ironberg aponta para o site da unidade; nome da academia no cartão do personal externo com 23 px; build local sem `PUBLIC_WHATSAPP`.
+- Artigo "Posso fazer uma aula experimental?" da Smart Fit (de onde vem "não faz aula experimental"): bloqueado por Cloudflare.

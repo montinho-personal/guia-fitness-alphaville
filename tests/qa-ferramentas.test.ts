@@ -1017,3 +1017,26 @@ test('QA26 abertas: atalho desconhecido é ignorado; lugar do link que não é a
   assert.match(pg, /esta busca lista só academias de musculação/);
   assert.match(pg, /aria-describedby="ab-dica"/);
 });
+
+// Rodada 27 (25/12/2026): diária e aula experimental e academias que aceitam personal externo.
+test('QA27 diária: passe diário da Smart Fit segue o artigo citado (a partir de R$ 29,90) em todas as fichas e textos', () => {
+  for (const f of readdirSync('src/data/academias').filter((x) => x.startsWith('smart-fit-'))) {
+    const y = readFileSync(`src/data/academias/${f}`, 'utf8');
+    if (y.includes('Passe diário')) { assert.match(y, /valor: 'R\$ 29,90', centavos: 2990/, f); assert.doesNotMatch(y, /24,90/, f); }
+  }
+  for (const f of ['src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'src/pages/academias/smart-fit-barueri.astro']) assert.doesNotMatch(readFileSync(f, 'utf8'), /24,90/, f);
+  assert.match(readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8'), /precoTexto\(x\.o\)\.replace\(\/\^A \/, 'a '\)/);
+});
+test('QA27 personal externo: FAQ sem "contrato com o aluno"; chip focado rola para a vista; link do CTA com 24 px', () => {
+  const pg = readFileSync('src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', 'utf8');
+  assert.doesNotMatch(pg, /contrato com o aluno|limitam horários/);
+  assert.match(pg, /\.pe-chips button'\)\.forEach\(\(b\) => b\.addEventListener\('focus', \(\) => b\.scrollIntoView\(\{ inline: 'nearest'/);
+  assert.match(pg, /\.pe-cta a\{display:inline-block;min-height:24px/);
+});
+test('QA27: hora da URL só de 00:00 a 23:59; matrícula avisada na conclusão; link do personal externo limpo de parâmetro inválido', () => {
+  const av = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
+  const re = /\^\(\[01\]\\d\|2\[0-3\]\):\[0-5\]\\d\$/; assert.match(av, re);
+  const hv = /^([01]\d|2[0-3]):[0-5]\d$/; assert.ok(hv.test('23:59') && !hv.test('25:99') && !hv.test('24:00'));
+  assert.match(av, /do segundo mês em diante, sem a matrícula/);
+  assert.match(readFileSync('src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', 'utf8'), /else if \(location\.search\) history\.replaceState\(null, '', location\.pathname\)/);
+});
