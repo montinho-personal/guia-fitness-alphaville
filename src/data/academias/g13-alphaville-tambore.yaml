@@ -74,7 +74,7 @@ acesso_avulso:
   musculacao: false
   preco: { situacao: gratis }
   regras: []
-  destino: { tipo: pagina, url: 'https://g13alphaville.com.br/' }
+  destino: { tipo: reserva, url: 'https://g13alphaville.com.br/' }
   situacao: confirmada
   fonte: Site oficial da G13 Alphaville
   url: https://g13alphaville.com.br/
