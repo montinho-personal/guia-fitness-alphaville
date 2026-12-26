@@ -18,8 +18,8 @@ achados e o que foi corrigido.
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026, 25/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026, 25/12/2026 |
-| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026 |
-| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026 |
+| 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026, 26/12/2026 |
+| 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026, 26/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026 |
@@ -754,3 +754,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Ironberg: ficha com "Fidelidade 12 meses R$ 399,00" e o site com Global Anual R$ 399,99 (já na lista de decisões do Renato sobre preços da Ironberg).
 - Conhecidas, sem mudança: diária grava `?modo=diaria` na carga e `?mod=` filtra disparando evento; Gaviões (403) e Ironberg sem regra de personal na fonte; link "Informação do Montinho" da Ironberg aponta para o site da unidade; nome da academia no cartão do personal externo com 23 px; build local sem `PUBLIC_WHATSAPP`.
 - Artigo "Posso fazer uma aula experimental?" da Smart Fit (de onde vem "não faz aula experimental"): bloqueado por Cloudflare.
+
+### Rodada 28 — 26/12/2026: personal presencial ou online e qual academia combina com você (quiz refeito em 26/12)
+
+**Funcional (Playwright, build local, Pixel 7 e desktop):** quiz: 500 combinações por URL contra cálculo independente (pontos, grupos, ordem, distâncias, comparador, link de trajeto, WhatsApp), 0 divergências; 120 verificações de fluxo, teclado, "Ver mais", copiar e histórico; 66 URLs adversárias por aparelho; 394 links internos, todos 200. Presencial ou online: 41.472 combinações da regra, 430 verificações de interface, 0 falhas. Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400, axe):** sem estouro; alvos das ferramentas com 44 px ou mais; contraste de selos e chips acima do mínimo; foco e títulos em ordem; movimento reduzido respeitado. A única violação do axe era o nome do botão de vídeo.
+
+**Cálculos e fontes:** presencial ou online: 41.472 combinações pelo formulário real contra lógica reescrita, 15 casos à mão (empates e margens), faixas de preço iguais a `preco-personal.json` e à fonte. Quiz: 35 cenários, 2.834 cartões e linhas contra reimplementação a partir dos 128 YAML, 0 divergências; teto de orçamento exato conferido; "13 das 128" fichas com preço confere.
+
+**Corrigido** (testes QA28 em `tests/qa-ferramentas.test.ts`):
+- Quiz, toque duplo: o segundo toque respondia a tela seguinte (abria o resultado com TotalPass sem a pessoa responder, ou a folha do seletor). Agora qualquer clique nos 400 ms depois da troca de tela é ignorado. Prova: toque duplo com 0, 150, 250 e 350 ms avança uma tela por vez nas 7 telas.
+- Quiz, rede lenta: o aviso "O teste não carregou" ficava na tela com o teste funcionando; agora some ao carregar.
+- Quiz, `?casa=constructor` (e `toString`, `__proto__`…): mostrava "undefined" e "NaN km"; o valor agora é ignorado.
+- Quiz: "0 academias pontuam fora de …" acima do cartão da Arena 18 virou "Nenhuma academia pontua fora de …"; "Não sei o meu plano" não vem mais marcado depois de trocar Wellhub por TotalPass e voltar.
+- Quiz: a barra fixa do WhatsApp não aparece enquanto o painel de perguntas está na tela (no iPhone 13 ela cobria "Voltar" e "Continuar"; com o aviso de cookies, até 44% da tela). Atributo `data-sem-barra`.
+- Quiz: a região viva estava dentro do painel escondido no resultado; leitor de tela não ouvia "Resultado atualizado", "Link copiado" nem "6 opções a mais". Movida para fora.
+- Quiz, texto "Como o resultado é calculado" e "Como pontua": domingo sem horário na ficha conta como não atende (o texto dizia 1 ponto); 1 ponto também para Wellhub só em horários restritos; cada chip de "Para afinar" é mais um critério de 2 pontos; selo de trajeto aparece só com o ponto de casa.
+- Presencial ou online: contorno de foco invisível no resultado (#111827 sobre #111827, 1,00:1) passou a laranja; links de "Próximos passos" com 44 px.
+- Geral: aviso de cookies quebra a linha com texto ampliado (antes, uma palavra por linha a 200%); `scroll-padding-bottom` acompanha a pilha fixa (a 320 px o foco do teclado ficava atrás do aviso); fechar e botão da barra do WhatsApp com 44 px; botão do vídeo sem `aria-label` divergente do texto visível.
+
+**Pendente:**
+- Decisão do Renato: domingo sem horário na ficha (86 das 128) vale 0 ponto; o texto agora diz isso. A alternativa é valer 1, como "não publicado".
+- Academia entre 1,60 e 1,65 km aparece como "A 1,6 km" sem pontuar (arredondamento do texto; 17 pares ponto × academia).
+- Melhorias, não erros: voltar do navegador no meio do quiz sai da página; marcar um chip fecha os "Ver mais" abertos; "Mudar respostas" abre na última pergunta; só com região, o WhatsApp diz "As que mais combinaram" para 3 em ordem alfabética; `utm_*` e `#hash` somem da URL no resultado; presencial ou online não guarda o resultado ao voltar pelo navegador.
+- A 320 px com texto a 200%: estouro horizontal no bloco "Quem mantém" e na página do presencial ou online (fora do exigido pela norma).
+- Nome da academia no cartão com 27 px de altura (há "Ver ficha" com 44 px).

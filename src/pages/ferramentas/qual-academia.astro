@@ -63,7 +63,7 @@ const raioTxt = distTexto(RAIO_PADRAO);
       <p class="linha-fina">Cinco perguntas, uma por tela. O resultado mostra primeiro as academias da sua região que mais pontuaram, com o motivo de cada uma, e depois as de fora, da mais próxima para a mais distante.</p>
     </header>
 
-    <div class="painel nao-imprime qz" id="quiz" hidden>
+    <div class="painel nao-imprime qz" id="quiz" data-sem-barra hidden>
       <p class="qz-passo rotulo" id="qz-passo">Pergunta 1 de {PASSOS}</p>
       <div class="qz-barra" id="qz-barra" role="progressbar" aria-label="Andamento do teste" aria-valuemin="0" aria-valuemax={PASSOS} aria-valuenow="1" aria-valuetext={`Pergunta 1 de ${PASSOS}`}><span></span></div>
 
@@ -142,8 +142,8 @@ const raioTxt = distTexto(RAIO_PADRAO);
         <button type="button" class="btn" id="qz-continuar" hidden>Continuar <i aria-hidden="true"></i></button>
       </div>
       <p class="qz-nota">Suas respostas não saem do seu aparelho.</p>
-      <p class="sr-only" id="qz-vivo" aria-live="polite"></p>
     </div>
+    <p class="sr-only" id="qz-vivo" aria-live="polite"></p>
 
     <p class="caixa" id="qz-falha" hidden>O teste não carregou. Os mesmos critérios (região, modalidade, horário e Wellhub) estão nos filtros do <a href="/academias/">guia de academias</a>.</p>
     <section class="bloco fino" id="resultado" aria-labelledby="res-t" aria-describedby="res-resumo" tabindex="-1" hidden>
@@ -186,7 +186,7 @@ const raioTxt = distTexto(RAIO_PADRAO);
       <ConviteMontinho id="quiz-convite" oculto referencia="quiz:resultado" nivel="h3" titulo="Decidiu por uma delas? Comece com o treino certo."
         texto="O Montinho, personal trainer que mantém este guia, atende na Arena 18, em condomínios e em casa. Em outras academias, depende das regras do local: mande o seu resultado e ele diz onde consegue te acompanhar."
         botao="Enviar meu resultado ao Montinho" mensagem="Oi, Montinho! Fiz o teste de academias do Guia Fitness Alphaville. Como seria treinar com você?" />
-      <p class="qz-criterio" id="res-criterio">Como pontua: cada resposta vale até 2 pontos (2 quando a ficha confirma, 1 quando o dado não foi publicado ou está a confirmar, 0 quando não atende), a modalidade escolhida é a única exigência e o empate segue a distância de casa, quando você marca o ponto de saída, ou a ordem alfabética. A região não dá pontos: ela separa o resultado em "na sua região", por pontuação, e "fora da sua região", por distância em linha reta. Com o trajeto marcado, ficar a até {raioTxt} de casa ou do trabalho, ou no caminho com desvio de até {raioTxt}, também vale 2 pontos. Não é ranking de melhor academia: é o quanto cada ficha bate com o que você respondeu. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro no grupo em que fica, com o selo de publicidade da casa e a pontuação real, e só fica de fora quando não lista a modalidade escolhida. Nenhuma outra academia paga para aparecer. Pergunta respondida com "tanto faz" não conta.</p>
+      <p class="qz-criterio" id="res-criterio">Como pontua: cada resposta vale até 2 pontos (2 quando a ficha confirma, 1 quando o dado está a confirmar, o preço ou o horário da semana não foi publicado ou o benefício vale só em horários restritos, 0 quando não atende; domingo sem horário na ficha conta como não atende), a modalidade escolhida é a única exigência e o empate segue a distância de casa, quando você marca o ponto de saída, ou a ordem alfabética. A região não dá pontos: ela separa o resultado em "na sua região", por pontuação, e "fora da sua região", por distância em linha reta. Com o trajeto marcado, ficar a até {raioTxt} de casa ou do trabalho, ou no caminho com desvio de até {raioTxt}, também vale 2 pontos. Não é ranking de melhor academia: é o quanto cada ficha bate com o que você respondeu. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro no grupo em que fica, com o selo de publicidade da casa e a pontuação real, e só fica de fora quando não lista a modalidade escolhida. Nenhuma outra academia paga para aparecer. Pergunta respondida com "tanto faz" não conta.</p>
     </section>
     <noscript><p class="caixa">O teste precisa de JavaScript. Sem ele, os mesmos critérios (região, modalidade, horário e Wellhub) estão nos filtros do <a href="/academias/">guia de academias</a>.</p></noscript>
 
@@ -195,8 +195,8 @@ const raioTxt = distTexto(RAIO_PADRAO);
       <p>Quem pergunta qual academia escolher costuma resolver a dúvida com poucos critérios, e o teste usa os que dá para conferir nas fichas: a academia fica na região de onde você sai ou no caminho entre a casa e o trabalho, tem a modalidade que você quer, abre no horário em que você treina, publica uma mensalidade que cabe no seu orçamento e aceita o seu Wellhub ou TotalPass. Depois do resultado, dá para afinar por estacionamento e itens de acessibilidade. O que o teste não mede, como limpeza, lotação e atenção dos professores, fica para a visita. O passo a passo completo está em <a href="/guias/como-escolher-academia/">como escolher uma academia</a>.</p>
       <h2>Como o resultado é calculado</h2>
       <p>A região que você escolhe não dá pontos: ela separa o resultado em dois grupos. Em "na sua região" ficam as academias da região escolhida, em ordem de pontuação, e é dali que sai o Top 3. Em "fora da sua região" ficam as demais que pontuam, da mais próxima para a mais distante. A distância é em linha reta, a partir do ponto de saída que você marcar ou, sem ele, do centro das academias com ficha na região. Não é tempo de trajeto.</p>
-      <p>Cada uma das outras respostas vira um critério que vale até 2 pontos: 2 quando o dado da ficha confirma, 1 quando o dado não foi publicado ou está a confirmar (por exemplo, academia sem preço publicado ou com o domingo a confirmar) e 0 quando não atende. A modalidade é a única exigência: quem não a lista fica de fora. Cada cartão mostra os motivos, inclusive as ressalvas. Em caso de empate, vem antes a mais próxima de casa, se você marcou o ponto de saída; sem ele, a ordem é alfabética. Não há pesos escondidos e o teste não diz qual academia é a melhor.</p>
-      <p>O trajeto é opcional. Com o ponto de casa e o do trabalho marcados, cada cartão ganha um selo: perto de casa ou perto do trabalho (até {raioTxt} em linha reta de um dos pontos) ou no caminho (desvio de até {raioTxt}). O desvio é quanto a linha reta casa, academia, trabalho passa da linha reta casa, trabalho, e vale igual para a ida e para a volta. Ficar em um desses três casos vale 2 pontos. A busca completa por trajeto, com outras distâncias e horário, está em <a href="/ferramentas/academia-perto-de-casa-ou-do-trabalho/">academia perto de casa ou do trabalho</a>.</p>
+      <p>Cada uma das outras respostas vira um critério que vale até 2 pontos: 2 quando o dado da ficha confirma, 1 quando o dado está a confirmar ou não foi publicado (academia sem preço publicado, sem horário dos dias úteis na ficha, com o domingo a confirmar ou que aceita o Wellhub só em horários restritos) e 0 quando não atende. Domingo sem horário na ficha conta como não atende. Cada item que você marcar em "Para afinar", depois do resultado, entra como mais um critério de 2 pontos, e a pontuação máxima sobe junto. A modalidade é a única exigência: quem não a lista fica de fora. Cada cartão mostra os motivos, inclusive as ressalvas. Em caso de empate, vem antes a mais próxima de casa, se você marcou o ponto de saída; sem ele, a ordem é alfabética. Não há pesos escondidos e o teste não diz qual academia é a melhor.</p>
+      <p>O trajeto é opcional. Com o ponto de casa marcado, com ou sem o do trabalho, cada cartão ganha um selo: perto de casa ou perto do trabalho (até {raioTxt} em linha reta de um dos pontos) ou no caminho (desvio de até {raioTxt}). O desvio é quanto a linha reta casa, academia, trabalho passa da linha reta casa, trabalho, e vale igual para a ida e para a volta. Ficar em um desses três casos vale 2 pontos. A busca completa por trajeto, com outras distâncias e horário, está em <a href="/ferramentas/academia-perto-de-casa-ou-do-trabalho/">academia perto de casa ou do trabalho</a>.</p>
       <p>O Montinho Personal Trainer, que mantém o guia, não aparece entre os resultados. A Arena 18, onde ele dá aulas, aparece sempre em primeiro no grupo em que fica, marcada como destaque e publicidade da casa, com a sua pontuação real; ela só fica de fora quando não lista a modalidade escolhida.</p>
       <p>O teste usa só o que está nas fichas. Lotação não entra. A mensalidade só existe em {comPreco} das {fichas.length} fichas, por isso quem não publica preço não é eliminado: perde pontos e o cartão avisa. Trate o resultado como uma lista curta para visitar, não como veredito. Leve o <a href="/ferramentas/checklist/">checklist</a>.</p>
     </div>
@@ -211,6 +211,7 @@ const raioTxt = distTexto(RAIO_PADRAO);
       function iniciar() {
       if (iniciado || !window.otaCaminho) return;
       iniciado = true;
+      document.getElementById('qz-falha').hidden = true; // o aviso de rede lenta sai quando o teste carrega
       // Distâncias e grupos do trajeto: as mesmas funções de src/lib/caminho.ts (linha reta, raio padrão).
       var CM = window.otaCaminho, RAIO = CM.RAIO_PADRAO;
       var J = JSON.parse(document.getElementById('dados').textContent), D = J.dados, M = J.mods, N = J.passos;
@@ -226,7 +227,7 @@ const raioTxt = distTexto(RAIO_PADRAO);
       function dt(km) { return CM.distTexto(km); }
       function aDist(km) { return km < 0.05 ? 'ao lado' : 'a ' + dt(km); }
 
-      var PT = {}; J.pontos.forEach(function (p) { PT[p.id] = p; });
+      var PT = Object.create(null); J.pontos.forEach(function (p) { PT[p.id] = p; });
       var LUG = D.map(function (d) { return { id: d.id, nome: d.nome, lat: d.geo.lat, lng: d.geo.lng }; });
       // Sem ponto de saída, a distância parte do centro (média das coordenadas) das academias com ficha na região escolhida.
       var CENTRO = {};
@@ -270,11 +271,11 @@ const raioTxt = distTexto(RAIO_PADRAO);
       chipsPrecisa.forEach(function (c) { c.checked = S.precisa.indexOf(c.value) > -1; });
 
       // ---- Uma pergunta por tela ----
-      var atual = 'regiao', indo = false, atalho = false;
+      var atual = 'regiao', indo = false, atalho = false, travaAte = 0; // travaAte: o segundo toque de um toque duplo não responde a tela seguinte
       var bVoltar = $('qz-voltar'), bCont = $('qz-continuar'), passoEl = $('qz-passo'), barra = $('qz-barra');
       function rotuloCont() { bCont.firstChild.nodeValue = atual === 'trajeto' && !selCasa.value && !selTrab.value ? 'Pular ' : 'Continuar '; }
       function mostrar(passo, foco) {
-        atual = passo; indo = false;
+        atual = passo; indo = false; travaAte = Date.now() + 400;
         var t = tela(passo), n = Number(t.getAttribute('data-n')), multi = t.hasAttribute('data-multi');
         telas.forEach(function (x) { x.hidden = x !== t; });
         ops(t).forEach(function (b) {
@@ -304,9 +305,11 @@ const raioTxt = distTexto(RAIO_PADRAO);
         if (atual === 'wellhub') mostrar('agregador', true);
         else if (ORDEM.indexOf(atual) > 0) mostrar(ORDEM[ORDEM.indexOf(atual) - 1], true);
       }
+      // Toque duplo: o segundo toque cai na tela seguinte, em qualquer controle dela (opção, seletor, Continuar). Some na captura.
+      quiz.addEventListener('click', function (e) { if (Date.now() < travaAte) { e.stopPropagation(); e.preventDefault(); } }, true);
       quiz.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('.qz-op') : null;
-        if (!b || indo) return;
+        if (!b || indo || Date.now() < travaAte) return;
         var v = b.getAttribute('data-v'), t = tela(atual);
         if (t.hasAttribute('data-multi')) {
           var i = S[atual].indexOf(v);
@@ -315,12 +318,13 @@ const raioTxt = distTexto(RAIO_PADRAO);
           return;
         }
         S[atual] = v; resp[atual] = true;
-        if (atual === 'agregador' && v !== 'wellhub') S.wellhub = '';
+        if (atual === 'agregador' && v !== 'wellhub') { S.wellhub = ''; resp.wellhub = false; }
         ops(t).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         indo = true; setTimeout(avancar, 140); // deixa a escolha aparecer marcada antes de trocar de tela
       });
       [selCasa, selTrab].forEach(function (s) { s.addEventListener('change', rotuloCont); });
       bCont.addEventListener('click', function () {
+        if (Date.now() < travaAte) return;
         if (atual === 'trajeto') {
           fixarTrajeto(selCasa.value, selTrab.value);
           if (atalho) { atalho = false; calcular(true); return; } // veio do resultado só para marcar o ponto de saída
@@ -548,7 +552,7 @@ const raioTxt = distTexto(RAIO_PADRAO);
         blocoFora.hidden = !nFora;
         if (nFora) {
           var nF = F.length + (destF && pontua(destF) ? 1 : 0);
-          $('res-fora-nota').textContent = nF + (K ? (nF === 1 ? ' academia pontua' : ' academias pontuam') : (nF === 1 ? ' academia com ficha fica' : ' academias com ficha ficam')) + ' fora de ' + regT + '. ' +
+          $('res-fora-nota').textContent = (nF === 0 ? 'Nenhuma academia pontua' : nF + (K ? (nF === 1 ? ' academia pontua' : ' academias pontuam') : (nF === 1 ? ' academia com ficha fica' : ' academias com ficha ficam'))) + ' fora de ' + regT + '. ' +
             (A ? 'Distância em linha reta a partir de ' + A.nome + ', o ponto de saída que você marcou.' : 'Distância em linha reta a partir do centro das academias com ficha em ' + regT + '; marque um ponto de saída para uma distância mais exata.') +
             ' Não é tempo de trajeto.' + (destF ? ' O primeiro cartão é o destaque da casa, fora da ordem de distância.' : '');
           $('res-marcar').hidden = !!A;

@@ -8,7 +8,7 @@ const { id, titulo, pagina, comFoto = true } = Astro.props;
 ---
 <div class="vc" data-vc={id} data-titulo={titulo} data-ref={pagina}>
   {comFoto && <Image src={capa} alt="Montinho, personal trainer, na sala de musculação" widths={[340, 680]} sizes="340px" loading="lazy" decoding="async" />}
-  <button type="button" class="vc-btn" aria-label={`Assistir ao vídeo: ${titulo}`}>
+  <button type="button" class="vc-btn">
     <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
     <span class="vc-t">{titulo}</span>
     <span class="vc-n">Toque para assistir · abre o player do YouTube</span>

@@ -233,9 +233,9 @@ footer li{margin:5px 0}
 footer .nota{color:var(--cinza);max-width:34em;font-size:15px;margin-top:12px}
 
 /* consentimento */
-.consent{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:var(--cartao);border:1.5px solid var(--tinta);border-radius:12px;padding:8px 10px 8px 12px;box-shadow:3px 3px 0 var(--tinta);max-width:640px;font-size:13.5px;line-height:1.35;display:flex;align-items:center;gap:10px}
+.consent{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:var(--cartao);border:1.5px solid var(--tinta);border-radius:12px;padding:8px 10px 8px 12px;box-shadow:3px 3px 0 var(--tinta);max-width:640px;font-size:13.5px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .consent[hidden]{display:none}
-.consent p{margin:0;flex:1;min-width:0}
+.consent p{margin:0;flex:1 1 170px;min-width:0}
 .consent .acoes{display:flex;gap:6px;flex:none}
 .consent .btn.peq{padding:8px 12px;font-size:13.5px;min-height:44px}
 .limite-fora{display:none!important}
