@@ -1089,3 +1089,47 @@ test('P5 busca: tolera erro de digitação e aceita um termo faltando quando o o
   assert.equal(buscar(itens, 'gavioes').length, 1);
   assert.equal(buscar(itens, 'xyzabc').length, 0);
 });
+
+// Rodada 28 (26/12/2026): quiz e teste presencial ou online, no celular e com leitor de tela.
+test('QA28: barra não cobre o quiz, aviso de cookies quebra linha, foco e região viva visíveis', () => {
+  const b = readFileSync('src/components/BarraWhatsapp.astro', 'utf8');
+  const q = readFileSync('src/pages/ferramentas/qual-academia.astro', 'utf8');
+  const p = readFileSync('src/pages/ferramentas/personal-presencial-ou-online.astro', 'utf8');
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  // A barra sai enquanto o quiz (uma pergunta por tela) está na tela.
+  assert.match(q, /id="quiz" data-sem-barra/);
+  assert.match(b, /rolou && !fechada && !conviteNaTela && !ferramentaNaTela/);
+  assert.match(b, /\[data-sem-barra\]/);
+  // O foco do teclado não para atrás da pilha fixa.
+  assert.match(b, /scrollPaddingBottom/);
+  // A região viva fica fora do painel que some no resultado.
+  const fimQuiz = q.indexOf('<p class="qz-nota">'), vivo = q.indexOf('id="qz-vivo"'), res = q.indexOf('id="resultado"');
+  assert.ok(fimQuiz > 0 && vivo > fimQuiz && vivo < res);
+  assert.match(q.slice(fimQuiz, vivo), /<\/div>\s*<p class="sr-only"/);
+  // Contorno de foco visível sobre o fundo escuro do resultado.
+  assert.doesNotMatch(p, /\.po-res a:focus-visible[^}]*outline: 3px solid #111827/);
+  // Aviso de cookies quebra a linha com texto ampliado; botões da barra com 44 px.
+  assert.match(css, /\.consent\{[^}]*flex-wrap:wrap/);
+  assert.match(b, /\.barra-wa-fechar \{[^}]*width: 44px; height: 44px/);
+  assert.match(b, /\.barra-wa-btn \{[^}]*min-height: 44px/);
+  // O botão do vídeo tem como nome o texto visível.
+  assert.doesNotMatch(readFileSync('src/components/VideoClique.astro', 'utf8'), /class="vc-btn" aria-label/);
+  // O texto do critério descreve o que o código faz.
+  assert.match(q, /Domingo sem horário na ficha conta como não atende/);
+  assert.match(q, /entra como mais um critério de 2 pontos/);
+});
+
+test('QA28: quiz ignora o segundo toque de um toque duplo, some com o aviso de rede lenta e recusa ponto inválido', () => {
+  const q = readFileSync('src/pages/ferramentas/qual-academia.astro', 'utf8');
+  assert.match(q, /travaAte = Date\.now\(\) \+ 400/);
+  assert.match(q, /if \(!b \|\| indo \|\| Date\.now\(\) < travaAte\) return/);
+  assert.match(q, /bCont\.addEventListener\('click', function \(\) \{\s*if \(Date\.now\(\) < travaAte\) return/);
+  assert.match(q, /if \(Date\.now\(\) < travaAte\) \{ e\.stopPropagation\(\); e\.preventDefault\(\); \} \}, true\)/);
+  assert.match(q, /iniciado = true;\s*document\.getElementById\('qz-falha'\)\.hidden = true/);
+  // ?casa=constructor não pode achar propriedade herdada de objeto.
+  assert.match(q, /var PT = Object\.create\(null\)/);
+  const PT = Object.create(null) as Record<string, unknown>;
+  assert.equal(PT['constructor'], undefined); assert.equal(PT['toString'], undefined);
+  assert.match(q, /nF === 0 \? 'Nenhuma academia pontua'/);
+  assert.match(q, /S\.wellhub = ''; resp\.wellhub = false;/);
+});

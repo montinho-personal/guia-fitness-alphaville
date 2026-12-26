@@ -32,9 +32,9 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
   .barra-wa-topo p { margin: 0; display: grid; flex: 1; }
   .barra-wa-topo strong { font: 700 16px/1.25 var(--display); }
   .barra-wa-topo span { font-size: 13px; opacity: .8; display: none; }
-  .barra-wa-fechar { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  .barra-wa-fechar { flex: none; width: 44px; height: 44px; margin: -6px -8px -6px 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
   .barra-wa-fechar:hover, .barra-wa-fechar:focus-visible { background: rgba(255, 255, 255, .12); }
-  .barra-wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: #25D366; color: #0B2A17; font: 700 16px/1.2 var(--display); text-decoration: none; }
+  .barra-wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 10px; background: #25D366; color: #0B2A17; font: 700 16px/1.2 var(--display); text-decoration: none; }
   .barra-wa-btn:hover { background: #1fbd5a; }
   @media (min-width: 760px) {
     .barra-wa-in { grid-template-columns: 1fr auto; align-items: center; }
@@ -52,15 +52,18 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
   if (barra && !fechadaRecente()) {
     const consent = document.getElementById('consent');
     const ev = (n: string, d: Record<string, string> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
-    let rolou = false, fechada = false, conviteNaTela = false, vista = false;
+    let rolou = false, fechada = false, conviteNaTela = false, ferramentaNaTela = false, vista = false;
     // A barra convive com o aviso de cookies: o aviso sobe para cima dela, em vez de a barra esperar a resposta.
     const ajustar = () => {
       const h = barra.hidden ? 0 : barra.offsetHeight;
       document.body.style.paddingBottom = h ? `${h}px` : '';
       if (consent) consent.style.bottom = h ? `${h + 12}px` : '';
+      // O foco do teclado não pode parar atrás da pilha fixa (barra + aviso de cookies).
+      const pilha = h + (consent && !consent.hidden ? consent.offsetHeight + 24 : 0);
+      document.documentElement.style.scrollPaddingBottom = pilha > 186 ? `${pilha + 24}px` : '';
     };
     const atualizar = () => {
-      const mostrar = rolou && !fechada && !conviteNaTela;
+      const mostrar = rolou && !fechada && !conviteNaTela && !ferramentaNaTela;
       if (barra.hidden === !mostrar) return;
       barra.hidden = !mostrar; ajustar();
       if (mostrar && !vista) { vista = true; ev('barra_whatsapp_vista', { ref: barra.querySelector<HTMLElement>('[data-ref]')?.dataset.ref || '' }); }
@@ -73,6 +76,9 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
       const visiveis = new Set<Element>();
       const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); }); conviteNaTela = visiveis.size > 0; atualizar(); }, { threshold: 0.6 });
       document.querySelectorAll('main a[href*="wa.me"]').forEach((a) => io.observe(a));
+      // Enquanto um formulário de uma pergunta por tela está em uso, a barra não cobre os botões dele.
+      const io2 = new IntersectionObserver((es) => { ferramentaNaTela = es.some((e) => e.isIntersecting); atualizar(); });
+      document.querySelectorAll('[data-sem-barra]').forEach((el) => io2.observe(el));
     }
     barra.querySelector('.barra-wa-fechar')?.addEventListener('click', () => {
       fechada = true; atualizar();
