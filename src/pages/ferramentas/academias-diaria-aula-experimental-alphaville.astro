@@ -65,11 +65,6 @@ const dataBR = (d: Date) => dataLonga(d);
       <p class="linha-fina">Treinar hoje pagando só uma diária, ou experimentar antes de assinar: o que está incluído, o preço, quando dá para entrar e como reservar, com o canal oficial de cada academia.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 29,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
-    </div>
-
     <p id="av-anuncio" class="so-leitor" aria-live="polite"></p>
     <div class="av-modos nao-imprime" role="group" aria-label="O que você quer fazer">
       <button type="button" data-modo="diaria" aria-pressed="true">Quero treinar hoje</button>
@@ -89,6 +84,10 @@ const dataBR = (d: Date) => dataLonga(d);
         <label class="av-check"><input type="checkbox" name="preco"> Só com preço confirmado</label>
       </form>
       <p class="av-resumo" id="av-resumo" aria-live="polite" tabindex="-1">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 29,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
+    </div>
       <ul class="av-lista" id="av-lista-diaria">
         {ordem(diariasMusc).map(({ a, o, k }) => {
           const m = mensalDe(a);
@@ -171,6 +170,7 @@ const dataBR = (d: Date) => dataLonga(d);
       <p class="av-nota">Até a conferência, nenhuma academia com ficha no guia publica aula experimental de musculação própria. Na Arena 18, a aula experimental de musculação é o atendimento do Montinho, que mantém este guia: é publicidade da casa. As diárias acima também servem para testar a sala de musculação.</p>
       <p><a class="link-forte" href="/ferramentas/checklist/" data-evento="clique_ferramenta" data-ref="checklist:experimental">Abrir checklist de visita</a></p>
     </section>
+
 
     <div class="prosa">
       <h2>Como comprar uma diária</h2>
@@ -333,4 +333,7 @@ const dataBR = (d: Date) => dataLonga(d);
   .av .av-montinho .av-nota { color: #cfd5df; font-size: 13px; margin-bottom: 0; }
   .av .av-wa { display: flex; justify-content: center; margin-top: 12px; background: #25D366; color: #0b2b17; border-color: #25D366; font-weight: 700; min-height: 48px; text-align: center; }
   .av .av-sec[hidden] { display: none; }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .av .resposta { margin: 4px 0 8px; }
+  @media (max-width: 599px) { .av .cab-pag { padding: 16px 0 14px; } .av .cab-pag .rotulo { margin-bottom: 8px; } .av .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

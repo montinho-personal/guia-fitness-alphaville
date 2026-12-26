@@ -47,11 +47,6 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <p class="linha-fina">Escolha a categoria para ver a carga oficial de cada estação. Depois, diga a sua meta e o seu ritmo de corrida: a calculadora mostra quanto tempo sobra para cada estação e a hora do relógio em cada trecho.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>O Hyrox tem 8 corridas de 1 km, cada uma seguida de uma estação. No Open masculino, os trenós pesam {om.push} (empurrar) e {om.pull} (puxar), o Farmers Carry usa {om.farmers}, o saco pesa {om.lunges} e a bola {om.wall}. No Open feminino: {of.push}, {of.pull}, {of.farmers}, {of.lunges} e {of.wall}. Para o tempo, a conta é corrida mais estações: a 6:00 por km, a corrida leva {porExtenso(ex.corridaTotal)}, e uma meta de 1h30min deixa {relogio(ex.mediaEstacao)} em média por estação.</p>
-    </div>
-
     <form class="hx-form nao-imprime" id="hx-form" aria-label="Calculadora do Hyrox" novalidate autocomplete="off">
       <fieldset class="hx-bloco">
         <legend><span class="hx-n">1</span> Sua categoria</legend>
@@ -133,6 +128,11 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <p class="hx-mt-bts"><a class="btn hx-wa" id="hx-wa2" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="calculadora-hyrox:bloco">Falar com o Montinho no WhatsApp</a>
         <a href={linkMontinho('/preparacao-para-hyrox', 'bloco', 'calculadora-hyrox')} rel="nofollow" data-evento="clique_montinho" data-ref="calculadora-hyrox">Ver como funciona a preparação</a></p>
     </aside>
+
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>O Hyrox tem 8 corridas de 1 km, cada uma seguida de uma estação. No Open masculino, os trenós pesam {om.push} (empurrar) e {om.pull} (puxar), o Farmers Carry usa {om.farmers}, o saco pesa {om.lunges} e a bola {om.wall}. No Open feminino: {of.push}, {of.pull}, {of.farmers}, {of.lunges} e {of.wall}. Para o tempo, a conta é corrida mais estações: a 6:00 por km, a corrida leva {porExtenso(ex.corridaTotal)}, e uma meta de 1h30min deixa {relogio(ex.mediaEstacao)} em média por estação.</p>
+    </div>
 
     <div class="prosa">
       {grupos.map((g) => (
@@ -385,4 +385,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
   .hx [aria-invalid=true]{border-color:#B42318;border-width:2px}
   .hx .hx-erro{margin:8px 0 0}
   .hx .hx-ests .hx-erro { grid-column: 1 / -1; margin: 0; }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .hx .resposta { margin: 28px 0 8px; }
+  @media (max-width: 599px) { .hx .cab-pag { padding: 16px 0 14px; } .hx .cab-pag .rotulo { margin-bottom: 8px; } .hx .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

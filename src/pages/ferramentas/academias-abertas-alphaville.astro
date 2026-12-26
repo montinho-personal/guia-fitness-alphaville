@@ -91,11 +91,6 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       <p class="linha-fina">Diga o dia, a hora em que você chega e quanto tempo vai treinar. A lista mostra só as academias de musculação que ficam abertas até o fim do seu treino, com a fonte do horário.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>Aos domingos, {domingo.length} academias de musculação com ficha no guia têm horário publicado, a maioria das 8h às 14h. {maisTarde.length ? <>Fecham mais tarde: {maisTarde.map((x) => `${x.nome}, até ${fechaDia(x, 'dom')}`).join('; ')}. </> : null}{h24todos.length ? <>Com 24 horas confirmadas nos sete dias, só a {lista(h24todos)}.</> : null} {h24parcial.map((x) => <>A {x.nome} funciona 24 horas {diasTexto(x.d24)}; o domingo está a confirmar. </>)}</p>
-    </div>
-
     <form class="ab-form nao-imprime" id="ab-form" aria-label="Buscar academias abertas">
       <fieldset class="ab-atalhos">
         <legend class="rotulo">Atalhos</legend>
@@ -112,6 +107,10 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       <p class="ab-dica" id="ab-dica">Só com a data, você vê o horário de cada academia naquele dia. Com a hora, o buscador confere se dá tempo de terminar o treino.</p>
       <button class="btn" type="submit">Ver academias abertas <i aria-hidden="true"></i></button>
     </form>
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>Aos domingos, {domingo.length} academias de musculação com ficha no guia têm horário publicado, a maioria das 8h às 14h. {maisTarde.length ? <>Fecham mais tarde: {maisTarde.map((x) => `${x.nome}, até ${fechaDia(x, 'dom')}`).join('; ')}. </> : null}{h24todos.length ? <>Com 24 horas confirmadas nos sete dias, só a {lista(h24todos)}.</> : null} {h24parcial.map((x) => <>A {x.nome} funciona 24 horas {diasTexto(x.d24)}; o domingo está a confirmar. </>)}</p>
+    </div>
 
     <section class="bloco fino" aria-labelledby="ab-res-t" id="ab-res">
       <div class="cab"><h2 id="ab-res-t">Abertas aos domingos</h2></div>
@@ -135,6 +134,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       </details>
       <noscript><p class="caixa">Sem JavaScript, a lista acima mostra a grade de domingo. Os horários de cada dia estão na ficha de cada academia.</p></noscript>
     </section>
+
 
     <div class="prosa">
       <h2>Academias 24 horas: o que está confirmado</h2>
@@ -346,4 +346,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
   .ab .ab-filtro button { min-height: 44px; margin-left: 6px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
   .ab .ab-filtro button:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .ab .ab-ajustes button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111827; background: #fff; font: inherit; cursor: pointer; }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .ab .resposta { margin: 4px 0 8px; }
+  @media (max-width: 599px) { .ab .cab-pag { padding: 16px 0 14px; } .ab .cab-pag .rotulo { margin-bottom: 8px; } .ab .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

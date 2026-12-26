@@ -39,11 +39,6 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       <p class="linha-fina">Marque os equipamentos da academia do prédio ou de casa. O simulador mostra quais movimentos dá para treinar, o que falta e como dividir a semana.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>Uma academia de condomínio com halteres, banco e um aparelho de cardio já permite treinar o corpo inteiro. Pense em seis grupos de movimento: empurrar, puxar, agachar, levantar do chão, abdômen e cardio. Só com halteres, os quatro grupos de força (empurrar, puxar, agachar e levantar do chão) e o abdômen ficam cobertos. Sem equipamento nenhum, o único que não tem saída é puxar, que trabalha as costas. O que costuma limitar primeiro é a carga para as pernas.</p>
-    </div>
-
     <form class="tc-form nao-imprime" id="tc-form" aria-label="Simulador de treino no condomínio">
       <fieldset class="tc-bloco">
         <legend><span class="tc-n">1</span> O que tem no espaço?</legend>
@@ -109,6 +104,11 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       <p class="tc-mt-bts"><a class="btn tc-wa" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Montinho! Vi o simulador de treino em condomínio no Guia Fitness Alphaville e quero saber como funciona o atendimento no meu condomínio.')}`} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="treino-condominio:bloco">Falar com o Montinho no WhatsApp</a>
         <a href={link('preco', { formato: 'condominio' })} data-evento="clique_ferramenta" data-ref="preco:treino-condominio">Ver a faixa de preço de personal em condomínio</a></p>
     </aside>
+
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>Uma academia de condomínio com halteres, banco e um aparelho de cardio já permite treinar o corpo inteiro. Pense em seis grupos de movimento: empurrar, puxar, agachar, levantar do chão, abdômen e cardio. Só com halteres, os quatro grupos de força (empurrar, puxar, agachar e levantar do chão) e o abdômen ficam cobertos. Sem equipamento nenhum, o único que não tem saída é puxar, que trabalha as costas. O que costuma limitar primeiro é a carga para as pernas.</p>
+    </div>
 
     <div class="prosa">
       <h2>O que dá para fazer com cada equipamento</h2>
@@ -293,4 +293,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
   @media (min-width: 720px) { .tc .tc-cob { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tc .tc-sem { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .tc .tc-mt-bts { grid-template-columns: auto 1fr; align-items: center; gap: 18px; } .tc .tc-wa { display: inline-flex; padding-left: 22px; padding-right: 22px; } }
   @media (min-width: 1000px) { .tc .tc-cob { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media print { .tc .tc-res { background: #fff; color: #000; padding: 0; } .tc .tc-res h2, .tc .tc-res h3, .tc .tc-c-t strong, .tc .tc-d strong { color: #000; } .tc .tc-c, .tc .tc-d, .tc .tc-av, .tc .tc-aviso { background: #fff; border: 1px solid #999; } .tc .tc-c small, .tc .tc-c-t span, .tc .tc-d li span { color: #333 !important; } .tc .resposta, .tc .prosa, .tc .perguntas, .tc .leia-tambem, .tc .cab-pag .linha-fina { display: none; } }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .tc .resposta { margin: 28px 0 8px; }
+  @media (max-width: 599px) { .tc .cab-pag { padding: 16px 0 14px; } .tc .cab-pag .rotulo { margin-bottom: 8px; } .tc .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } .tc .tc-form { margin-top: 12px; } }
 </style>
