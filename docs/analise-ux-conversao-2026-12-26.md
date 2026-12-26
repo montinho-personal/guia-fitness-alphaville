@@ -222,3 +222,13 @@ Três ganhos possíveis:
 - `/sobre/` e política editorial: saiu "no máximo uma vez por página" e "não publicamos depoimentos"; entrou o que vale hoje (toda chamada identificada; relatos só na vitrine do Montinho).
 - Ferramenta de diária: a nota agora diz que a aula experimental é grátis.
 - Continua dependendo do Renato: foto de rosto melhor (a atual é um recorte), números ("+20 anos", "−40 kg", "100+ alunos"), roteiro da primeira aula e tempo de resposta, nota do Google, troca da foto no guia de personal feminino.
+
+**Pacote 5 — feito em 26/12/2026** (o Renato disse "pode seguir para o pacote 5"):
+- Busca: tolera erro de digitação ("crosfit", "pilatis"); com dois termos ou mais, um pode faltar se o outro está no título ("ironberg diária" acha a ficha); fichas indexadas com "preço", "diária" e "horário" quando têm o dado; ferramentas com a etiqueta "Ferramenta".
+- Vídeo sob clique (`VideoClique.astro`): capa local com botão; o YouTube só é chamado depois do toque. Política de privacidade ajustada.
+- Fontes: as duas fontes latinas pré-carregadas.
+- Quiz "Qual academia": uma pergunta por tela (região, modalidade, horário, orçamento, agregador), Top 3 por pontuação com motivos e ressalvas, "Comparar as 3", link do resultado. Empate segue ordem alfabética (os testes antigos exigem); a Arena 18 segue em primeiro com o selo.
+- Calculadora Hyrox: transições visíveis (começam em 0:00, sem padrão inventado), km/h da esteira ao lado do ritmo, tempo próprio por estação aberto, aviso com números quando não cabe na meta.
+- Treino no condomínio: corrigidos dois defeitos (barra fixa marcada não entrava; barra com suporte não entrava no agachamento); "Marcou e não entrou na semana" com o motivo; sessão curta; halter mais pesado só na mensagem do WhatsApp.
+- Para o Renato decidir: no quiz, se a região vira exigência e como desempatar; no condomínio, agachamento com barra no dia 1 e o que a sessão curta corta (hoje sai o último movimento, em geral abdômen e cardio); rótulo "Transições (Roxzone)" no Hyrox.
+- Não atualizado: docs/calculadora-hyrox.md, docs/treino-condominio.md e o texto de `src/lib/ferramentas.ts` que ainda diz "o teste filtra".

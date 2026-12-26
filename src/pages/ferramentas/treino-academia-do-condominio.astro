@@ -63,6 +63,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
           <div class="tc-ops tc-curto" role="radiogroup" aria-labelledby="tc-exp-r">
             <label class="tc-op"><input type="radio" name="exp" value="comecando" checked><span><b>Estou começando</b></span></label>
             <label class="tc-op"><input type="radio" name="exp" value="treina"><span><b>Já treino</b></span></label></div></div>
+        <div class="tc-grupo"><span class="rotulo" id="tc-ses-r">Tempo por sessão</span>
+          <div class="tc-ops tc-curto" role="radiogroup" aria-labelledby="tc-ses-r" aria-describedby="tc-ses-a">
+            <label class="tc-op"><input type="radio" name="sessao" value="completa" checked><span><b>Sessão completa</b><small>todos os movimentos do dia</small></span></label>
+            <label class="tc-op"><input type="radio" name="sessao" value="curta"><span><b>Sessão curta</b><small>sem o último movimento do dia</small></span></label></div>
+          <p class="tc-ajuda" id="tc-ses-a">A sessão curta não monta outro treino: tira o último movimento de cada dia que tem 3 ou mais e mostra o que saiu. O simulador não calcula minutos.</p></div>
+        <label class="campo tc-halter" id="tc-halter-c" hidden><span class="rotulo">Halter mais pesado, em kg (opcional)</span>
+          <input id="tc-halter" name="halter" type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="Ex.: 20"><small id="tc-halter-a">Só vai na mensagem para o Montinho. O simulador não calcula nem indica carga.</small></label>
         <div class="campos c2">
           <label class="campo"><span class="rotulo">Onde</span><select name="local" id="tc-local"><option value="condominio">Na academia do condomínio</option><option value="casa">Em casa</option></select></label>
           <label class="campo"><span class="rotulo">Região (opcional)</span><select name="regiao" id="tc-regiao"><option value="">Prefiro não dizer</option>{LOCAIS.map(([n]) => <option value={n}>{n}</option>)}</select></label>
@@ -83,6 +90,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       <div id="tc-ajuda"></div>
       <h3>Como dividir a semana</h3>
       <div class="tc-sem" id="tc-sem"></div>
+      <div id="tc-notas"></div>
       <p class="tc-aviso">Isto mostra o que o espaço permite, não é um treino prescrito para você. Carga, séries, repetições e a escolha final dos exercícios dependem do seu nível, do seu objetivo e de como o seu corpo responde: é o que um profissional ajusta.</p>
       <aside class="tc-mt nao-imprime" aria-labelledby="tc-mt-t">
         <span class="rotulo">Atendimento do Montinho Personal Trainer · publicidade da casa</span>
@@ -119,6 +127,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
 
       <h2>Como dividir a semana</h2>
       <p>Com 2 ou 3 dias, o simulador sugere treinar o corpo inteiro em cada dia. Com 3 dias, os grupos de força se repetem na semana. Com 2, só empurrar e puxar aparecem duas vezes; agachar, levantar do chão, abdômen e cardio entram uma vez cada, então faltar um dia tira algum deles da semana. Com 4 ou 5, ele alterna parte de cima e pernas, e no de 5 reserva um dia para o cardio. É um esqueleto, não uma prescrição: a ordem, a carga e o volume mudam conforme o seu nível e o seu objetivo.</p>
+      <p>O simulador alterna os exercícios possíveis de cada grupo e confere se todo equipamento que você marcou aparece em algum dia. Quando um deles fica de fora, ele entra no lugar de um exercício cujo equipamento já aparece em outro dia. Se mesmo assim não entrar, o resultado diz qual ficou de fora e por quê: o exercício pede outro equipamento junto, há opção com carga para o mesmo movimento, ou a semana não tem vaga. A opção "sessão curta" não cria outro treino: tira o último movimento de cada dia que tem 3 ou mais e mostra o que saiu.</p>
 
       <h2>Quando a academia do prédio não basta</h2>
       <p>Três sinais: os pesos ficaram leves e as adaptações acabaram; o espaço vive cheio no único horário em que você pode; ou você quer uma modalidade que o prédio não tem, como natação, lutas ou aula coletiva. Nesses casos, dá para manter parte do treino no condomínio e complementar fora. Para escolher, use o <a href="/ferramentas/qual-academia/" data-evento="clique_ferramenta" data-ref="teste:treino-condominio">teste de qual academia combina com você</a>, veja <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:treino-condominio">onde dá para treinar com diária</a>, sem matrícula, e compare o gasto na <a href="/ferramentas/custo-para-treinar-em-alphaville/" data-evento="clique_ferramenta" data-ref="custo:treino-condominio">calculadora de custo</a>, que tem a opção de treinar no condomínio.</p>
@@ -139,7 +148,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
 
   <script type="application/json" id="tc-dados" set:html={JSON.stringify({ whats: WHATSAPP, slugs: Object.fromEntries(LOCAIS) })}></script>
   <script>
-    import { avaliar, mensagemCondominio, DIAS_OK, NIVEL_ROTULO, NOME_PADRAO, NOME_EQUIP, PADROES, type EquipId, type PadraoId } from '../../lib/treinoCondominio';
+    import { avaliar, mensagemCondominio, lerKg, DIAS_OK, NIVEL_ROTULO, NOME_PADRAO, NOME_EQUIP, PADROES, type EquipId, type PadraoId } from '../../lib/treinoCondominio';
     const J = JSON.parse(document.getElementById('tc-dados')!.textContent!) as { whats: string; slugs: Record<string, string> };
     const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -147,32 +156,45 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
     const TREINA = Object.fromEntries(PADROES.map((p) => [p.id, p.treina])) as Record<PadraoId, string>;
     const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
     let iniciou = false;
+    // Halter mais pesado: o campo só aparece com "Halteres" marcado e só serve para a mensagem do WhatsApp.
+    const halterC = $('tc-halter-c'), halter = $<HTMLInputElement>('tc-halter'), halterA = $('tc-halter-a');
+    const HALTER_A = halterA.textContent!;
+    const temHalter = () => !!f.querySelector<HTMLInputElement>('input[name="eq"][value="halteres"]')?.checked;
+    const halterKg = () => { halterC.hidden = !temHalter(); const v = halter.value.trim(), kg = temHalter() && v ? lerKg(v) : null; const ruim = temHalter() && !!v && kg === null;
+      halterA.textContent = ruim ? 'Não entendi esse peso. Use só o número, em kg, como 20 ou 12,5. Do jeito que está, ele não vai na mensagem.' : HALTER_A;
+      if (ruim) halter.setAttribute('aria-invalid', 'true'); else halter.removeAttribute('aria-invalid'); return kg; };
     // Resultado na tela acompanha o formulário: mudou um campo, recalcula (sem rolar nem mover o foco).
     f.addEventListener('change', () => { if (!iniciou) { iniciou = true; ev('treino_condominio_inicio'); } if (!res.hidden) { calcular(false); $('tc-anuncio').textContent = `Resultado atualizado: ${$('tc-res-t').textContent}`; } });
 
     function calcular(rolar: boolean) {
       const fd = new FormData(f), eq = fd.getAll('eq').map(String) as EquipId[], dias = Number(fd.get('dias')), exp = String(fd.get('exp')) as 'comecando' | 'treina';
       const local = String(fd.get('local')) as 'condominio' | 'casa', regiao = String(fd.get('regiao') || '');
-      const r = avaliar(eq, dias, exp);
+      const curta = fd.get('sessao') === 'curta', kg = halterKg();
+      const r = avaliar(eq, dias, exp, { curta });
       res.dataset.v = r.veredito;
       $('tc-res-t').textContent = r.titulo; $('tc-resumo').textContent = r.resumo;
       $('tc-cob').innerHTML = r.cobertura.map((c) => `<div class="tc-c" data-n="${c.nivel}"><div class="tc-c-t"><strong>${NOME_PADRAO[c.padrao]}</strong><span>${NIVEL_ROTULO[c.nivel]}</span></div><small>${TREINA[c.padrao]}</small>${c.exercicios.length ? `<ul>${c.exercicios.slice(0, 3).map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p>Nenhum exercício possível com o que você marcou.</p>'}</div>`).join('');
       $('tc-avisos').innerHTML = r.avisos.map((a) => `<p class="tc-av">${a}</p>`).join('');
       $('tc-ajuda').innerHTML = r.ajuda.length ? `<h3>O que mais ajudaria ${local === 'casa' ? 'ter em casa' : 'pedir ao condomínio'}</h3><ul class="tc-aj">${r.ajuda.map((a) => `<li><strong>${NOME_EQUIP[a.id]}</strong>: melhora ${lista(a.melhora.map((p) => NOME_PADRAO[p].toLowerCase()))}.</li>`).join('')}</ul>` : '';
-      $('tc-sem').innerHTML = r.semana.map((d) => `<div class="tc-d"><strong>${d.nome}</strong><ul>${d.itens.map((i) => `<li><span>${NOME_PADRAO[i.padrao]}</span>${i.exercicio ?? '<em>sem equipamento para este movimento</em>'}</li>`).join('')}</ul></div>`).join('');
+      $('tc-sem').innerHTML = r.semana.map((d) => `<div class="tc-d"><strong>${d.nome}</strong><ul>${d.itens.map((i) => `<li${i.cortado ? ' class="tc-cortado"' : ''}><span>${NOME_PADRAO[i.padrao]}${i.cortado ? ' · cortado na sessão curta' : ''}</span>${i.cortado ? `<s>${i.exercicio ?? 'sem equipamento para este movimento'}</s>` : i.exercicio ?? '<em>sem equipamento para este movimento</em>'}</li>`).join('')}</ul></div>`).join('');
+      const notas: string[] = [];
+      if (r.curta) notas.push(`<p class="tc-av"><strong>Sessão curta.</strong> ${r.cortados.length ? `Saiu o último movimento de cada dia com 3 ou mais; ${r.cortados.length === 1 ? 'ele aparece riscado' : 'eles aparecem riscados'} acima.` : 'Nenhum dia tem 3 movimentos ou mais, então nada foi cortado.'}${r.saemDaSemana.length ? ` Com o corte, ${lista(r.saemDaSemana.map((p) => NOME_PADRAO[p].toLowerCase()))} ${r.saemDaSemana.length > 1 ? 'não aparecem' : 'não aparece'} em nenhum dia da semana.` : ''} É a mesma lista com o fim cortado, não um treino novo.</p>`);
+      if (r.fora.length) notas.push(`<h3>Marcou e não entrou na semana</h3><ul class="tc-aj">${r.fora.map((x) => `<li>${x.detalhe}</li>`).join('')}</ul>`);
+      $('tc-notas').innerHTML = notas.join('');
       const slug = J.slugs[regiao];
       const prox: string[] = [];
       if (r.veredito !== 'completo') prox.push('<a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:treino-condominio-res">Complementar com diária em uma academia, sem matrícula</a>');
       prox.push(`<a href="/ferramentas/calculadora-preco-personal-alphaville/?formato=${local === 'casa' ? 'domicilio' : 'condominio'}" data-evento="clique_ferramenta" data-ref="preco:treino-condominio-res">Ver a faixa de preço de personal ${local === 'casa' ? 'em casa' : 'em condomínio'}</a>`);
       prox.push(`<a href="/guias/personal-trainer-${local === 'casa' ? 'a-domicilio' : 'em-condominio'}-${slug ?? 'alphaville'}/">Personal ${local === 'casa' ? 'em casa' : 'em condomínio'}${regiao ? ` ${regiao === 'Tamboré' ? 'no' : regiao === 'Aldeia da Serra' ? 'na' : 'em'} ${regiao}` : ''}: o que conferir antes</a>`);
       $('tc-prox').innerHTML = `<h3>Próximos passos</h3><ul class="tc-aj">${prox.map((p) => `<li>${p}</li>`).join('')}</ul>`;
-      const wa = $<HTMLAnchorElement>('tc-wa'); wa.href = `https://wa.me/${J.whats}?text=${encodeURIComponent(mensagemCondominio(eq, dias, local, regiao))}`; wa.dataset.ref = `treino-condominio:${r.veredito}`;
+      const wa = $<HTMLAnchorElement>('tc-wa'); wa.href = `https://wa.me/${J.whats}?text=${encodeURIComponent(mensagemCondominio(eq, dias, local, regiao, { halterKg: kg, curta }))}`; wa.dataset.ref = `treino-condominio:${r.veredito}`;
       res.hidden = false;
-      const q = new URLSearchParams(); if (eq.length) q.set('eq', eq.join(',')); q.set('dias', String(dias)); if (local === 'casa') q.set('local', 'casa'); if (exp === 'treina') q.set('exp', 'treina'); if (regiao) q.set('regiao', regiao);
+      const q = new URLSearchParams(); if (eq.length) q.set('eq', eq.join(',')); q.set('dias', String(dias)); if (local === 'casa') q.set('local', 'casa'); if (exp === 'treina') q.set('exp', 'treina'); if (regiao) q.set('regiao', regiao); if (curta) q.set('sessao', 'curta'); if (kg) q.set('halter', String(kg));
       history.replaceState(null, '', `${location.pathname}?${q}`);
       if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' }); ev('treino_condominio_resultado', { resultado: r.veredito, equipamentos: eq.length, dias, local }); }
     }
     f.addEventListener('submit', (e) => { e.preventDefault(); calcular(true); });
+    f.addEventListener('change', halterKg);
     $('tc-refazer').addEventListener('click', () => { f.scrollIntoView({ block: 'start', behavior: 'smooth' }); f.querySelector<HTMLInputElement>('input[name="eq"]')?.focus({ preventScroll: true }); ev('treino_condominio_refazer'); });
     $('tc-imprimir').addEventListener('click', () => { ev('treino_condominio_imprimir'); window.print(); });
 
@@ -187,6 +209,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       const ex = f.querySelector<HTMLInputElement>(`input[name="exp"][value="${p0.get('exp') === 'treina' ? 'treina' : 'comecando'}"]`); if (ex) ex.checked = true;
       const rg = f.elements.namedItem('regiao') as HTMLSelectElement | null; const rv = p0.get('regiao');
       if (rg && rv && [...rg.options].some((o) => o.value === rv)) rg.value = rv;
+      if (p0.get('sessao') === 'curta') { const sc = f.querySelector<HTMLInputElement>('input[name="sessao"][value="curta"]'); if (sc) sc.checked = true; }
+      const hk = lerKg(p0.get('halter') ?? ''); if (hk && marcados.has('halteres')) halter.value = String(hk).replace('.', ',');
       calcular(false);
     } else if (p0.get('local') === 'casa') $<HTMLSelectElement>('tc-local').value = 'casa';
   </script>
@@ -215,6 +239,14 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
   .tc .tc-op input:focus-visible + span, .tc .tc-bt:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .tc .tc-res .tc-bt:focus-visible { outline-color: #FF8A33; }
   .tc .campo select { min-height: 48px; font-size: 16px; }
+  .tc .tc-halter { max-width: 420px; }
+  .tc .tc-halter[hidden] { display: none; }
+  .tc .tc-halter input { min-height: 48px; font-size: 17px; }
+  .tc .tc-halter small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--cinza, #4b5563); }
+  .tc .tc-halter input[aria-invalid=true] { border-color: #B42318; border-width: 2px; }
+  .tc .tc-d li.tc-cortado s { color: #AEB7C6; }
+  .tc .tc-d li.tc-cortado span { color: #FCD34D; }
+  .tc #tc-notas .tc-av strong { color: #fff; }
   .tc .tc-res { margin: 8px 0 18px; padding: 22px 18px; border-radius: 14px; background: #111827; color: #F5F1E8; scroll-margin-top: 12px; }
   .tc .tc-res[hidden] { display: none; }
   .tc .tc-res:focus { outline: none; }

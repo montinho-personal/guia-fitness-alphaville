@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/newsreader';
+// Pré-carrega as duas fontes latinas: o texto não pisca ao trocar de fonte.
+import fonteTitulo from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Instagram from '../components/Instagram.astro';
 import BarraWhatsapp from '../components/BarraWhatsapp.astro';
@@ -62,6 +65,8 @@ const atual = (u: string): 'page' | undefined => (Astro.url.pathname.startsWith(
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin>
   <meta name="google-site-verification" content="e6VP5oV66-qSC_sSckBQBorT0KCg0vC4zPTsKUynmKo" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{tituloCompleto}</title>

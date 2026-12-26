@@ -1,7 +1,8 @@
 ---
 // Vídeo do app do Montinho (YouTube Shorts), com a capa original do YouTube.
-// Player no modo de privacidade aprimorada e carregamento tardio (só perto da tela).
+// Player no modo de privacidade aprimorada, carregado só quando a pessoa toca em assistir.
 import { linkMontinho } from '../lib/dados';
+import VideoClique from './VideoClique.astro';
 interface Props { pagina: string }
 const { pagina } = Astro.props;
 const ID = 'DPAQDPVffCg';
@@ -9,8 +10,7 @@ const titulo = 'Como funciona o acompanhamento no app do Montinho';
 ---
 <figure class="video-app">
   <div class="va-quadro">
-    <iframe src={`https://www.youtube-nocookie.com/embed/${ID}?rel=0&enablejsapi=1`} title={titulo} loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <VideoClique id={ID} titulo={titulo} pagina={pagina} comFoto={false} />
   </div>
   <figcaption>
     A carga da última sessão já preenchida, os recados do Montinho durante a série e a opção de treino para o dia corrido: é pelo app que ele acompanha o aluno da consultoria online entre um check-in e outro. Telas reais, com dados de demonstração.

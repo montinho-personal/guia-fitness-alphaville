@@ -60,3 +60,66 @@ test('mensagem do WhatsApp', () => {
   assert.match(m, /na academia do meu condomínio, no Tamboré, 3 vezes por semana/); assert.match(m, /Tenho: halteres, banco e esteira\./);
   assert.match(mensagemCondominio([], 2, 'casa', ''), /Quero treinar em casa, 2 vezes por semana\. Não tenho equipamento\./);
 });
+
+// Pacote 5 (26/12/2026): equipamento marcado, com exercício no catálogo, precisa aparecer na semana.
+const naSemana = (eq: EquipId[], dias: number) => semana(S(...eq), dias).flatMap((d) => d.itens.map((i) => i.exercicio));
+test('P5: barra fixa marcada entra na semana (antes ficava de fora com halteres, banco e polia)', () => {
+  for (const d of [2, 3, 4, 5]) assert.ok(naSemana(['halteres', 'banco', 'polia', 'barra-fixa'], d).some((x) => x && /[Bb]arra fixa/.test(x)), `${d} dias`);
+});
+test('P5: barra e suporte marcados entram na semana de 2 dias (antes o agachamento ficava só com halter)', () => {
+  assert.ok(naSemana(['halteres', 'barra', 'rack'], 2).includes('Agachamento com barra'));
+});
+import { foraDaSemana, encurtar, lerKg } from '../src/lib/treinoCondominio.ts';
+test('P5: todo equipamento marcado aparece na semana ou é listado como fora, com motivo; nada fora do catálogo', () => {
+  const ids = EQUIPAMENTOS.map((e) => e.id), porNome = new Map(EXERCICIOS.map((e) => [e.nome, e]));
+  for (let m = 0; m < 1 << ids.length; m += 7) for (const d of [2, 3, 4, 5]) {
+    const eq = ids.filter((_, i) => m & (1 << i)) as EquipId[], set = S(...eq), sem = semana(set, d), fora = foraDaSemana(set, d);
+    const exs = sem.flatMap((x) => x.itens).filter((i) => i.exercicio).map((i) => ({ ...porNome.get(i.exercicio!)!, vaga: i.padrao }));
+    for (const x of exs) { assert.ok(x.requer.every((r) => set.has(r)), x.nome); assert.equal(x.padrao, x.vaga); assert.equal(x.q, possiveis(x.padrao, set)[0].q, x.nome); }
+    const usados = new Set(exs.flatMap((x) => x.requer)), foraIds = new Set(fora.map((f) => f.id));
+    for (const e of eq) assert.ok(usados.has(e) !== foraIds.has(e), `${e} em ${eq.join(',')} (${d} dias)`);
+    for (const f of fora) {
+      const pode = EXERCICIOS.filter((x) => x.requer.includes(f.id) && x.requer.every((r) => set.has(r)));
+      if (f.motivo === 'par') assert.equal(pode.length, 0);
+      if (f.motivo === 'adaptacao') assert.ok(pode.length > 0 && pode.every((x) => x.q < possiveis(x.padrao, set)[0].q));
+      if (f.motivo === 'vaga') assert.ok(pode.some((x) => x.q === possiveis(x.padrao, set)[0].q));
+      assert.ok(f.detalhe.length > 20);
+    }
+  }
+});
+test('P5: quem não tinha o defeito continua com a mesma semana (só halteres e banco)', () => {
+  assert.deepEqual(semana(S('halteres', 'banco'), 3).map((d) => d.itens.map((i) => i.exercicio)), [
+    ['Agachamento com halter junto ao peito', 'Supino com halteres no banco', 'Remada com halter apoiado no banco', 'Prancha'],
+    ['Levantamento terra romeno com halteres', 'Desenvolvimento de ombros com halteres', 'Remada curvada com halteres', 'Caminhada ou corrida nas ruas do condomínio'],
+    ['Agachamento búlgaro com halteres', 'Elevação de quadril com halter, apoiado no banco', 'Remada com halter apoiado no banco', 'Caminhada carregando halteres'],
+  ]);
+  assert.deepEqual(foraDaSemana(S('halteres', 'banco'), 3), []);
+});
+test('P5: motivos de quem fica de fora (suporte sem barra; elástico com halteres; cardio sem vaga)', () => {
+  assert.match(foraDaSemana(S('halteres', 'rack'), 3).find((f) => f.id === 'rack')!.detalhe, /pedem também barra e anilhas/);
+  assert.equal(foraDaSemana(S('halteres', 'elasticos'), 3).find((f) => f.id === 'elasticos')!.motivo, 'adaptacao');
+  const c = foraDaSemana(S('esteira', 'bicicleta', 'eliptico'), 2);
+  assert.deepEqual(c.map((f) => [f.id, f.motivo]), [['bicicleta', 'vaga'], ['eliptico', 'vaga']]); assert.match(c[0].detalhe, /cardio aparece 1 vez na semana/);
+});
+test('P5: sessão curta só corta o último movimento dos dias com 3 ou mais, sem trocar exercício', () => {
+  for (const d of [2, 3, 4, 5]) {
+    const cheia = avaliar(['halteres', 'banco', 'esteira'], d, 'treina'), curta = avaliar(['halteres', 'banco', 'esteira'], d, 'treina', { curta: true });
+    assert.equal(cheia.curta, false); assert.deepEqual(cheia.cortados, []); assert.ok(cheia.semana.every((x) => x.itens.every((i) => !i.cortado)));
+    assert.deepEqual(curta.semana.map((x) => x.itens.map((i) => i.exercicio)), cheia.semana.map((x) => x.itens.map((i) => i.exercicio)));
+    curta.semana.forEach((x) => x.itens.forEach((i, k) => assert.equal(!!i.cortado, x.itens.length >= 3 && k === x.itens.length - 1)));
+    assert.equal(curta.cortados.length, curta.semana.filter((x) => x.itens.length >= 3).length);
+  }
+  // 2 dias: abdômen e cardio só aparecem como último movimento, então somem da semana (e isso é dito).
+  assert.deepEqual(avaliar(['halteres'], 2, 'treina', { curta: true }).saemDaSemana, ['core', 'cardio']);
+  // 5 dias: o dia de cardio (2 movimentos) não é cortado, então o cardio e o abdômen continuam na semana.
+  assert.deepEqual(avaliar(['halteres'], 5, 'treina', { curta: true }).saemDaSemana, []);
+  assert.equal(encurtar([{ nome: 'x', itens: [{ padrao: 'cardio', exercicio: 'Esteira' }, { padrao: 'core', exercicio: 'Prancha' }] }])[0].itens.some((i) => i.cortado), false);
+});
+test('P5: halter mais pesado e sessão curta só entram na mensagem do WhatsApp', () => {
+  assert.equal(lerKg('20'), 20); assert.equal(lerKg('12,5'), 12.5); assert.equal(lerKg(' 20 kg '), 20);
+  for (const t of ['', 'abc', '0', '-5', '201', '1e3', '12,55', '20 30']) assert.equal(lerKg(t), null, t);
+  const m = mensagemCondominio(['halteres', 'banco'], 3, 'condominio', '', { halterKg: 12.5, curta: true });
+  assert.match(m, /Tenho: halteres e banco\. O halter mais pesado tem 12,5 kg\. Tenho pouco tempo por treino: prefiro sessão curta\. Você atende aqui\?$/);
+  assert.doesNotMatch(mensagemCondominio(['banco'], 3, 'condominio', '', { halterKg: 20 }), /halter mais pesado/); // sem halteres marcados, o peso não vai
+  assert.equal(mensagemCondominio(['halteres'], 3, 'casa', '', {}), mensagemCondominio(['halteres'], 3, 'casa', ''));
+});

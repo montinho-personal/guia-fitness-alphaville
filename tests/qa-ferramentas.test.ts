@@ -1078,3 +1078,14 @@ test('P3 conversão: WhatsApp é a ação principal do bloco, convite no topo do
   assert.doesNotMatch(m, /CREF|CONFEF|dieta personalizada/);
   assert.match(m, /O Montinho passa dieta\?', r: 'Não\./);
 });
+test('P5 busca: tolera erro de digitação e aceita um termo faltando quando o outro está no título', async () => {
+  const { buscar, normalizar, distancia } = await import('../src/scripts/busca.ts');
+  const it = (t: string, k = '', d = '', c = 'Academia') => ({ t, u: '/' + t, c, d, k, nt: normalizar(t), nk: normalizar(k), nd: normalizar(d) });
+  const itens = [it('Ironberg Alphaville', 'musculação preço mensalidade'), it('CrossFit Barueri', 'crossfit box', '', 'Box'), it('Academias com diária e aula experimental', 'diaria day use', '', 'Ferramenta'), it('Gaviões 24h Alphaville', 'musculação')];
+  assert.equal(distancia('crosfit', 'crossfit', 1), 1);
+  assert.equal(buscar(itens, 'crosfit')[0].t, 'CrossFit Barueri');
+  assert.equal(buscar(itens, 'ironberg diária')[0].t, 'Ironberg Alphaville');
+  assert.equal(buscar(itens, 'ironberg preço')[0].t, 'Ironberg Alphaville');
+  assert.equal(buscar(itens, 'gavioes').length, 1);
+  assert.equal(buscar(itens, 'xyzabc').length, 0);
+});

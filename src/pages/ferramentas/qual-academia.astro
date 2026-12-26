@@ -3,118 +3,474 @@ import VideoMontinho from '../../components/VideoMontinho.astro';
 import Base from '../../layouts/Base.astro';
 import Mantem from '../../components/Mantem.astro';
 import ConviteMontinho from '../../components/ConviteMontinho.astro';
-import { academias, paraFerramentas, MODALIDADES, REGIOES, ORDEM_WELLHUB } from '../../lib/dados';
+import { academias, paraFerramentas, MODALIDADES, REGIOES, ORDEM_WELLHUB, hora, faixasDia } from '../../lib/dados';
+import { planosMensais, planoRegular, reais } from '../../lib/custo';
 import { planosOferecidos } from '../../lib/fichaPura';
 const todas = await academias();
 const dados = paraFerramentas(todas);
-const mods = [...new Set(todas.flatMap((a) => a.data.modalidades))];
+// Modalidades que existem nas fichas, da mais comum para a menos comum.
+const contaMod = new Map<string, number>();
+for (const a of todas) for (const m of a.data.modalidades) contaMod.set(m, (contaMod.get(m) ?? 0) + 1);
+const mods = [...contaMod.keys()].sort((x, y) => contaMod.get(y)! - contaMod.get(x)! || MODALIDADES[x].localeCompare(MODALIDADES[y], 'pt-BR'));
 // Todos os planos até o mais alto exigido por alguma ficha: quem tem Platinum ou Diamond precisa achar o próprio plano (QA 04/12/2026).
 const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
+
+// Campos que só este teste usa, tirados das mesmas fichas (26/12/2026): mensalidade em centavos e horário dos dias úteis.
+const UTEIS = ['seg', 'ter', 'qua', 'qui', 'sex'] as const;
+const minutos = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const iguais = (xs: string[]) => xs.length > 0 && xs.every((x) => x === xs[0]);
+const extras = new Map(todas.map((a) => {
+  const h = a.data.horario, st = a.data.horario_status as Record<string, string> | undefined;
+  // Mesmo critério de fichaPura: só dias úteis com faixa e sem "a confirmar"; a regra precisa valer em todos eles.
+  const ds = UTEIS.filter((d) => !st?.[d] && h[d].length > 0);
+  const abre = ds.map((d) => h[d][0].split('-')[0]);
+  const fecha = ds.map((d) => h[d][h[d].length - 1].split('-')[1]);
+  const planos = a.data.mensalidade ? planosMensais(a.data.mensalidade.planos as { nome: string; preco: string; condicoes: string }[]).filter(planoRegular) : [];
+  const centavos = planos.length ? Math.min(...planos.map((p) => p.centavos)) : null;
+  return [a.id, {
+    centavos,
+    precoTxt: centavos === null ? null : reais(centavos).replace(',00', ''),
+    uteis: ds.length,
+    uteis24: ds.length > 0 && ds.every((d) => h[d].length === 1 && h[d][0] === '00:00-23:59'),
+    manha: ds.length > 0 && ds.every((d) => h[d].some((f) => minutos(f.split('-')[0]) < 12 * 60)),
+    noite: ds.length > 0 && fecha.every((f) => minutos(f) > 21 * 60),
+    abreTxt: iguais(abre) ? hora(abre[0]) : null,
+    fechaTxt: iguais(fecha) ? hora(fecha[0]) : null,
+    domStatus: st?.dom === 'a-confirmar' ? 'a-confirmar' : st?.dom === 'fechado' ? 'fechado' : h.dom.length ? 'aberto' : 'sem',
+    domFaixa: h.dom.length ? faixasDia(h.dom) : '',
+  }] as const;
+}));
+const fichas = dados.map((d) => ({ ...d, ...extras.get(d.id)! }));
+const comPreco = fichas.filter((d) => d.centavos !== null).length;
+const TETOS = [15000, 20000, 40000, 50000];
+const PASSOS = 5;
 ---
 <Base titulo="Qual academia de Alphaville combina com você? Teste" descricao="Responda cinco perguntas e veja quais academias de Alphaville, Barueri e Santana de Parnaíba atendem aos seus critérios, com a explicação de cada resultado." migalhas={[{ nome: 'Ferramentas', url: '/ferramentas/' }, { nome: 'Qual academia', url: '/ferramentas/qual-academia/' }]}>
   <div class="wrap">
     <header class="cab-pag">
       <span class="rotulo cor-marca">Ferramenta · 2 minutos</span>
       <h1>Qual academia combina com você</h1>
-      <p class="linha-fina">Cinco perguntas. O resultado lista as academias que atendem ao que você marcou e mostra, critério por critério, o que bate e o que não bate.</p>
+      <p class="linha-fina">Cinco perguntas, uma por tela. O resultado traz as três academias que mais pontuaram nas suas respostas, com o motivo de cada uma, o que bate e o que não bate.</p>
     </header>
 
-    <form class="painel nao-imprime" id="quiz">
-      <div class="campos" style="gap:22px">
-        <label class="campo"><span class="rotulo">1. Onde você quer treinar?</span>
-          <select name="regiao"><option value="">Tanto faz</option>{Object.entries(REGIOES).map(([id, r]) => <option value={id}>{r.titulo}</option>)}</select></label>
-        <label class="campo"><span class="rotulo">2. O que você quer treinar?</span>
-          <select name="modalidade"><option value="">Ainda não sei</option>{mods.map((m) => <option value={m}>{MODALIDADES[m]}</option>)}</select></label>
-        <fieldset class="chips"><legend class="rotulo">3. Quando você treina? Marque o que for indispensável</legend>
-          {[['cedo', 'Antes das 6h'], ['tarde', 'Depois das 22h'], ['h24', 'De madrugada'], ['domingo', 'Aos domingos']].map(([v, t]) => <label class="chip"><input type="checkbox" name="quando" value={v}><span>{t}</span></label>)}
-          <p style="flex-basis:100%;margin:4px 0 0;font-size:15px;color:var(--cinza)">"De madrugada" inclui academias 24 horas em todos os dias ou só em alguns; o resultado diz em quais.</p>
-        </fieldset>
-        <fieldset class="chips"><legend class="rotulo">4. Do que você precisa?</legend>
-          {[['estacionamento', 'Estacionamento'], ['acessivel', 'Itens de acessibilidade']].map(([v, t]) => <label class="chip"><input type="checkbox" name="precisa" value={v}><span>{t}</span></label>)}
-        </fieldset>
-        <label class="campo"><span class="rotulo">5. Você tem plano do Wellhub?</span>
-          <select name="wellhub"><option value="">Não tenho ou não quero usar</option>{planosWh.map((p) => <option value={String(ORDEM_WELLHUB.indexOf(p))}>Tenho o {p}</option>)}</select></label>
+    <div class="painel nao-imprime qz" id="quiz" hidden>
+      <p class="qz-passo rotulo" id="qz-passo">Pergunta 1 de {PASSOS}</p>
+      <div class="qz-barra" id="qz-barra" role="progressbar" aria-label="Andamento do teste" aria-valuemin="0" aria-valuemax={PASSOS} aria-valuenow="1" aria-valuetext={`Pergunta 1 de ${PASSOS}`}><span></span></div>
+
+      <section class="qz-tela" data-passo="regiao" data-n="1" aria-labelledby="qz-q-regiao" hidden>
+        <h2 class="qz-q" id="qz-q-regiao" tabindex="-1">De onde você sai para treinar?</h2>
+        <p class="qz-dica">Casa ou trabalho. Pontua a academia cuja ficha fica na mesma região.</p>
+        <div class="qz-ops">
+          {Object.entries(REGIOES).map(([id, r]) => <button type="button" class="qz-op" data-v={id} aria-pressed="false">{r.titulo}</button>)}
+          <button type="button" class="qz-op qz-neutra" data-v="" aria-pressed="false">Tanto faz</button>
+        </div>
+      </section>
+
+      <section class="qz-tela" data-passo="modalidade" data-n="2" aria-labelledby="qz-q-modalidade" hidden>
+        <h2 class="qz-q" id="qz-q-modalidade" tabindex="-1">O que você quer treinar?</h2>
+        <p class="qz-dica">Só entram no resultado as academias que listam a modalidade escolhida.</p>
+        <div class="qz-ops qz-duas">
+          {mods.map((m) => <button type="button" class="qz-op" data-v={m} aria-pressed="false">{MODALIDADES[m]}</button>)}
+          <button type="button" class="qz-op qz-neutra" data-v="" aria-pressed="false">Ainda não sei</button>
+        </div>
+      </section>
+
+      <section class="qz-tela" data-passo="quando" data-n="3" data-multi aria-labelledby="qz-q-quando" hidden>
+        <h2 class="qz-q" id="qz-q-quando" tabindex="-1">Em que horário você treina?</h2>
+        <p class="qz-dica">Marque o que for indispensável e toque em Continuar. Sem marcar nada, o horário não conta. "De madrugada" inclui academias 24 horas em todos os dias ou só em alguns; o resultado diz em quais.</p>
+        <div class="qz-ops">
+          {[['cedo', 'Antes das 6h'], ['manha', 'De manhã'], ['noite', 'À noite, depois das 21h'], ['h24', 'De madrugada'], ['domingo', 'Aos domingos']].map(([v, t]) => <button type="button" class="qz-op qz-multi" data-v={v} aria-pressed="false">{t}</button>)}
+        </div>
+      </section>
+
+      <section class="qz-tela" data-passo="orcamento" data-n="4" aria-labelledby="qz-q-orcamento" hidden>
+        <h2 class="qz-q" id="qz-q-orcamento" tabindex="-1">Quanto você quer pagar por mês?</h2>
+        <p class="qz-dica">Conta a mensalidade mais baixa que a academia publica. Só {comPreco} das {fichas.length} fichas têm preço publicado: as outras continuam no resultado, com menos pontos e o aviso "preço não publicado".</p>
+        <div class="qz-ops">
+          {TETOS.map((t) => <button type="button" class="qz-op" data-v={String(t)} aria-pressed="false">Até {reais(t).replace(',00', '')}</button>)}
+          <button type="button" class="qz-op qz-neutra" data-v="" aria-pressed="false">Tanto faz</button>
+        </div>
+      </section>
+
+      <section class="qz-tela" data-passo="agregador" data-n="5" aria-labelledby="qz-q-agregador" hidden>
+        <h2 class="qz-q" id="qz-q-agregador" tabindex="-1">Você usa Wellhub ou TotalPass?</h2>
+        <p class="qz-dica">Benefício da empresa ou plano próprio. O resultado diz a partir de qual plano cada academia aceita.</p>
+        <div class="qz-ops">
+          <button type="button" class="qz-op" data-v="wellhub" aria-pressed="false">Wellhub</button>
+          <button type="button" class="qz-op" data-v="totalpass" aria-pressed="false">TotalPass</button>
+          <button type="button" class="qz-op qz-neutra" data-v="" aria-pressed="false">Nenhum dos dois</button>
+        </div>
+      </section>
+
+      <section class="qz-tela" data-passo="wellhub" data-n="5" aria-labelledby="qz-q-wellhub" hidden>
+        <h2 class="qz-q" id="qz-q-wellhub" tabindex="-1">Qual é o seu plano do Wellhub?</h2>
+        <p class="qz-dica">Cada academia exige um plano mínimo. Com o seu plano, o teste diz em quais você entra.</p>
+        <div class="qz-ops qz-duas">
+          {planosWh.map((p) => <button type="button" class="qz-op" data-v={String(ORDEM_WELLHUB.indexOf(p))} aria-pressed="false">{p}</button>)}
+          <button type="button" class="qz-op qz-neutra" data-v="" aria-pressed="false">Não sei o meu plano</button>
+        </div>
+      </section>
+
+      <div class="qz-nav">
+        <button type="button" class="btn sec peq" id="qz-voltar">Voltar</button>
+        <button type="button" class="btn" id="qz-continuar" hidden>Continuar <i aria-hidden="true"></i></button>
       </div>
-      <button class="btn" type="submit" style="margin-top:20px">Ver resultado <i aria-hidden="true"></i></button>
-      <p style="margin:12px 0 0;font-size:15px;color:var(--cinza)">Suas respostas não saem do seu aparelho.</p>
-    </form>
+      <p class="qz-nota">Suas respostas não saem do seu aparelho.</p>
+      <p class="sr-only" id="qz-vivo" aria-live="polite"></p>
+    </div>
 
     <section class="bloco fino" id="resultado" aria-labelledby="res-t" aria-describedby="res-resumo" tabindex="-1" hidden>
       <div class="cab"><h2 id="res-t">Resultado</h2></div>
+      <p id="res-resp" class="qz-resp"></p>
       <p id="res-resumo" class="contagem"></p>
+      <fieldset class="chips qz-afinar nao-imprime"><legend class="rotulo">Para afinar: do que você precisa?</legend>
+        {[['estacionamento', 'Estacionamento'], ['acessivel', 'Itens de acessibilidade']].map(([v, t]) => <label class="chip"><input type="checkbox" name="precisa" value={v}><span>{t}</span></label>)}
+      </fieldset>
       <div class="cartoes" id="res-lista"></div>
+      <div class="qz-acoes nao-imprime">
+        <a class="btn" id="res-comparar" href="/ferramentas/comparador/" hidden>Comparar as 3 <i aria-hidden="true"></i></a>
+        <button type="button" class="btn sec" id="res-mudar">Mudar respostas</button>
+        <button type="button" class="btn sec" id="res-refazer">Refazer</button>
+        <button type="button" class="btn sec" id="res-copiar" hidden>Copiar link do resultado</button>
+      </div>
+      <details class="qz-mais" id="res-mais" hidden>
+        <summary id="res-mais-t">Ver mais opções</summary>
+        <p class="qz-mais-nota" id="res-mais-nota"></p>
+        <ul id="res-mais-lista"></ul>
+        <button type="button" class="btn sec peq" id="res-mais-btn" hidden>Mostrar mais 6</button>
+      </details>
       <ConviteMontinho id="quiz-convite" oculto referencia="quiz:resultado" nivel="h3" titulo="Decidiu por uma delas? Comece com o treino certo."
         texto="O Montinho, personal trainer que mantém este guia, atende na Arena 18, em condomínios e em casa. Em outras academias, depende das regras do local: mande o seu resultado e ele diz onde consegue te acompanhar."
         botao="Enviar meu resultado ao Montinho" mensagem="Oi, Montinho! Fiz o teste de academias do Guia Fitness Alphaville. Como seria treinar com você?" />
-      <p style="font-size:16px;color:var(--cinza);max-width:var(--leitura);margin-top:18px">A ordem é pelo número de critérios atendidos; em caso de empate, alfabética. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro, com o selo de publicidade da casa e a pontuação real. Nenhuma outra academia paga para aparecer. Critérios que você não marcou não contam.</p>
+      <p class="qz-criterio" id="res-criterio">Como pontua: cada resposta vale até 2 pontos (2 quando a ficha confirma, 1 quando o dado não foi publicado ou está a confirmar, 0 quando não atende), a modalidade escolhida é a única exigência e o empate segue a ordem alfabética. Não é ranking de melhor academia: é o quanto cada ficha bate com o que você respondeu. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro, com o selo de publicidade da casa e a pontuação real, e só fica de fora quando não lista a modalidade escolhida. Nenhuma outra academia paga para aparecer. Pergunta respondida com "tanto faz" não conta.</p>
     </section>
-    <noscript><p class="caixa">O teste precisa de JavaScript. Sem ele, os mesmos filtros estão no <a href="/academias/">guia de academias</a>.</p></noscript>
+    <noscript><p class="caixa">O teste precisa de JavaScript. Sem ele, os mesmos critérios (região, modalidade, horário e Wellhub) estão nos filtros do <a href="/academias/">guia de academias</a>.</p></noscript>
 
     <div class="prosa">
       <h2>Qual academia escolher: os critérios que mais pesam</h2>
-      <p>Quem pergunta qual academia escolher costuma resolver a dúvida com poucos critérios, e o teste usa os que dá para conferir nas fichas: a academia fica perto de casa ou do trabalho, abre no horário em que você treina, tem a modalidade que você quer, oferece estacionamento e aceita o seu Wellhub. O que o teste não mede, como limpeza, lotação e atenção dos professores, fica para a visita. O passo a passo completo está em <a href="/guias/como-escolher-academia/">como escolher uma academia</a>.</p>
+      <p>Quem pergunta qual academia escolher costuma resolver a dúvida com poucos critérios, e o teste usa os que dá para conferir nas fichas: a academia fica na região de onde você sai, tem a modalidade que você quer, abre no horário em que você treina, publica uma mensalidade que cabe no seu orçamento e aceita o seu Wellhub ou TotalPass. Depois do resultado, dá para afinar por estacionamento e itens de acessibilidade. O que o teste não mede, como limpeza, lotação e atenção dos professores, fica para a visita. O passo a passo completo está em <a href="/guias/como-escolher-academia/">como escolher uma academia</a>.</p>
       <h2>Como o resultado é calculado</h2>
-      <p>Cada resposta vira um critério. Para cada academia, o teste confere se o dado da ficha atende ao critério e soma um ponto quando atende. Não há pesos escondidos. O Montinho Personal Trainer, que mantém o guia, não aparece entre os resultados. A Arena 18, onde ele dá aulas, aparece sempre em primeiro, marcada como destaque e publicidade da casa, com a sua pontuação real de critérios.</p>
-      <p>O teste usa só o que está nas fichas. Lotação não entra, e a mensalidade direta só existe em poucas fichas, por isso também não é critério. Trate o resultado como uma lista curta para visitar, não como veredito. Leve o <a href="/ferramentas/checklist/">checklist</a>.</p>
+      <p>Cada resposta vira um critério que vale até 2 pontos: 2 quando o dado da ficha confirma, 1 quando o dado não foi publicado ou está a confirmar (por exemplo, academia sem preço publicado ou com o domingo a confirmar) e 0 quando não atende. A modalidade é a única exigência: quem não a lista fica de fora. O resultado mostra as três fichas com mais pontos e, em cada cartão, os motivos, inclusive as ressalvas. Em caso de empate, a ordem é alfabética. Não há pesos escondidos e o teste não diz qual academia é a melhor.</p>
+      <p>O Montinho Personal Trainer, que mantém o guia, não aparece entre os resultados. A Arena 18, onde ele dá aulas, aparece sempre em primeiro, marcada como destaque e publicidade da casa, com a sua pontuação real; ela só fica de fora quando não lista a modalidade escolhida.</p>
+      <p>O teste usa só o que está nas fichas. Lotação não entra. A mensalidade só existe em {comPreco} das {fichas.length} fichas, por isso quem não publica preço não é eliminado: perde pontos e o cartão avisa. Trate o resultado como uma lista curta para visitar, não como veredito. Leve o <a href="/ferramentas/checklist/">checklist</a>.</p>
     </div>
     <VideoMontinho id="yndKE1GrnUQ" titulo="Toda transformação começa com uma decisão" pagina="quiz" />
     <section class="bloco fino"><Mantem pagina="quiz" compacta titulo="Precisa de ajuda para começar a treinar?" texto="Se a sua dúvida não é só onde, mas como treinar, o Montinho Personal Trainer atende presencialmente na região. Este bloco é publicidade da casa e não faz parte do resultado do teste." /></section>
   </div>
 
-  <script type="application/json" id="dados" set:html={JSON.stringify({ dados, mods: MODALIDADES })}></script>
+  <script type="application/json" id="dados" set:html={JSON.stringify({ dados: fichas, mods: MODALIDADES, regioes: Object.fromEntries(Object.entries(REGIOES).map(([id, r]) => [id, r.titulo])), wh: ORDEM_WELLHUB, passos: PASSOS })}></script>
   <script is:inline>
     (function () {
-      var J = JSON.parse(document.getElementById('dados').textContent), D = J.dados, M = J.mods;
-      var f = document.getElementById('quiz'), sec = document.getElementById('resultado'), lista = document.getElementById('res-lista'), resumo = document.getElementById('res-resumo');
+      var J = JSON.parse(document.getElementById('dados').textContent), D = J.dados, M = J.mods, N = J.passos;
+      function $(id) { return document.getElementById(id); }
+      var quiz = $('quiz'), sec = $('resultado'), lista = $('res-lista'), resumo = $('res-resumo'), vivo = $('qz-vivo');
+      var telas = Array.prototype.slice.call(quiz.querySelectorAll('.qz-tela'));
+      var chipsPrecisa = Array.prototype.slice.call(sec.querySelectorAll('input[name="precisa"]'));
       function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-      // Pré-preenchimento vindo de artigos: ?regiao=&modalidade=&quando=cedo,domingo&precisa=estacionamento
-      (function () {
-        var p = new URLSearchParams(location.search);
-        function sel(nome, v) { if (v && f.elements[nome] && Array.prototype.some.call(f.elements[nome].options, function (o) { return o.value === v; })) f.elements[nome].value = v; }
-        sel('regiao', p.get('regiao')); sel('modalidade', p.get('modalidade')); sel('wellhub', p.get('wellhub'));
-        ['quando', 'precisa'].forEach(function (k) { (p.get(k) || '').split(',').forEach(function (v) { Array.prototype.forEach.call(f.querySelectorAll('input[name="' + k + '"]'), function (el) { if (el.value === v) el.checked = true; }); }); });
-      })();
-      var ROT = { cedo: 'Abre antes das 6h', tarde: 'Fecha depois das 22h', h24: 'Funciona 24 horas', domingo: 'Abre aos domingos', estacionamento: 'Estacionamento informado', acessivel: 'Itens de acessibilidade informados' };
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var crit = [], r = f.elements.regiao.value, m = f.elements.modalidade.value, w = f.elements.wellhub.value;
-        // Estado na URL (QA 11/12/2026): recarregar ou compartilhar o link mantém as respostas.
-        var u = new URLSearchParams(); if (r) u.set('regiao', r); if (m) u.set('modalidade', m); if (w !== '') u.set('wellhub', w);
-        ['quando', 'precisa'].forEach(function (k) { var vs = Array.prototype.filter.call(f.querySelectorAll('input[name="' + k + '"]'), function (el) { return el.checked; }).map(function (el) { return el.value; }); if (vs.length) u.set(k, vs.join(',')); });
-        history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString() : ''));
-        if (r) crit.push(['Fica na região escolhida', function (d) { return d.regiao === r; }]);
-        if (m) crit.push(['Lista ' + M[m], function (d) { return d.modalidades.indexOf(m) > -1; }]);
-        [].forEach.call(f.querySelectorAll('input:checked'), function (c) { var k = c.value; crit.push([ROT[k], function (d) { return !!d[k]; }, k === 'h24' ? function (d) { return d.h24dias ? ROT.h24 + ' (' + d.h24dias + ')' : ''; } : null]); });
-        if (w !== '') crit.push(['Entra no seu plano do Wellhub', function (d) { return d.wellhubNivel !== null && d.wellhubNivel <= Number(w); }, function (d) { return d.wellhubTodosNivel !== null && d.wellhubNivel !== null && d.wellhubNivel <= Number(w) && Number(w) < d.wellhubTodosNivel ? 'Entra no seu plano do Wellhub, só em horários restritos (todos os horários a partir do ' + d.wellhubTodos + ')' : ''; }]);
-        if (!crit.length) { resumo.textContent = 'Você não marcou nenhum critério. Marque ao menos um, ou veja todas as academias no guia.'; lista.innerHTML = '<p><a class="link-forte" href="/academias/">Ver todas as academias no guia</a></p>'; sec.hidden = false; sec.focus(); return; }
-        var xs = D.map(function (d) { var rs = crit.map(function (c) { return [(c[2] && c[2](d)) || c[0], c[1](d)]; }); return { d: d, rs: rs, n: rs.filter(function (x) { return x[1]; }).length }; })
-          .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome); });
+      function tela(passo) { return telas.filter(function (t) { return t.getAttribute('data-passo') === passo; })[0]; }
+      function ops(t) { return Array.prototype.slice.call(t.querySelectorAll('.qz-op')); }
+
+      // Respostas. Vazio = "tanto faz": a pergunta não vira critério.
+      var S, resp;
+      function zerar() { S = { regiao: '', modalidade: '', quando: [], orcamento: '', agregador: '', wellhub: '', precisa: [] }; resp = {}; }
+      zerar();
+      var ORDEM = ['regiao', 'modalidade', 'quando', 'orcamento', 'agregador'];
+      // Valores aceitos em cada pergunta, lidos dos próprios botões: valor estranho na URL é ignorado.
+      var OPC = { precisa: chipsPrecisa.map(function (c) { return c.value; }) };
+      telas.forEach(function (t) { OPC[t.getAttribute('data-passo')] = ops(t).map(function (b) { return b.getAttribute('data-v'); }); });
+
+      // Estado vindo da URL: link compartilhado (com ver=1) ou pré-preenchimento dos artigos
+      // (?regiao=&modalidade=&quando=cedo,domingo&precisa=estacionamento&wellhub=5).
+      var p = new URLSearchParams(location.search);
+      function sel(nome, v) { if (v && OPC[nome] && OPC[nome].indexOf(v) > -1) { S[nome] = v; resp[nome] = true; } }
+      function varios(nome, v) {
+        (v || '').split(',').forEach(function (x) {
+          if (x === 'tarde') x = 'noite'; // links antigos: "depois das 22h" virou "à noite, depois das 21h"
+          if (OPC[nome].indexOf(x) > -1 && S[nome].indexOf(x) < 0) S[nome].push(x);
+        });
+        if (p.has(nome)) resp[nome] = true;
+      }
+      sel('regiao', p.get('regiao')); sel('modalidade', p.get('modalidade')); sel('orcamento', p.get('orcamento')); sel('agregador', p.get('agregador')); sel('wellhub', p.get('wellhub'));
+      varios('quando', p.get('quando')); varios('precisa', p.get('precisa'));
+      if (S.wellhub !== '') { S.agregador = 'wellhub'; resp.agregador = true; }
+      if (S.agregador !== 'wellhub') S.wellhub = '';
+      chipsPrecisa.forEach(function (c) { c.checked = S.precisa.indexOf(c.value) > -1; });
+
+      // ---- Uma pergunta por tela ----
+      var atual = 'regiao', indo = false;
+      var bVoltar = $('qz-voltar'), bCont = $('qz-continuar'), passoEl = $('qz-passo'), barra = $('qz-barra');
+      function mostrar(passo, foco) {
+        atual = passo; indo = false;
+        var t = tela(passo), n = Number(t.getAttribute('data-n')), multi = t.hasAttribute('data-multi');
+        telas.forEach(function (x) { x.hidden = x !== t; });
+        ops(t).forEach(function (b) {
+          var v = b.getAttribute('data-v');
+          b.setAttribute('aria-pressed', String(multi ? S[passo].indexOf(v) > -1 : !!resp[passo] && S[passo] === v));
+        });
+        var txt = 'Pergunta ' + n + ' de ' + N;
+        passoEl.textContent = txt;
+        barra.setAttribute('aria-valuenow', String(n)); barra.setAttribute('aria-valuetext', txt);
+        barra.firstElementChild.style.width = Math.round((n / N) * 100) + '%';
+        bVoltar.hidden = passo === 'regiao'; bCont.hidden = !multi;
+        sec.hidden = true; quiz.hidden = false;
+        if (foco) {
+          var h = t.querySelector('.qz-q');
+          h.focus(); quiz.scrollIntoView({ block: 'nearest' });
+          vivo.textContent = txt + ': ' + h.textContent;
+        }
+      }
+      function avancar() {
+        if (atual === 'agregador') { if (S.agregador === 'wellhub') mostrar('wellhub', true); else calcular(true); return; }
+        if (atual === 'wellhub') { calcular(true); return; }
+        mostrar(ORDEM[ORDEM.indexOf(atual) + 1], true);
+      }
+      function voltar() {
+        if (atual === 'wellhub') mostrar('agregador', true);
+        else if (ORDEM.indexOf(atual) > 0) mostrar(ORDEM[ORDEM.indexOf(atual) - 1], true);
+      }
+      quiz.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.qz-op') : null;
+        if (!b || indo) return;
+        var v = b.getAttribute('data-v'), t = tela(atual);
+        if (t.hasAttribute('data-multi')) {
+          var i = S[atual].indexOf(v);
+          if (i > -1) S[atual].splice(i, 1); else S[atual].push(v);
+          b.setAttribute('aria-pressed', String(i < 0));
+          return;
+        }
+        S[atual] = v; resp[atual] = true;
+        if (atual === 'agregador' && v !== 'wellhub') S.wellhub = '';
+        ops(t).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        indo = true; setTimeout(avancar, 140); // deixa a escolha aparecer marcada antes de trocar de tela
+      });
+      bCont.addEventListener('click', function () { resp[atual] = true; avancar(); });
+      bVoltar.addEventListener('click', voltar);
+
+      // ---- Motivos: um por critério, sempre com o dado da ficha. s = 2 atende, 1 não publicado ou a confirmar, 0 não atende ----
+      function horario(k, d) {
+        var h24 = d.h24 ? 'Funciona 24 horas (' + d.h24dias + ')' : '';
+        if (k === 'h24') return d.h24 ? { s: 2, t: h24 } : { s: 0, t: 'Não funciona 24 horas' };
+        if (k === 'domingo') {
+          if (d.domStatus === 'aberto' && d.domingo) return { s: 2, t: 'Abre aos domingos (' + d.domFaixa + ')' };
+          if (d.domStatus === 'a-confirmar') return { s: 1, t: 'Domingo a confirmar' };
+          return { s: 0, t: d.domStatus === 'fechado' ? 'Fecha aos domingos' : 'Não lista horário de domingo' };
+        }
+        if (!d.uteis) return { s: 1, t: 'Horário dos dias úteis não listado' };
+        var suf = d.uteis === 5 ? ' de segunda a sexta' : ' nos dias úteis em que abre';
+        var fecha = d.fechaTxt ? 'Fecha ' + (d.fechaTxt === 'meia-noite' ? 'à meia-noite' : 'às ' + d.fechaTxt) + suf : '';
+        if (k === 'cedo') return d.cedo ? { s: 2, t: d.uteis24 && h24 ? h24 : d.abreTxt ? 'Abre às ' + d.abreTxt + suf : 'Abre antes das 6h' + suf } : { s: 0, t: d.abreTxt ? 'Abre às ' + d.abreTxt + suf + ', não antes das 6h' : 'Não abre antes das 6h em todos os dias úteis' };
+        if (k === 'manha') return d.manha ? { s: 2, t: d.uteis24 && h24 ? h24 : d.abreTxt ? 'Abre às ' + d.abreTxt + suf : 'Abre de manhã' + suf } : { s: 0, t: d.abreTxt ? 'Abre só às ' + d.abreTxt + suf : 'Não abre de manhã em todos os dias úteis' };
+        return d.noite ? { s: 2, t: d.uteis24 && h24 ? h24 : fecha || 'Fica aberta depois das 21h' + suf } : { s: 0, t: fecha ? fecha + ', não depois das 21h' : 'Não fica aberta depois das 21h em todos os dias úteis' };
+      }
+      function preco(d) { return 'Mensalidade a partir de ' + d.precoTxt + (d.mensalidadeRede ? ' (preço da rede)' : ''); }
+      function criterios() {
+        var c = [], r = S.regiao, m = S.modalidade, teto = S.orcamento ? Number(S.orcamento) : null, w = S.wellhub === '' ? null : Number(S.wellhub);
+        if (r) c.push(function (d) { return d.regiao === r ? { s: 2, t: 'Fica na região escolhida (' + d.bairro + ')' } : { s: 0, t: 'Fica fora da região escolhida (' + d.regiaoNome + ')' }; });
+        if (m) c.push(function (d) { return d.modalidades.indexOf(m) > -1 ? { s: 2, t: 'Lista ' + M[m] } : { s: 0, t: 'Não lista ' + M[m] }; });
+        S.quando.forEach(function (k) { c.push(function (d) { return horario(k, d); }); });
+        if (teto !== null) c.push(function (d) { return d.centavos === null ? { s: 1, t: 'Preço não publicado' } : d.centavos <= teto ? { s: 2, t: preco(d) } : { s: 0, t: preco(d) + ', acima do seu teto' }; });
+        if (S.agregador === 'totalpass') c.push(function (d) { return d.totalpass ? { s: 2, t: 'Aceita TotalPass a partir do ' + d.totalpass } : { s: 0, t: 'Ficha sem TotalPass' }; });
+        if (S.agregador === 'wellhub') c.push(function (d) {
+          if (d.wellhubNivel === null) return { s: 0, t: 'Ficha sem Wellhub' };
+          if (w === null) return { s: 2, t: 'Aceita Wellhub a partir do ' + d.wellhub + (d.wellhubTodos ? ' (todos os horários a partir do ' + d.wellhubTodos + ')' : '') };
+          if (d.wellhubNivel > w) return { s: 0, t: 'Wellhub só a partir do ' + d.wellhub + ', acima do seu plano' };
+          if (d.wellhubTodosNivel !== null && w < d.wellhubTodosNivel) return { s: 1, t: 'Entra no seu plano do Wellhub, só em horários restritos (todos os horários a partir do ' + d.wellhubTodos + ')' };
+          return { s: 2, t: 'Entra no seu plano do Wellhub (aceita a partir do ' + d.wellhub + ')' };
+        });
+        S.precisa.forEach(function (k) {
+          c.push(function (d) { return k === 'estacionamento' ? (d.estacionamento ? { s: 2, t: 'Estacionamento informado' } : { s: 0, t: 'Sem estacionamento informado' }) : (d.acessivel ? { s: 2, t: 'Itens de acessibilidade informados' } : { s: 0, t: 'Sem itens de acessibilidade informados' }); });
+        });
+        return c;
+      }
+      // De 2 a 4 motivos por cartão: primeiro o que atende, depois as ressalvas; com menos de 2 critérios, completa com fatos da ficha.
+      function motivos(x, max) {
+        var vistos = {}, rs = x.rs.filter(function (r) { if (vistos[r.t]) return false; vistos[r.t] = 1; return true; });
+        var pos = rs.filter(function (r) { return r.s === 2; }), res = rs.filter(function (r) { return r.s < 2; });
+        var nPos = Math.min(pos.length, Math.max(2, max - res.length));
+        var out = pos.slice(0, nPos).concat(res.slice(0, max - nPos));
+        var d = x.d, fatos = ['Horário: ' + d.horario, d.precoTxt ? preco(d) : 'Preço não publicado', d.wellhub ? 'Aceita Wellhub a partir do ' + d.wellhub : d.totalpass ? 'Aceita TotalPass a partir do ' + d.totalpass : ''];
+        fatos.forEach(function (f) { if (f && out.length < 2 && !vistos[f]) { vistos[f] = 1; out.push({ s: -1, t: f }); } });
+        return out;
+      }
+      var MARCA = { '2': ['sim-l', '✓', 'Atende: '], '1': ['talvez-l', '?', 'Ressalva: '], '0': ['nao-l', '✗', 'Não atende: '], '-1': ['fato-l', '·', ''] };
+      function pontos(n, max) { return n + ' de ' + max + ' pontos'; }
+      function respostasTxt() {
+        var QUANDO = { cedo: 'antes das 6h', manha: 'de manhã', noite: 'à noite (depois das 21h)', h24: 'de madrugada', domingo: 'aos domingos' };
+        var PRECISA = { estacionamento: 'estacionamento', acessivel: 'itens de acessibilidade' };
+        var xs = [];
+        if (S.regiao) xs.push('sai de ' + J.regioes[S.regiao]);
+        if (S.modalidade) xs.push(M[S.modalidade]);
+        if (S.quando.length) xs.push('treina ' + S.quando.map(function (k) { return QUANDO[k]; }).join(', ').replace(/, ([^,]*)$/, ' e $1'));
+        if (S.orcamento) xs.push('até R$ ' + Number(S.orcamento) / 100 + ' por mês');
+        if (S.agregador === 'totalpass') xs.push('TotalPass');
+        if (S.agregador === 'wellhub') xs.push('Wellhub' + (S.wellhub !== '' ? ' ' + J.wh[Number(S.wellhub)] : ''));
+        S.precisa.forEach(function (k) { xs.push(PRECISA[k]); });
+        return xs.join(' · ');
+      }
+
+      // ---- Resultado ----
+      var maisTodos = [], maisVistos = 0, MAXP = 0;
+      function linhaMais(x) {
+        return '<li><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a><span class="qz-mais-pts">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + ' · ' + pontos(x.n, MAXP) + '</span><span class="qz-mais-m">' +
+          motivos(x, 3).map(function (r) { var k = MARCA[String(r.s)]; return '<span class="' + k[0] + '"><span aria-hidden="true">' + k[1] + ' </span><span class="sr-only">' + k[2] + '</span>' + esc(r.t) + '</span>'; }).join('; ') + '</span></li>';
+      }
+      function maisPagina() {
+        var prox = maisTodos.slice(maisVistos, maisVistos + 6);
+        $('res-mais-lista').insertAdjacentHTML('beforeend', prox.map(linhaMais).join(''));
+        maisVistos += prox.length;
+        var falta = maisTodos.length - maisVistos, b = $('res-mais-btn');
+        b.hidden = falta <= 0; b.textContent = 'Mostrar mais ' + Math.min(6, falta);
+        return prox.length;
+      }
+      $('res-mais-btn').addEventListener('click', function () {
+        var antes = maisVistos, n = maisPagina(), a = $('res-mais-lista').children[antes];
+        if (a) a.querySelector('a').focus();
+        vivo.textContent = n + (n === 1 ? ' opção a mais na lista.' : ' opções a mais na lista.');
+      });
+      function gravarUrl() {
+        // Estado na URL (QA 11/12/2026): recarregar ou compartilhar o link mantém as respostas e abre no resultado.
+        var u = new URLSearchParams();
+        if (S.regiao) u.set('regiao', S.regiao); if (S.modalidade) u.set('modalidade', S.modalidade);
+        if (S.quando.length) u.set('quando', S.quando.join(','));
+        if (S.orcamento) u.set('orcamento', S.orcamento);
+        if (S.agregador) u.set('agregador', S.agregador); if (S.wellhub !== '') u.set('wellhub', S.wellhub);
+        if (S.precisa.length) u.set('precisa', S.precisa.join(','));
+        u.set('ver', '1');
+        history.replaceState(null, '', location.pathname + '?' + u.toString());
+      }
+      function calcular(foco) {
+        var crit = criterios(), K = crit.length, m = S.modalidade, r = S.regiao;
+        MAXP = 2 * K;
+        gravarUrl();
+        var cv = $('quiz-convite'), comp = $('res-comparar'), mais = $('res-mais');
+        $('res-resp').textContent = K ? 'Suas respostas: ' + respostasTxt() + '. Pontuação máxima: ' + MAXP + ' pontos, em ' + K + (K === 1 ? ' critério' : ' critérios') + '.' : '';
+        quiz.hidden = true; sec.hidden = false;
+        if (!K) {
+          resumo.textContent = 'Você respondeu "tanto faz" em tudo: não há critério para pontuar. Mude alguma resposta, ou veja todas as academias no guia.';
+          lista.innerHTML = '<p><a class="link-forte" href="/academias/">Ver todas as academias no guia</a></p>';
+          comp.hidden = true; mais.hidden = true; if (cv) cv.hidden = true;
+          if (foco) { sec.focus(); sec.scrollIntoView({ block: 'start' }); }
+          return;
+        }
+        // A modalidade é a única exigência: quem não lista fica de fora, inclusive o destaque da casa (regra de 21/11/2026).
+        var cand = m ? D.filter(function (d) { return d.modalidades.indexOf(m) > -1; }) : D;
+        var xs = cand.map(function (d) { var rs = crit.map(function (c) { return c(d); }); return { d: d, rs: rs, n: rs.reduce(function (t, x) { return t + x.s; }, 0) }; })
+          .sort(function (a, b) { return b.n - a.n || a.d.nome.localeCompare(b.d.nome, 'pt-BR'); });
         var dest = xs.filter(function (x) { return x.d.destaque; })[0];
-        var todos = xs.filter(function (x) { return x.n === crit.length; });
-        var perto = todos.length ? todos : xs.filter(function (x) { return x.n === xs[0].n && x.n > 0; });
-        var mostra = perto.slice(0, 6);
+        var pont = xs.filter(function (x) { return x.n > 0; });
+        var todos = xs.filter(function (x) { return x.n === MAXP; });
+        var perto = todos.length ? todos : pont.filter(function (x) { return x.n === pont[0].n; });
+        var top = pont.slice(0, 3);
+        var mostra = top.slice();
+        // Empate maior que o Top 3: a ordem entre as empatadas é alfabética, e o texto diz isso.
+        var empate = perto.length > 9
+          ? 'abaixo, o Top 3 e, em "Ver mais", as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa' : '') + '. Responda mais perguntas para desempatar.'
+          : 'abaixo, o Top 3 em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa' : '') + '; as outras estão em "Ver mais".';
+        var fora = dest && mostra.indexOf(dest) < 0 ? ' O primeiro cartão é o destaque da casa, fora dessa conta.' : '';
         resumo.textContent = todos.length
-          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (crit.length === 1 ? ' ao critério marcado' : ' a todos os ' + crit.length + ' critérios') + (todos.length > 6 ? '. Abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa.' : '.') : (dest && mostra.indexOf(dest) < 0 ? '. O primeiro cartão é o destaque da casa, fora dessa conta.' : '.'))
-          : (mostra.length ? (crit.length === 1 ? 'Nenhuma academia atende ao critério marcado.' : 'Nenhuma academia atende a todos os ' + crit.length + ' critérios. ' + (perto.length > 6 ? perto.length + ' empatam mais perto, com ' + perto[0].n + ' de ' + crit.length + '; abaixo, as 6 primeiras em ordem alfabética' + (dest && mostra.indexOf(dest) < 0 ? ', depois do destaque da casa' : '') + '. Marque menos critérios para afinar.' : 'Estas são as que chegam mais perto.')) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.');
+          ? todos.length + (todos.length === 1 ? ' academia atende' : ' academias atendem') + (K === 1 ? ' ao critério marcado' : ' a todos os ' + K + ' critérios') + (todos.length > 3 ? ' e empatam com ' + pontos(MAXP, MAXP) + '; ' + empate : '.' + fora)
+          : (top.length ? (K === 1 ? 'Nenhuma academia atende por inteiro ao critério marcado. ' : 'Nenhuma academia atende a todos os ' + K + ' critérios. ') + (perto.length > 3 ? perto.length + ' empatam mais perto, com ' + pontos(perto[0].n, MAXP) + '; ' + empate : 'O Top 3 abaixo traz as que chegam mais perto.' + fora) : 'Nenhuma academia com ficha atende a algum dos critérios marcados.' + fora);
         if (dest) mostra = [dest].concat(mostra.filter(function (x) { return x !== dest; }));
         lista.innerHTML = mostra.map(function (x) {
           return '<article class="cartao' + (x.d.destaque ? ' cartao-destaque' : '') + '">' + (x.d.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '<span class="rotulo cor-marca">' + esc(x.d.regiaoNome + ' · ' + x.d.bairro) + '</span><h3><a href="' + x.d.url + '">' + esc(x.d.nome) + '</a></h3>' +
-            '<p style="margin:0;font-family:var(--display);font-weight:700">' + x.n + ' de ' + crit.length + (crit.length === 1 ? ' critério' : ' critérios') + '</p><ul style="list-style:none;padding:0;margin:0;font-size:16px">' +
-            x.rs.map(function (r2) { return '<li class="' + (r2[1] ? 'sim-l' : 'nao-l') + '">' + (r2[1] ? '✓ ' : '✗ ') + esc(r2[0]) + '</li>'; }).join('') +
-            '</ul><p class="selo" style="margin-top:auto;padding-left:0">Conferido em ' + esc(x.d.conferido) + '</p></article>';
+            '<p class="qz-pts">' + pontos(x.n, MAXP) + '</p><ul class="qz-motivos">' +
+            motivos(x, 4).map(function (r2) { var k = MARCA[String(r2.s)]; return '<li class="' + k[0] + '"><span class="qz-m" aria-hidden="true">' + k[1] + '</span><span class="sr-only">' + k[2] + '</span>' + esc(r2.t) + '</li>'; }).join('') +
+            '</ul><p class="qz-ficha"><a class="btn sec peq" href="' + x.d.url + '">Ver ficha<span class="sr-only"> da ' + esc(x.d.nome) + '</span> <i aria-hidden="true"></i></a></p>' +
+            '<p class="selo" style="padding-left:0">Conferido em ' + esc(x.d.conferido) + '</p></article>';
         }).join('');
-        // Convite do Montinho com o resultado na mensagem (26/12/2026).
-        var cv = document.getElementById('quiz-convite'), cb = cv && cv.querySelector('.convite-btn');
+        // Comparar o Top 3 (por pontuação) no comparador.
+        var q = new URLSearchParams(); top.forEach(function (x, i) { q.set('abc'[i], x.d.id); });
+        comp.hidden = top.length < 2; comp.href = '/ferramentas/comparador/?' + q.toString();
+        comp.firstChild.nodeValue = 'Comparar as ' + top.length + ' ';
+        // Restante que pontuou, de 6 em 6.
+        maisTodos = pont.slice(3).filter(function (x) { return x !== dest; }); maisVistos = 0;
+        $('res-mais-lista').innerHTML = ''; mais.open = false; mais.hidden = !maisTodos.length;
+        $('res-mais-t').textContent = 'Ver mais ' + maisTodos.length + (maisTodos.length === 1 ? ' opção' : ' opções');
+        $('res-mais-nota').textContent = maisTodos.length > 6 ? 'Em ordem de pontuação, de 6 em 6. Empate em ordem alfabética.' : 'Em ordem de pontuação. Empate em ordem alfabética.';
+        maisPagina();
+        // Convite do Montinho com o resultado na mensagem (26/12/2026): leva o Top 3 por pontuação.
+        var cb = cv && cv.querySelector('.convite-btn');
         if (cb) {
-          var nomes = mostra.slice(0, 3).map(function (x) { return x.d.nome; }).join(', ');
-          var quer = [m ? M[m].toLowerCase() : '', r && mostra[0] && mostra[0].d.regiao === r ? 'em ' + mostra[0].d.regiaoNome : ''].filter(Boolean).join(' ');
+          var nomes = top.map(function (x) { return x.d.nome; }).join(', ');
+          var quer = [m ? M[m].toLowerCase() : '', r && top[0] && top[0].d.regiao === r ? 'em ' + top[0].d.regiaoNome : ''].filter(Boolean).join(' ');
           cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Fiz o teste de academias do Guia Fitness Alphaville' + (quer ? ': quero treinar ' + quer : '') + '. As que mais combinaram: ' + nomes + '. Como seria treinar com você? (ref: quiz:resultado)');
-          cv.hidden = !mostra.length;
+          cv.hidden = !top.length;
         }
-        sec.hidden = false; sec.focus(); sec.scrollIntoView({ block: 'start' });
-        if (window.otaEvento) otaEvento('quiz_concluido', { criterios: crit.length, resultados: todos.length });
+        if (foco) {
+          sec.focus(); sec.scrollIntoView({ block: 'start' });
+          if (window.otaEvento) otaEvento('quiz_concluido', { criterios: K, resultados: todos.length });
+        }
+      }
+      chipsPrecisa.forEach(function (c) {
+        c.addEventListener('change', function () {
+          S.precisa = chipsPrecisa.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+          calcular(false); vivo.textContent = 'Resultado atualizado. ' + resumo.textContent;
+        });
       });
+      $('res-mudar').addEventListener('click', function () { mostrar(S.agregador === 'wellhub' ? 'wellhub' : 'agregador', true); });
+      $('res-refazer').addEventListener('click', function () {
+        zerar(); chipsPrecisa.forEach(function (c) { c.checked = false; });
+        history.replaceState(null, '', location.pathname);
+        mostrar('regiao', true);
+      });
+      var bCopiar = $('res-copiar');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        bCopiar.hidden = false;
+        bCopiar.addEventListener('click', function () {
+          navigator.clipboard.writeText(location.href).then(function () { bCopiar.textContent = 'Link copiado'; vivo.textContent = 'Link do resultado copiado.'; setTimeout(function () { bCopiar.textContent = 'Copiar link do resultado'; }, 2500); }, function () { vivo.textContent = 'Não deu para copiar. Copie o endereço da página.'; });
+        });
+      }
+
+      // Entrada: link de resultado abre no resultado; link de artigo começa na primeira pergunta ainda sem resposta.
+      if (p.get('ver') === '1') calcular(false);
+      else {
+        var falta = ORDEM.filter(function (k) { return !resp[k]; })[0];
+        mostrar(falta && ORDEM.some(function (k) { return resp[k]; }) ? falta : 'regiao', false);
+      }
     })();
   </script>
-  <style is:global>.sim-l{color:var(--alameda);font-weight:600}.nao-l{color:var(--cinza)}</style>
+  <style is:global>
+    .sim-l{color:var(--alameda);font-weight:600}.nao-l{color:var(--cinza)}.talvez-l,.fato-l{color:var(--tinta)}
+    .qz{max-width:720px}
+    .qz-passo{margin:0 0 8px;color:var(--cinza)}
+    .qz-barra{height:8px;background:var(--linha);border-radius:99px;overflow:hidden;margin:0 0 18px}
+    .qz-barra span{display:block;height:100%;width:20%;background:var(--sinal);border-radius:99px;transition:width .2s}
+    @media (prefers-reduced-motion:reduce){.qz-barra span{transition:none}}
+    .qz-q{font-size:clamp(22px,5.6vw,28px);line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+    .qz-q:focus{outline:none}
+    .qz-dica{font-size:16px;color:var(--cinza);margin:0 0 16px;max-width:var(--leitura)}
+    .qz-ops{display:grid;gap:10px}
+    @media (min-width:440px){.qz-duas{grid-template-columns:1fr 1fr}}
+    .qz-op{display:flex;align-items:center;gap:10px;min-height:52px;width:100%;padding:12px 16px;text-align:left;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25;background:#fff;color:var(--tinta);border:1.5px solid #8A8272;border-radius:var(--raio);cursor:pointer;overflow-wrap:anywhere}
+    .qz-op:hover{border-color:var(--tinta);background:var(--musgo)}
+    .qz-op[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+    .qz-neutra{border-style:dashed}
+    .qz-multi::before{content:"";flex:none;width:18px;height:18px;border:2px solid currentColor;border-radius:4px}
+    .qz-multi[aria-pressed="true"]::before{background:var(--sinal);box-shadow:inset 0 0 0 3px var(--tinta)}
+    .qz-op:focus-visible,.qz-nav .btn:focus-visible,.qz-acoes .btn:focus-visible,.qz-ficha .btn:focus-visible,.qz-mais summary:focus-visible,.qz-mais .btn:focus-visible,.qz-mais a:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+    .qz-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+    .qz-nav .btn{min-height:48px}
+    .qz-nav #qz-continuar{margin-left:auto}
+    .qz-nota{margin:12px 0 0;font-size:15px;color:var(--cinza)}
+    .qz-resp{font-size:16px;color:var(--cinza);margin:0;max-width:var(--leitura)}
+    .qz-afinar{margin:0 0 16px}
+    .qz-afinar .chip span{display:flex;align-items:center;min-height:44px;padding:9px 16px}
+    .qz-pts{margin:0;font-family:var(--display);font-weight:700}
+    .qz-motivos{list-style:none;padding:0;margin:0;font-size:16px;display:grid;gap:6px}
+    .qz-motivos li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+    .qz-m{position:absolute;left:0;top:0;width:16px;text-align:center;font-weight:700}
+    .qz-ficha{margin:auto 0 0}
+    .cartao .qz-ficha+.selo{margin-top:0}
+    .qz-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .qz-acoes .btn{min-height:48px}
+    .qz-mais{border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao);margin:0 0 18px}
+    .qz-mais summary{padding:13px 16px;min-height:48px;font-family:var(--display);font-weight:700;font-size:17px;cursor:pointer;border-radius:var(--raio)}
+    .qz-mais-nota{margin:0;padding:0 16px 10px;font-size:15px;color:var(--cinza)}
+    .qz-mais ul{list-style:none;margin:0;padding:0 16px}
+    .qz-mais li{display:grid;gap:2px;padding:8px 0 12px;border-top:1px dashed var(--linha);font-size:16px;overflow-wrap:anywhere}
+    .qz-mais li a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:700;font-size:18px}
+    .qz-mais-pts{font-family:var(--display);font-size:14px;font-weight:600;color:var(--cinza)}
+    .qz-mais .btn{margin:4px 16px 16px}
+    .qz-criterio{font-size:16px;color:var(--cinza);max-width:var(--leitura);margin-top:18px}
+  </style>
 </Base>

@@ -29,7 +29,7 @@ export async function GET() {
     add({
       t: d.nome, u: `/academias/${a.id}/`, c: TIPOS[d.tipo] ?? 'Academia',
       d: `${d.bairro} · ${REGIOES[d.regiao].nome} · ${e24h(d.horario, d.horario_status) ? '24 horas' : `seg ${faixasDia(d.horario.seg)}`}${d.mensalidade ? ` · ${d.mensalidade.valor}` : ''}`,
-      k: [d.rede, d.bairro, REGIOES[d.regiao].titulo, d.endereco, ...d.modalidades.map((m) => MODALIDADES[m]), ...(d.atividades_listadas ?? []), ...d.agregadores.map((x) => x.nome), e24h(d.horario, d.horario_status) ? '24h 24 horas madrugada' : '', abreDomingo(d.horario, d.horario_status) ? 'domingo' : '', 'academia'].filter(Boolean).join(' '),
+      k: [d.rede, d.bairro, REGIOES[d.regiao].titulo, d.endereco, ...d.modalidades.map((m) => MODALIDADES[m]), ...(d.atividades_listadas ?? []), ...d.agregadores.map((x) => x.nome), e24h(d.horario, d.horario_status) ? '24h 24 horas madrugada' : '', abreDomingo(d.horario, d.horario_status) ? 'domingo' : '', 'academia horário endereço telefone', d.mensalidade ? 'preço mensalidade valor plano planos quanto custa' : '', d.acesso_avulso.length ? 'diária day use aula experimental avulso' : ''].filter(Boolean).join(' '),
     });
   }
   for (const g of await guias()) {
@@ -38,7 +38,7 @@ export async function GET() {
     const c = g.id.startsWith('personal-trainer-') ? 'Personal trainer' : /hyrox/.test(g.id) ? 'Hyrox' : d.secao === 'modalidades' ? 'Modalidade' : 'Guia';
     add({ t: d.h1, u, c, d: d.descricao, k: [d.palavra_chave, d.titulo].join(' ') });
   }
-  for (const [u, a] of Object.entries(ARTIGOS)) add({ t: a.titulo, u, c: 'Guia', d: a.resumo, k: u.replace(/[/-]/g, ' ') });
+  for (const [u, a] of Object.entries(ARTIGOS)) add({ t: a.titulo, u, c: u.startsWith('/ferramentas/') ? 'Ferramenta' : 'Guia', d: a.resumo, k: u.replace(/[/-]/g, ' ') });
   for (const [id, r] of Object.entries(REGIOES)) add({ t: `Academias em ${r.titulo}`, u: `/regioes/${id}/`, c: 'Região', d: r.descricao, k: `onde treinar ${r.nome}` });
   add({ t: 'Academias no Tamboré', u: '/regioes/tambore/', c: 'Região', d: 'NitroGym no Shopping Tamboré, Bluefit e lutas na Av. Tucunaré, G13 no Tamboré III e Smart Fit do Carrefour.', k: 'academia tambore shopping tambore tucunare tambore 1 2 3 10 11' });
   const extras = [

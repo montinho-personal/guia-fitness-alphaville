@@ -68,3 +68,53 @@ test('texto do plano e mensagem do WhatsApp', () => {
   assert.match(m, /Categoria: Dupla mista\./); assert.match(m, /1h30min, correndo a 6:00 por km/);
   assert.doesNotMatch(mensagemHyrox(null), /Categoria/);
 });
+
+// Pacote 5 (26/12/2026): transições visíveis, km/h da esteira e tempo próprio por estação.
+import { kmh, fechamento, LIMITES } from '../src/lib/hyrox.ts';
+test('P5: ritmo em km/h com 1 casa (3600 ÷ segundos por km)', () => {
+  assert.equal(kmh(360), '10,0'); assert.equal(kmh(300), '12,0'); assert.equal(kmh(375), '9,6'); assert.equal(kmh(405), '8,9'); assert.equal(kmh(240), '15,0');
+  assert.equal(kmh(0), ''); assert.equal(kmh(NaN), '');
+});
+test('P5: total = corrida + estações + transições, ao segundo, com e sem tempos próprios', () => {
+  for (const meta of [3600, 4530, 5400, 5461, 7200]) for (const ritmo of [270, 333, 360]) for (const trans of [0, 7, 240, 601]) for (const ests of [[], [240], [null, 301, null, null, 97], [300, 300, 300, 300, 300, 300, 300, null]] as (number | null)[][]) {
+    const p = plano({ metaSeg: meta, ritmoSeg: ritmo, transSeg: trans, estacoesSeg: ests }, E);
+    if (!p.ok) { assert.ok(p.erro && !/-\d|NaN/.test(p.erro), p.erro); continue; }
+    assert.equal(p.corridaTotal + p.estacoesTotal + p.transTotal, p.total, `${meta}/${ritmo}/${trans}`);
+    assert.equal(p.total, meta); // com estação em branco, o plano fecha na meta
+    const est = p.segmentos.filter((s) => s.tipo === 'estacao');
+    assert.ok(est.every((s) => s.dur >= LIMITES.estacaoMin));
+    est.forEach((s, i) => { const v = ests[i]; assert.equal(s.proprio, typeof v === 'number'); if (typeof v === 'number') assert.equal(s.dur, v); });
+    assert.equal(p.segmentos.at(-1)!.acum, p.total);
+  }
+});
+test('P5: tempos próprios que não cabem na meta dão aviso com a soma e quanto falta, sem tempo negativo', () => {
+  // corrida 48min + informados 40min = 1h28min; sobram 2min para 4 estações (precisam de 4min): faltam 2min.
+  const a = plano({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: [600, 600, 600, 600] }, E);
+  assert.equal(a.ok, false); assert.equal(a.segmentos.length, 0);
+  assert.match(a.erro!, /Não cabe na meta de 1h30min/); assert.match(a.erro!, /tempos que você informou \(40min\) somam 1h28min/);
+  assert.match(a.erro!, /Sobram 2min para as 4 estações em branco/); assert.match(a.erro!, /Aumente a meta em pelo menos 2min/);
+  assert.equal(plano({ metaSeg: 5400 + 120, ritmoSeg: 360, estacoesSeg: [600, 600, 600, 600] }, E).ok, true);
+  // Já passa da meta: diz quanto passa, nada de número negativo.
+  const b = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 300, estacoesSeg: [900, 900, 900] }, E);
+  assert.equal(b.ok, false); assert.match(b.erro!, /as transições \(5min\)/); assert.match(b.erro!, /já passa 8min da meta/); assert.match(b.erro!, /pelo menos 13min/);
+  assert.doesNotMatch(b.erro!, /-\d/);
+  assert.equal(plano({ metaSeg: 5400 + 13 * 60, ritmoSeg: 360, transSeg: 300, estacoesSeg: [900, 900, 900] }, E).ok, true);
+  // As 8 preenchidas acima da meta: plano sai, com o aviso de quanto passa.
+  const c = plano({ metaSeg: 5400, ritmoSeg: 360, estacoesSeg: Array(8).fill(400) }, E);
+  assert.equal(c.ok, true); assert.equal(c.diferenca, 680); assert.match(fechamento(c, 5400), /passa 11min20s da meta/);
+});
+test('P5: texto copiado e WhatsApp levam km/h, transições e estações informadas', () => {
+  const p = plano({ metaSeg: 5400, ritmoSeg: 360, transSeg: 240, estacoesSeg: [300] }, E);
+  const t = textoPlano(p, div('open-m'), 360);
+  assert.match(t, /corrida a 6:00\/km, 10,0 km\/h · transições: 4min/); assert.equal(t.split('\n').length, 18);
+  const m = mensagemHyrox(div('open-f'), 5400, 360, { transSeg: 240, estacoesInformadas: 1 });
+  assert.match(m, /Reservei 4min para as transições\. Informei o meu tempo em 1 estação\. Quero ajuda/);
+  assert.doesNotMatch(mensagemHyrox(div('open-f'), 5400, 360, { transSeg: 0, estacoesInformadas: 0 }), /Reservei|Informei/);
+});
+test('P5: página mostra transições fora dos detalhes, com 0:00 explícito, e a nota de ponto de partida', () => {
+  const pg = readFileSync(new URL('../src/pages/ferramentas/calculadora-hyrox.astro', import.meta.url), 'utf8');
+  const det = pg.slice(pg.indexOf('<details class="hx-det"'), pg.indexOf('</details>'));
+  assert.ok(!det.includes('id="hx-trans"')); assert.match(pg, /id="hx-trans" name="trans" type="text" autocomplete="off" value="0:00"/);
+  assert.match(pg, /Começa em 0:00 porque a calculadora não estima esse tempo/);
+  assert.match(det, /ponto de partida para você ajustar, não uma previsão/); assert.match(pg, /id="hx-kmh"/);
+});
