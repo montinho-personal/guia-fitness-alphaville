@@ -232,3 +232,8 @@ Três ganhos possíveis:
 - Treino no condomínio: corrigidos dois defeitos (barra fixa marcada não entrava; barra com suporte não entrava no agachamento); "Marcou e não entrou na semana" com o motivo; sessão curta; halter mais pesado só na mensagem do WhatsApp.
 - Para o Renato decidir: no quiz, se a região vira exigência e como desempatar; no condomínio, agachamento com barra no dia 1 e o que a sessão curta corta (hoje sai o último movimento, em geral abdômen e cardio); rótulo "Transições (Roxzone)" no Hyrox.
 - Não atualizado: docs/calculadora-hyrox.md, docs/treino-condominio.md e o texto de `src/lib/ferramentas.ts` que ainda diz "o teste filtra".
+
+**Quiz, rodada 2 — 26/12/2026** (pedido do Renato: "Deixa claro as academias da região e deixa as outras por ordem de mais próximas" e "algo sobre o trajeto de casa para trabalho... e vice versa"):
+- A região deixou de dar pontos e virou divisor: "Na sua região: {região}" (por pontuação) e "Fora da sua região, da mais próxima para a mais distante" (só por distância em linha reta, com a distância no cartão).
+- Trajeto opcional na pergunta 1 (de onde sai, para onde vai; mesmos pontos de `academia-perto-de-casa-ou-do-trabalho`): selos "Perto de casa", "Perto do trabalho", "No caminho · desvio de X" ou "Fora do trajeto", pela `analisar()` de `src/lib/caminho.ts`, raio de 1,6 km; vale 2 pontos; link para a ferramenta de trajeto já preenchida.
+- Sem ponto de casa, a distância parte do centro das academias da região (a tela diz). Arena 18 fora da região escolhida fica no topo do bloco "Fora da sua região", com o selo.
