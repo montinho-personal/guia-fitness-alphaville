@@ -45,8 +45,14 @@ export function porExtenso(seg: number): string {
   return [h ? `${h}h` : '', m || h ? `${h ? String(m).padStart(2, '0') : m}min` : '', r ? `${String(r).padStart(2, '0')}s` : ''].join('') || '0s';
 }
 
+/** Ritmo (segundos por km) → velocidade em km/h com 1 casa, para ajustar a esteira. Conta pura: 3600 ÷ ritmo. */
+export function kmh(ritmoSeg: number): string {
+  if (!Number.isFinite(ritmoSeg) || ritmoSeg <= 0) return '';
+  return (Math.round(36000 / ritmoSeg) / 10).toFixed(1).replace('.', ',');
+}
+
 export interface Entrada { metaSeg: number; ritmoSeg: number; transSeg?: number; estacoesSeg?: (number | null)[] }
-export interface Segmento { tipo: 'corrida' | 'estacao'; n: number; nome: string; dur: number; acum: number }
+export interface Segmento { tipo: 'corrida' | 'estacao'; n: number; nome: string; dur: number; acum: number; /** estação com tempo informado pela pessoa (as outras vêm da divisão igual) */ proprio?: boolean }
 export interface Plano {
   ok: boolean; erro?: string;
   corridaTotal: number; transTotal: number; estacoesTotal: number; mediaEstacao: number;
@@ -83,8 +89,11 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   const restante = e.metaSeg - corridaTotal - trans - fixos.reduce((a, b) => a + b, 0);
   const livres = N - fixos.length;
   if (livres > 0 && restante < livres * LIMITES.estacaoMin) {
+    // Tempos próprios que não cabem: diz a soma, o que sobra (ou quanto passa) e quanto falta, sem gerar tempo negativo.
+    const somaFixos = fixos.reduce((a, b) => a + b, 0), ocupado = corridaTotal + trans + somaFixos, falta = livres * LIMITES.estacaoMin - restante;
+    const brancas = livres === 1 ? 'a estação em branco, que precisa' : `as ${livres} estações em branco, e cada uma precisa`;
     return { ...vazio, corridaTotal, ritmoMaximo, personalizado, erro: personalizado
-      ? 'Com esses tempos, não sobra tempo para as estações que ficaram em branco. Aumente a meta ou ajuste os tempos.'
+      ? `Não cabe na meta de ${porExtenso(e.metaSeg)}: a corrida (${porExtenso(corridaTotal)})${trans > 0 ? `, as transições (${porExtenso(trans)})` : ''} e os tempos que você informou (${porExtenso(somaFixos)}) somam ${porExtenso(ocupado)}. ${restante > 0 ? `Sobram ${porExtenso(restante)}` : restante === 0 ? 'Não sobra nada' : `Isso já passa ${porExtenso(-restante)} da meta, e não sobra nada`} para ${brancas} de pelo menos 1 minuto. Aumente a meta em pelo menos ${porExtenso(falta)} ou diminua algum tempo.`
       : trans > 0 && (e.metaSeg - corridaTotal >= livres * LIMITES.estacaoMin || ritmoMaximo < LIMITES.ritmoMin)
         ? `As transições que você reservou (${porExtenso(trans)}) não deixam tempo para as estações. Diminua as transições ou aumente a meta.`
       : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
@@ -100,7 +109,7 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
   let acum = 0;
   estacoes.slice(0, N).forEach((est, i) => {
     acum += e.ritmoSeg; segmentos.push({ tipo: 'corrida', n: i + 1, nome: `Corrida ${i + 1} (1 km)`, dur: e.ritmoSeg, acum: Math.round(acum) });
-    acum += transI[i] + durs[i]; segmentos.push({ tipo: 'estacao', n: i + 1, nome: est.nome, dur: Math.round(durs[i]), acum: Math.round(acum) });
+    acum += transI[i] + durs[i]; segmentos.push({ tipo: 'estacao', n: i + 1, nome: est.nome, dur: Math.round(durs[i]), acum: Math.round(acum), proprio: typeof proprios[i] === 'number' && proprios[i]! > 0 });
   });
   const total = Math.round(acum);
   return { ok: true, corridaTotal, transTotal: trans, estacoesTotal: Math.round(estacoesTotal), mediaEstacao: Math.round(estacoesTotal / N), mediaLivres: Math.round(media), livres, total, diferenca: total - e.metaSeg, ritmoMaximo, personalizado, segmentos };
@@ -120,15 +129,17 @@ export function fechamento(p: Plano, metaSeg: number): string {
 }
 
 export function textoPlano(p: Plano, d: Divisao, ritmoSeg: number): string {
-  return [`Plano de prova Hyrox · ${rotuloDivisao(d)}`, `Tempo final: ${porExtenso(p.total)} · corrida a ${relogio(ritmoSeg)}/km`,
+  return [`Plano de prova Hyrox · ${rotuloDivisao(d)}`, `Tempo final: ${porExtenso(p.total)} · corrida a ${relogio(ritmoSeg)}/km, ${kmh(ritmoSeg)} km/h${p.transTotal ? ` · transições: ${porExtenso(p.transTotal)}` : ''}`,
     ...p.segmentos.map((s) => `${relogio(s.acum).padStart(7, ' ')}  ${s.tipo === 'estacao' ? s.nome.replace(/ \(.*\)/, '') : s.nome}${s.tipo === 'estacao' ? ` (${relogio(s.dur)})` : ''}`)].join('\n');
 }
 
 /** Mensagem do WhatsApp para o Montinho: só o que a pessoa escolheu, sem dado de saúde. */
-export function mensagemHyrox(d: Divisao | null, metaSeg?: number, ritmoSeg?: number): string {
+export function mensagemHyrox(d: Divisao | null, metaSeg?: number, ritmoSeg?: number, extra?: { transSeg?: number; estacoesInformadas?: number }): string {
   const partes = ['Olá, Montinho! Usei a calculadora do Hyrox no Guia Fitness Alphaville.'];
   if (d) partes.push(`Categoria: ${rotuloDivisao(d)}.`);
   if (metaSeg) partes.push(`Minha meta é terminar em ${porExtenso(metaSeg)}${ritmoSeg ? `, correndo a ${relogio(ritmoSeg)} por km` : ''}.`);
+  if (metaSeg && extra?.transSeg) partes.push(`Reservei ${porExtenso(extra.transSeg)} para as transições.`);
+  if (metaSeg && extra?.estacoesInformadas) partes.push(`Informei o meu tempo em ${extra.estacoesInformadas} ${extra.estacoesInformadas === 1 ? 'estação' : 'estações'}.`);
   partes.push('Quero ajuda para me preparar para a prova.');
   return partes.join(' ');
 }

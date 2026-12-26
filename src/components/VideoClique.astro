@@ -1,0 +1,45 @@
+---
+// Vídeo do YouTube sob clique: a página mostra só uma capa local com o botão de assistir.
+// O player (youtube-nocookie) e qualquer contato com o YouTube só acontecem depois do toque.
+import { Image } from 'astro:assets';
+import capa from '../assets/montinho/montinho-capa-home.jpg';
+interface Props { id: string; titulo: string; pagina: string; comFoto?: boolean }
+const { id, titulo, pagina, comFoto = true } = Astro.props;
+---
+<div class="vc" data-vc={id} data-titulo={titulo} data-ref={pagina}>
+  {comFoto && <Image src={capa} alt="Montinho, personal trainer, na sala de musculação" widths={[340, 680]} sizes="340px" loading="lazy" decoding="async" />}
+  <button type="button" class="vc-btn" aria-label={`Assistir ao vídeo: ${titulo}`}>
+    <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+    <span class="vc-t">{titulo}</span>
+    <span class="vc-n">Toque para assistir · abre o player do YouTube</span>
+  </button>
+  <noscript><a class="vc-ns" href={`https://www.youtube.com/watch?v=${id}`} rel="nofollow noopener">Assistir no YouTube</a></noscript>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vc]').forEach((cx) => {
+    cx.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${cx.dataset.vc}?rel=0&playsinline=1&modestbranding=1&autoplay=1`;
+      f.title = cx.dataset.titulo ?? 'Vídeo';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      cx.replaceChildren(f);
+      f.focus();
+      const w = window as any;
+      if (typeof w.otaEvento === 'function') w.otaEvento('video_play', { ref: cx.dataset.ref ?? '' });
+    });
+  });
+</script>
+<style is:global>
+  .vc{position:absolute;inset:0;background:#101B2D}
+  .vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:brightness(.55)}
+  .vc iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .vc-btn{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:center}
+  .vc-play{width:68px;height:68px;border-radius:50%;background:#FF6A00;color:#101B2D;display:grid;place-items:center}
+  .vc-btn:hover .vc-play{background:#ff8a33}
+  .vc-btn:focus-visible{outline:3px solid #FF6A00;outline-offset:-6px}
+  .vc-t{font:800 20px/1.2 var(--display);letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .vc-n{font:600 13px/1.3 var(--display);opacity:.9}
+  .vc-ns{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff}
+</style>
