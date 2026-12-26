@@ -3,13 +3,14 @@
 // ponto em que a pessoa tem a dúvida: ficha de academia e resultado de ferramenta.
 // A mensagem leva o contexto da página e termina com a referência "(ref: página:posição)".
 import { WHATSAPP } from '../lib/dados';
+import RostoMontinho from './RostoMontinho.astro';
 interface Props { referencia: string; titulo: string; texto: string; botao: string; mensagem: string; id?: string; oculto?: boolean; nivel?: 'h2' | 'h3' }
 const { referencia, titulo, texto, botao, mensagem, id, oculto = false, nivel = 'h2' } = Astro.props;
 const T = nivel;
 const href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${mensagem} (ref: ${referencia})`)}`;
 ---
 <aside class="convite nao-imprime" id={id} hidden={oculto} aria-label="Convite do Montinho, que mantém este guia" data-visto={referencia}>
-  <span class="rotulo cor-marca">Quem mantém este guia · publicidade da casa</span>
+  <div class="convite-topo"><RostoMontinho tamanho={40} /><span class="rotulo cor-marca">Quem mantém este guia · publicidade da casa</span></div>
   <T class="convite-t">{titulo}</T>
   <p class="convite-x">{texto}</p>
   <a class="convite-btn" href={href} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref={referencia} data-wa={WHATSAPP}>

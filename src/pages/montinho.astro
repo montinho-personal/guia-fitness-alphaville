@@ -1,7 +1,21 @@
 ---
 import Institucional from '../components/Institucional.astro';
-import { linkMontinho, linkWhatsapp } from '../lib/dados';
+import { linkMontinho } from '../lib/dados';
 import VideoApp from '../components/VideoApp.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Perguntas from '../components/Perguntas.astro';
+import { Image } from 'astro:assets';
+import fotoArena from '../assets/montinho/montinho-personal-trainer-arena-18.jpg';
+import { WHATSAPP } from '../lib/dados';
+const wa = (msg: string, ref: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${msg} (ref: ${ref})`)}`;
+const msgAula = 'Oi, Montinho! Vim pelo Guia Fitness Alphaville e quero agendar uma aula experimental.';
+const perguntas = [
+  { p: 'A aula experimental é grátis mesmo?', r: 'Sim. A aula experimental com o Montinho é grátis e sem compromisso, em casa, no condomínio ou na Arena 18. O dia e o horário são combinados pelo WhatsApp.' },
+  { p: 'Quanto custa treinar com o Montinho?', r: 'O valor depende do local, da frequência e do formato (presencial, online, híbrido ou pacote flexível), e ele passa pelo WhatsApp para o seu caso. Para ter uma faixa de referência do mercado na região, use a calculadora de preço de personal deste guia.' },
+  { p: 'Ele atende na academia em que eu já treino?', r: 'A Arena 18 é o lugar confirmado. Em outras academias, depende das regras do local para personal externo: pergunte pelo WhatsApp, dizendo qual é a academia, e ele confirma.' },
+  { p: 'O Montinho passa dieta?', r: 'Não. O trabalho dele é o treino. Plano alimentar é com nutricionista.' },
+  { p: 'Dá para treinar à distância?', r: 'Dá. Na consultoria online o treino fica no aplicativo, com vídeo de cada exercício, e a correção é feita pelos vídeos que você envia.' },
+];
 const L = (caminho: string) => linkMontinho(caminho, 'servicos', 'montinho');
 const modalidades = [
   { nome: 'Personal presencial', onde: 'Alphaville, Tamboré, Barueri, Santana de Parnaíba e Aldeia da Serra', texto: 'Treino acompanhado de perto, com correção da execução e ajuste de carga durante a série, avaliação no início e reavaliações.', url: '/consultoria#modalidades' },
@@ -23,8 +37,22 @@ const gratis = [
   { nome: 'Ferramentas e simuladores', texto: 'calculadoras, tabela de alimentos e treino para a sua rotina.', url: '/ferramentas' },
 ];
 ---
-<Institucional titulo="Montinho Personal Trainer: serviços de quem mantém o guia" descricao="Personal presencial em Alphaville, Tamboré, Barueri e Santana de Parnaíba, consultoria online, modelo híbrido e pacote flexível: os serviços do Montinho." h1="Treine com o Montinho" fina="Os serviços do personal trainer que mantém este guia, em um só lugar. Esta página é publicidade da casa." url="/montinho/" nome="Treine com o Montinho" atualizado="2026-11-17">
-  <p>O Guia Fitness Alphaville é mantido pelo <strong>Montinho Personal Trainer</strong>. As fichas de academias seguem a <a href="/politica-editorial/">política editorial</a> e não favorecem ninguém; esta é a única página do guia feita para apresentar o serviço dele. Os detalhes, valores e a contratação ficam no site do Montinho.</p>
+<Institucional titulo="Montinho Personal Trainer: serviços de quem mantém o guia" descricao="Personal presencial em Alphaville, Tamboré, Barueri e Santana de Parnaíba, consultoria online, modelo híbrido e pacote flexível: os serviços do Montinho." h1="Treine com o Montinho" fina="Os serviços do personal trainer que mantém este guia, em um só lugar. Esta página é publicidade da casa." url="/montinho/" nome="Treine com o Montinho" atualizado="2026-12-26">
+  <div class="mt-capa">
+    <figure><Image src={fotoArena} alt="Montinho, personal trainer, na sala de musculação da Arena 18, em Alphaville" widths={[360, 560, 788]} sizes="(max-width: 699px) 100vw, 320px" loading="eager" /></figure>
+    <div>
+      <p class="mt-lead"><strong>Personal trainer em Alphaville, Tamboré, Barueri e Santana de Parnaíba.</strong> Treino acompanhado de perto em casa, no condomínio ou na Arena 18, e consultoria online para quem treina sozinho.</p>
+      <ul class="mt-fatos">
+        <li><b>Aula experimental grátis</b>Você conhece o treino antes de decidir.</li>
+        <li><b>Onde for melhor para você</b>Em casa, no condomínio ou na Arena 18.</li>
+        <li><b>Direto com ele</b>Quem responde no WhatsApp é o próprio Montinho.</li>
+      </ul>
+      <a class="convite-btn" href={wa(msgAula, 'montinho:topo')} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="montinho:topo" data-visto="montinho:topo">Agendar aula experimental grátis</a>
+      <p class="mt-nota">Abre o WhatsApp com a mensagem pronta para você revisar. Sem compromisso.</p>
+    </div>
+  </div>
+
+  <p>O Guia Fitness Alphaville é mantido pelo <strong>Montinho Personal Trainer</strong>. As fichas de academias seguem a <a href="/politica-editorial/">política editorial</a> e não favorecem ninguém; esta é a página do guia feita para apresentar o serviço dele. Os detalhes, valores e a contratação ficam no site do Montinho.</p>
 
   <h2>Modalidades</h2>
   <div class="servicos">
@@ -48,10 +76,17 @@ const gratis = [
   <h2>Grátis no site do Montinho</h2>
   <ul>{gratis.map((g) => <li><a href={L(g.url)} rel="nofollow" data-evento="clique_montinho" data-ref="montinho">{g.nome}</a>: {g.texto}</li>)}</ul>
 
-  <h2>Falar com ele</h2>
-  <p>Para tirar dúvida ou combinar uma aula, o caminho mais rápido é o WhatsApp.</p>
-  <p><a class="btn" href={linkWhatsapp('montinho')} rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="montinho">Conversar no WhatsApp <i aria-hidden="true"></i></a></p>
 </Institucional>
+<div class="wrap"><Vitrine pagina="montinho" intro="Resultados de alunos acompanhados pelo Montinho, todos de emagrecimento. Os dados e as fotos vêm do site dele." /></div>
+<div class="wrap">
+  <Perguntas itens={perguntas} />
+  <aside class="mt-fim prosa">
+    <h2>Falar com ele</h2>
+    <p>Para tirar dúvida ou marcar a aula experimental, o caminho mais rápido é o WhatsApp.</p>
+    <p><a class="convite-btn" href={wa(msgAula, 'montinho:fim')} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="montinho:fim">Agendar aula experimental grátis</a></p>
+  </aside>
+</div>
+
 
 <style>
   .servicos{display:grid;gap:14px;margin:8px 0 24px}
@@ -59,4 +94,14 @@ const gratis = [
   .servicos h3{margin:0;font-family:var(--display);font-size:20px}
   .servicos p{margin:0}
   .servicos .onde{font-family:var(--display);font-size:13px;font-weight:700;color:var(--alameda)}
+  .mt-capa{display:grid;gap:18px;margin:0 0 26px}
+  .mt-capa figure{order:2;margin:0;border-radius:var(--raio);overflow:hidden;max-height:340px}
+  .mt-capa figure :global(img){width:100%;height:340px;object-fit:cover;object-position:50% 22%;display:block}
+  .mt-lead{margin:0 0 12px;font-size:19px}
+  .mt-fatos{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+  .mt-fatos li{font-size:16px;line-height:1.4}
+  .mt-fatos b{display:block;font-family:var(--display);font-size:17px}
+  .mt-nota{margin:8px 0 0;font-size:13.5px;color:var(--cinza)}
+  .mt-fim{max-width:var(--leitura);margin:8px 0 48px}
+  @media(min-width:700px){.mt-capa{grid-template-columns:320px minmax(0,1fr);align-items:center;gap:32px}.mt-capa figure{order:0}.mt-capa figure,.mt-capa figure :global(img){height:420px;max-height:420px}}
 </style>

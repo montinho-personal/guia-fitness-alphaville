@@ -5,6 +5,7 @@
 // e sai da tela enquanto um botão de WhatsApp do próprio conteúdo está visível.
 import { academias } from '../lib/dados';
 import { ctaDaPagina, linkWhatsappCta } from '../lib/cta';
+import RostoMontinho from './RostoMontinho.astro';
 interface Props { pagina: string }
 const { pagina } = Astro.props;
 const nomes = Object.fromEntries((await academias()).map((a) => [a.id, a.data.nome]));
@@ -13,6 +14,7 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
 <aside class="barra-wa" id="barra-wa" aria-labelledby="barra-wa-t" hidden>
   <div class="barra-wa-in">
     <div class="barra-wa-topo">
+      <RostoMontinho tamanho={36} />
       <p><strong id="barra-wa-t">{cta.titulo}</strong><span>{cta.sub}</span></p>
       <button type="button" class="barra-wa-fechar" aria-label="Fechar a chamada para o WhatsApp">×</button>
     </div>
@@ -27,7 +29,7 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
   .barra-wa[hidden] { display: none; }
   .barra-wa-in { max-width: var(--max); margin: 0 auto; display: grid; gap: 7px; }
   .barra-wa-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .barra-wa-topo p { margin: 0; display: grid; }
+  .barra-wa-topo p { margin: 0; display: grid; flex: 1; }
   .barra-wa-topo strong { font: 700 16px/1.25 var(--display); }
   .barra-wa-topo span { font-size: 13px; opacity: .8; display: none; }
   .barra-wa-fechar { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }

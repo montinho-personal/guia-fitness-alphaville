@@ -1,0 +1,8 @@
+---
+// Rosto do Montinho (recorte da foto da capa), para a barra, os convites e o bloco "Quem mantém".
+import { Image } from 'astro:assets';
+import rosto from '../assets/montinho/montinho-rosto.jpg';
+interface Props { tamanho?: number }
+const { tamanho = 44 } = Astro.props;
+---
+<Image class="rosto-montinho" src={rosto} alt="Montinho, personal trainer" width={tamanho * 2} height={tamanho * 2} style={`width:${tamanho}px;height:${tamanho}px`} loading="lazy" decoding="async" />
