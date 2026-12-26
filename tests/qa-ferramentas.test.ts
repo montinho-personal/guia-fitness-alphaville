@@ -1040,3 +1040,30 @@ test('QA27: hora da URL só de 00:00 a 23:59; matrícula avisada na conclusão; 
   assert.match(av, /do segundo mês em diante, sem a matrícula/);
   assert.match(readFileSync('src/pages/ferramentas/academias-que-aceitam-personal-externo.astro', 'utf8'), /else if \(location\.search\) history\.replaceState\(null, '', location\.pathname\)/);
 });
+
+// Pacote 1 de conversão (26/12/2026): convites contextuais do Montinho e barra fixa.
+const ctaSrcP1 = readFileSync('src/lib/cta.ts', 'utf8');
+test('P1 conversão: barra convive com o aviso de cookies, sai com convite na tela e mede "vista"', () => {
+  const b = readFileSync('src/components/BarraWhatsapp.astro', 'utf8');
+  assert.doesNotMatch(b, /if \(consent && !consent\.hidden\) return/);
+  assert.match(b, /consent\.style\.bottom = h \?/);
+  assert.match(b, /main a\[href\*="wa\.me"\]/);
+  assert.match(b, /barra_whatsapp_vista/);
+});
+test('P1 conversão: ficha comum pergunta (não afirma) o atendimento; só a Arena 18 oferece a aula experimental grátis', () => {
+  const f = readFileSync('src/pages/academias/[id].astro', 'utf8');
+  assert.match(f, /d\.tipo === 'academia' && !d\.montinho_atende\) return <ConviteMontinho/);
+  assert.match(f, /Você consegue me acompanhar lá\? Se não, onde poderia ser\?/);
+  assert.match(f, /d\.montinho_atende && exp\) return <ConviteMontinho/);
+  assert.match(ctaSrcP1, /titulo: `Quer personal na \$\{nome\}\?`, sub: 'O Montinho confirma se pode atender lá/);
+  assert.doesNotMatch(ctaSrcP1, /se dá para te acompanhar lá ou em outro lugar/);
+});
+test('P1 conversão: ferramentas têm barra própria e convite no resultado com referência na mensagem', () => {
+  for (const p of ['calculadora-preco-personal-alphaville', 'qual-academia', 'comparador', 'treino-academia-do-condominio', 'checklist'])
+    assert.ok(ctaSrcP1.includes(`'ferramentas/${p}': { titulo:`), p);
+  assert.match(readFileSync('src/pages/ferramentas/calculadora-preco-personal-alphaville.astro', 'utf8'), /\(ref: preco-personal:resultado\)/);
+  assert.match(readFileSync('src/pages/ferramentas/qual-academia.astro', 'utf8'), /\(ref: quiz:resultado\)/);
+  assert.match(readFileSync('src/pages/ferramentas/comparador.astro', 'utf8'), /\(ref: comparador:resultado\)/);
+  assert.match(readFileSync('src/components/ConviteMontinho.astro', 'utf8'), /\(ref: \$\{referencia\}\)/);
+  assert.doesNotMatch(readFileSync('src/components/ConviteMontinho.astro', 'utf8'), /CREF|CONFEF|dieta/i);
+});

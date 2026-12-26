@@ -35,7 +35,7 @@ export function ctaDaPagina(caminho: string, academias: Record<string, string>):
   if (mAcad && academias[mAcad[1]]) {
     const id = mAcad[1], nome = academias[id];
     if (id === 'arena-18-alphaville') return { titulo: 'Quer treinar com o Montinho na Arena 18?', sub: 'Ele atende alunos presencialmente lá', botao, assunto: 'treinar na Arena 18' };
-    return { titulo: `Vai treinar na ${nome}?`, sub: 'Pergunte ao Montinho se dá para te acompanhar lá ou em outro lugar', botao, assunto: `treinar com acompanhamento na ${nome}` };
+    return { titulo: `Quer personal na ${nome}?`, sub: 'O Montinho confirma se pode atender lá; se não, no seu condomínio ou na Arena 18', botao, assunto: `treinar com acompanhamento na ${nome}` };
   }
   const fixos: Record<string, Cta> = {
     'guias/academia-ou-personal': { titulo: 'Ainda em dúvida se vale contratar personal?', sub: 'Uma conversa rápida com o Montinho ajuda a decidir', botao, assunto: 'se vale contratar personal' },
@@ -45,6 +45,20 @@ export function ctaDaPagina(caminho: string, academias: Record<string, string>):
     'academias/smart-fit-barueri': { titulo: 'Treina ou vai treinar na Smart Fit?', sub: 'Pergunte ao Montinho como montar o treino e acompanhar a evolução', botao, assunto: 'treinar com acompanhamento em Barueri' },
     'academias/domingo': { titulo: 'Só sobra o fim de semana para treinar?', sub: 'Converse com o Montinho sobre horários', botao, assunto: 'treinar no fim de semana' },
     'academias/wellhub-totalpass': { titulo: 'Usa Wellhub ou TotalPass?', sub: 'Pergunte ao Montinho como encaixar o acompanhamento', botao, assunto: 'treinar com acompanhamento usando agregador' },
+    // Ferramentas e comparativos (26/12/2026): cada uma com o assunto que a pessoa acabou de pesquisar.
+    'ferramentas/calculadora-preco-personal-alphaville': { titulo: 'Quer o valor para o seu caso?', sub: 'O Montinho responde com o valor e os horários', botao, assunto: 'o valor do personal para o meu caso' },
+    'ferramentas/custo-para-treinar-em-alphaville': { titulo: 'Fez a conta da academia? Falta o treino.', sub: 'Pergunte ao Montinho como fica com acompanhamento', botao, assunto: 'o custo de treinar com acompanhamento' },
+    'ferramentas/qual-academia': { titulo: 'Escolheu a academia? Comece com o treino certo.', sub: 'Converse com o Montinho sobre como começar', botao, assunto: 'como começar a treinar na academia que escolhi' },
+    'ferramentas/comparador': { titulo: 'Em dúvida entre duas academias?', sub: 'Pergunte ao Montinho qual faz mais sentido para o seu treino', botao, assunto: 'qual academia faz mais sentido para o meu treino' },
+    'ferramentas/checklist': { titulo: 'Vai visitar academias?', sub: 'Pergunte ao Montinho o que observar para o seu objetivo', botao, assunto: 'o que observar ao escolher a academia' },
+    'ferramentas/academias-abertas-alphaville': { titulo: 'Treina em horário alternativo?', sub: 'O Montinho combina sessões no horário que cabe na sua rotina', botao, assunto: 'treinar em horários alternativos' },
+    'ferramentas/academias-diaria-aula-experimental-alphaville': { titulo: 'Quer testar um treino acompanhado?', sub: 'Pergunte ao Montinho sobre a aula experimental', botao, assunto: 'a aula experimental' },
+    'ferramentas/academias-que-aceitam-personal-externo': { titulo: 'Procurando personal para a sua academia?', sub: 'O Montinho confirma onde consegue atender', botao, assunto: 'onde você consegue me atender' },
+    'ferramentas/academia-perto-de-casa-ou-do-trabalho': { titulo: 'Achou a academia no caminho?', sub: 'Converse com o Montinho sobre treinar com acompanhamento', botao, assunto: 'treinar com acompanhamento perto de casa ou do trabalho' },
+    'ferramentas/treino-academia-do-condominio': { titulo: 'Quer esse treino montado para o seu prédio?', sub: 'O Montinho atende em condomínios da região', botao, assunto: 'personal no meu condomínio' },
+    'ferramentas/personal-presencial-ou-online': { titulo: 'Presencial ou online: quer conversar?', sub: 'O Montinho explica como funciona cada formato', botao, assunto: 'personal presencial ou online' },
+    'ferramentas/calculadora-hyrox': { titulo: 'Vai encarar o Hyrox?', sub: 'O Montinho prepara você para a prova: corrida, força e estações', botao, assunto: 'preparação para o Hyrox' },
+    'regioes/tambore': { titulo: 'Procurando onde treinar no Tamboré?', sub: 'E quem te acompanhe: converse com o Montinho', botao, assunto: 'treinar no Tamboré' },
     'modalidades/musculacao': { titulo: 'Quer evoluir na musculação?', sub: 'Técnica, carga e progressão com acompanhamento', botao, assunto: 'treino de musculação' },
     'modalidades/crossfit': { titulo: 'Quer força para render mais no box?', sub: 'Converse com o Montinho sobre treino complementar', botao, assunto: 'treino complementar ao CrossFit' },
   };

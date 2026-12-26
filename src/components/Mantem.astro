@@ -1,13 +1,17 @@
 ---
 // Chamada do Montinho. Aparece no máximo uma vez por página, sempre rotulada.
-import { linkMontinho, linkWhatsapp } from '../lib/dados';
+import { linkMontinho, linkWhatsapp, academias } from '../lib/dados';
+import { ctaDaPagina, linkWhatsappCta } from '../lib/cta';
 import Instagram from './Instagram.astro';
 interface Props { pagina: string; titulo?: string; texto?: string; compacta?: boolean; destino?: string }
 const { pagina, compacta = false, destino = '/personal-trainer-alphaville',
   titulo = 'Já escolheu onde treinar? Falta decidir como.',
   texto = 'O Guia Fitness Alphaville é mantido pelo Montinho Personal Trainer, que atende presencialmente em Alphaville, Tamboré, Barueri e Santana de Parnaíba. Se você quer acompanhamento individual, é com ele que este guia conversa.' } = Astro.props;
+// A mensagem do WhatsApp leva o assunto da página (o mesmo da barra), não o texto genérico.
+const cta = ctaDaPagina(Astro.url.pathname, Object.fromEntries((await academias()).map((a) => [a.id, a.data.nome])));
+const wa = cta.assunto === 'o atendimento presencial' ? linkWhatsapp(`${pagina}:bloco`) : linkWhatsappCta(cta, `${pagina}:bloco`);
 ---
-<aside class:list={['mantem', { compacta }]} aria-label="Quem mantém este guia">
+<aside class:list={['mantem', { compacta }]} aria-label="Quem mantém este guia" data-visto={`${pagina}:bloco`}>
   <div>
     <span class="rotulo cor-marca">Quem mantém este guia · publicidade da casa</span>
     <h2>{titulo}</h2>
@@ -15,7 +19,7 @@ const { pagina, compacta = false, destino = '/personal-trainer-alphaville',
   </div>
   <div class="acoes">
     <a class="btn" href={linkMontinho(destino, 'bloco', pagina)} rel="nofollow" data-evento="clique_montinho" data-ref={pagina}>Conhecer o atendimento presencial <i aria-hidden="true"></i></a>
-    <a class="link-forte" href={linkWhatsapp(pagina)} rel="nofollow noopener" data-evento="clique_whatsapp" data-ref={pagina}>Conversar no WhatsApp</a>
+    <a class="link-forte" href={wa} rel="nofollow noopener" data-evento="clique_whatsapp" data-ref={`${pagina}:bloco`}>Conversar no WhatsApp</a>
     <Instagram pagina={pagina} texto="Seguir @montinho_personal" />
   </div>
 </aside>

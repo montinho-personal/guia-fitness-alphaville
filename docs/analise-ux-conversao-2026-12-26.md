@@ -192,3 +192,13 @@ Três ganhos possíveis:
 - **Pacote 3 — com material do Renato:** oferta da aula grátis em todo o site, foto e credenciais, página /montinho/, home, textos de /sobre/.
 - **Pacote 4 — conteúdo de sala:** inventário de musculação, lotação, opinião do Montinho, fotos.
 - **Pacote 5 — polimento:** busca tolerante, fontes, YouTube sob clique, quiz de verdade, Hyrox e condomínio mais fundos.
+
+---
+
+## Andamento
+
+**Pacote 1 — feito em 26/12/2026** (o Renato disse "pode começar"):
+- Barra fixa: aparece mesmo com o aviso de cookies aberto (o aviso sobe para cima dela); altura no celular caiu de 123–166 px para cerca de 97 px; sai da tela enquanto um botão de WhatsApp do conteúdo está visível; texto próprio nas 13 ferramentas e no Tamboré; evento `barra_whatsapp_vista`.
+- Componente `ConviteMontinho` (publicidade da casa, botão verde, nota "sem compromisso", referência na mensagem): ficha comum de academia ("Quer treinar com personal na {academia}?", pergunta se ele consegue acompanhar lá); Arena 18 ("Aula experimental grátis de musculação na Arena 18", dado da ficha); resultado da calculadora de preço (mensagem com local, formato e frequência), do quiz (com as academias do resultado) e do comparador (com as academias comparadas).
+- Bloco "Quem mantém": a mensagem do WhatsApp leva o assunto da página; referência `{página}:bloco`; evento `convite_montinho_visto` para todos os convites.
+- Não feito no pacote 1, por depender do Renato: "grátis" fora da Arena 18, foto e credenciais, frase de /sobre/ ("no máximo uma vez por página").
