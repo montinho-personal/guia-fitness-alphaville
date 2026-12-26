@@ -346,3 +346,10 @@ article.prosa>table tbody tr:last-child td{border-bottom:0}
 .agora-aberta{color:#0B6B3A;background:#E7F5EC}
 .agora-fechada{color:#8A2B1F;background:#FBEDEA}
 .agora-incerta{color:var(--atencao);background:#FBF1E3}
+
+/* Pacote 3: rosto do Montinho e página de venda */
+.rosto-montinho{border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(16,27,45,.25)}
+.convite-topo{display:flex;align-items:center;gap:10px}
+.mantem-quem{display:flex;align-items:center;gap:12px;margin-top:4px}
+.mantem .acoes .convite-btn{width:100%}
+.mantem-sec{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:15.5px}

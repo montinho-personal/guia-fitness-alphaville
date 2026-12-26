@@ -212,3 +212,13 @@ Três ganhos possíveis:
 - Preços: lista por menor preço com o valor grande à direita, filtros de região e faixa, as 114 sem preço recolhidas com busca. De 27 para 17,9 telas.
 - Comparador: cabe no celular com 2 academias, critério em faixa, mensalidade primeiro, ✓ só em diferença objetiva (nunca quando um lado é "a confirmar"), resumo em até 3 frases, "Mostrar só as diferenças", rola até o resultado.
 - Pendências deste pacote: a prosa e o FAQ de preços ainda dizem "tabela" (agora é lista); a ferramenta de diária ainda diz que "local, horário e valor são combinados na conversa"; mapa na ficha e foto ficam para o pacote 3/4.
+
+**Pacote 3 — feito em 26/12/2026, com o material que já existia no repositório** (o Renato disse "pode seguir"):
+- Rosto do Montinho (recorte da foto da capa, `montinho-rosto.jpg`) na barra, em todos os convites e no bloco "Quem mantém".
+- Bloco "Quem mantém": o botão principal virou o WhatsApp ("Agendar aula experimental grátis"); o site e o Instagram ficaram como links.
+- Home: convite logo depois do bloco de diária ("Quer ajuda para escolher e começar?", ref `home:topo`).
+- Guias de personal (todos os `personal-trainer-*`): convite depois da "Resposta direta", com a cidade ou a academia no título (ref `guia-{id}:topo`).
+- `/montinho/`: foto na Arena 18, três fatos, botão na primeira tela, vitrine de alunos, 5 perguntas (grátis, preço, academia do aluno, dieta, online) e botão no fim.
+- `/sobre/` e política editorial: saiu "no máximo uma vez por página" e "não publicamos depoimentos"; entrou o que vale hoje (toda chamada identificada; relatos só na vitrine do Montinho).
+- Ferramenta de diária: a nota agora diz que a aula experimental é grátis.
+- Continua dependendo do Renato: foto de rosto melhor (a atual é um recorte), números ("+20 anos", "−40 kg", "100+ alunos"), roteiro da primeira aula e tempo de resposta, nota do Google, troca da foto no guia de personal feminino.

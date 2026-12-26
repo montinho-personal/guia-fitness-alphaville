@@ -1067,3 +1067,14 @@ test('P1 conversão: ferramentas têm barra própria e convite no resultado com 
   assert.match(readFileSync('src/components/ConviteMontinho.astro', 'utf8'), /\(ref: \$\{referencia\}\)/);
   assert.doesNotMatch(readFileSync('src/components/ConviteMontinho.astro', 'utf8'), /CREF|CONFEF|dieta/i);
 });
+test('P3 conversão: WhatsApp é a ação principal do bloco, convite no topo dos guias de personal e da home, /sobre/ sem "no máximo uma vez"', () => {
+  const ler = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  assert.match(ler('../src/components/Mantem.astro'), /class="convite-btn" href=\{wa\}[^>]*>Agendar aula experimental grátis/);
+  assert.match(ler('../src/components/GuiaPagina.astro'), /\{ePersonal && <ConviteMontinho referencia=\{`guia-\$\{g\.id\}:topo`\}/);
+  assert.match(ler('../src/pages/index.astro'), /<ConviteMontinho referencia="home:topo"/);
+  assert.doesNotMatch(ler('../src/pages/sobre.astro'), /no máximo uma vez por página/);
+  const m = ler('../src/pages/montinho.astro');
+  assert.match(m, /data-ref="montinho:topo"/);
+  assert.doesNotMatch(m, /CREF|CONFEF|dieta personalizada/);
+  assert.match(m, /O Montinho passa dieta\?', r: 'Não\./);
+});

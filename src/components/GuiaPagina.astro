@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Assinatura from './Assinatura.astro';
 import Fontes from './Fontes.astro';
 import Mantem from './Mantem.astro';
+import ConviteMontinho from './ConviteMontinho.astro';
 import CartaoAcademia from './CartaoAcademia.astro';
 import VideoMontinho from './VideoMontinho.astro';
 import LeiaTambem from './LeiaTambem.astro';
@@ -61,6 +62,14 @@ const atividadeDaPagina = ESPECIFICAS.find(([slug]) => slug.test(g.id))?.[1];
 const ofereceAqui = (a: (typeof todas)[number]) =>
   ctx?.tipo !== 'modalidade' || ((a.data.modalidades as string[]).includes(ctx.modalidade) && (!atividadeDaPagina || (a.data.atividades_listadas ?? []).some((x) => atividadeDaPagina.test(x))));
 const listaFinal = lista.some(eDestaque) ? destaquePrimeiro(lista, (x) => x) : [...todas.filter(eDestaque).filter(ofereceAqui), ...lista];
+// Convite logo depois da resposta direta, só nos guias de personal: é onde a pessoa já procura quem contratar.
+const ePersonal = g.id.startsWith('personal-trainer-');
+const conviteTitulo = acad ? `Quer treinar com personal na ${acad.data.nome}?` : cidadeDoSlug ? `Procurando personal ${CIDADES_PT[cidadeDoSlug].em} agora?` : 'Procurando personal agora?';
+const conviteTexto = acad?.data.montinho_atende
+  ? `O Montinho, que mantém este guia, atende alunos na ${acad.data.nome}. Você conhece o treino numa aula experimental, antes de decidir.`
+  : acad
+    ? 'O Montinho, que mantém este guia, atende em casa, no condomínio e na Arena 18. Em outras academias, depende das regras do local: pergunte e ele confirma.'
+    : 'O Montinho, que mantém este guia, atende em casa, no condomínio e na Arena 18. Você conhece o treino numa aula experimental, antes de decidir.';
 const abs = (u: string) => new URL(u, Astro.site).href;
 const video = d.video?.publicado_em ? [{ '@type': 'VideoObject', name: d.video.titulo, description: `${d.video.titulo} — vídeo do Montinho Personal Trainer.`, uploadDate: dataIso(d.video.publicado_em!), thumbnailUrl: `https://i.ytimg.com/vi/${d.video.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${d.video.id}`, contentUrl: `https://www.youtube.com/shorts/${d.video.id}` }] : [];
 const schema = [...video, { '@type': 'Article', headline: d.h1, description: d.descricao, inLanguage: 'pt-BR', datePublished: dataIso(d.publicado_em), dateModified: dataIso(d.atualizado_em), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') }, mainEntityOfPage: { '@id': `${abs(url)}#pagina` } }];
@@ -73,6 +82,7 @@ const schema = [...video, { '@type': 'Article', headline: d.h1, description: d.d
       <Assinatura autor={d.autor} revisor={d.revisor} publicado={d.publicado_em} atualizado={d.atualizado_em} />
     </header>
     <div class="resposta"><span class="rotulo">Resposta direta</span><p>{d.resposta}</p></div>
+    {ePersonal && <ConviteMontinho referencia={`guia-${g.id}:topo`} titulo={conviteTitulo} texto={conviteTexto} botao="Agendar aula experimental grátis" mensagem={`Oi, Montinho! Estou lendo "${d.h1.split(':')[0]}" no Guia Fitness Alphaville e quero agendar uma aula experimental.`} />}
     <FerramentasContexto itens={ferramentas} modo="atalho" />
     <article class="prosa"><Content /></article>
     <FerramentasContexto itens={ferramentas} />
