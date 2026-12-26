@@ -202,3 +202,13 @@ Três ganhos possíveis:
 - Componente `ConviteMontinho` (publicidade da casa, botão verde, nota "sem compromisso", referência na mensagem): ficha comum de academia ("Quer treinar com personal na {academia}?", pergunta se ele consegue acompanhar lá); Arena 18 ("Aula experimental grátis de musculação na Arena 18", dado da ficha); resultado da calculadora de preço (mensagem com local, formato e frequência), do quiz (com as academias do resultado) e do comparador (com as academias comparadas).
 - Bloco "Quem mantém": a mensagem do WhatsApp leva o assunto da página; referência `{página}:bloco`; evento `convite_montinho_visto` para todos os convites.
 - Não feito no pacote 1, por depender do Renato: "grátis" fora da Arena 18, foto e credenciais, frase de /sobre/ ("no máximo uma vez por página").
+
+**Aula experimental grátis — confirmado pelo Renato em 26/12/2026: vale em todo lugar** (casa, condomínio e Arena 18). Entrou na nota de todos os convites, no bloco "Quem mantém" e na barra padrão.
+
+**Pacote 2 — feito em 26/12/2026:**
+- Selo "Aberta agora · fecha às 23h" (`src/lib/agora.ts`, `AbertaAgora.astro`), calculado no aparelho com o mesmo motor do buscador de abertas; em feriado sem grade confirmada diz "Feriado hoje: confirme o horário".
+- Ficha: selo, mensalidade em destaque e botões Rota, Ligar (só com DDD), Site, Horários e Compartilhar no topo; planos em blocos no celular (a coluna "Condições" não corta); "As fontes não batem" depois do preço; fontes recolhidas em "Fontes desta ficha (N)"; guia relacionado repetido removido; "Outras opções" prioriza o mesmo tipo de lugar.
+- Lista `/academias/`: cartão compacto e inteiro clicável (mediana de 354 px para 181 px), 12 por vez com "Mostrar mais", ordenar (padrão, abertas agora, menor mensalidade), chip "Aberta agora", comparativo em tabela recolhido. De 77 para 9,9 telas ao abrir.
+- Preços: lista por menor preço com o valor grande à direita, filtros de região e faixa, as 114 sem preço recolhidas com busca. De 27 para 17,9 telas.
+- Comparador: cabe no celular com 2 academias, critério em faixa, mensalidade primeiro, ✓ só em diferença objetiva (nunca quando um lado é "a confirmar"), resumo em até 3 frases, "Mostrar só as diferenças", rola até o resultado.
+- Pendências deste pacote: a prosa e o FAQ de preços ainda dizem "tabela" (agora é lista); a ferramenta de diária ainda diz que "local, horário e valor são combinados na conversa"; mapa na ficha e foto ficam para o pacote 3/4.

@@ -1,0 +1,33 @@
+---
+// Selo "Aberta agora · fecha às 23h" (ou "Fechada agora · abre às 6h"), calculado no aparelho
+// com o relógio de São Paulo e o mesmo motor do buscador de academias abertas.
+// Sem JavaScript, ou em dia sem horário confirmado, não aparece.
+import type { Academia } from '../lib/dados';
+interface Props { a: Academia }
+const { a } = Astro.props;
+const d = a.data;
+const u = {
+  horario: d.horario, horario_status: d.horario_status ?? {},
+  horario_feriados: d.horario_feriados ? { faixas: d.horario_feriados.faixas } : null,
+  horario_excecoes: (d.horario_excecoes ?? []).map((e) => ({ data: e.data, faixas: e.faixas, situacao: e.situacao, motivo: e.motivo })),
+  municipio: /Santana de Parna[íi]ba/.test(d.endereco) ? 'Santana de Parnaíba' : 'Barueri',
+};
+---
+<span class="agora" data-agora={JSON.stringify(u)} hidden></span>
+<script>
+  import { estadoAgora, agoraSP } from '../lib/agora.ts';
+  import FER from '../data/feriados.json';
+  import type { Feriado } from '../lib/horarios.ts';
+  const pinta = () => {
+    const t = agoraSP();
+    document.querySelectorAll<HTMLElement>('[data-agora]').forEach((el) => {
+      try {
+        const e = estadoAgora(JSON.parse(el.dataset.agora!), t.data, t.min, FER.feriados as Feriado[]);
+        if (!e) { el.hidden = true; return; }
+        el.textContent = e.texto; el.className = `agora agora-${e.classe}`; el.dataset.estado = e.classe; el.hidden = false;
+      } catch { el.hidden = true; }
+    });
+    document.dispatchEvent(new CustomEvent('agora:pintado'));
+  };
+  pinta(); setInterval(pinta, 60000);
+</script>

@@ -26,8 +26,13 @@ const dados = paraFerramentas(todas);
 
     <section class="bloco fino">
       <p id="cmp-aviso" class="sr-only" aria-live="polite"></p>
-      <p id="cmp-dica" class="dica-rolagem nao-imprime" hidden>Arraste a tabela para o lado para ver todas as academias.</p>
       <p id="cmp-vazio" class="caixa" aria-live="polite">Escolha pelo menos duas academias acima.</p>
+      <div id="cmp-resumo" class="cmp-resumo" tabindex="-1" role="group" aria-labelledby="cmp-resumo-t" hidden>
+        <h2 id="cmp-resumo-t" class="rotulo cor-marca">Resumo da comparação</h2>
+        <div id="cmp-frases"></div>
+        <p class="cmp-ferr nao-imprime"><button class="btn sec peq" type="button" id="cmp-dif" aria-pressed="false">Mostrar só as diferenças</button> <span id="cmp-dif-n" class="cmp-dif-n"></span></p>
+      </div>
+      <p id="cmp-dica" class="dica-rolagem nao-imprime" hidden>Arraste a tabela para o lado para ver todas as academias.</p>
       <div class="rolagem" id="cmp-res" tabindex="0" role="region" aria-label="Comparação" hidden></div>
       <p id="cmp-acoes" class="nao-imprime" style="margin-top:16px" hidden><a class="btn peq" id="cmp-custo" href="/ferramentas/custo-para-treinar-em-alphaville/">Simular quanto vou gastar <i aria-hidden="true"></i></a> <a class="btn peq sec" id="cmp-hor" href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:comparador">Ver quando estão abertas <i aria-hidden="true"></i></a> <a class="btn sec peq" id="cmp-plano" href="/academias/wellhub-totalpass/?modo=par" data-evento="clique_buscador_beneficio" data-ref="comparador">Cabem no mesmo plano?</a> <button class="btn sec peq" type="button" id="cmp-link">Copiar link desta comparação</button> <span id="cmp-ok" class="rotulo cor-marca" role="status"></span></p>
       <ConviteMontinho id="cmp-convite" oculto referencia="comparador:resultado" titulo="Em dúvida entre elas? Pergunte a quem treina na região."
@@ -60,27 +65,111 @@ const dados = paraFerramentas(todas);
     (function () {
       var J = JSON.parse(document.getElementById('dados').textContent), D = J.dados, M = J.mods;
       var f = document.getElementById('cmp'), res = document.getElementById('cmp-res'), vazio = document.getElementById('cmp-vazio'), acoes = document.getElementById('cmp-acoes');
+      var resumo = document.getElementById('cmp-resumo'), frases = document.getElementById('cmp-frases'), btnDif = document.getElementById('cmp-dif'), difN = document.getElementById('cmp-dif-n'), dica = document.getElementById('cmp-dica');
+      var soDif = false, chaveAtual = '';
       // QA21: link de cabeçalho meio escondido na rolagem lateral recebia foco sem rolar.
       res.addEventListener('focusin', function (e) { var t = e.target; if (t && t !== res && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
       var p = new URLSearchParams(location.search);
       ['a', 'b', 'c'].forEach(function (k) { var v = p.get(k); if (v && D.some(function (d) { return d.id === v; })) f.elements[k].value = v; });
       function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function sn(v) { return v ? '<span class="sim">Sim</span>' : '<span class="nao">Não informado</span>'; }
+
+      // ---- Leitura dos dados da ficha (só o que vem de paraFerramentas) ----
+      // Valor em reais da mensalidade publicada ("a partir de R$ 129,90" -> 129.9); null se não houver número.
+      function preco(d) { var m = d.mensalidade && /R\$\s*([\d.]+(?:,\d{1,2})?)/.exec(d.mensalidade); return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : null; }
+      // Domingo: 'sim' (horário listado), 'conf' (a confirmar), 'fechado' (a ficha diz "fechado") ou 'nl' (sem horário listado).
+      function domingo(d) {
+        if (d.domingoTxt === 'domingo a confirmar') return 'conf';
+        if (d.domingo) return 'sim';
+        var seg = String(d.horario).split(' · ').filter(function (t) { return /\bdom\b/i.test(t.split(',')[0]); })[0];
+        return seg && /fechado/i.test(seg) ? 'fechado' : 'nl';
+      }
+      // Quem leva o sinal: só quando todos os lados têm dado confirmado e há diferença.
+      function vantagem(estados, bom, ruins) {
+        var ok = estados.every(function (e) { return e === bom || ruins.indexOf(e) >= 0; });
+        var n = estados.filter(function (e) { return e === bom; }).length;
+        return ok && n > 0 && n < estados.length ? estados.map(function (e) { return e === bom; }) : null;
+      }
+
+      // ---- Linhas da tabela: [critério, célula(d), vantagem(xs) opcional, texto para leitor de tela] ----
       var LINHAS = [
-        ['Região', function (d) { return esc(d.regiaoNome + ' · ' + d.bairro); }],
-        ['Endereço', function (d) { return esc(d.endereco); }],
-        ['Horário', function (d) { return esc(d.horario); }],
+        ['Mensalidade direta', function (d) { return d.mensalidade ? esc(d.mensalidade) + (d.mensalidadeRede && !/rede/i.test(d.mensalidade) ? ' <span class="incerto">(preço da rede)</span>' : '') : '<span class="incerto">não confirmada</span>'; },
+          function (xs) { var v = xs.map(preco); if (v.some(function (x) { return x === null; })) return null; var min = Math.min.apply(null, v); return v.every(function (x) { return x === min; }) ? null : v.map(function (x) { return x === min; }); }, 'Menor valor publicado entre as comparadas'],
+        ['Horário', function (d) { return String(d.horario).split(' · ').map(esc).join('<br>'); }],
+        ['Abre aos domingos', function (d) { var e = domingo(d); return d.domingoTxt === 'domingo a confirmar' ? '<span class="incerto">A confirmar</span>' : e === 'sim' ? '<span class="sim">Sim</span>' : e === 'fechado' ? 'Fechado' : '<span class="nao">Não listado</span>'; },
+          function (xs) { return vantagem(xs.map(domingo), 'sim', ['fechado']); }, 'Abre aos domingos'],
+        ['24 horas', function (d) { return d.h24 ? '<span class="sim">Sim</span>' + (d.h24dias ? ' (' + esc(d.h24dias) + ')' : '') : 'Não'; },
+          function (xs) { if (xs.some(function (d) { return d.diasAConfirmar; })) return null; return vantagem(xs.map(function (d) { return d.h24 ? 's' : 'n'; }), 's', ['n']); }, 'Funciona 24 horas'],
         ['Horas abertas por semana', function (d) { return d.horasSemana + (d.diasAConfirmar ? ' <span class="incerto">(sem ' + (d.diasAConfirmar === 1 ? 'o dia' : 'os ' + d.diasAConfirmar + ' dias') + ' a confirmar)</span>' : ''); }],
-        ['Abre aos domingos', function (d) { return d.domingoTxt === 'domingo a confirmar' ? '<span class="incerto">A confirmar</span>' : d.domingo ? '<span class="sim">Sim</span>' : '<span class="nao">Não listado</span>'; }],
-        ['Modalidades', function (d) { return d.modalidades.map(function (m) { return esc(M[m]); }).join(', '); }],
+        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) + (d.wellhubTodos ? ' <span class="incerto">(horário restrito; todos os horários a partir do ' + esc(d.wellhubTodos) + ')</span>' : '') : '<span class="nao">Não consta</span>'; },
+          function (xs) { return vantagem(xs.map(function (d) { return d.wellhub ? 's' : 'n'; }), 's', ['n']); }, 'Aceita Wellhub'],
+        ['TotalPass a partir de', function (d) { return d.totalpass ? esc(d.totalpass) : '<span class="nao">Não consta</span>'; },
+          function (xs) { return vantagem(xs.map(function (d) { return d.totalpass ? 's' : 'n'; }), 's', ['n']); }, 'Aceita TotalPass'],
         ['Estacionamento', function (d) { return sn(d.estacionamento); }],
         ['Itens de acessibilidade', function (d) { return sn(d.acessivel); }],
         ['Estrutura informada', function (d) { return d.comodidades.length ? esc(d.comodidades.join(', ')) : '<span class="nao">Não informada</span>'; }],
-        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) + (d.wellhubTodos ? ' <span class="incerto">(horário restrito; todos os horários a partir do ' + esc(d.wellhubTodos) + ')</span>' : '') : '<span class="nao">—</span>'; }],
-        ['TotalPass a partir de', function (d) { return d.totalpass ? esc(d.totalpass) : '<span class="nao">—</span>'; }],
-        ['Mensalidade direta', function (d) { return d.mensalidade ? esc(d.mensalidade) + (d.mensalidadeRede && !/rede/i.test(d.mensalidade) ? ' <span class="incerto">(preço da rede)</span>' : '') : '<span class="incerto">não confirmada</span>'; }],
+        ['Modalidades', function (d) { return d.modalidades.map(function (m) { return esc(M[m]); }).join(', '); }],
+        ['Região', function (d) { return esc(d.regiaoNome + ' · ' + d.bairro); }],
+        ['Endereço', function (d) { return esc(d.endereco); }],
         ['Dados conferidos em', function (d) { return esc(d.conferido); }]
       ];
+
+      // ---- Resumo: até 3 frases tiradas dos dados, sem juízo de valor ----
+      function lista(ns) { return ns.length < 2 ? ns.join('') : ns.slice(0, -1).join(', ') + ' e ' + ns[ns.length - 1]; }
+      function nomes(xs) { return lista(xs.map(function (d) { return d.nome; })); }
+      function resumir(xs) {
+        var n = xs.length, todas = n === 2 ? 'As duas' : 'As três', nenhuma = n === 2 ? 'Nenhuma das duas' : 'Nenhuma das três';
+        var c = []; // [frase, é diferença?]
+        // Mensalidade
+        var com = xs.filter(function (d) { return d.mensalidade; }), sem = xs.filter(function (d) { return !d.mensalidade; });
+        function mens(d) { return d.mensalidade + (d.mensalidadeRede && !/rede/i.test(d.mensalidade) ? ' (preço da rede)' : ''); }
+        if (!com.length) c.push([nenhuma + ' tem mensalidade confirmada pelo guia.', false]);
+        else if (!sem.length) c.push(['Mensalidade publicada: ' + com.map(function (d) { return d.nome + ', ' + mens(d); }).join('; ') + '.', true]);
+        else c.push([com.map(function (d) { return d.nome + ' publica mensalidade: ' + mens(d); }).join('; ') + '; ' + nomes(sem) + (sem.length > 1 ? ' não têm' : ' não tem') + ' mensalidade confirmada pelo guia.', true]);
+        // Domingo
+        var g = { sim: [], fechado: [], nl: [], conf: [] }; xs.forEach(function (d) { g[domingo(d)].push(d); });
+        function pl(l, um, varios) { return nomes(l) + ' ' + (l.length > 1 ? varios : um); }
+        if (g.sim.length === n) c.push([todas + ' abrem aos domingos.', false]);
+        else if (g.fechado.length === n) c.push([todas + ' fecham aos domingos.', false]);
+        else if (g.nl.length === n) c.push([nenhuma + ' lista horário de domingo.', false]);
+        else if (g.sim.length && g.sim.length + g.fechado.length === n) c.push(['Só ' + pl(g.sim, 'abre', 'abrem') + ' aos domingos.', true]);
+        else {
+          var t = [];
+          if (g.sim.length) t.push(pl(g.sim, 'abre', 'abrem') + ' aos domingos');
+          if (g.fechado.length) t.push(pl(g.fechado, 'fecha', 'fecham') + ' aos domingos');
+          if (g.nl.length) t.push(pl(g.nl, 'não lista', 'não listam') + ' horário de domingo');
+          if (g.conf.length) t.push(pl(g.conf, 'tem', 'têm') + ' o domingo a confirmar');
+          c.push([t.join('; ') + '.', true]);
+        }
+        // 24 horas (só quando alguma funciona 24 horas)
+        var h = xs.filter(function (d) { return d.h24; }), nh = xs.filter(function (d) { return !d.h24; });
+        if (h.length) c.push([h.map(function (d) { return d.nome + ' funciona 24 horas' + (d.h24dias ? ' (' + d.h24dias + ')' : ''); }).join('; ') + (nh.length ? '; ' + nomes(nh) + ', não' : '') + '.', nh.length > 0]);
+        // Agregadores
+        var ag = [['Wellhub', 'wellhub'], ['TotalPass', 'totalpass']].map(function (a) { return [a[0], xs.filter(function (d) { return d[a[1]]; })]; });
+        if (ag[0][1].length === n && ag[1][1].length === n) c.push([todas + ' aceitam Wellhub e TotalPass.', false]);
+        else if (!ag[0][1].length && !ag[1][1].length) c.push([nenhuma + ' consta no Wellhub nem no TotalPass.', false]);
+        else ag.forEach(function (a) {
+          if (a[1].length === n) c.push([todas + ' aceitam ' + a[0] + '.', false]);
+          else if (a[1].length) c.push(['Só ' + pl(a[1], 'aceita', 'aceitam') + ' ' + a[0] + '.', true]);
+          else c.push([nenhuma + ' consta no ' + a[0] + '.', false]);
+        });
+        // Diferenças primeiro; completa com o que é igual, na ordem dos critérios, até 3 frases.
+        var esc3 = c.filter(function (x) { return x[1]; }).slice(0, 3);
+        c.forEach(function (x) { if (esc3.length < 3 && esc3.indexOf(x) < 0) esc3.push(x); });
+        return c.filter(function (x) { return esc3.indexOf(x) >= 0; }).map(function (x) { return x[0]; });
+      }
+
+      function medir() {
+        // Com 2 academias a tabela cabe na tela: sem rolagem lateral, o cabeçalho com os nomes acompanha a leitura.
+        res.classList.remove('cmp-cabe');
+        var rola = res.scrollWidth > res.clientWidth + 1;
+        dica.hidden = !rola; res.classList.toggle('cmp-cabe', !rola);
+      }
+      function aplicarDif() {
+        var t = res.querySelector('table'); if (t) t.classList.toggle('cmp-so-dif', soDif);
+        btnDif.setAttribute('aria-pressed', soDif ? 'true' : 'false');
+        btnDif.textContent = soDif ? 'Mostrar todas as linhas' : 'Mostrar só as diferenças';
+      }
       function render() {
         var todos = ['a', 'b', 'c'].map(function (k) { return f.elements[k].value; }).filter(Boolean);
         var ids = todos.filter(function (v, i, arr) { return arr.indexOf(v) === i; });
@@ -96,18 +185,45 @@ const dados = paraFerramentas(todas);
         var qp = new URLSearchParams({ modo: 'par', de: 'comparador' }); if (ids[0]) qp.set('a', ids[0]); if (ids[1]) qp.set('b', ids[1]);
         document.getElementById('cmp-plano').href = '/academias/wellhub-totalpass/?' + qp;
         vazio.textContent = repetida ? 'A mesma academia foi escolhida mais de uma vez. ' + (xs.length < 2 ? 'Escolha outra academia para comparar.' : 'Ela aparece numa coluna só.') : 'Escolha pelo menos duas academias acima.';
-        if (xs.length < 2) { var cv0 = document.getElementById('cmp-convite'); if (cv0) cv0.hidden = true; res.hidden = true; acoes.hidden = true; vazio.hidden = false; document.getElementById('cmp-dica').hidden = true; document.getElementById('cmp-aviso').textContent = ''; return; }
-        var h = '<table class="dados tab-cmp"><caption>Dados das fichas do guia. Abra a ficha para ver a fonte de cada um.</caption><thead><tr><th scope="col">Critério</th>' + xs.map(function (d) { return '<th scope="col"><a href="' + d.url + '" style="color:inherit">' + esc(d.nome) + '</a>' + (d.destaque ? '<br><span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
-        LINHAS.forEach(function (l) { h += '<tr><th scope="row">' + l[0] + '</th>' + xs.map(function (d) { return '<td>' + l[1](d) + '</td>'; }).join('') + '</tr>'; });
-        res.innerHTML = h + '</tbody></table>'; res.hidden = false; acoes.hidden = false; vazio.hidden = !repetida;
+        chaveAtual = xs.length < 2 ? '' : ids.join(',');
+        if (xs.length < 2) { var cv0 = document.getElementById('cmp-convite'); if (cv0) cv0.hidden = true; res.hidden = true; resumo.hidden = true; acoes.hidden = true; vazio.hidden = false; dica.hidden = true; document.getElementById('cmp-aviso').textContent = ''; return; }
+        var n = xs.length, iguais = 0;
+        var h = '<table class="dados cmp-t cmp-n' + n + '"><caption>Dados das fichas do guia. Abra a ficha para ver a fonte de cada um. O sinal ✓ marca só diferença entre dados confirmados: menor mensalidade publicada, abre aos domingos, funciona 24 horas ou aceita o agregador. Onde um dos lados não está confirmado, não há sinal.</caption><thead><tr>' + xs.map(function (d, j) { return '<th scope="col" id="cmp-c' + j + '"><a href="' + d.url + '">' + esc(d.nome) + '</a>' + (d.destaque ? '<br><span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '</th>'; }).join('') + '</tr></thead>';
+        LINHAS.forEach(function (l, i) {
+          var cel = xs.map(l[1]), v = l[2] ? l[2](xs) : null;
+          var igual = cel.every(function (c) { return c === cel[0]; }); if (igual) iguais++;
+          h += '<tbody class="cmp-g' + (igual ? ' cmp-igual' : '') + '"><tr class="cmp-crit"><th colspan="' + n + '" scope="rowgroup" id="cmp-l' + i + '">' + l[0] + (igual ? ' <span class="cmp-eq">' + (n === 2 ? 'igual nas duas' : 'igual nas três') + '</span>' : '') + '</th></tr><tr>'
+            + cel.map(function (c, j) { var ok = v && v[j]; return '<td headers="cmp-l' + i + ' cmp-c' + j + '"' + (ok ? ' class="cmp-vant"' : '') + '>' + (ok ? '<span class="cmp-ok" aria-hidden="true">✓</span><span class="sr-only">' + l[3] + ': </span>' : '') + c + '</td>'; }).join('') + '</tr></tbody>';
+        });
+        res.innerHTML = h + '</table>'; res.hidden = false; acoes.hidden = false; vazio.hidden = !repetida;
+        frases.innerHTML = resumir(xs).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); resumo.hidden = false;
+        // "Mostrar só as diferenças": só faz sentido quando há linha igual e linha diferente.
+        if (!iguais || iguais === LINHAS.length) soDif = false;
+        btnDif.hidden = !iguais || iguais === LINHAS.length;
+        difN.textContent = iguais === LINHAS.length ? 'Todas as linhas são iguais.' : iguais ? iguais + (iguais === 1 ? ' linha igual' : ' linhas iguais') + ' de ' + LINHAS.length + '.' : 'Nenhuma linha é igual.';
+        aplicarDif();
         var cv = document.getElementById('cmp-convite'), cb = cv && cv.querySelector('.convite-btn'); // convite com as academias comparadas (26/12/2026)
-        if (cb) { cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Estou comparando ' + xs.map(function (x) { return x.nome; }).join(' e ') + ' no Guia Fitness Alphaville. Qual faz mais sentido para o meu objetivo, e você consegue me acompanhar em alguma delas? (ref: comparador:resultado)'); cv.hidden = false; }
+        if (cb) { cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Estou comparando ' + xs.map(function (x) { return x.nome; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' no Guia Fitness Alphaville. Qual faz mais sentido para o meu objetivo, e você consegue me acompanhar em alguma delas? (ref: comparador:resultado)'); cv.hidden = false; }
         // Aviso curto para leitor de tela (a tabela inteira não fica mais dentro do aria-live) e dica quando a tabela rola de lado.
         document.getElementById('cmp-aviso').textContent = 'Comparando ' + xs.map(function (d) { return d.nome; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
-        document.getElementById('cmp-dica').hidden = res.scrollWidth <= res.clientWidth + 1;
+        medir();
         if (window.otaEvento) otaEvento('uso_comparador', { academias: ids.join(',') });
       }
-      f.addEventListener('change', render);
+      // Ao completar a escolha (2ª ou 3ª academia), leva a pessoa ao resultado: foco no resumo e rolagem suave.
+      // O atraso espera o seletor do site fechar e devolver o foco ao botão dele.
+      f.addEventListener('change', function () {
+        var antes = chaveAtual; render();
+        if (!chaveAtual || chaveAtual === antes) return;
+        var chave = chaveAtual;
+        setTimeout(function () {
+          if (chave !== chaveAtual || resumo.hidden) return;
+          var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try { resumo.focus({ preventScroll: true }); } catch (e) { resumo.focus(); }
+          resumo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+        }, 120);
+      });
+      btnDif.addEventListener('click', function () { soDif = !soDif; aplicarDif(); medir(); });
+      var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { if (!res.hidden) medir(); }, 150); });
       document.getElementById('cmp-link').addEventListener('click', function () {
         var ok = document.getElementById('cmp-ok');
         if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { ok.textContent = 'Link copiado'; }, function () { ok.textContent = 'Copie o endereço da barra do navegador'; });
@@ -116,4 +232,54 @@ const dados = paraFerramentas(todas);
       render();
     })();
   </script>
+  <style is:global>
+    /* Comparador (26/12/2026): o critério é uma faixa acima da linha e as academias dividem a largura. */
+    .cmp-resumo{background:var(--cartao);border:1.5px solid var(--tinta);border-left-width:8px;border-radius:var(--raio);padding:16px 18px;margin:0 0 16px;scroll-margin-top:12px}
+    .cmp-resumo:focus{outline:none}
+    .cmp-resumo:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+    .cmp-resumo h2{margin:0 0 8px;font-size:12px;line-height:1.4}
+    #cmp-frases p{margin:0 0 8px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+    .cmp-ferr{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+    .cmp-dif-n{font-family:var(--display);font-size:13px;color:var(--cinza)}
+    #cmp-dif[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+    #cmp-acoes:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    #cmp-dif[hidden]{display:none}
+    table.dados.cmp-t{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+    table.dados.cmp-t.cmp-n3{min-width:33em}
+    table.dados.cmp-t th,table.dados.cmp-t td{padding:10px 12px;overflow-wrap:anywhere;word-break:normal}
+    table.dados.cmp-t thead th{white-space:normal;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.25;vertical-align:bottom;padding-top:6px;padding-bottom:6px}
+    table.dados.cmp-t thead th a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+    table.dados.cmp-t thead th+th,table.dados.cmp-t td+td{border-left:1px solid var(--linha)}
+    table.dados.cmp-t thead th+th{border-left-color:rgba(255,255,255,.25)}
+    table.dados.cmp-t .selo-destaque{margin:4px 0 2px;font-size:11px;letter-spacing:.02em;white-space:normal}
+    table.dados.cmp-t tr.cmp-crit th{background:var(--musgo);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-bottom:0}
+    table.dados.cmp-t tbody tr:last-child td{border-bottom:1px solid var(--linha)}
+    table.dados.cmp-t tbody:last-of-type tr:last-child td{border-bottom:0}
+    table.dados.cmp-t td.cmp-vant{background:#E6F2E9;font-weight:600}
+    .cmp-ok{display:inline-block;margin-right:6px;color:#14603A;font-weight:800}
+    table.dados.cmp-t .cmp-igual td,table.dados.cmp-t .cmp-igual td .sim{color:var(--cinza);font-weight:400}
+    table.dados.cmp-t .cmp-igual tr.cmp-crit th{background:#EEEAE0;color:var(--cinza)}
+    .cmp-eq{font-weight:600;letter-spacing:.04em;text-transform:none;font-size:12px;white-space:nowrap}
+    .cmp-eq::before{content:"· "}
+    table.dados.cmp-so-dif .cmp-igual{display:none}
+    /* Sem rolagem lateral (2 academias): os nomes ficam presos no alto enquanto a pessoa rola a página. */
+    .rolagem.cmp-cabe{overflow:visible}
+    .rolagem.cmp-cabe table.cmp-t thead th{position:sticky;top:0;z-index:2}
+    .rolagem.cmp-cabe table.cmp-t thead th:first-child{border-top-left-radius:calc(var(--raio) - 1px)}
+    .rolagem.cmp-cabe table.cmp-t thead th:last-child{border-top-right-radius:calc(var(--raio) - 1px)}
+    @media (max-width:400px){
+      table.dados.cmp-t{font-size:15px}
+      table.dados.cmp-t th,table.dados.cmp-t td{padding:9px 8px}
+      table.dados.cmp-t thead th{font-size:14px}
+      table.dados.cmp-t tr.cmp-crit th{padding:6px 8px}
+      .cmp-resumo{padding:14px 12px}
+      #cmp-frases p{font-size:16px}
+    }
+    @media print{
+      table.dados.cmp-t{font-size:10pt;min-width:0!important}
+      table.dados.cmp-t thead th{position:static!important}
+      table.dados.cmp-t td.cmp-vant{background:#fff}
+      .cmp-resumo{border:1px solid #111}
+    }
+  </style>
 </Base>

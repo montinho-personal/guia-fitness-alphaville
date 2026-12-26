@@ -5,6 +5,7 @@ import Assinatura from '../../components/Assinatura.astro';
 import Fontes from '../../components/Fontes.astro';
 import Mantem from '../../components/Mantem.astro';
 import ConviteMontinho from '../../components/ConviteMontinho.astro';
+import AbertaAgora from '../../components/AbertaAgora.astro';
 import Vitrine from '../../components/Vitrine.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import { Image } from 'astro:assets';
@@ -59,7 +60,7 @@ const d = a.data;
 const regiao = REGIOES[d.regiao];
 const temPersonal = (await guias()).some((x) => x.id === `personal-trainer-${a.id}`);
 const guiasRel = [COMPARATIVOS[a.id] ?? (d.tipo === 'box' ? '/modalidades/crossfit/' : d.modalidades.includes('musculacao') ? '/modalidades/musculacao/' : null), personalDaRegiao(d.regiao, d.bairro), e24h(d.horario, d.horario_status) ? '/ferramentas/academias-abertas-alphaville/' : null, abreDomingo(d.horario, d.horario_status) ? '/ferramentas/academias-abertas-alphaville/' : null, d.mensalidade ? '/academias/precos/' : null, d.agregadores.length ? '/academias/wellhub-totalpass/' : null].filter((u): u is string => !!u && !!ARTIGOS[u]).slice(0, 4);
-const vizinhas = todas.filter((o) => o.id !== a.id && o.data.regiao === d.regiao).sort((x, y) => Number(y.data.bairro === d.bairro) - Number(x.data.bairro === d.bairro)).slice(0, 5);
+const vizinhas = todas.filter((o) => o.id !== a.id && o.data.regiao === d.regiao).sort((x, y) => Number(y.data.tipo === d.tipo) - Number(x.data.tipo === d.tipo) || Number(y.data.bairro === d.bairro) - Number(x.data.bairro === d.bairro)).slice(0, 5);
 const conf = conferidoEm(a);
 const nivel = nivelVerificacao(a);
 const NIVEL: Record<string, string> = { 'fonte-publica': 'Conferido em fonte pública', 'confirmado-com-a-academia': 'Confirmado com a academia', visita: 'Verificado em visita' };
@@ -76,6 +77,9 @@ const schema = [{
   about: { '@type': 'Place', name: d.nome, address: d.endereco },
 }];
 const eSite = d.site && !/instagram\.com/.test(d.site);
+// Telefone para o link tel: só quando o número tem DDD (10 ou 11 dígitos).
+const telDig = (d.telefone ?? '').replace(/\D/g, '');
+const telHref = /^\d{10,11}$/.test(telDig) ? `tel:+55${telDig}` : null;
 const hojeIso = new Date().toISOString().slice(0, 10);
 ---
 <Base titulo={titulo} descricao={descricao} tipo="article" schema={schema} migalhas={[{ nome: 'Academias', url: '/academias/' }, { nome: d.nome, url: urlAcademia(a) }]}>
@@ -86,6 +90,21 @@ const hojeIso = new Date().toISOString().slice(0, 10);
       <p class="linha-fina">{d.resumo}</p>
       <Assinatura autor={d.autor} revisor={d.revisor} publicado={d.publicado_em} atualizado={d.atualizado_em} />
     </header>
+
+    <i data-dado="i" hidden></i>
+    <div class="ficha-acoes nao-imprime">
+      <AbertaAgora a={a} />
+      {d.mensalidade && <p class="ficha-preco"><span>Mensalidade</span> <strong>{d.mensalidade.valor}</strong></p>}
+      <ul class="ficha-botoes">
+        <li><a class="btn peq" href={maps} target="_blank" rel="noopener nofollow" data-evento="clique_mapa_externo" data-ref={`${a.id}:topo`}>Rota</a></li>
+        {telHref && <li><a class="btn peq sec" href={telHref} data-evento="clique_telefone_academia" data-ref={`${a.id}:topo`}>Ligar</a></li>}
+        {d.site && <li><a class="btn peq sec" href={d.site} target="_blank" rel="noopener nofollow" data-evento="clique_site_academia" data-ref={`${a.id}:topo`}>{eSite ? 'Site' : 'Instagram'}</a></li>}
+        <li><a class="btn peq sec" href="#horario">Horários</a></li>
+        <li><button class="btn peq sec" type="button" id="ficha-compartilhar" data-titulo={d.nome} hidden>Compartilhar</button></li>
+      </ul>
+      <p class="so-leitor" id="ficha-compartilhar-ok" aria-live="polite"></p>
+    </div>
+    <i data-dado="f" hidden></i>
 
     <div class="ficha">
       <div>
@@ -108,20 +127,13 @@ const hojeIso = new Date().toISOString().slice(0, 10);
           <h2>O que observar em {d.nome.replace(/^Academia /, '')}</h2>
           {d.analise.map((p) => <p>{p}</p>)}
 
-          {d.divergencias.length > 0 && (
-            <div class="caixa alerta" style="margin-bottom:18px">
-              <h3>As fontes não batem</h3>
-              <ul>{d.divergencias.map((x) => <li>{x}</li>)}</ul>
-            </div>
-          )}
-
           <i data-dado="i" hidden></i>
           {d.mensalidade && (
             <>
               <h2>Quanto custa</h2>
               <p>{d.mensalidade.resumo} {d.mensalidade.abrangencia === 'rede' ? 'É o preço anunciado pela rede, não necessariamente o da unidade.' : ''}</p>
               <div class="rolagem" tabindex="0" role="region" aria-label={`Planos de ${d.nome}`} style="margin-bottom:12px">
-                <table class="dados" style="min-width:0">
+                <table class="dados planos-m" style="min-width:0">
                   <caption>Fonte: <a href={d.mensalidade.url} rel="noopener nofollow">{d.mensalidade.fonte}</a>, consultada em {dataLonga(d.mensalidade.conferido_em)}.</caption>
                   <thead><tr><th scope="col">Plano</th><th scope="col">Preço</th><th scope="col">Condições</th></tr></thead>
                   <tbody>{d.mensalidade.planos.map((p) => <tr><th scope="row">{p.nome}</th><td style="white-space:nowrap">{p.preco}</td><td>{p.condicoes}</td></tr>)}</tbody>
@@ -142,15 +154,23 @@ const hojeIso = new Date().toISOString().slice(0, 10);
           </>}
           <i data-dado="f" hidden></i>
 
+          {d.divergencias.length > 0 && (
+            <div class="caixa alerta" style="margin:24px 0 18px">
+              <h2 style="font-size:20px;margin-top:0">As fontes não batem</h2>
+              <ul>{d.divergencias.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          )}
+
           <h2>O que ainda não confirmamos</h2>
-          <ul>{d.pendencias.map((x) => <li>{x}</li>)}</ul>
+          {d.pendencias.length > 0 ? <ul>{d.pendencias.map((x) => <li>{x}</li>)}</ul> : <p>Nenhuma pendência registrada nesta ficha.</p>}
           <p><a href="/correcoes/">Enviar uma correção ou um dado que falta</a></p>
         </div>
 
         <i data-dado="i" hidden></i>
-        <div style="margin-top:28px">
+        <details class="ficha-fontes" style="margin-top:28px">
+          <summary>Fontes desta ficha ({d.proveniencia.length})</summary>
           <Fontes fontes={d.proveniencia.map((p) => ({ titulo: `${p.fonte} (${p.campos.map((c) => CAMPOS[c] ?? c).join(', ')})`, url: p.url, data: dataLonga(p.conferido_em) }))} />
-        </div>
+        </details>
         <i data-dado="f" hidden></i>
       </div>
       <i data-dado="i" hidden></i>
@@ -160,10 +180,10 @@ const hojeIso = new Date().toISOString().slice(0, 10);
           <h2>Onde fica</h2>
           <p>{d.endereco}</p>
           <p><a class="link-forte" href={maps} rel="noopener nofollow" data-evento="clique_mapa_externo" data-ref={a.id}>Abrir no Google Maps</a></p>
-          {d.telefone && <p style="font-size:16px">Telefone: {d.telefone}</p>}
+          {d.telefone && <p style="font-size:16px">Telefone: {telHref ? <a href={telHref} data-evento="clique_telefone_academia" data-ref={a.id}>{d.telefone}</a> : d.telefone}</p>}
           {d.site && <p style="font-size:16px"><a href={d.site} rel="noopener nofollow" data-evento="clique_site_academia" data-ref={a.id}>{eSite ? 'Site da academia' : 'Instagram da academia'}</a></p>}
         </div>
-        <div class="caixa">
+        <div class="caixa" id="horario">
           <h2>Horário de funcionamento</h2>
           {e24hTodos({ horario: d.horario as any, horario_status: d.horario_status as any }) ? <p><strong>24 horas, todos os dias</strong>, segundo a fonte.</p> : (
             <table class="horarios">
@@ -233,9 +253,42 @@ const hojeIso = new Date().toISOString().slice(0, 10);
       <h2 id="guias-t">Guias relacionados</h2>
       <ul>
         {temPersonal && <li><a href={`/guias/personal-trainer-${a.id}/`}>Personal trainer na {d.nome}</a>: como funciona o treino acompanhado nesta academia.</li>}
-        {guiasRel.map((u) => <li><a href={u}>{ARTIGOS[u].titulo}</a>: {ARTIGOS[u].resumo}</li>)}
+        {[...new Set(guiasRel)].map((u) => <li><a href={u}>{ARTIGOS[u].titulo}</a>: {ARTIGOS[u].resumo}</li>)}
       </ul>
     </section>
     <i data-dado="f" hidden></i>
   </div>
+  <script>
+    // Compartilhar a ficha: folha nativa do celular; sem ela, copia o link.
+    const b = document.getElementById('ficha-compartilhar') as HTMLButtonElement | null, ok = document.getElementById('ficha-compartilhar-ok');
+    if (b && (navigator.share || navigator.clipboard)) {
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        const url = location.origin + location.pathname, w = window as any;
+        try {
+          if (navigator.share) await navigator.share({ title: b.dataset.titulo, url });
+          else { await navigator.clipboard.writeText(url); if (ok) ok.textContent = 'Link copiado.'; b.textContent = 'Link copiado'; setTimeout(() => { b.textContent = 'Compartilhar'; }, 2500); }
+          if (typeof w.otaEvento === 'function') w.otaEvento('ficha_compartilhar', {});
+        } catch { /* a pessoa fechou a folha de compartilhar */ }
+      });
+    }
+  </script>
+  <style is:global>
+    .ficha-acoes{display:grid;gap:12px;margin:0 0 24px;max-width:var(--leitura)}
+    .ficha-preco{margin:0;font-family:var(--display)}
+    .ficha-preco span{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza);display:block}
+    .ficha-preco strong{font-size:24px;font-weight:800;letter-spacing:-.02em}
+    .ficha-botoes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .ficha-botoes .btn{min-height:44px;display:inline-flex;align-items:center}
+    .ficha-fontes>summary{cursor:pointer;font:700 17px var(--display);padding:12px 0;min-height:44px}
+    #horario{scroll-margin-top:16px}
+    @media (max-width:640px){
+      /* Planos em blocos: a coluna "Condições" não fica mais cortada no celular. */
+      .planos-m thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      .planos-m,.planos-m tbody,.planos-m tr,.planos-m th,.planos-m td,.planos-m caption{display:block;width:auto}
+      .planos-m tr{padding:10px 0;border-bottom:1px solid var(--linha)}
+      .planos-m th,.planos-m td{border:0;padding:2px 12px;white-space:normal!important}
+      .planos-m td:nth-of-type(1){font:800 20px var(--display)}
+    }
+  </style>
 </Base>

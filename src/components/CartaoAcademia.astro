@@ -1,12 +1,39 @@
 ---
 import Selo from './Selo.astro';
-import { REGIOES, MODALIDADES, TIPOS, horarioResumo, e24h, conferidoEm, dataCurta, fontesNomes, urlAcademia, agregador, type Academia } from '../lib/dados';
-interface Props { a: Academia; nivel?: 'h2' | 'h3' | 'h4' }
-const { a, nivel = 'h3' } = Astro.props;
+import AbertaAgora from './AbertaAgora.astro';
+import { REGIOES, MODALIDADES, TIPOS, horarioResumo, e24h, conferidoEm, dataCurta, fontesNomes, urlAcademia, type Academia } from '../lib/dados';
+// compacto: cartão curto e inteiro clicável, usado só na lista /academias/. As outras páginas seguem com o cartão completo.
+interface Props { a: Academia; nivel?: 'h2' | 'h3' | 'h4'; compacto?: boolean }
+const { a, nivel = 'h3', compacto = false } = Astro.props;
 const d = a.data;
 const T = nivel;
 const ags = d.agregadores.map((g) => g.nome).join(', ');
+// Cartão compacto: até 3 etiquetas, as fortes primeiro.
+const etiquetas = [
+  ...(e24h(d.horario, d.horario_status) ? [{ t: '24 horas', forte: true, casa: false }] : []),
+  ...(d.tipo !== 'academia' ? [{ t: TIPOS[d.tipo], forte: true, casa: false }] : []),
+  ...(d.montinho_atende ? [{ t: 'Montinho atende aqui', forte: true, casa: true }] : []),
+  ...d.modalidades.map((m) => ({ t: MODALIDADES[m], forte: false, casa: false })),
+].slice(0, 3);
+// Sem mensalidade publicada, o cartão diz o que a ficha sabe: o plano mínimo de cada benefício confirmado.
+const planos = d.agregadores.filter((g) => g.situacao === 'confirmada').map((g) => `${g.nome} a partir do ${g.plano_minimo}`);
 ---
+{compacto ? (
+<article class={`cartao cartao-compacto${d.montinho_atende ? ' cartao-destaque' : ''}`} data-academia={a.id}>
+  {d.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
+  <span class="rotulo cor-marca">{REGIOES[d.regiao].nome} · {d.bairro}</span>
+  <T><a href={urlAcademia(a)} data-evento="clique_academia" data-ref={a.id}>{d.nome}</a></T>
+  <div class="cc-linha">
+    <AbertaAgora a={a} />
+    <ul class="tags">{etiquetas.map((e) => <li class:list={{ forte: e.forte, casa: e.casa }}>{e.t}</li>)}</ul>
+  </div>
+  <p class="cc-fato cc-end"><span class="cc-rua"><span class="so-leitor">Endereço: </span>{d.endereco.split(' - ')[0]}</span><span class="cc-conf">Conferido em {dataCurta(conferidoEm(a))}</span></p>
+  <p class="cc-fato cc-hor"><span class="so-leitor">Horário: </span>{horarioResumo(d.horario, d.horario_status)}</p>
+  <p class="cc-fato cc-preco">{d.mensalidade
+    ? <><span class="cc-rot">Mensalidade:</span>{' '}<strong>{d.mensalidade.valor}</strong></>
+    : <><span class="cc-rot">Preço:</span>{' '}consulte a academia{planos.map((t) => <> · {t}</>)}</>}</p>
+</article>
+) : (
 <article class={`cartao${d.montinho_atende ? ' cartao-destaque' : ''}`} data-academia={a.id}>
   {d.montinho_atende && <span class="selo-destaque">Destaque · publicidade da casa</span>}
   <span class="rotulo cor-marca">{REGIOES[d.regiao].nome} · {d.bairro}</span>
@@ -26,3 +53,36 @@ const ags = d.agregadores.map((g) => g.nome).join(', ');
   </dl>
   <Selo texto={`Conferido em ${dataCurta(conferidoEm(a))}`} detalhe={`fonte: ${fontesNomes(a).join(' e ')}`} />
 </article>
+)}
+
+<style is:global>
+  /* Cartão compacto da lista /academias/: inteiro clicável pelo link do nome (link esticado). */
+  .cartao.cartao-compacto{position:relative;padding:11px 14px 12px;gap:3px;min-width:0}
+  .cartao.cartao-compacto:hover{border-color:var(--tinta)}
+  .cartao.cartao-compacto .rotulo{font-size:11px;letter-spacing:.07em;line-height:1.35}
+  .cartao.cartao-compacto .selo-destaque{margin:0 0 2px;font-size:11px}
+  .cartao.cartao-compacto :is(h2,h3,h4){font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0}
+  .cartao.cartao-compacto :is(h2,h3,h4) a{text-decoration:none}
+  .cartao.cartao-compacto :is(h2,h3,h4) a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+  .cartao.cartao-compacto :is(h2,h3,h4) a:focus-visible{outline:none}
+  .cartao.cartao-compacto :is(h2,h3,h4) a:focus-visible::after{outline:3px solid var(--sinal);outline-offset:2px}
+  .cartao.cartao-compacto:hover :is(h2,h3,h4) a{text-decoration:underline;text-decoration-color:var(--sinal);text-underline-offset:4px}
+  /* Qualquer outro link que um dia entre no cartão fica acima do link esticado. */
+  .cartao.cartao-compacto a:not([data-evento="clique_academia"]){position:relative;z-index:2}
+  /* Uma linha só: a etiqueta que não couber ao lado do selo some inteira (em feriado o selo é longo e a linha pode dobrar). */
+  .cc-linha{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0;max-height:24px;overflow:hidden}
+  .cc-linha:has(.agora-incerta),.cartao-destaque .cc-linha{max-height:none}
+  .cc-linha .agora{font-size:12.5px;line-height:18px;padding:1.5px 8px}
+  .cc-linha .tags{display:contents}
+  .cc-linha .tags li{font-size:12px;line-height:18px;padding:3px 8px}
+  .cc-linha .tags li.casa{background:var(--sinal)}
+  .cc-fato{margin:0;font-size:14px;line-height:1.35;color:var(--texto2);overflow-wrap:anywhere}
+  /* Endereço à esquerda (corta com reticências se faltar espaço) e a data de conferência à direita. */
+  .cc-end{display:flex;align-items:baseline;justify-content:space-between;gap:0 10px}
+  .cc-rua{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-hor,.cc-preco{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+  .cc-preco{color:var(--tinta)}
+  .cc-rot{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--cinza)}
+  .cc-conf{flex:none;font-family:var(--display);font-size:10.5px;font-weight:500;line-height:1.35;color:var(--cinza);white-space:nowrap}
+  @media (max-width:339px){.cc-end{flex-wrap:wrap}.cc-rua{flex-basis:100%}}
+</style>
