@@ -64,17 +64,12 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
 ---
 <Base titulo={titulo} descricao={descricao} tipo="article" schema={schema} migalhas={[{ nome: 'Academias', url: '/academias/' }, { nome: 'Wellhub e TotalPass', url: URL_PAG }]}>
   <div class="wrap">
-    <header class="cab-pag">
+    <header class="cab-pag bn-topo">
       <span class="rotulo cor-marca">Buscador · benefício corporativo</span>
       <h1>Academias que aceitam Wellhub (Gympass) e TotalPass em Alphaville</h1>
       <p class="linha-fina">Escolha seu plano e veja onde ele entra, ou descubra qual plano cobre duas academias, como a perto de casa e a perto do trabalho. Dados de cada unidade, com a data em que foram conferidos.</p>
       <Assinatura {...gov} />
     </header>
-
-    <div class="resposta"><span class="rotulo">Resposta direta</span>
-      <p>Em Alphaville e no Tamboré, {conta('Wellhub', 'musculacao', 'alphaville')} academias com musculação estão no Wellhub (o antigo Gympass) e {conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass, segundo as fichas do guia. Cada uma exige um plano mínimo: no Wellhub, por exemplo, {lista(minMusc('Wellhub').slice(0, 3))}; no TotalPass, {lista(minMusc('TotalPass').slice(0, 3))}. Em Barueri e Santana de Parnaíba há mais {conta('Wellhub', 'musculacao') - conta('Wellhub', 'musculacao', 'alphaville')} no Wellhub e {conta('TotalPass', 'musculacao') - conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass.</p>
-      <p>Qual compensa mais? Depende da academia que você vai usar, não do nome do benefício. Pelas fichas do guia, as três Bluefit da região estão só no Wellhub; {smartTxt} e a Ironberg, só no TotalPass; a Gaviões 24h, nos dois. Escolha o benefício em que entra a sua academia e, se quiser variar de lugar, compare as unidades com musculação na região: {conta('Wellhub', 'musculacao')} no Wellhub e {conta('TotalPass', 'musculacao')} no TotalPass.</p>
-    </div>
 
     <section class="bn" id="bn" aria-labelledby="bn-t">
       <h2 id="bn-t" class="so-leitor">Buscador</h2>
@@ -123,6 +118,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
                 );
               })}
             </ol>
+            <p class="bn-mais nao-imprime"><button type="button" class="btn sec" data-mais={ben} hidden>Mostrar mais</button></p>
             <div class="bn-outros">
               <p class="bn-outra" data-outra={ben} hidden></p>
               <p class="bn-pend"><strong>A confirmar no {ben}:</strong> {semBen(ben).length} academias com musculação do guia não aparecem no catálogo do {ben} conferido, como {lista(semBen(ben).slice(0, 6).map((a) => a.data.nome))}. Isso não quer dizer que não aceitem; confirme no aplicativo.</p>
@@ -147,6 +143,11 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
         <p class="nota-pq">Unidades sem Wellhub e sem TotalPass nas fichas do guia não aparecem nesta lista.</p>
       </div>
     </section>
+
+    <div class="resposta bn-resumo" id="resposta"><span class="rotulo">Resposta direta</span>
+      <p>Em Alphaville e no Tamboré, {conta('Wellhub', 'musculacao', 'alphaville')} academias com musculação estão no Wellhub (o antigo Gympass) e {conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass, segundo as fichas do guia. Cada uma exige um plano mínimo: no Wellhub, por exemplo, {lista(minMusc('Wellhub').slice(0, 3))}; no TotalPass, {lista(minMusc('TotalPass').slice(0, 3))}. Em Barueri e Santana de Parnaíba há mais {conta('Wellhub', 'musculacao') - conta('Wellhub', 'musculacao', 'alphaville')} no Wellhub e {conta('TotalPass', 'musculacao') - conta('TotalPass', 'musculacao', 'alphaville')} no TotalPass.</p>
+      <p>Qual compensa mais? Depende da academia que você vai usar, não do nome do benefício. Pelas fichas do guia, as três Bluefit da região estão só no Wellhub; {smartTxt} e a Ironberg, só no TotalPass; a Gaviões 24h, nos dois. Escolha o benefício em que entra a sua academia e, se quiser variar de lugar, compare as unidades com musculação na região: {conta('Wellhub', 'musculacao')} no Wellhub e {conta('TotalPass', 'musculacao')} no TotalPass.</p>
+    </div>
 
     <div class="prosa">
       <h2>Como os dados foram conferidos</h2>
@@ -189,11 +190,15 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     // ---------- modo "Já tenho um plano" ----------
     let ben: Beneficio = p.get('b')?.toLowerCase() === 'totalpass' ? 'TotalPass' : 'Wellhub';
     let reg = '';
+    // Lista longa: 12 unidades por vez. Sem JavaScript (e na impressão) aparecem todas.
+    const PASSO = 12;
+    let limite = PASSO;
     const selPlano = $('bn-plano') as HTMLSelectElement, selMod = $('bn-mod') as HTMLSelectElement;
     function opcoesPlano(manter = '') {
       selPlano.innerHTML = '<option value="">Qualquer plano</option>' + J.ordem[ben].map((x) => `<option${x === manter ? ' selected' : ''}>${x}</option>`).join('');
     }
-    function aplicar() {
+    function aplicar(manter = false) {
+      if (!manter) limite = PASSO; // trocar o filtro volta para as 12 primeiras
       const plano = selPlano.value, mod = selMod.value;
       document.querySelectorAll<HTMLElement>('[data-ben][role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ben === ben)));
       let n = 0;
@@ -207,9 +212,15 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
         // QA 26: a página do benefício cita musculação, mas o guia não conta o lugar (box ou estúdio): grupo próprio, não "não lista".
         if (okReg && okPlano && !okMod) (li.dataset.modsConf!.split(' ').includes(mod) ? semLista : mod === 'musculacao' && li.dataset.nc === '1' ? naoConta : outra).push(li.querySelector('h4')!.textContent!);
         li.hidden = !(okReg && okPlano && okMod); if (!li.hidden) n++;
+        li.classList.toggle('bn-fora', !li.hidden && n > limite);
+      });
+      const resta = n - limite;
+      document.querySelectorAll<HTMLButtonElement>('[data-mais]').forEach((b) => {
+        b.hidden = b.dataset.mais !== ben || resta <= 0;
+        if (resta > 0) b.textContent = resta <= PASSO ? (resta === 1 ? 'Mostrar a última unidade' : `Mostrar as ${resta} restantes`) : `Mostrar mais ${PASSO} (restam ${resta})`;
       });
       const rot = J.mods[mod].toLowerCase();
-      $('bn-conta').textContent = `${n} ${n === 1 ? 'unidade' : 'unidades'} com ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}`;
+      $('bn-conta').textContent = `${n} ${n === 1 ? 'unidade' : 'unidades'} com ${rot} ${plano ? `no ${ben} ${plano}` : `no ${ben}`}${resta > 0 ? ` · mostrando ${limite}` : ''}`;
       const po = document.querySelector<HTMLElement>(`[data-outra="${ben}"]`)!;
       po.hidden = !outra.length && !semLista.length && !naoConta.length;
       po.innerHTML = [naoConta.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, e a página do benefício cita ${esc(rot)}, mas o guia não conta o lugar como academia de ${esc(rot)} (box ou estúdio):</strong> ${naoConta.map(esc).join(', ')}.` : '', outra.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não lista ${esc(rot)}:</strong> ${outra.map(esc).join(', ')}.` : '', semLista.length ? `<strong>Aceitam o ${ben}${plano ? ` ${plano}` : ''}, mas a página do benefício não detalha as atividades (${esc(rot)} a confirmar):</strong> ${semLista.map(esc).join(', ')}.` : ''].filter(Boolean).join(' ');
@@ -233,6 +244,10 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     selMod.addEventListener('change', () => { aplicar(); ev('beneficio_filtro', { filtro: 'modalidade' }); });
     document.querySelectorAll<HTMLButtonElement>('button[data-reg]').forEach((b) => b.addEventListener('click', () => {
       reg = b.dataset.reg || ''; document.querySelectorAll('[data-reg]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String(x === b)); }); aplicar(); ev('beneficio_filtro', { filtro: 'regiao' });
+    }));
+    document.querySelectorAll<HTMLButtonElement>('[data-mais]').forEach((b) => b.addEventListener('click', () => {
+      const de = limite; limite += PASSO; aplicar(true); ev('beneficio_filtro', { filtro: 'mostrar_mais' });
+      [...document.querySelectorAll<HTMLElement>(`.bn-item[data-ben="${ben}"]`)].filter((li) => !li.hidden)[de]?.querySelector<HTMLElement>('h4 a')?.focus();
     }));
     $('bn-limpar').addEventListener('click', () => { selPlano.value = ''; selMod.value = 'musculacao'; reg = ''; document.querySelectorAll('[data-reg]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String(!(x as HTMLElement).dataset.reg)); }); aplicar(); selPlano.focus(); });
 
@@ -270,7 +285,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     function abrir(i: number, foco = false) {
       abas.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; paineis[j].hidden = i !== j; });
       if (foco) abas[i].focus();
-      if (i === 0) aplicar(); else comparar(false);
+      if (i === 0) aplicar(true); else comparar(false);
     }
     abas.forEach((t, i) => { t.addEventListener('click', () => abrir(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); abrir(1 - i, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); abrir(e.key === 'Home' ? 0 : abas.length - 1, true); } }); });
 
@@ -305,14 +320,22 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
   .bn-linha label{display:flex;flex-direction:column;gap:5px;font:600 13px var(--display);color:var(--cinza);min-width:0}
   .bn-linha select{width:100%;font:700 16px var(--display);padding:12px;border:1.5px solid #E3DDCF;border-radius:12px;background:#fff;color:var(--tinta)}
   .bn-chips{display:flex;flex-wrap:wrap;gap:8px}
-  .bn-chips button{flex:none;border:1.5px solid #E3DDCF;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
+  .bn-chips button{flex:none;min-height:44px;border:1.5px solid #E3DDCF;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
   .bn-chips button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
   .bn-conta{margin:0;font:700 14px var(--display);color:var(--alameda)}
   .bn-gtit{font-size:18px;margin:14px 0 8px}
   .bn-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   @media(min-width:900px){.bn-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .bn-item{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #E3DDCF;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(16,27,45,.05)}
-  .bn-item[hidden]{display:none}
+  .bn-item[hidden],.bn-item.bn-fora{display:none}
+  @media print{.bn-item.bn-fora:not([hidden]){display:flex}}
+  .bn-mais{margin:14px 0 0}
+  .bn-mais .btn{min-height:48px;width:100%}
+  @media(min-width:600px){.bn-mais .btn{width:auto}}
+  .bn-topo{padding-bottom:10px}
+  @media(max-width:599px){.bn-topo .linha-fina{font-size:18px;margin-top:12px}}
+  .bn-resumo{margin:0 0 28px}
+  .bn-resumo p+p{margin-top:10px}
   .bn-cab{display:grid;gap:3px}
   .bn-cab h4{margin:0;font-size:18px;line-height:1.2}
   .bn-cab h4 a{text-decoration:none}
@@ -324,7 +347,8 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
   .bn-mod[data-musc="0"]{color:#7A4A0B}.bn-mod[data-musc="0"]::before{content:"! "}
   .bn-cond{margin:0;padding-left:18px;font-size:14.5px;color:var(--texto2)}
   .bn-planos,.bn-meta,.bn-pe{margin:0;font-size:14px;color:var(--texto2)}
-  .bn-acoes{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0;padding-top:8px;border-top:1px dashed #E3DDCF}
+  .bn-acoes{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:0;padding-top:8px;border-top:1px dashed #E3DDCF}
+  .bn-acoes .link-forte{display:inline-flex;align-items:center;min-height:44px}
   .bn-outros p{font-size:15px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4E0;border:1px solid #F3D7A6}
   .bn-outros .bn-pend{background:#F7F4EC;border-color:#E3DDCF}
   .bn-vazio{margin-top:12px}

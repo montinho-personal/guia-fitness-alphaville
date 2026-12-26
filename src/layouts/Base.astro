@@ -151,7 +151,7 @@ const atual = (u: string): 'page' | undefined => (Astro.url.pathname.startsWith(
 
   <BarraWhatsapp pagina={Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'inicio'} />
   <div class="consent" id="consent" role="dialog" aria-labelledby="consent-t" hidden>
-    <p id="consent-t"><strong>Medição de audiência.</strong> Usamos cookies de análise para saber quais páginas ajudam mais. Nada é carregado sem o seu aceite. <a href="/privacidade/">Privacidade</a>.</p>
+    <p id="consent-t">Usamos cookies de análise para medir a audiência, só com o seu aceite. <a href="/privacidade/">Privacidade</a></p>
     <div class="acoes">
       <button class="btn peq" type="button" data-consent="sim">Aceitar</button>
       <button class="btn peq sec" type="button" data-consent="nao">Recusar</button>
@@ -159,6 +159,30 @@ const atual = (u: string): 'page' | undefined => (Astro.url.pathname.startsWith(
   </div>
 
   <script>import '../scripts/seletor.ts';</script>
+  <script>
+    // Listas longas de cartões: mostra N por vez. Sem JavaScript (e na impressão) aparecem todos.
+    document.querySelectorAll<HTMLElement>('[data-limite]').forEach((cx) => {
+      const passo = Number(cx.dataset.limite) || 12, itens = [...cx.children] as HTMLElement[];
+      if (itens.length <= passo) return;
+      let visiveis = passo;
+      const linha = document.createElement('p'); linha.className = 'mais-cartoes nao-imprime';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec';
+      const st = document.createElement('span'); st.className = 'so-leitor'; st.setAttribute('aria-live', 'polite');
+      linha.append(b, st); cx.after(linha);
+      const pinta = (foco?: boolean) => {
+        itens.forEach((el, i) => el.classList.toggle('limite-fora', i >= visiveis));
+        const resta = itens.length - visiveis;
+        linha.hidden = resta <= 0;
+        b.textContent = resta <= passo ? `Mostrar ${resta === 1 ? 'a última' : `as ${resta} restantes`}` : `Mostrar mais ${passo} (restam ${resta})`;
+        if (foco) { st.textContent = `Mostrando ${Math.min(visiveis, itens.length)} de ${itens.length}.`; (itens[visiveis - passo]?.querySelector('a') as HTMLElement | null)?.focus(); }
+      };
+      b.addEventListener('click', () => { visiveis += passo; pinta(true); });
+      // Âncora para um cartão escondido: mostra até ele.
+      const alvo = location.hash ? cx.querySelector(location.hash.replace(/[^#\w-]/g, '')) : null;
+      if (alvo) { const i = itens.findIndex((el) => el.contains(alvo)); if (i >= visiveis) visiveis = Math.ceil((i + 1) / passo) * passo; }
+      pinta();
+    });
+  </script>
   <script is:inline define:vars={{ GTM_ID }}>
     // Medição só após consentimento. Sem GTM_ID configurado, nada é carregado e o aviso não aparece.
     window.dataLayer = window.dataLayer || [];

@@ -44,11 +44,6 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <p class="linha-fina">Escolha o local, o formato e quantas vezes por semana. A calculadora mostra a faixa por aula e por mês e abre a conta, linha a linha. Sem cadastro.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>Em Alphaville, a faixa de referência para personal trainer é de {faixaTxt(ex.avulsa!)} por aula avulsa e de {faixaTxt(ex.aulaPacote!)} por aula dentro de um pacote. Para quem treina 2 ou 3 vezes por semana, o pacote mensal de referência vai de {faixaTxt(ex.mes)} (a aula no pacote é esse valor dividido por {SESSOES_REF} sessões, a média entre 2 e 3 vezes); online, de {faixaTxt(D.bases.alphaville.online)} por mês. São referências editoriais por perfil de cidade, não preços pesquisados: servem para saber se uma proposta está dentro do esperado.</p>
-    </div>
-
     <form class="pp-form nao-imprime" id="pp-form" aria-label="Calcular preço de personal">
       <fieldset><legend class="rotulo">Onde</legend>
         <div class="pp-ops">{D.locais.map((l, i) => <label class="pp-op"><input type="radio" name="local" value={l.id} checked={i === 0}><span>{l.nome}</span></label>)}</div>
@@ -83,6 +78,11 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       texto="O Montinho, personal trainer que mantém este guia, atende em Alphaville, Tamboré, Barueri e Santana de Parnaíba: no condomínio, em casa, na Arena 18 e online. A mensagem já vai com o que você escolheu acima."
       botao={`Pedir o valor para ${ex.freq}× por semana`}
       mensagem={`Oi, Montinho! Usei a calculadora de preço do Guia Fitness Alphaville: ${ex.local.nome}, ${FORMATOS[ex.formato].toLowerCase()}, ${ex.freq}× por semana. Qual seria o valor com você e que horários você tem?`} />
+
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>Em Alphaville, a faixa de referência para personal trainer é de {faixaTxt(ex.avulsa!)} por aula avulsa e de {faixaTxt(ex.aulaPacote!)} por aula dentro de um pacote. Para quem treina 2 ou 3 vezes por semana, o pacote mensal de referência vai de {faixaTxt(ex.mes)} (a aula no pacote é esse valor dividido por {SESSOES_REF} sessões, a média entre 2 e 3 vezes); online, de {faixaTxt(D.bases.alphaville.online)} por mês. São referências editoriais por perfil de cidade, não preços pesquisados: servem para saber se uma proposta está dentro do esperado.</p>
+    </div>
 
     <div class="prosa">
       <h2>Faixas de referência por local</h2>
@@ -215,4 +215,7 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
   .pp .pp-acoes a:not(.btn) { color: #FFB066; }
   .pp .pp-res a:focus-visible, .pp .pp-mem summary:focus-visible { outline: 3px solid #FF8A33; outline-offset: 2px; }
   .pp table.dados.pp-t { min-width: 560px; }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .pp .resposta { margin: 28px 0 8px; }
+  @media (max-width: 599px) { .pp .cab-pag { padding: 16px 0 14px; } .pp .cab-pag .rotulo { margin-bottom: 8px; } .pp .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

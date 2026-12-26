@@ -68,11 +68,6 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       <p class="linha-fina">Diga de onde você sai e para onde vai em Alphaville, Tamboré, Barueri ou Santana de Parnaíba. A busca mostra as academias perto de cada ponto e as que ficam no caminho, com o horário que você treina.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>A academia que você mais frequenta costuma ser a que exige menos desvio da sua rotina. A busca compara três opções: perto de casa, perto do trabalho e no caminho entre os dois. Exemplo: de Alphaville Residencial 10 ao Shopping Iguatemi Alphaville, com até 1,6 km de distância ou de desvio em linha reta, o guia tem {exN} academias de musculação{ex.casa.length > 0 && <>: perto de casa, {nomes(ex.casa)}</>}{ex.trabalho.length > 0 && <>; perto do shopping, {nomes(ex.trabalho)}</>}{ex.caminho.length > 0 && <>; no caminho, {nomes(ex.caminho)}</>}. As distâncias são em linha reta: confira o trajeto real antes de decidir.</p>
-    </div>
-
     <form class="cm-form nao-imprime" id="cm-form" aria-label="Busca de academia perto de casa ou do trabalho">
       <div class="campos c2">
         <div class="campo">
@@ -116,6 +111,11 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
         <a class="btn cm-wa" id="cm-wa" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="nofollow noopener" data-evento="clique_whatsapp" data-ref="academia-no-caminho:resultado">Falar com o Montinho no WhatsApp</a>
       </aside>
     </section>
+
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>A academia que você mais frequenta costuma ser a que exige menos desvio da sua rotina. A busca compara três opções: perto de casa, perto do trabalho e no caminho entre os dois. Exemplo: de Alphaville Residencial 10 ao Shopping Iguatemi Alphaville, com até 1,6 km de distância ou de desvio em linha reta, o guia tem {exN} academias de musculação{ex.casa.length > 0 && <>: perto de casa, {nomes(ex.casa)}</>}{ex.trabalho.length > 0 && <>; perto do shopping, {nomes(ex.trabalho)}</>}{ex.caminho.length > 0 && <>; no caminho, {nomes(ex.caminho)}</>}. As distâncias são em linha reta: confira o trajeto real antes de decidir.</p>
+    </div>
 
     <div class="prosa">
       <h2>A academia mais próxima de cada residencial, bairro e ponto de referência</h2>
@@ -319,4 +319,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
   .cm table.dados.cm-t { min-width: 560px; }
   @media (min-width: 720px) { .cm .cm-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cm .cm-wa { display: inline-flex; padding-left: 22px; padding-right: 22px; } }
   @media (min-width: 1000px) { .cm .cm-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .cm .resposta { margin: 28px 0 8px; }
+  @media (max-width: 599px) { .cm .cab-pag { padding: 16px 0 14px; } .cm .cab-pag .rotulo { margin-bottom: 8px; } .cm .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

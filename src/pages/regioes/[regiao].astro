@@ -222,7 +222,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
         <>
           <h3 style="font-size:20px;margin:22px 0 12px">{b} <span style="color:var(--cinza);font-weight:500">· {as.length}</span></h3>
           {regiao === 'barueri' && GUIA_BAIRRO[b] && <p style="margin:-4px 0 12px">Guia do bairro: <a href={GUIA_BAIRRO[b][0]}>{GUIA_BAIRRO[b][1]}</a></p>}
-          <div class="cartoes">{as.filter((a) => !__destaqueReg.includes(a)).map((a) => <CartaoAcademia a={a} nivel="h4" />)}</div>
+          <div class="cartoes" data-limite={as.length > 8 ? 6 : undefined}>{as.filter((a) => !__destaqueReg.includes(a)).map((a) => <CartaoAcademia a={a} nivel="h4" compacto />)}</div>
         </>
       ))}
     </section>

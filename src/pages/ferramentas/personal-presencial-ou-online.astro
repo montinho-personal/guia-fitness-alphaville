@@ -44,11 +44,6 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
       <p class="linha-fina">Nove perguntas sobre a sua experiência, a sua rotina e onde você treina em Alphaville e região. O resultado explica o porquê e mostra quando os dois formatos servem.</p>
     </header>
 
-    <div class="resposta">
-      <span class="rotulo">Resposta direta</span>
-      <p>Escolha o presencial se você está começando, tem dor ou insegurança na execução, ou não treina sozinho. Escolha o online se já executa com segurança, tem agenda que muda toda semana e precisa de plano e progressão. Em Alphaville, pesa também o local: no condomínio o personal vai até você; na academia, depende de ela aceitar profissional de fora.</p>
-    </div>
-
     <form class="po-form nao-imprime" id="po-form" aria-label="Teste presencial ou online">
       {PERGUNTAS.map((q, i) => (
         <fieldset class="po-q" data-q={q.id} aria-describedby={q.ajuda ? `po-ajuda-${q.id}` : undefined}>
@@ -82,6 +77,11 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
       </aside>
       <p class="nao-imprime"><button type="button" class="po-refazer" id="po-refazer">Refazer o teste</button></p>
     </section>
+
+    <div class="resposta">
+      <span class="rotulo">Resposta direta</span>
+      <p>Escolha o presencial se você está começando, tem dor ou insegurança na execução, ou não treina sozinho. Escolha o online se já executa com segurança, tem agenda que muda toda semana e precisa de plano e progressão. Em Alphaville, pesa também o local: no condomínio o personal vai até você; na academia, depende de ela aceitar profissional de fora.</p>
+    </div>
 
     <div class="prosa">
       <h2>Presencial e online, lado a lado</h2>
@@ -193,4 +193,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Personal presencial ou onlin
   .po .po-refazer { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #F5F1E8; background: transparent; color: #F5F1E8; font: inherit; cursor: pointer; }
   .po .po-res a:focus-visible, .po .po-refazer:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
   .po table.dados.po-t { min-width: 560px; }
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .po .resposta { margin: 28px 0 8px; }
+  @media (max-width: 599px) { .po .cab-pag { padding: 16px 0 14px; } .po .cab-pag .rotulo { margin-bottom: 8px; } .po .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>

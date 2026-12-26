@@ -237,3 +237,10 @@ Três ganhos possíveis:
 - A região deixou de dar pontos e virou divisor: "Na sua região: {região}" (por pontuação) e "Fora da sua região, da mais próxima para a mais distante" (só por distância em linha reta, com a distância no cartão).
 - Trajeto opcional na pergunta 1 (de onde sai, para onde vai; mesmos pontos de `academia-perto-de-casa-ou-do-trabalho`): selos "Perto de casa", "Perto do trabalho", "No caminho · desvio de X" ou "Fora do trajeto", pela `analisar()` de `src/lib/caminho.ts`, raio de 1,6 km; vale 2 pontos; link para a ferramenta de trajeto já preenchida.
 - Sem ponto de casa, a distância parte do centro das academias da região (a tela diz). Arena 18 fora da região escolhida fica no topo do bloco "Fora da sua região", com o selo.
+
+**Itens soltos da análise — 26/12/2026** (o Renato disse "pode seguir": listas longas, texto antes da ferramenta, aviso de cookies):
+- Listas de cartões de modalidades e de regiões: cartão compacto e "Mostrar mais" (atributo `data-limite`, script em `Base.astro`). Musculação de 46 para 21 telas; Barueri de 43 para 29.
+- Personal externo (47 para 18 telas) e Wellhub/TotalPass (33 para 16): ferramenta na primeira tela, lista de 12 em 12, alvos de 44 px.
+- Oito ferramentas com o primeiro controle na primeira tela do celular (de 1,1–1,3 tela para 0,56–0,74); a "Resposta direta" foi para depois do resultado (em abertas e diária, logo abaixo do formulário).
+- Aviso de cookies em faixa: de 155 px para 73 px.
+- Ainda não feito: cabeçalho fixo e menu; atalho "Agora" nas abertas; cartões de "perto de casa" com preço e rota; filtros no mapa; preço do plano no seletor do Wellhub; faixa da calculadora de preço; frases repetidas nas fichas; textos de 12–13 px; barra em pílula.

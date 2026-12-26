@@ -39,15 +39,11 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
 ---
 <Base titulo={titulo} descricao={descricao} schema={schema} migalhas={[{ nome: 'Ferramentas', url: '/ferramentas/' }, { nome: 'Personal externo', url: URL_PAG }]}>
   <div class="wrap">
-    <header class="cab-pag">
+    <header class="cab-pag pe-topo">
       <span class="rotulo cor-marca">Guia interativo</span>
       <h1>Academias que aceitam personal externo em Alphaville e região</h1>
       <p class="linha-fina">Posso levar meu próprio personal? Preciso fazer cadastro? Vou pagar alguma taxa? A resposta, academia por academia, com a fonte e a data de cada informação.</p>
     </header>
-
-    <div class="resposta"><span class="rotulo">Em resumo</span>
-      <p>Das {lista.length} academias com ficha no guia em Alphaville, Tamboré, Barueri e Santana de Parnaíba, {conta('aceita') + conta('aceita-com-condicoes')} têm aceitação de personal externo confirmada, por fonte pública da rede ou por informação do Montinho, que mantém este guia{aceitam.length ? `: ${porRede(aceitam)}` : ''}. {conta('nao-aceita') ? `${conta('nao-aceita')} não aceitam. ` : ''}As outras {conta('a-confirmar')} não publicam a regra e aparecem como "a confirmar", com o canal oficial para perguntar. Taxa de personal muda de academia para academia e, em algumas, quem paga é o profissional.</p>
-    </div>
 
     <section class="pe" id="pe" aria-labelledby="pe-t">
       <h2 id="pe-t" class="so-leitor">Lista de academias</h2>
@@ -94,11 +90,16 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
           );
         })}
       </ol>
+      <p class="pe-mais nao-imprime"><button type="button" class="btn sec" id="pe-mais" aria-controls="pe-lista" hidden>Mostrar mais</button></p>
       <div class="pe-vazio caixa" id="pe-vazio" hidden>
         <p><strong>Nenhuma academia encontrada com esses filtros.</strong> O guia lista {lista.length} academias com ficha; estúdios e boxes ficam de fora porque trabalham em aula com professor próprio.</p>
         <button type="button" class="btn sec peq" id="pe-limpar">Limpar filtros</button>
       </div>
     </section>
+
+    <div class="resposta pe-resumo" id="resumo"><span class="rotulo">Em resumo</span>
+      <p>Das {lista.length} academias com ficha no guia em Alphaville, Tamboré, Barueri e Santana de Parnaíba, {conta('aceita') + conta('aceita-com-condicoes')} têm aceitação de personal externo confirmada, por fonte pública da rede ou por informação do Montinho, que mantém este guia{aceitam.length ? `: ${porRede(aceitam)}` : ''}. {conta('nao-aceita') ? `${conta('nao-aceita')} não aceitam. ` : ''}As outras {conta('a-confirmar')} não publicam a regra e aparecem como "a confirmar", com o canal oficial para perguntar. Taxa de personal muda de academia para academia e, em algumas, quem paga é o profissional.</p>
+    </div>
 
     <div class="prosa">
       <h2>Aceitar, cadastrar e cobrar: três coisas diferentes</h2>
@@ -135,15 +136,29 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
     const q = document.getElementById('pe-q') as HTMLInputElement;
     const conta = document.getElementById('pe-conta')!;
     const vazio = document.getElementById('pe-vazio')!;
+    const mais = document.getElementById('pe-mais') as HTMLButtonElement;
+    // Lista longa: 12 cartões por vez. Sem JavaScript (e na impressão) aparecem todos.
+    const PASSO = 12;
+    let limite = PASSO;
     let reg = '', st = '';
+    function fatiar(foco = false) {
+      const vis = itens.filter((li) => !li.hidden);
+      vis.forEach((li, i) => li.classList.toggle('pe-fora', i >= limite));
+      const n = vis.length, resta = n - limite;
+      mais.hidden = resta <= 0;
+      if (resta > 0) mais.textContent = resta <= PASSO ? (resta === 1 ? 'Mostrar a última academia' : `Mostrar as ${resta} restantes`) : `Mostrar mais ${PASSO} (restam ${resta})`;
+      conta.textContent = (n === 1 ? '1 academia' : `${n} academias`) + (resta > 0 ? ` · mostrando ${limite}` : '');
+      if (foco) vis[limite - PASSO]?.querySelector<HTMLElement>('h3 a')?.focus();
+    }
     const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
     const ev = (n: string, d: Record<string, string>) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
     let tBusca = 0;
     function aplicar() {
       const t = sem(q.value.trim());
+      limite = PASSO; // trocar o filtro volta para os 12 primeiros
       let n = 0;
       itens.forEach((li) => { const ok = (!reg || li.dataset.reg === reg) && (!st || li.dataset.st === st) && (!t || li.dataset.q!.includes(t)); li.hidden = !ok; if (ok) n++; });
-      conta.textContent = n === 1 ? '1 academia' : `${n} academias`;
+      fatiar();
       vazio.hidden = n > 0;
       // Estado na URL (QA12): filtros e busca sobrevivem ao recarregar e ao voltar de uma ficha.
       const u = new URL(location.href);
@@ -174,10 +189,12 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
       st = st0; mudou = true;
       document.querySelectorAll('button[data-st]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.st === st0)));
     }
+    fatiar();
     if (mudou) aplicar();
     else if (location.search) history.replaceState(null, '', location.pathname); // QA 27: parâmetro inválido não fica no link
     // QA 27: no Tab, o chip focado rola para dentro da faixa (o navegador não rola quando o chip já aparece em parte).
     document.querySelectorAll<HTMLButtonElement>('.pe-chips button').forEach((b) => b.addEventListener('focus', () => b.scrollIntoView({ inline: 'nearest', block: 'nearest' })));
+    mais.addEventListener('click', () => { limite += PASSO; fatiar(true); ev('personal_externo_filtro', { filtro: 'mostrar_mais' }); });
     document.getElementById('pe-limpar')!.addEventListener('click', () => {
       q.value = ''; reg = ''; st = '';
       document.querySelectorAll('[data-reg],[data-st]').forEach((x) => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', String(!(x as HTMLElement).dataset.reg && !(x as HTMLElement).dataset.st)); });
@@ -194,18 +211,26 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
   .pe-busca input{width:100%;font:600 17px/1.2 var(--display);padding:13px 14px;border:1.5px solid #6B7280;border-radius:12px;background:#fff;color:var(--tinta)}
   .pe-busca input:focus{border-color:var(--alameda);outline:3px solid var(--alameda);outline-offset:2px}
   .pe-chips{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:-6px;scrollbar-width:none}
-  .pe-chips button{flex:none;border:1.5px solid #8A8172;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
+  .pe-chips button{flex:none;min-height:44px;border:1.5px solid #8A8172;background:#fff;border-radius:999px;padding:8px 13px;font:700 13.5px var(--display);color:var(--tinta);cursor:pointer;white-space:nowrap}
   .pe-chips button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
   .pe-conta{margin:0;font:600 13px var(--display);color:var(--cinza)}
   .pe-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   @media(min-width:900px){.pe-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .pe-item{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #E3DDCF;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(16,27,45,.05);display:flex;flex-direction:column;gap:12px}
-  .pe-item[hidden]{display:none}
-  .pe-cab{display:grid;grid-template-columns:1fr;gap:4px}
-  .pe-cab h3{margin:0;font-size:19px;line-height:1.2}
+  .pe-item[hidden],.pe-item.pe-fora{display:none}
+  @media print{.pe-item.pe-fora:not([hidden]){display:flex}}
+  .pe-mais{margin:16px 0 0}
+  .pe-mais .btn{min-height:48px;width:100%}
+  @media(min-width:600px){.pe-mais .btn{width:auto}}
+  .pe-topo{padding-bottom:10px}
+  @media(max-width:599px){.pe-topo .linha-fina{font-size:18px;margin-top:12px}}
+  .pe-resumo{margin:0 0 28px}
+  @media(max-width:599px){.pe-item{padding:14px 16px;gap:10px}.pe-qa{gap:8px}.pe-qa dd{font-size:15.5px;line-height:1.4}}
+  .pe-cab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .pe-cab h3{flex:1 0 100%;margin:0;font-size:19px;line-height:1.2}
   .pe-cab h3 a{text-decoration:none}
   .pe-local{font:600 13px var(--display);color:var(--cinza)}
-  .pe-selo{justify-self:start;margin-top:4px;font:800 12.5px var(--display);padding:5px 10px;border-radius:999px;border:1px solid}
+  .pe-selo{font:800 12.5px var(--display);padding:5px 10px;border-radius:999px;border:1px solid}
   .s-aceita{background:#E3F2E8;border-color:#B7DCC3;color:#1E5631}
   .s-aceita-com-condicoes{background:#E8EFFA;border-color:#C5D4EA;color:#1B4F9C}
   .s-nao-aceita{background:#FBE9E7;border-color:#F2C4BC;color:#8E2A1A}
@@ -217,7 +242,8 @@ const schema = [{ '@type': 'ItemList', name: titulo, numberOfItems: lista.length
   .pe-qa dd{margin:0;font-size:16px;line-height:1.45}
   .pe-qa ul{margin:0;padding-left:18px}
   .pe-nota{margin:0;font-size:14px;color:var(--texto2);background:#F7F4EC;border-radius:10px;padding:8px 10px}
-  .pe-acoes{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0;padding-top:10px;border-top:1px dashed #E3DDCF}
+  .pe-acoes{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin:0;padding-top:10px;border-top:1px dashed #E3DDCF}
+  .pe-acoes .link-forte{display:inline-flex;align-items:center;min-height:44px}
   .pe-vazio{margin-top:14px}
   .pe-vazio p{margin:0 0 10px}
   .pe-cta{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--linha);border-radius:14px;background:var(--cartao);max-width:var(--leitura)}

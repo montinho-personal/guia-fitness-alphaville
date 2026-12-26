@@ -90,7 +90,7 @@ const schema = [...video, { '@type': 'Article', headline: d.h1, description: d.d
     {lista.length > 0 && (
       <section class="bloco fino" aria-labelledby="lista-t">
         <div class="cab"><h2 id="lista-t">{d.lista_titulo ?? `${lista.length} ${lista.length === 1 ? 'opção' : 'opções'} com ficha no guia`}</h2><a class="link-forte" href="/academias/">Abrir o guia com filtros</a></div>
-        <div class="cartoes">{listaFinal.map((a) => <CartaoAcademia a={a} />)}</div>
+        <div class="cartoes" data-limite={listaFinal.length > 12 ? 12 : undefined}>{listaFinal.map((a) => <CartaoAcademia a={a} compacto={listaFinal.length > 12} />)}</div>
       </section>
     )}
 

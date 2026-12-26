@@ -66,16 +66,12 @@ const perguntas = [
 ];
 ---
 <Base titulo={titulo} semSufixo descricao={descricao} schema={schema} migalhas={[{ nome: 'Ferramentas', url: '/ferramentas/' }, { nome: 'Calculadora de custo', url: URL_PAG }]}>
-  <div class="wrap">
+  <div class="wrap pg-custo">
     <header class="cab-pag">
       <span class="rotulo cor-marca">Ferramenta</span>
       <h1>Calculadora de custo para treinar em Alphaville</h1>
       <p class="linha-fina">Compare até três opções, como a academia perto de casa, a perto do trabalho e o espaço fitness do condomínio, considerando quantas vezes você realmente vai treinar.</p>
     </header>
-
-    <div class="resposta"><span class="rotulo">Em resumo</span>
-      <p>O custo real de treinar é a mensalidade mais o que vem junto: matrícula, estacionamento ou deslocamento e, se houver, personal. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de {reais(menor)} a {reais(maior)}. Informe sua frequência e veja o primeiro mês, o mês típico, o custo por treino e o primeiro ano de cada opção.</p>
-    </div>
 
     <section class="bloco fino" aria-labelledby="calc-t">
       <h2 id="calc-t" class="so-leitor">Calculadora</h2>
@@ -109,6 +105,10 @@ const perguntas = [
         </aside>
       </div>
     </section>
+
+    <div class="resposta"><span class="rotulo">Em resumo</span>
+      <p>O custo real de treinar é a mensalidade mais o que vem junto: matrícula, estacionamento ou deslocamento e, se houver, personal. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de {reais(menor)} a {reais(maior)}. Informe sua frequência e veja o primeiro mês, o mês típico, o custo por treino e o primeiro ano de cada opção.</p>
+    </div>
 
     <div class="prosa">
       <h2>Como usar</h2>
@@ -602,4 +602,7 @@ const perguntas = [
   .calc .cta-calc p{margin:8px 0 0}
   .calc .cta-botoes{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
   @media(max-width:380px){.calc .res-hero strong{font-size:24px}.calc .seg-tipo button{font-size:12.5px;padding:6px 4px}}
+  /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
+  .pg-custo .resposta { margin: 4px 0 8px; }
+  @media (max-width: 599px) { .pg-custo .cab-pag { padding: 16px 0 14px; } .pg-custo .cab-pag .rotulo { margin-bottom: 8px; } .pg-custo .cab-pag .linha-fina { line-height: 1.5; margin-top: 12px; } }
 </style>
