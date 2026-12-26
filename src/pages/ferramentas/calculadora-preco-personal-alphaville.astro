@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import VideoMontinho from '../../components/VideoMontinho.astro';
 import Perguntas from '../../components/Perguntas.astro';
-import Mantem from '../../components/Mantem.astro';
+import ConviteMontinho from '../../components/ConviteMontinho.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, urlAcademia, dataLonga } from '../../lib/dados';
 import { calcular, faixaTxt, sessoesMes, SESSOES_REF, FORMATOS, type Dados, type Formato } from '../../lib/precoPersonal';
@@ -79,7 +79,10 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       <p class="pp-acoes nao-imprime"><a class="btn peq" id="pp-custo" href={link('custo', { personal: '1', de: 'preco-personal' })} data-evento="clique_ferramenta" data-ref="custo:preco-personal">Somar com a mensalidade da academia</a> <a href={link('personal')} data-evento="clique_ferramenta" data-ref="personal:preco-personal">Academias que aceitam personal externo</a></p>
     </section>
 
-    <section class="bloco fino"><Mantem pagina="preco-personal" compacta titulo="Quer o valor de verdade? Pergunte ao Montinho" texto="A calculadora dá a ordem de grandeza. O Montinho Personal Trainer, que mantém este guia, atende em Alphaville, Tamboré, Barueri e Santana de Parnaíba, no condomínio, em casa, na Arena 18 e online. O valor depende da frequência e do local: ele passa na conversa." /></section>
+    <ConviteMontinho id="pp-convite" referencia="preco-personal:resultado" titulo="Essa é a faixa de referência. O valor do Montinho para o seu caso sai em uma mensagem."
+      texto="O Montinho, personal trainer que mantém este guia, atende em Alphaville, Tamboré, Barueri e Santana de Parnaíba: no condomínio, em casa, na Arena 18 e online. A mensagem já vai com o que você escolheu acima."
+      botao={`Pedir o valor para ${ex.freq}× por semana`}
+      mensagem={`Oi, Montinho! Usei a calculadora de preço do Guia Fitness Alphaville: ${ex.local.nome}, ${FORMATOS[ex.formato].toLowerCase()}, ${ex.freq}× por semana. Qual seria o valor com você e que horários você tem?`} />
 
     <div class="prosa">
       <h2>Faixas de referência por local</h2>
@@ -162,6 +165,13 @@ const schema = [{ '@type': 'WebApplication', name: titulo, url: new URL(URL_PAG,
       if (origem !== 'inicio') $('pp-anuncio').textContent = `${$('pp-res-t').textContent}: ${faixaTxt(r.mes)} por mês.`;
       $('pp-mem').innerHTML = r.memoria.map((l: string) => `<li>${l}</li>`).join('');
       f.querySelectorAll<HTMLInputElement>('input[name="freq"]').forEach((i) => { i.disabled = formato === 'online'; i.closest('label')!.classList.toggle('pp-off', formato === 'online'); });
+      // Convite do Montinho: a mensagem e o botão levam o que a pessoa escolheu (26/12/2026).
+      const cv = document.querySelector<HTMLAnchorElement>('#pp-convite .convite-btn');
+      if (cv && cv.dataset.wa !== undefined) {
+        const oque = formato === 'online' ? `${r.local.nome}, online` : `${r.local.nome}, ${FORMATOS[formato].toLowerCase()}, ${r.freq}× por semana`;
+        cv.href = `https://wa.me/${cv.dataset.wa}?text=${encodeURIComponent(`Oi, Montinho! Usei a calculadora de preço do Guia Fitness Alphaville: ${oque}. Qual seria o valor com você e que horários você tem? (ref: preco-personal:resultado)`)}`;
+        cv.querySelector('[data-convite-botao]')!.textContent = formato === 'online' ? 'Pedir o valor do acompanhamento online' : `Pedir o valor para ${r.freq}× por semana`;
+      }
       const q = new URLSearchParams({ local: r.local.id, formato, freq: String(r.freq) }); history.replaceState(null, '', `?${q}`);
       if (origem !== 'inicio') ev('preco_personal_calculo', { local: r.local.id, formato, freq: r.freq, fallback: r.fallback ? 1 : 0 });
     }

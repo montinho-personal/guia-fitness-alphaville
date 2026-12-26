@@ -234,6 +234,11 @@ const atual = (u: string): 'page' | undefined => (Astro.url.pathname.startsWith(
         var t = d.querySelector('summary'); evento('pergunta_aberta', { pergunta: t ? t.textContent.trim().slice(0, 100) : '', pagina: location.pathname });
       }, true);
       window.otaEvento = function (nome, dados) { evento(nome, Object.assign({ pagina: location.pathname }, dados || {})); };
+      // Convites do Montinho vistos (26/12/2026): sem isso não há taxa de clique por posição.
+      if ('IntersectionObserver' in window) {
+        var ioV = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; ioV.unobserve(e.target); evento('convite_montinho_visto', { ref: e.target.getAttribute('data-visto'), pagina: location.pathname }); }); }, { threshold: 0.5 });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-visto]'), function (el) { ioV.observe(el); });
+      }
     })();
   </script>
 </body>

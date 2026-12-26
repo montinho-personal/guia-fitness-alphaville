@@ -4,6 +4,7 @@ import Selo from '../../components/Selo.astro';
 import Assinatura from '../../components/Assinatura.astro';
 import Fontes from '../../components/Fontes.astro';
 import Mantem from '../../components/Mantem.astro';
+import ConviteMontinho from '../../components/ConviteMontinho.astro';
 import Vitrine from '../../components/Vitrine.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import { Image } from 'astro:assets';
@@ -94,6 +95,14 @@ const hojeIso = new Date().toISOString().slice(0, 10);
           <p><strong>Endereço:</strong> {d.endereco}. <strong>Horário:</strong> {horarioResumo(d.horario, d.horario_status)}. <strong>Mensalidade:</strong> {d.mensalidade ? d.mensalidade.valor : 'não confirmada com a academia'}.</p>
         </div>
         <i data-dado="f" hidden></i>
+
+        {(() => {
+          const nomeC = d.nome;
+          const exp = (d.acesso_avulso as unknown as Oferta[]).find((o) => o.responsavel === 'montinho' && o.tipo === 'aula-experimental' && eGratis(o) && o.situacao === 'confirmada');
+          if (d.montinho_atende && exp) return <ConviteMontinho referencia={`ficha-${a.id}:experimental`} titulo={`Aula experimental grátis de musculação na ${nomeC}`} texto={`Com o Montinho, personal trainer que mantém este guia e dá aulas na ${nomeC}. Sem diária de entrada: você conhece a academia já treinando.`} botao="Agendar minha aula experimental" mensagem={`Oi, Montinho! Vim pelo Guia Fitness Alphaville e queria agendar a aula experimental com você na ${nomeC}. Quais horários você tem?`} />;
+          if (d.tipo === 'academia' && !d.montinho_atende) return <ConviteMontinho referencia={`ficha-${a.id}:bloco`} titulo={`Quer treinar com personal na ${nomeC}?`} texto="O Montinho, personal trainer que mantém este guia, atende na Arena 18, em condomínios e em casa. Em outras academias, depende das regras do local: pergunte e ele confirma." botao="Perguntar ao Montinho" mensagem={`Oi, Montinho! Estou vendo a ${nomeC} no Guia Fitness Alphaville. Você consegue me acompanhar lá? Se não, onde poderia ser?`} />;
+          return null;
+        })()}
 
         <div class="prosa">
           <h2>O que observar em {d.nome.replace(/^Academia /, '')}</h2>

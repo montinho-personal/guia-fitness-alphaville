@@ -1,4 +1,5 @@
 ---
+import ConviteMontinho from '../../components/ConviteMontinho.astro';
 import VideoMontinho from '../../components/VideoMontinho.astro';
 import Base from '../../layouts/Base.astro';
 import { academias, paraFerramentas, MODALIDADES } from '../../lib/dados';
@@ -29,6 +30,9 @@ const dados = paraFerramentas(todas);
       <p id="cmp-vazio" class="caixa" aria-live="polite">Escolha pelo menos duas academias acima.</p>
       <div class="rolagem" id="cmp-res" tabindex="0" role="region" aria-label="Comparação" hidden></div>
       <p id="cmp-acoes" class="nao-imprime" style="margin-top:16px" hidden><a class="btn peq" id="cmp-custo" href="/ferramentas/custo-para-treinar-em-alphaville/">Simular quanto vou gastar <i aria-hidden="true"></i></a> <a class="btn peq sec" id="cmp-hor" href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:comparador">Ver quando estão abertas <i aria-hidden="true"></i></a> <a class="btn sec peq" id="cmp-plano" href="/academias/wellhub-totalpass/?modo=par" data-evento="clique_buscador_beneficio" data-ref="comparador">Cabem no mesmo plano?</a> <button class="btn sec peq" type="button" id="cmp-link">Copiar link desta comparação</button> <span id="cmp-ok" class="rotulo cor-marca" role="status"></span></p>
+      <ConviteMontinho id="cmp-convite" oculto referencia="comparador:resultado" titulo="Em dúvida entre elas? Pergunte a quem treina na região."
+        texto="O Montinho, personal trainer que mantém este guia, diz qual faz mais sentido para o seu objetivo e onde consegue te acompanhar: na Arena 18, em condomínios e em casa; em outras academias, depende das regras do local."
+        botao="Perguntar ao Montinho qual faz mais sentido" mensagem="Oi, Montinho! Estou comparando academias no Guia Fitness Alphaville. Qual faz mais sentido para mim?" />
       <noscript><p class="caixa">O comparador precisa de JavaScript. Sem ele, use o <a href="/academias/#tabela-t">comparativo rápido do guia</a>, que tem os mesmos dados em uma tabela.</p></noscript>
     </section>
 
@@ -92,10 +96,12 @@ const dados = paraFerramentas(todas);
         var qp = new URLSearchParams({ modo: 'par', de: 'comparador' }); if (ids[0]) qp.set('a', ids[0]); if (ids[1]) qp.set('b', ids[1]);
         document.getElementById('cmp-plano').href = '/academias/wellhub-totalpass/?' + qp;
         vazio.textContent = repetida ? 'A mesma academia foi escolhida mais de uma vez. ' + (xs.length < 2 ? 'Escolha outra academia para comparar.' : 'Ela aparece numa coluna só.') : 'Escolha pelo menos duas academias acima.';
-        if (xs.length < 2) { res.hidden = true; acoes.hidden = true; vazio.hidden = false; document.getElementById('cmp-dica').hidden = true; document.getElementById('cmp-aviso').textContent = ''; return; }
+        if (xs.length < 2) { var cv0 = document.getElementById('cmp-convite'); if (cv0) cv0.hidden = true; res.hidden = true; acoes.hidden = true; vazio.hidden = false; document.getElementById('cmp-dica').hidden = true; document.getElementById('cmp-aviso').textContent = ''; return; }
         var h = '<table class="dados tab-cmp"><caption>Dados das fichas do guia. Abra a ficha para ver a fonte de cada um.</caption><thead><tr><th scope="col">Critério</th>' + xs.map(function (d) { return '<th scope="col"><a href="' + d.url + '" style="color:inherit">' + esc(d.nome) + '</a>' + (d.destaque ? '<br><span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
         LINHAS.forEach(function (l) { h += '<tr><th scope="row">' + l[0] + '</th>' + xs.map(function (d) { return '<td>' + l[1](d) + '</td>'; }).join('') + '</tr>'; });
         res.innerHTML = h + '</tbody></table>'; res.hidden = false; acoes.hidden = false; vazio.hidden = !repetida;
+        var cv = document.getElementById('cmp-convite'), cb = cv && cv.querySelector('.convite-btn'); // convite com as academias comparadas (26/12/2026)
+        if (cb) { cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Estou comparando ' + xs.map(function (x) { return x.nome; }).join(' e ') + ' no Guia Fitness Alphaville. Qual faz mais sentido para o meu objetivo, e você consegue me acompanhar em alguma delas? (ref: comparador:resultado)'); cv.hidden = false; }
         // Aviso curto para leitor de tela (a tabela inteira não fica mais dentro do aria-live) e dica quando a tabela rola de lado.
         document.getElementById('cmp-aviso').textContent = 'Comparando ' + xs.map(function (d) { return d.nome; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
         document.getElementById('cmp-dica').hidden = res.scrollWidth <= res.clientWidth + 1;

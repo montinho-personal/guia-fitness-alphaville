@@ -2,6 +2,7 @@
 import VideoMontinho from '../../components/VideoMontinho.astro';
 import Base from '../../layouts/Base.astro';
 import Mantem from '../../components/Mantem.astro';
+import ConviteMontinho from '../../components/ConviteMontinho.astro';
 import { academias, paraFerramentas, MODALIDADES, REGIOES, ORDEM_WELLHUB } from '../../lib/dados';
 import { planosOferecidos } from '../../lib/fichaPura';
 const todas = await academias();
@@ -42,6 +43,9 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
       <div class="cab"><h2 id="res-t">Resultado</h2></div>
       <p id="res-resumo" class="contagem"></p>
       <div class="cartoes" id="res-lista"></div>
+      <ConviteMontinho id="quiz-convite" oculto referencia="quiz:resultado" nivel="h3" titulo="Decidiu por uma delas? Comece com o treino certo."
+        texto="O Montinho, personal trainer que mantém este guia, atende na Arena 18, em condomínios e em casa. Em outras academias, depende das regras do local: mande o seu resultado e ele diz onde consegue te acompanhar."
+        botao="Enviar meu resultado ao Montinho" mensagem="Oi, Montinho! Fiz o teste de academias do Guia Fitness Alphaville. Como seria treinar com você?" />
       <p style="font-size:16px;color:var(--cinza);max-width:var(--leitura);margin-top:18px">A ordem é pelo número de critérios atendidos; em caso de empate, alfabética. A única exceção é a Arena 18, onde o Montinho dá aulas: ela vem primeiro, com o selo de publicidade da casa e a pontuação real. Nenhuma outra academia paga para aparecer. Critérios que você não marcou não contam.</p>
     </section>
     <noscript><p class="caixa">O teste precisa de JavaScript. Sem ele, os mesmos filtros estão no <a href="/academias/">guia de academias</a>.</p></noscript>
@@ -99,6 +103,14 @@ const planosWh = planosOferecidos(dados.map((d) => d.wellhubNivel));
             x.rs.map(function (r2) { return '<li class="' + (r2[1] ? 'sim-l' : 'nao-l') + '">' + (r2[1] ? '✓ ' : '✗ ') + esc(r2[0]) + '</li>'; }).join('') +
             '</ul><p class="selo" style="margin-top:auto;padding-left:0">Conferido em ' + esc(x.d.conferido) + '</p></article>';
         }).join('');
+        // Convite do Montinho com o resultado na mensagem (26/12/2026).
+        var cv = document.getElementById('quiz-convite'), cb = cv && cv.querySelector('.convite-btn');
+        if (cb) {
+          var nomes = mostra.slice(0, 3).map(function (x) { return x.d.nome; }).join(', ');
+          var quer = [m ? M[m].toLowerCase() : '', r && mostra[0] && mostra[0].d.regiao === r ? 'em ' + mostra[0].d.regiaoNome : ''].filter(Boolean).join(' ');
+          cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Fiz o teste de academias do Guia Fitness Alphaville' + (quer ? ': quero treinar ' + quer : '') + '. As que mais combinaram: ' + nomes + '. Como seria treinar com você? (ref: quiz:resultado)');
+          cv.hidden = !mostra.length;
+        }
         sec.hidden = false; sec.focus(); sec.scrollIntoView({ block: 'start' });
         if (window.otaEvento) otaEvento('quiz_concluido', { criterios: crit.length, resultados: todos.length });
       });
