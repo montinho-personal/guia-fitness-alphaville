@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Casos do buscador de academias abertas (dados fictícios). Rodar com: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -111,4 +112,31 @@ test('antes de abrir: motivo ainda-fechada com hora de abertura', () => {
   const r = avaliar(u({ seg: ['06:00-22:00'] }), SEG, min('05:00'), 60, []);
   assert.equal(r.tipo === 'incompativel' && r.motivo, 'ainda-fechada');
   assert.equal(r.tipo === 'incompativel' && hora(r.abre!), '6h');
+});
+
+// "Aberta agora" (26/12/2026): estado neste minuto, com o mesmo motor.
+import { estadoAgora } from '../src/lib/agora.ts';
+test('aberta agora: dentro, antes, depois, 24 horas, fechada no dia e feriado a confirmar', () => {
+  const sem = (f: string[]) => ({ seg: f, ter: f, qua: f, qui: f, sex: f, sab: f, dom: [] as string[] });
+  const u = { horario: sem(['06:00-23:00']), horario_status: { dom: 'fechado' as const }, municipio: 'Barueri' };
+  const F: Feriado[] = [{ data: '2027-01-01', nome: 'Confraternização Universal', abrangencia: 'nacional' }];
+  // 2027-01-05 é terça.
+  assert.deepEqual(estadoAgora(u, '2027-01-05', 600, F), { classe: 'aberta', texto: 'Aberta agora · fecha às 23h' });
+  assert.deepEqual(estadoAgora(u, '2027-01-05', 300, F), { classe: 'fechada', texto: 'Fechada agora · abre às 6h' });
+  assert.deepEqual(estadoAgora(u, '2027-01-05', 1400, F), { classe: 'fechada', texto: 'Fechada agora · abre amanhã às 6h' });
+  assert.deepEqual(estadoAgora(u, '2027-01-03', 600, F), { classe: 'fechada', texto: 'Fechada hoje · abre amanhã às 6h' }); // domingo
+  assert.equal(estadoAgora(u, '2027-01-01', 600, F)!.classe, 'incerta'); // feriado sem grade confirmada
+  const h24 = { horario: { ...sem(['00:00-23:59']), dom: ['00:00-23:59'] }, municipio: 'Barueri' };
+  assert.equal(estadoAgora(h24, '2027-01-05', 180, F)!.texto, 'Aberta agora · 24 horas hoje');
+  const sd = { horario: sem([]), municipio: 'Barueri' }; // sem horário listado: não aparece
+  assert.equal(estadoAgora(sd, '2027-01-05', 600, F), null);
+});
+test('P2 ficha: ações no topo (rota, ligar só com DDD, compartilhar), selo aberta agora, fontes recolhidas, divergências depois do preço', () => {
+  const f = readFileSync(new URL('../src/pages/academias/[id].astro', import.meta.url), 'utf8');
+  assert.match(f, /<AbertaAgora a=\{a\} \/>/);
+  assert.match(f, /\/\^\\d\{10,11\}\$\/\.test\(telDig\) \? `tel:\+55\$\{telDig\}` : null/);
+  assert.match(f, /id="ficha-compartilhar"/);
+  assert.match(f, /<details class="ficha-fontes"/);
+  assert.ok(f.indexOf('As fontes não batem') > f.indexOf('<h2>Quanto custa</h2>'));
+  assert.match(f, /\[\.\.\.new Set\(guiasRel\)\]/);
 });

@@ -12,7 +12,13 @@ const n24 = todas.filter((a) => e24h(a.data.horario, a.data.horario_status)).len
 const nDom = todas.filter((a) => abreDomingo(a.data.horario, a.data.horario_status)).length;
 const abs = (u: string) => new URL(u, Astro.site).href;
 const schema = [{ '@type': 'ItemList', name: 'Academias de Alphaville e região com ficha', numberOfItems: todas.length, itemListElement: todas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.nome, url: abs(urlAcademia(a)) })) }];
-const attrs = (a: (typeof todas)[number]) => ({
+// Menor mensalidade publicada, em centavos, para a ordenação ("a partir de R$ 129,90" vira 12990). Sem valor publicado, fica vazio.
+const centavos = (v?: string) => { const m = v?.match(/R\$\s*(\d[\d.]*)(?:,(\d{2}))?/); return m ? Number(m[1].replace(/\./g, '')) * 100 + Number(m[2] ?? 0) : null; };
+// Posição por nome, sem o destaque da casa: usada como desempate nas ordenações que não são a padrão.
+const porNome = new Map([...todas].sort((a, b) => a.data.nome.localeCompare(b.data.nome, 'pt-BR')).map((a, i) => [a.id, i]));
+const nPreco = todas.filter((a) => a.data.mensalidade).length;
+const attrs = (a: (typeof todas)[number], i: number) => ({
+  'data-i': String(i), 'data-n': String(porNome.get(a.id)), 'data-preco': String(centavos(a.data.mensalidade?.valor) ?? ''),
   'data-regiao': a.data.regiao, 'data-mods': a.data.modalidades.join(' '), 'data-tipo': a.data.tipo,
   'data-h24': String(e24h(a.data.horario, a.data.horario_status)), 'data-domingo': String(abreDomingo(a.data.horario, a.data.horario_status)), 'data-cedo': String(abreAntesDas6(a.data.horario, a.data.horario_status)),
   'data-estacionamento': String(temComodidade(a, 'estacionamento')), 'data-wellhub': String(!!agregador(a, 'Wellhub')), 'data-totalpass': String(!!agregador(a, 'TotalPass')),
@@ -23,14 +29,9 @@ const attrs = (a: (typeof todas)[number]) => ({
     <header class="cab-pag">
       <span class="rotulo cor-marca">Guia de academias</span>
       <h1>Academias em Alphaville e região</h1>
-      <p class="linha-fina">Todas as academias, boxes e estúdios que já têm ficha neste guia. Não é um ranking: a ordem é alfabética, e os filtros servem para você chegar às que cabem na sua rotina.</p>
+      <p class="linha-fina">Todas as academias, boxes e estúdios que já têm ficha neste guia. Não é um ranking: a ordem padrão é alfabética, e os filtros servem para você chegar às que cabem na sua rotina.</p>
       <p class="meta"><span>{todas.length} fichas</span><span>Atualizado em {dataLonga(ultima)}</span></p>
     </header>
-
-    <div class="resposta">
-      <span class="rotulo">Em resumo</span>
-      <p>Este guia reúne {todas.length} lugares para treinar: {todas.filter((a) => a.data.regiao === 'alphaville').length} em Alphaville e Tamboré, {todas.filter((a) => a.data.regiao === 'barueri').length} em Barueri e {todas.filter((a) => a.data.regiao === 'santana-de-parnaiba').length} em Santana de Parnaíba. {n24 === 1 ? 'Uma tem' : `${n24} têm`} horário publicado de 24 horas e {nDom} abrem aos domingos. {todas.filter((a) => a.data.mensalidade).length} publicam preço no site oficial; nas demais, a mensalidade aparece como "não confirmada".</p>
-    </div>
 
     <section class="bloco fino" aria-labelledby="filtros-t">
       <h2 id="filtros-t" class="so-leitor">Filtros</h2>
@@ -42,19 +43,36 @@ const attrs = (a: (typeof todas)[number]) => ({
         </div>
         <fieldset class="chips" style="margin-top:16px">
           <legend class="rotulo">Precisa de</legend>
-          {[['h24', 'Aberta 24 horas'], ['domingo', 'Aberta aos domingos'], ['cedo', 'Abre antes das 6h'], ['estacionamento', 'Estacionamento'], ['wellhub', 'Aceita Wellhub'], ['totalpass', 'Aceita TotalPass']].map(([v, t]) => <label class="chip"><input type="checkbox" name="filtro" value={v}><span>{t}</span></label>)}
+          {[['aberta', 'Aberta agora'], ['h24', 'Aberta 24 horas'], ['domingo', 'Aberta aos domingos'], ['cedo', 'Abre antes das 6h'], ['estacionamento', 'Estacionamento'], ['wellhub', 'Aceita Wellhub'], ['totalpass', 'Aceita TotalPass']].map(([v, t]) => <label class="chip" data-chip={v}><input type="checkbox" name="filtro" value={v}><span>{t}</span></label>)}
         </fieldset>
         <noscript><p style="margin:12px 0 0;font-size:15px">Os filtros precisam de JavaScript. Sem ele, a lista completa e a tabela abaixo continuam disponíveis.</p></noscript>
       </form>
-      <p class="contagem" id="contagem" aria-live="polite">{todas.length} academias</p>
+      <div class="barra-lista" id="resultados">
+        <p class="contagem" id="contagem" aria-live="polite">{todas.length} academias</p>
+        <label class="campo ordenar nao-imprime"><span class="rotulo">Ordenar</span><select name="ordem" id="ordem" aria-controls="lista">
+          <option value="">Destaque e nome (padrão)</option>
+          <option value="abertas">Abertas agora primeiro</option>
+          <option value="preco">Menor mensalidade publicada</option>
+        </select></label>
+      </div>
+      <script is:inline>document.documentElement.classList.add('lista-js');</script>
       <div class="cartoes" id="lista">
-        {todas.map((a) => <div {...attrs(a)} style="display:contents"><CartaoAcademia a={a} nivel="h3" /></div>)}
+        {todas.map((a, i) => <div {...attrs(a, i)} style="display:contents"><CartaoAcademia a={a} nivel="h3" compacto /></div>)}
       </div>
       <p id="vazio" class="caixa" hidden>Nenhuma academia com ficha atende a essa combinação. Tire um dos filtros ou <a href="/academias/">veja todas</a>.</p>
+      <p class="mais-linha nao-imprime"><button type="button" class="btn sec" id="mais" aria-controls="lista" hidden>Mostrar mais</button></p>
     </section>
+
+    <div class="resposta">
+      <span class="rotulo">Em resumo</span>
+      <p>Este guia reúne {todas.length} lugares para treinar: {todas.filter((a) => a.data.regiao === 'alphaville').length} em Alphaville e Tamboré, {todas.filter((a) => a.data.regiao === 'barueri').length} em Barueri e {todas.filter((a) => a.data.regiao === 'santana-de-parnaiba').length} em Santana de Parnaíba. {n24 === 1 ? 'Uma tem' : `${n24} têm`} horário publicado de 24 horas e {nDom} abrem aos domingos. {nPreco} publicam preço no site oficial; nas demais, o cartão manda consultar a academia e mostra, quando a ficha tem, o plano mínimo do Wellhub e do TotalPass.</p>
+    </div>
+
 
     <section class="bloco fino" aria-labelledby="tabela-t">
       <div class="cab"><h2 id="tabela-t">Comparativo rápido</h2><a class="link-forte" href="/ferramentas/comparador/">Comparar lado a lado</a></div>
+      <details class="comparativo" id="comparativo">
+      <summary><span>Ver o comparativo rápido em tabela <small>({todas.length} linhas)</small></span></summary>
       <div class="rolagem" tabindex="0" role="region" aria-labelledby="tabela-t">
         <table class="dados">
           <caption>Horários e planos conforme as páginas públicas de cada unidade. A data de conferência de cada ficha está na última coluna.</caption>
@@ -74,6 +92,7 @@ const attrs = (a: (typeof todas)[number]) => ({
           </tbody>
         </table>
       </div>
+      </details>
     </section>
 
     <section class="bloco fino prosa">
@@ -117,26 +136,88 @@ const attrs = (a: (typeof todas)[number]) => ({
     <section class="bloco fino"><Mantem pagina="academias" compacta titulo="Precisa de ajuda para começar a treinar?" texto="Escolher a academia é metade da decisão. O Montinho Personal Trainer, que mantém este guia, atende presencialmente em academias e condomínios da região." /></section>
   </div>
 
+  <style is:global>
+    /* Lista /academias/: cartões compactos, 12 por vez, ordenação e comparativo recolhido. */
+    .barra-lista{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin:22px 0 14px;scroll-margin-top:16px}
+    .barra-lista .contagem{margin:0 0 6px}
+    .barra-lista .ordenar{flex:1 1 240px;max-width:340px;min-width:0}
+    #lista{gap:12px}
+    #filtros .chip span{display:flex;align-items:center;min-height:44px;padding:7px 14px}
+    #filtros .chip[data-chip="aberta"] span::before{content:"";width:8px;height:8px;border-radius:50%;background:#0B6B3A;margin-right:7px;flex:none}
+    #filtros .chip[data-chip="aberta"] input:checked+span::before{background:#7BE0A6}
+    /* Antes de o script assumir, só os 12 primeiros aparecem (evita o salto da lista inteira). Sem JavaScript, aparecem todos. */
+    .lista-js:not(.lista-pronta) #lista>div:nth-child(n+13){display:none!important}
+    .mais-linha{margin:18px 0 0;text-align:center}
+    .mais-linha .btn{min-height:48px;width:100%;max-width:420px}
+    .mais-linha:has(#mais[hidden]){display:none}
+    .comparativo>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid var(--tinta);border-radius:var(--raio);background:var(--cartao);font-family:var(--display);font-weight:700;font-size:16px;line-height:1.3;cursor:pointer;list-style:none}
+    .comparativo>summary::-webkit-details-marker{display:none}
+    .comparativo>summary::before{content:"";width:9px;height:9px;border-top:2.5px solid var(--sinal);border-right:2.5px solid var(--sinal);transform:rotate(45deg);flex:none;transition:transform .15s}
+    .comparativo[open]>summary::before{transform:rotate(135deg)}
+    .comparativo>summary small{font-weight:500;color:var(--cinza);font-size:14px;white-space:nowrap}
+    .comparativo[open]>summary{margin-bottom:12px}
+    .comparativo>summary:hover{background:var(--musgo)}
+    @media (prefers-reduced-motion:reduce){.comparativo>summary::before{transition:none}}
+  </style>
+
   <script is:inline>
     (function () {
-      var f = document.getElementById('filtros'), itens = [].slice.call(document.querySelectorAll('#lista > div')), cont = document.getElementById('contagem'), vazio = document.getElementById('vazio');
-      var p = new URLSearchParams(location.search);
-      ['regiao', 'modalidade', 'tipo'].forEach(function (k) { if (p.get(k) && f.elements[k].querySelector('option[value="' + p.get(k) + '"]')) f.elements[k].value = p.get(k); });
-      p.getAll('filtro').forEach(function (v) { var c = f.querySelector('input[value="' + v + '"]'); if (c) c.checked = true; });
-      function aplicar() {
-        var r = f.elements.regiao.value, m = f.elements.modalidade.value, t = f.elements.tipo.value;
-        var fs = [].slice.call(f.querySelectorAll('input:checked')).map(function (c) { return c.value; }), n = 0;
-        itens.forEach(function (el) {
-          var d = el.dataset, ok = (!r || d.regiao === r) && (!m || d.mods.split(' ').indexOf(m) > -1) && (!t || d.tipo === t) && fs.every(function (k) { return d[k] === 'true'; });
-          el.hidden = !ok; if (ok) n++;
-        });
-        cont.textContent = n + (n === 1 ? ' academia' : ' academias'); vazio.hidden = n > 0;
-        var q = new URLSearchParams(); if (r) q.set('regiao', r); if (m) q.set('modalidade', m); if (t) q.set('tipo', t); fs.forEach(function (k) { q.append('filtro', k); });
-        history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
+      var PASSO = 12, raiz = document.documentElement;
+      var f = document.getElementById('filtros'), lista = document.getElementById('lista'), itens = [].slice.call(lista.children), cont = document.getElementById('contagem'), vazio = document.getElementById('vazio');
+      var ord = document.getElementById('ordem'), mais = document.getElementById('mais'), comp = document.getElementById('comparativo');
+      var limite = PASSO, pintado = false, ordemAtual = '';
+      var p = new URLSearchParams(location.search), veioComFiltro = false;
+      ['regiao', 'modalidade', 'tipo'].forEach(function (k) { if (p.get(k) && f.elements[k].querySelector('option[value="' + p.get(k) + '"]')) { f.elements[k].value = p.get(k); veioComFiltro = true; } });
+      p.getAll('filtro').forEach(function (v) { var c = f.querySelector('input[value="' + v + '"]'); if (c) { c.checked = true; veioComFiltro = true; } });
+      if (p.get('ordem') && ord.querySelector('option[value="' + p.get('ordem') + '"]')) { ord.value = p.get('ordem'); veioComFiltro = true; }
+
+      function estado(el) { var s = el.querySelector('[data-agora]'); return (s && !s.hidden && s.dataset.estado) || ''; }
+      // Ordem: a padrão é a do servidor (destaque da casa e nome). Nas outras, o destaque entra na posição real.
+      function ordenar() {
+        var o = ord.value, chave;
+        if (o === 'abertas') { var peso = { aberta: 0, incerta: 1, fechada: 2, '': 3 }; chave = function (el) { return peso[estado(el)] * 1000 + Number(el.dataset.n); }; }
+        else if (o === 'preco') chave = function (el) { return el.dataset.preco ? Number(el.dataset.preco) * 1000 + Number(el.dataset.n) : 1e12 + Number(el.dataset.n); };
+        else chave = function (el) { return Number(el.dataset.i); };
+        var nova = itens.slice().sort(function (a, b) { return chave(a) - chave(b); });
+        if (o === ordemAtual && nova.every(function (el, i) { return el === itens[i]; })) return;
+        itens = nova; ordemAtual = o;
+        var frag = document.createDocumentFragment(); itens.forEach(function (el) { frag.appendChild(el); }); lista.appendChild(frag);
       }
-      f.addEventListener('change', function () { aplicar(); if (window.otaEvento) otaEvento('uso_filtro_guia'); });
+      function aplicar() {
+        ordenar();
+        var r = f.elements.regiao.value, m = f.elements.modalidade.value, t = f.elements.tipo.value;
+        var fs = [].slice.call(f.querySelectorAll('input:checked')).map(function (c) { return c.value; }), n = 0, vis = 0;
+        itens.forEach(function (el) {
+          var d = el.dataset, ok = (!r || d.regiao === r) && (!m || d.mods.split(' ').indexOf(m) > -1) && (!t || d.tipo === t) && fs.every(function (k) { return k === 'aberta' ? (!pintado || estado(el) === 'aberta') : d[k] === 'true'; });
+          if (ok) n++;
+          el.hidden = !ok || n > limite; if (!el.hidden) vis++;
+        });
+        var txt = n + (n === 1 ? ' academia' : ' academias') + (n > vis ? ' · mostrando ' + vis : '');
+        if (cont.textContent !== txt) cont.textContent = txt;
+        vazio.hidden = n > 0;
+        var resta = n - vis; mais.hidden = resta <= 0;
+        if (resta > 0) mais.textContent = resta <= PASSO ? (resta === 1 ? 'Mostrar a última academia' : 'Mostrar as ' + resta + ' restantes') : 'Mostrar mais ' + PASSO + ' (restam ' + resta + ')';
+        var q = new URLSearchParams(); if (r) q.set('regiao', r); if (m) q.set('modalidade', m); if (t) q.set('tipo', t); fs.forEach(function (k) { q.append('filtro', k); }); if (ord.value) q.set('ordem', ord.value);
+        history.replaceState(null, '', (q.toString() ? '?' + q : location.pathname) + location.hash);
+        raiz.classList.add('lista-pronta');
+      }
+      f.addEventListener('change', function () { limite = PASSO; aplicar(); if (window.otaEvento) otaEvento('uso_filtro_guia'); });
+      ord.addEventListener('change', function () { limite = PASSO; aplicar(); if (window.otaEvento) otaEvento('uso_filtro_guia'); });
       f.addEventListener('submit', function (e) { e.preventDefault(); });
+      mais.addEventListener('click', function () {
+        var antes = itens.filter(function (el) { return !el.hidden; }).length;
+        limite += PASSO; aplicar();
+        // O foco vai para o primeiro cartão recém-mostrado: quem usa teclado ou leitor de tela segue de onde parou.
+        var novo = itens.filter(function (el) { return !el.hidden; })[antes], a = novo && novo.querySelector('a');
+        if (a) a.focus({ preventScroll: true });
+      });
+      // O selo "aberta agora" é pintado no aparelho (e repintado a cada minuto): o filtro e a ordenação acompanham.
+      document.addEventListener('agora:pintado', function () { pintado = true; if (ord.value === 'abertas' || f.querySelector('input[value="aberta"]:checked')) aplicar(); });
+      // Comparativo em tabela: recolhido por padrão; abre quando a página chega (ou vai) para a âncora dele.
+      function abrirTabela() { if (location.hash === '#tabela-t' || location.hash === '#comparativo') { comp.open = true; var h = document.getElementById('tabela-t'); if (h) h.scrollIntoView(); return true; } return false; }
+      window.addEventListener('hashchange', abrirTabela);
       aplicar();
+      if (!abrirTabela() && veioComFiltro && !location.hash) document.getElementById('resultados').scrollIntoView();
     })();
   </script>
 </Base>

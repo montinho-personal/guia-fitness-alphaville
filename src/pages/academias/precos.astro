@@ -70,6 +70,11 @@ const perguntas = [
 ].filter((x): x is { p: string; r: string } => !!x);
 const schema = [{ '@type': 'Article', headline: titulo, description: descricao, inLanguage: 'pt-BR', datePublished: dataIso(gov.publicado), dateModified: dataIso(gov.atualizado), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') } }];
 const ferramentas = ferramentasPara({ tipo: 'precos' });
+// Filtros da lista com preço: só as regiões que têm academia com preço publicado.
+const regioesComPreco = (Object.keys(REGIOES) as (keyof typeof REGIOES)[]).filter((id) => comPreco.some((a) => a.data.regiao === id));
+const FAIXAS = [{ id: 'ate-150', rotulo: 'Até R$ 150' }, { id: '150-300', rotulo: 'R$ 150 a R$ 300' }, { id: 'acima-300', rotulo: 'Acima de R$ 300' }];
+// Sem preço: o destaque da casa fica à vista; as demais ficam recolhidas.
+const destaquesSem = semPreco.filter(eDestaque), demaisSem = semPreco.filter((a) => !eDestaque(a));
 ---
 <Base titulo={titulo} descricao={descricao} tipo="article" schema={schema} migalhas={[{ nome: 'Academias', url: '/academias/' }, { nome: 'Preços', url: '/academias/precos/' }]}>
   <div class="wrap">
@@ -94,16 +99,40 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <h2>Academias com preço publicado</h2>
       <p>Ordenadas pelo plano mais barato. "Rede" quer dizer que o preço é o anunciado pela marca para todas as unidades, e que a unidade da região pode cobrar outro valor.</p>
     </div>
-    <p class="dica-rolagem so-movel">Arraste a tabela para o lado para ver o preço e as outras colunas.</p>
-    <div class="rolagem" tabindex="0" role="region" aria-label="Academias com preço publicado" style="margin:8px 0 28px">
-      <table class="dados">
-        <caption>Preços como publicados nos sites oficiais. Abra a ficha da academia para ver todos os planos e condições.</caption>
-        <thead><tr><th scope="col">Academia</th><th scope="col">Região</th><th scope="col">Plano de entrada</th><th scope="col">Preço</th><th scope="col">Vale para</th><th scope="col">Conferido</th></tr></thead>
-        <tbody>{comPreco.map((a) => { const p = mensais(a).find((x) => reais(x.preco) === menor(a))!; return (
-          <tr><th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a></th><td>{a.data.bairro}, {REGIOES[a.data.regiao].nome}</td><td>{p.nome}</td><td style="white-space:nowrap">{p.preco}</td><td>{a.data.mensalidade!.abrangencia === 'rede' ? 'Rede' : 'Esta unidade'}</td><td>{dataCurta(a.data.mensalidade!.conferido_em)}</td></tr>
-        ); })}</tbody>
-      </table>
+    <div class="pc-filtros nao-imprime" id="pc-filtros" hidden>
+      <div class="pc-grupo" role="group" aria-labelledby="pc-rot-regiao">
+        <span class="pc-rot" id="pc-rot-regiao">Região</span>
+        <div class="pc-chips">
+          <button type="button" data-regiao="" aria-pressed="true">Todas</button>
+          {regioesComPreco.map((id) => <button type="button" data-regiao={id} aria-pressed="false">{REGIOES[id].nome}</button>)}
+        </div>
+      </div>
+      <div class="pc-grupo" role="group" aria-labelledby="pc-rot-faixa">
+        <span class="pc-rot" id="pc-rot-faixa">Mensalidade</span>
+        <div class="pc-chips">
+          <button type="button" data-faixa="" aria-pressed="true">Todas</button>
+          {FAIXAS.map((f) => <button type="button" data-faixa={f.id} aria-pressed="false">{f.rotulo}</button>)}
+        </div>
+      </div>
     </div>
+    <p class="pc-conta" id="pc-conta" aria-live="polite">{comPreco.length} academias com preço publicado, da mais barata para a mais cara.</p>
+    <ul class="pc-lista" id="pc-lista" aria-label="Academias com preço publicado">
+      {comPreco.map((a) => { const p = mensais(a).find((x) => reais(x.preco) === menor(a))!; const [valor, periodo] = p.preco.split('/'); return (
+        <li class="pc-item" data-regiao={a.data.regiao} data-preco={menor(a)}>
+          <div class="pc-quem">
+            <a class="pc-nome" href={urlAcademia(a)}>{a.data.nome}</a>
+            <span class="pc-local">{a.data.bairro}, {REGIOES[a.data.regiao].nome}</span>
+          </div>
+          <p class="pc-valor"><strong>{valor}</strong>{periodo && <span>/{periodo}</span>}</p>
+          <div class="pc-det">
+            <p class="pc-plano"><strong>{p.nome}.</strong> {p.condicoes}</p>
+            <p class="pc-meta">{a.data.mensalidade!.abrangencia === 'rede' ? 'Preço anunciado pela rede' : 'Preço desta unidade'} · conferido em {dataCurta(a.data.mensalidade!.conferido_em)}</p>
+          </div>
+        </li>
+      ); })}
+    </ul>
+    <p class="pc-vazio" id="pc-vazio" hidden>Nenhuma academia com preço publicado nesta combinação. <button type="button" class="pc-limpar" id="pc-limpar">Limpar filtros</button></p>
+    <p class="pc-nota">Preços como publicados nos sites oficiais. Abra a ficha da academia para ver todos os planos e condições.</p>
 
     <div class="prosa">
       <h2>Smart Fit: quanto custa um mês na região</h2>
@@ -117,16 +146,35 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
       <h2>Academias sem preço publicado</h2>
       <p>A maioria das academias da região não publica mensalidade. Para elas, o plano mínimo que cada uma exige no Wellhub dá uma ideia da faixa: academias que pedem Gold ou Gold+ costumam cobrar mais caro do que as que entram no Basic ou no Silver. É um indício, não um preço.</p>
     </div>
-    <p class="dica-rolagem so-movel">Arraste a tabela para o lado para ver o preço e as outras colunas.</p>
-    <div class="rolagem" tabindex="0" role="region" aria-label="Academias sem preço publicado" style="margin:8px 0 28px">
-      <table class="dados">
-        <caption>Plano mínimo de cada academia conferido na data indicada na ficha; preço de cada plano pela tabela do Wellhub de {dataLonga(conf)} e do TotalPass de {dataLonga(confTP)}. O preço é o do agregador, não o da academia.</caption>
-        <thead><tr><th scope="col">Academia</th><th scope="col">Tipo</th><th scope="col">Região</th><th scope="col">Wellhub a partir de</th><th scope="col">TotalPass a partir de</th></tr></thead>
-        <tbody>{semPreco.map((a) => { const w = agregador(a, 'Wellhub'), t = agregador(a, 'TotalPass'); return (
-          <tr><th scope="row"><a href={urlAcademia(a)}>{a.data.nome}</a>{eDestaque(a) && <> <span class="selo-destaque">Destaque · publicidade da casa</span></>}</th><td>{TIPOS[a.data.tipo]}</td><td>{REGIOES[a.data.regiao].nome}</td><td>{w ? `${w.plano_minimo} (${w.preco_plano})` : <span class="nao">—</span>}</td><td>{t ? `${t.plano_minimo} (${t.preco_plano})` : <span class="nao">—</span>}</td></tr>
-        ); })}</tbody>
-      </table>
-    </div>
+    {destaquesSem.length > 0 && <ul class="sp-lista sp-destaque" aria-label="Academia em destaque">{destaquesSem.map((a) => { const w = agregador(a, 'Wellhub'), t = agregador(a, 'TotalPass'); return (
+        <li class="sp-item" id={`sp-${a.id}`} data-busca={`${a.data.nome} ${a.data.bairro} ${REGIOES[a.data.regiao].nome}`}>
+          <div class="sp-quem">
+            <a class="pc-nome" href={urlAcademia(a)}>{a.data.nome}</a>{eDestaque(a) && <> <span class="selo-destaque">Destaque · publicidade da casa</span></>}
+            <span class="pc-local">{TIPOS[a.data.tipo]} · {a.data.bairro}, {REGIOES[a.data.regiao].nome}</span>
+          </div>
+          {w ? <p class="sp-ag sp-w">Pelo Wellhub, a partir do plano <strong>{w.plano_minimo}</strong> <span class="sp-preco">({w.preco_plano})</span></p> : <p class="sp-ag sp-w sp-nao" aria-hidden="true">—</p>}
+          {t ? <p class="sp-ag sp-t">Pelo TotalPass, a partir do plano <strong>{t.plano_minimo}</strong> <span class="sp-preco">({t.preco_plano})</span></p> : <p class="sp-ag sp-t sp-nao" aria-hidden="true">—</p>}
+        </li>
+      ); })}</ul>}
+    <details class="sp" id="sem-preco">
+      <summary>Ver as {destaquesSem.length > 0 && 'outras '}{demaisSem.length} academias sem preço publicado</summary>
+      <div class="sp-busca nao-imprime" id="sp-busca" hidden>
+        <label for="sp-campo">Buscar academia pelo nome ou bairro</label>
+        <input type="search" id="sp-campo" autocomplete="off" enterkeyhint="search" placeholder="Ex.: Tamboré" />
+        <p class="sp-conta" id="sp-conta" aria-live="polite"></p>
+      </div>
+      <ul class="sp-lista" id="sp-lista" aria-label="Academias sem preço publicado">{demaisSem.map((a) => { const w = agregador(a, 'Wellhub'), t = agregador(a, 'TotalPass'); return (
+        <li class="sp-item" id={`sp-${a.id}`} data-busca={`${a.data.nome} ${a.data.bairro} ${REGIOES[a.data.regiao].nome}`}>
+          <div class="sp-quem">
+            <a class="pc-nome" href={urlAcademia(a)}>{a.data.nome}</a>{eDestaque(a) && <> <span class="selo-destaque">Destaque · publicidade da casa</span></>}
+            <span class="pc-local">{TIPOS[a.data.tipo]} · {a.data.bairro}, {REGIOES[a.data.regiao].nome}</span>
+          </div>
+          {w ? <p class="sp-ag sp-w">Pelo Wellhub, a partir do plano <strong>{w.plano_minimo}</strong> <span class="sp-preco">({w.preco_plano})</span></p> : <p class="sp-ag sp-w sp-nao" aria-hidden="true">—</p>}
+          {t ? <p class="sp-ag sp-t">Pelo TotalPass, a partir do plano <strong>{t.plano_minimo}</strong> <span class="sp-preco">({t.preco_plano})</span></p> : <p class="sp-ag sp-t sp-nao" aria-hidden="true">—</p>}
+        </li>
+      ); })}</ul>
+    </details>
+    <p class="pc-nota">Plano mínimo de cada academia conferido na data indicada na ficha; preço de cada plano pela tabela do Wellhub de {dataLonga(conf)} e do TotalPass de {dataLonga(confTP)}. O preço é o do agregador, não o da academia.</p>
 
     <div class="prosa">
       <h2>Qual a academia mais barata de Alphaville e Barueri?</h2>
@@ -174,3 +222,138 @@ const ferramentas = ferramentasPara({ tipo: 'precos' });
     ]} /></div>
   </div>
 </Base>
+
+<script>
+  const ev = (n: string, d: Record<string, string | number> = {}) => { const w = window as any; if (typeof w.otaEvento === 'function') w.otaEvento(n, d); };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+  // Lista com preço: filtros de região e de faixa, com o estado na URL.
+  const filtros = $('pc-filtros'), conta = $('pc-conta'), vazio = $('pc-vazio');
+  const itens = [...document.querySelectorAll<HTMLElement>('#pc-lista .pc-item')];
+  if (filtros && conta && vazio && itens.length) {
+    const FAIXAS: Record<string, (v: number) => boolean> = { 'ate-150': (v) => v <= 150, '150-300': (v) => v > 150 && v <= 300, 'acima-300': (v) => v > 300 };
+    const botoes = (attr: string) => [...filtros.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`)];
+    const q0 = new URLSearchParams(location.search);
+    let regiao = botoes('regiao').some((b) => b.dataset.regiao === q0.get('regiao')) ? q0.get('regiao')! : '';
+    let faixa = q0.get('faixa') && FAIXAS[q0.get('faixa')!] ? q0.get('faixa')! : '';
+    const aplicar = (gravar: boolean) => {
+      let n = 0;
+      for (const li of itens) {
+        const ok = (!regiao || li.dataset.regiao === regiao) && (!faixa || FAIXAS[faixa](Number(li.dataset.preco)));
+        li.hidden = !ok; if (ok) n++;
+      }
+      botoes('regiao').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.regiao === regiao)));
+      botoes('faixa').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.faixa === faixa)));
+      vazio.hidden = n > 0;
+      conta.textContent = regiao || faixa
+        ? `${n} de ${itens.length} academias com preço publicado, da mais barata para a mais cara.`
+        : `${itens.length} academias com preço publicado, da mais barata para a mais cara.`;
+      if (gravar) {
+        const q = new URLSearchParams(location.search);
+        regiao ? q.set('regiao', regiao) : q.delete('regiao');
+        faixa ? q.set('faixa', faixa) : q.delete('faixa');
+        const s = q.toString();
+        history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+      }
+    };
+    botoes('regiao').forEach((b) => b.addEventListener('click', () => { regiao = b.dataset.regiao || ''; aplicar(true); ev('precos_filtro', { filtro: 'regiao', valor: regiao || 'todas' }); }));
+    botoes('faixa').forEach((b) => b.addEventListener('click', () => { faixa = b.dataset.faixa || ''; aplicar(true); ev('precos_filtro', { filtro: 'faixa', valor: faixa || 'todas' }); }));
+    $('pc-limpar')?.addEventListener('click', () => { regiao = ''; faixa = ''; aplicar(true); botoes('regiao')[0]?.focus(); });
+    filtros.hidden = false;
+    if (regiao || faixa) aplicar(false);
+  }
+
+  // Lista sem preço: busca por nome e abertura quando a âncora aponta para dentro.
+  const det = $<HTMLDetailsElement>('sem-preco'), busca = $('sp-busca'), campo = $<HTMLInputElement>('sp-campo'), spConta = $('sp-conta');
+  if (det) {
+    const linhas = [...det.querySelectorAll<HTMLElement>('.sp-item')];
+    const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const chaves = linhas.map((li) => norm(li.dataset.busca || ''));
+    if (busca && campo && spConta) {
+      busca.hidden = false;
+      let avisado = false;
+      campo.addEventListener('input', () => {
+        const termos = norm(campo.value).split(/\s+/).filter(Boolean);
+        let n = 0;
+        linhas.forEach((li, i) => { const ok = termos.every((t) => chaves[i].includes(t)); li.hidden = !ok; if (ok) n++; });
+        spConta.textContent = !termos.length ? '' : n ? `${n} de ${linhas.length} academias.` : 'Nenhuma academia com esse nome ou bairro nesta lista.';
+        if (termos.length && !avisado) { avisado = true; ev('precos_busca_sem_preco'); }
+      });
+    }
+    const abrirPelaAncora = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      const alvo = document.getElementById(id);
+      if (!alvo || !det.contains(alvo)) return;
+      if (alvo.hidden && campo) { campo.value = ''; campo.dispatchEvent(new Event('input')); }
+      const fechado = !det.open;
+      det.open = true;
+      if (fechado || alvo !== det) requestAnimationFrame(() => alvo.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    };
+    abrirPelaAncora();
+    addEventListener('hashchange', abrirPelaAncora);
+    addEventListener('beforeprint', () => { det.open = true; });
+    det.addEventListener('toggle', () => { if (det.open) ev('precos_abrir_sem_preco'); }, { once: true });
+  }
+</script>
+
+<style>
+  [hidden]{display:none!important}
+  .pc-filtros{display:grid;gap:10px;margin:8px 0 12px}
+  .pc-grupo{display:grid;gap:6px;min-width:0}
+  .pc-rot{font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+  .pc-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .pc-chips button{min-height:44px;border:1.5px solid #8A8272;background:#fff;border-radius:999px;padding:8px 16px;font:700 15px/1.2 var(--display);color:var(--tinta);cursor:pointer}
+  .pc-chips button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  .pc-chips button:focus-visible,.pc-limpar:focus-visible,.sp summary:focus-visible,.sp-busca input:focus-visible,.pc-nome:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+  .pc-conta{margin:0 0 10px;font:700 14px var(--display);color:var(--alameda)}
+  .pc-lista,.sp-lista{list-style:none;margin:0;padding:0;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao)}
+  .pc-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px;border-bottom:1px solid var(--linha);align-items:start}
+  .pc-item:last-child,.sp-item:last-child{border-bottom:0}
+  .pc-quem,.sp-quem{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .pc-nome{font:700 17px/1.25 var(--display);overflow-wrap:anywhere;padding:6px 0;margin:-6px 0}
+  .pc-local{font:600 13.5px/1.35 var(--display);color:var(--cinza);overflow-wrap:anywhere}
+  .pc-valor{margin:0;text-align:right;white-space:nowrap;font-family:var(--display);color:var(--tinta);line-height:1.1}
+  .pc-valor strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .pc-valor span{font-size:13px;font-weight:600;color:var(--cinza)}
+  .pc-det{grid-column:1/-1;min-width:0}
+  .pc-plano{margin:0;font-size:15.5px;line-height:1.4;color:var(--texto2);overflow-wrap:anywhere}
+  .pc-plano strong{font-family:var(--display);font-size:14.5px;color:var(--tinta)}
+  .pc-meta{margin:4px 0 0;font:600 13px/1.35 var(--display);color:var(--cinza)}
+  .pc-vazio{margin:10px 0 0;font-size:16px}
+  .pc-limpar{min-height:44px;margin-left:4px;border:1.5px solid var(--tinta);background:#fff;border-radius:999px;padding:8px 16px;font:700 14px var(--display);color:var(--tinta);cursor:pointer}
+  .pc-nota{margin:10px 0 28px;max-width:var(--leitura);font:500 13px/1.45 var(--display);color:var(--cinza)}
+
+  .sp-destaque{margin:8px 0 12px;border-color:#FF6A00}
+  .sp{margin:8px 0 0}
+  .sp summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 14px;border:1.5px solid var(--tinta);border-radius:var(--raio);background:#fff;font:700 16px/1.25 var(--display);color:var(--tinta);cursor:pointer;list-style:none}
+  .sp summary::-webkit-details-marker{display:none}
+  .sp summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 4px 4px 0}
+  .sp[open] summary{margin-bottom:12px}
+  .sp[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+  .sp-busca{display:grid;gap:6px;margin:0 0 12px;max-width:28rem}
+  .sp-busca label{font:700 14px var(--display);color:var(--tinta)}
+  .sp-busca input{width:100%;min-height:48px;box-sizing:border-box;border:1.5px solid #8A8272;border-radius:var(--raio);background:#fff;padding:10px 12px;font:600 16px var(--display);color:var(--tinta)}
+  .sp-conta{margin:0;min-height:1.3em;font:700 14px var(--display);color:var(--alameda)}
+  .sp-item{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 14px;border-bottom:1px solid var(--linha);scroll-margin-top:90px}
+  .sp-quem .selo-destaque{margin:2px 0}
+  .sp-ag{margin:0;font-size:15.5px;line-height:1.4;color:var(--texto2);overflow-wrap:anywhere}
+  .sp-ag strong{font-family:var(--display);font-size:14.5px;color:var(--tinta)}
+  .sp-preco{white-space:nowrap}
+  .sp-nao{display:none;color:var(--cinza)}
+
+  @media (min-width:701px){
+    .pc-filtros{grid-template-columns:auto auto;justify-content:start;gap:10px 32px}
+    .pc-item{grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:6px 24px;padding:14px 18px}
+    .pc-quem{grid-column:1;grid-row:1}
+    .pc-det{grid-column:2;grid-row:1}
+    .pc-valor{grid-column:3;grid-row:1;min-width:8.5em}
+    .sp-item{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:4px 24px;padding:12px 18px;align-items:start}
+    .sp-nao{display:block}
+  }
+  @media print{
+    .pc-item,.sp-item{break-inside:avoid}
+    .sp summary{border:0;padding:0;min-height:0}
+    .sp summary::after{display:none}
+  }
+</style>

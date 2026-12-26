@@ -5,7 +5,7 @@ import { WHATSAPP } from './dados';
 
 export interface Cta { titulo: string; sub: string; botao: string; assunto: string }
 
-const PADRAO: Cta = { titulo: 'Quer conversar com o Montinho?', sub: 'Personal que mantém este guia · resposta pelo WhatsApp', botao: 'Falar no WhatsApp', assunto: 'o atendimento presencial' };
+const PADRAO: Cta = { titulo: 'Quer conversar com o Montinho?', sub: 'Personal que mantém este guia · aula experimental grátis', botao: 'Falar no WhatsApp', assunto: 'o atendimento presencial' };
 
 const TEMA: Record<string, (em: string) => Omit<Cta, 'botao'>> = {
   feminino: (em) => ({ titulo: `Quer um treino pensado para você ${em}?`, sub: 'Converse com o Montinho sobre objetivo, rotina e onde treinar', assunto: `treino para mulheres ${em}` }),
@@ -58,6 +58,7 @@ export function ctaDaPagina(caminho: string, academias: Record<string, string>):
     'ferramentas/treino-academia-do-condominio': { titulo: 'Quer esse treino montado para o seu prédio?', sub: 'O Montinho atende em condomínios da região', botao, assunto: 'personal no meu condomínio' },
     'ferramentas/personal-presencial-ou-online': { titulo: 'Presencial ou online: quer conversar?', sub: 'O Montinho explica como funciona cada formato', botao, assunto: 'personal presencial ou online' },
     'ferramentas/calculadora-hyrox': { titulo: 'Vai encarar o Hyrox?', sub: 'O Montinho prepara você para a prova: corrida, força e estações', botao, assunto: 'preparação para o Hyrox' },
+    academias: { titulo: 'Escolhendo onde treinar?', sub: 'O Montinho ajuda a começar · aula experimental grátis', botao, assunto: 'como começar a treinar na região' },
     'regioes/tambore': { titulo: 'Procurando onde treinar no Tamboré?', sub: 'E quem te acompanhe: converse com o Montinho', botao, assunto: 'treinar no Tamboré' },
     'modalidades/musculacao': { titulo: 'Quer evoluir na musculação?', sub: 'Técnica, carga e progressão com acompanhamento', botao, assunto: 'treino de musculação' },
     'modalidades/crossfit': { titulo: 'Quer força para render mais no box?', sub: 'Converse com o Montinho sobre treino complementar', botao, assunto: 'treino complementar ao CrossFit' },
