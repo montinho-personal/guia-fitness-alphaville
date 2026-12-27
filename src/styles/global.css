@@ -129,7 +129,7 @@ dl.fatos dd{margin:0}
 .placa:hover{background:#153F7E}
 
 /* tabelas */
-.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao)}
+.rolagem{position:relative;overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao)}
 .rolagem:focus-visible{outline:3px solid var(--sinal)}
 table.dados{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35;min-width:640px}
 table.dados caption{text-align:left;font-family:var(--display);font-size:13px;color:var(--cinza);padding:10px 14px;caption-side:bottom;border-top:1px solid var(--linha)}

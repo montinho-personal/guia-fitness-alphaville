@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { confirmado, domingoTexto, dias24h, texto24h, abreAntesDas6, fechaApos22, horasSemana, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
+import { confirmado, domingoTexto, dias24h, texto24h, abreAntesDas6, fechaApos22, horasSemana, diasNaoListados, eAcessivel, temEstacionamentoLista, ORDEM_WELLHUB, nivelWellhub, type StatusH } from './fichaPura';
 export { abreAntesDas6, fechaApos22, horasSemana, eAcessivel, ORDEM_WELLHUB, nivelWellhub };
 
 export type Academia = CollectionEntry<'academias'>;
@@ -176,6 +176,7 @@ export function paraFerramentas(lista: Academia[]) {
     cedo: abreAntesDas6(a.data.horario, a.data.horario_status),
     tarde: fechaApos22(a.data.horario, a.data.horario_status),
     horasSemana: horasSemana(a.data.horario, a.data.horario_status),
+    diasNaoListados: diasNaoListados(a.data.horario, a.data.horario_status),
     estacionamento: temEstacionamento(a),
     acessivel: eAcessivel(a.data.comodidades),
     comodidades: a.data.comodidades,

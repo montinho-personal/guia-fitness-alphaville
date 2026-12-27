@@ -26,10 +26,12 @@ function criaFolha(): HTMLDialogElement {
   d.className = 'sel-folha'; d.setAttribute('aria-labelledby', 'sel-titulo');
   d.innerHTML = '<div class="sel-caixa"><div class="sel-topo"><h2 class="sel-titulo" id="sel-titulo"></h2><button type="button" class="sel-fechar" aria-label="Fechar">×</button></div>'
     + '<div class="sel-busca" hidden><input type="search" placeholder="Buscar na lista" aria-label="Buscar na lista" autocomplete="off"></div>'
-    + '<div class="sel-lista" role="listbox" aria-labelledby="sel-titulo" tabindex="-1"></div><p class="sel-vazio" hidden>Nada encontrado.</p></div>';
+    + '<div class="sel-lista" role="listbox" aria-labelledby="sel-titulo" tabindex="-1"></div><p class="sel-vazio" role="status" hidden>Nada encontrado.</p></div>';
   document.body.appendChild(d);
   const lista = d.querySelector<HTMLElement>('.sel-lista')!, busca = d.querySelector<HTMLInputElement>('.sel-busca input')!;
   const ops = () => [...lista.querySelectorAll<HTMLButtonElement>('.sel-op:not([hidden])')];
+  // Toque duplo no botão: o segundo toque cairia numa opção (ou fora da caixa) logo depois de a folha abrir. Some na captura.
+  d.addEventListener('click', (e) => { if (Date.now() < abertaEm + 400) { e.stopPropagation(); e.preventDefault(); } }, true);
   d.querySelector('.sel-fechar')!.addEventListener('click', () => d.close());
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // toque fora da caixa
   d.addEventListener('close', () => { const a = aberto; aberto = null; if (a) { a.btn.setAttribute('aria-expanded', 'false'); a.btn.focus(); } });
@@ -58,6 +60,7 @@ function criaFolha(): HTMLDialogElement {
   return d;
 }
 
+let abertaEm = 0;
 function abre(sel: HTMLSelectElement, btn: HTMLButtonElement) {
   folha ??= criaFolha();
   const d = folha, lista = d.querySelector<HTMLElement>('.sel-lista')!, busca = d.querySelector<HTMLInputElement>('.sel-busca input')!;
@@ -75,6 +78,7 @@ function abre(sel: HTMLSelectElement, btn: HTMLButtonElement) {
   d.querySelector('.sel-titulo')!.textContent = rotuloDe(sel);
   busca.value = ''; busca.parentElement!.hidden = total < BUSCA_A_PARTIR; d.querySelector<HTMLElement>('.sel-vazio')!.hidden = true;
   aberto = { sel, btn }; btn.setAttribute('aria-expanded', 'true');
+  abertaEm = Date.now();
   d.showModal();
   const marcado = lista.querySelector<HTMLButtonElement>('.sel-op[aria-selected="true"]') ?? lista.querySelector<HTMLButtonElement>('.sel-op');
   marcado?.focus({ preventScroll: true }); marcado?.scrollIntoView({ block: 'center' });

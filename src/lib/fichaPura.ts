@@ -14,6 +14,9 @@ export const fechaApos22 = (h: HorarioSemana, st?: StatusH) => { const ds = utei
 /** Horas abertas por semana, somando todas as faixas; dia "a confirmar" ou fechado não entra. */
 export const horasSemana = (h: HorarioSemana, st?: StatusH) => Math.round(DIAS7.filter((d) => confirmado(st, d)).reduce((t, d) => t + dia(h, d).reduce((s, f) => { const [a, b] = f.split('-'); return s + (min(b) + (b === '23:59' ? 1 : 0) - min(a)); }, 0), 0) / 60);
 
+/** Dias sem horário na ficha e sem status: não se sabe se abrem; a soma de horas avisa que ficaram de fora. */
+export const diasNaoListados = (h: HorarioSemana, st?: StatusH) => DIAS7.filter((d) => !st?.[d] && dia(h, d).length === 0).length;
+
 /** Acessibilidade sem pegar "acessórios". */
 export const eAcessivel = (comodidades: string[]) => comodidades.some((c) => /acess[ií]ve|acessibilidade|cadeira de rodas/i.test(c));
 /** Estacionamento inclui valet. */

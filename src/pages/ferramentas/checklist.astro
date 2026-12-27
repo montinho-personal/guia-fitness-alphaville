@@ -57,7 +57,7 @@ let n = 0;
       window.addEventListener('storage', function (e) { if (e.key !== CH && e.key !== null) return; salvo = ler(); cs.forEach(function (c) { c.checked = !!salvo[c.id]; }); atual(); });
       var tAviso; function avisa(t, fica) { ok.textContent = t; clearTimeout(tAviso); if (!fica) tAviso = setTimeout(function () { ok.textContent = ''; }, 6000); }
       document.getElementById('ck-imprimir').addEventListener('click', function () { window.print(); });
-      document.getElementById('ck-limpar').addEventListener('click', function () { var n = cs.filter(function (c) { return c.checked; }).length; if (n && !window.confirm('Desmarcar os ' + n + ' itens conferidos?')) return; cs.forEach(function (c) { c.checked = false; }); salvo = {}; try { localStorage.removeItem(CH); } catch (e) {} atual(); });
+      document.getElementById('ck-limpar').addEventListener('click', function () { var n = cs.filter(function (c) { return c.checked; }).length; if (n && !window.confirm(n === 1 ? 'Desmarcar o item conferido?' : 'Desmarcar os ' + n + ' itens conferidos?')) return; cs.forEach(function (c) { c.checked = false; }); salvo = {}; try { localStorage.removeItem(CH); } catch (e) {} atual(); });
       document.getElementById('ck-compartilhar').addEventListener('click', function () {
         var limpo = location.origin + location.pathname;
         var d = { title: document.title, url: limpo };
