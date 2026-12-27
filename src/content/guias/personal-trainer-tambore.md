@@ -20,6 +20,8 @@ lista_ids: [nitrogym-tambore, bluefit-tambore]
 fontes:
   - titulo: "Ficha da NitroGym Tamboré no Guia Fitness Alphaville"
     url: "https://guiafitnessalphaville.com.br/academias/nitrogym-tambore/"
+  - titulo: "Calculadora de preço de personal: faixas de referência por cidade (estimativa editorial, conferida em 07/12/2026)"
+    url: "https://guiafitnessalphaville.com.br/ferramentas/calculadora-preco-personal-alphaville/"
   - titulo: "Ficha da Bluefit Tamboré no Guia Fitness Alphaville"
     url: "https://guiafitnessalphaville.com.br/academias/bluefit-tambore/"
 vitrine:
@@ -27,9 +29,9 @@ vitrine:
   intro: "Se a dúvida é se treinar com acompanhamento dá resultado, aqui estão alunos reais do Montinho. Todos os casos com foto são de emagrecimento, e o formato de acompanhamento de cada um aparece ao lado do nome."
 perguntas:
   - p: "Quanto custa 1h de personal trainer no Tamboré?"
-    r: "Depende de quem atende, de onde a aula acontece e do que vem junto, como avaliação física e ajuste do treino entre as sessões. O guia não divulga faixa de valores porque não tem como conferir. Peça duas ou três propostas e pergunte se o preço muda quando a aula é no condomínio, em casa ou numa academia do bairro."
+    r: "A referência do guia para o bairro vai de R$ 50 a R$ 300 por aula. É estimativa editorial por perfil de bairro, não pesquisa de preços cobrados, e varia com quem atende, com o lugar da aula e com o que vem junto, como avaliação física. Peça duas ou três propostas e pergunte se o preço muda entre condomínio, casa e academia."
   - p: "Quanto custa um personal trainer 3 vezes por semana no Tamboré?"
-    r: "A maioria dos profissionais trabalha com pacote mensal, e a aula sai mais barata quanto maior a frequência. Para comparar, peça o total do mês com três sessões semanais e confira se inclui avaliação, reposição de falta e deslocamento até o residencial."
+    r: "No pacote de 2 a 3 vezes por semana, a referência do guia para o Tamboré vai de R$ 550 a R$ 3.300 por mês, contando 11 aulas. Para comparar propostas, peça o total do mês com três sessões semanais e confira se inclui avaliação, reposição de falta e deslocamento até o residencial."
   - p: "Dá para treinar com personal no condomínio do Tamboré?"
     r: "Em geral sim, mas quem decide é o residencial. A administração pode exigir cadastro do profissional na portaria, limitar horários e regular o uso do espaço fitness. Confirme as regras antes de marcar a primeira aula."
   - p: "Posso levar personal na NitroGym ou na Bluefit Tamboré?"
@@ -42,7 +44,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-14
-atualizado_em: 2026-12-11
+atualizado_em: 2026-12-27
 ---
 
 > **Transparência.** O Montinho, personal trainer que mantém este guia, atende no Tamboré. O bloco dele, no fim da página, é publicidade da casa.
@@ -79,6 +81,17 @@ Para quem tem área livre na varanda, na garagem ou num cômodo, o treino em cas
 Se você vai treinar com personal às 5h ou às 6h, as duas abrem nesse horário nos dias úteis, o que nem sempre acontece com a academia do condomínio. As escolas de luta, as arenas e o lado do Tamboré que fica em Santana de Parnaíba estão em [academias no Tamboré](/regioes/tambore/).
 
 Para saber se a academia aceita personal de fora, se exige cadastro e quem paga a taxa, veja [academias que aceitam personal externo](/ferramentas/academias-que-aceitam-personal-externo/).
+
+## Quanto custa no Tamboré
+
+| Frequência | Referência do guia para o bairro |
+| --- | --- |
+| Aula avulsa | R$ 50 a R$ 300 |
+| 1 vez por semana | R$ 200 a R$ 1.200 por mês |
+| 2 ou 3 vezes por semana | R$ 550 a R$ 3.300 por mês |
+| Acompanhamento online | R$ 110 a R$ 540 por mês |
+
+A tabela é estimativa editorial por perfil de bairro, conferida em 07/12/2026, e não um levantamento de preços cobrados; o pacote de 2 ou 3 vezes considera 11 aulas no mês. Para a sua frequência, use a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/?local=tambore). Para quem prefere ser treinada por uma mulher, há o guia [personal trainer feminino no Tamboré](/guias/personal-trainer-feminino-tambore/).
 
 ## Para decidir
 

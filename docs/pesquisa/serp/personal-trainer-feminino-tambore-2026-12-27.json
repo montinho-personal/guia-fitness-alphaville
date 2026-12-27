@@ -1,0 +1,111 @@
+{
+ "busca": "personal trainer feminino tamboré",
+ "data": "2026-12-27",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [],
+ "perguntas": [
+  "Qual o valor de 1 hora de um personal trainer?",
+  "Tem personal trainer mulher?",
+  "Quanto custa personal 3x na semana?",
+  "Quem é Carol Vaz?"
+ ],
+ "outras_pesquisas": [],
+ "visao_de_ia": {
+  "formato": "frase de abertura, lista de 6 profissionais com nome, avaliação e onde aparecem, e lista de 3 itens (faixa de preço, onde treinar, regra de condomínio)",
+  "texto": "Há opções de personal trainer feminino em Tamboré (Barueri / Santana de Parnaíba) em diretórios locais, por agendamento direto e em redes profissionais. Lista seis profissionais (nomes omitidos aqui: pessoas físicas) vindas de um diretório, de uma página de agendamento e de um perfil de rede social. Faixa de valores: R$ 550 a R$ 3.300 por mês ou R$ 50 a R$ 300 por aula, citando o Personal por Perto. Onde treinar: academia do condomínio, residência, estúdios ou academias da região (como NitroGym e Bluefit). Em residenciais fechados, confirmar antes se há taxa ou cadastro para personal externo.",
+  "fontes": [
+   {
+    "titulo": "Encontre seu personal trainer em Tamboré, Barueri, SP - Treinar.me",
+    "endereco": "https://www.treinar.me/personal-trainer/sp/barueri/tambore"
+   },
+   {
+    "titulo": "(nome omitido) Personal Trainer Alphaville-Tamboré-Santana de Parnaíba",
+    "endereco": "https://www.fresha.com/(página omitida)"
+   },
+   {
+    "titulo": "(nome omitido) | Personal Trainer Alphaville",
+    "endereco": "https://www.instagram.com/(perfil omitido)"
+   },
+   {
+    "titulo": "Personal Trainer no Tamboré (SP): valor por mês e por aula - Personalpor Perto",
+    "endereco": "https://www.personalporperto.com.br/personal-trainer/tambore-sp/"
+   },
+   {
+    "titulo": "Personal trainer feminino no Tamboré: privacidade e escolha - Guia Fitness Alphaville",
+    "endereco": "https://guiafitnessalphaville.com.br/guias/personal-trainer-feminino-tambore/"
+   }
+  ]
+ },
+ "mapa": [
+  {
+   "posicao": 1,
+   "tipo": "Academia",
+   "nota": 5,
+   "avaliacoes": 74,
+   "nome": "(omitido: leva nome de pessoa física)"
+  },
+  {
+   "posicao": 2,
+   "tipo": "Personal trainer",
+   "nota": 5,
+   "avaliacoes": 17,
+   "nome": "(omitido: leva nome de pessoa física)"
+  },
+  {
+   "posicao": 3,
+   "tipo": "Personal trainer",
+   "nota": 5,
+   "avaliacoes": 56,
+   "nome": "(omitido: leva nome de pessoa física)"
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Encontre seu personal trainer em Tamboré, Barueri, SP",
+   "endereco": "https://www.treinar.me/personal-trainer/sp/barueri/tambore"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Personal trainer no Tamboré e Barueri: perto de você para ajustar o treino quando a rotina muda.",
+   "endereco": "https://www.montinhopersonal.com.br/personal-trainer-tambore-barueri"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Personal Trainer no Tamboré (SP): valor por mês e por aula - Personalpor Perto",
+   "endereco": "https://www.personalporperto.com.br/personal-trainer/tambore-sp/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Personal trainer em Barueri - 68 profissionais a partir de R$124/h",
+   "endereco": "https://www.superprof.com.br/aulas/personal-trainer/barueri/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Encontre seu personal trainer em Tamboré, Santana de Parnaíba, SP",
+   "endereco": "https://www.treinar.me/buscar/tambore?bairro=Tambor%C3%A9"
+  },
+  {
+   "posicao": 6,
+   "titulo": "(nome omitido) Personal Trainer Alphaville-Tamboré-Santana de Parnaíba (página de agendamento)",
+   "endereco": "https://www.fresha.com/(página omitida)"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Personal trainer feminino no Tamboré: privacidade e escolha - Guia Fitness Alphaville",
+   "endereco": "https://guiafitnessalphaville.com.br/guias/personal-trainer-feminino-tambore/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "(nome omitido) | Personal Trainer Alphaville",
+   "endereco": "https://www.instagram.com/(perfil omitido)"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Personal Trainer em Alphaville e Tamboré | (nome omitido)",
+   "endereco": "(site pessoal omitido)"
+  }
+ ],
+ "observacoes": "Sem autocompletar e sem 'Outras pessoas pesquisaram' para esta busca. O guia está em 7º nos orgânicos e é citado na visão de IA (5ª fonte). Nomes de profissionais, números de registro, telefones e perfis foram omitidos."
+}

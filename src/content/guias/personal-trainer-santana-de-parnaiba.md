@@ -20,16 +20,18 @@ lista_ids: [fabrica-premium-alphaville, forth-academia-jardim-sao-luis, mattos-f
 fontes:
   - titulo: "Academias de Santana de Parnaíba no Guia Fitness Alphaville"
     url: "https://guiafitnessalphaville.com.br/regioes/santana-de-parnaiba/"
+  - titulo: "Calculadora de preço de personal: faixas de referência por cidade (estimativa editorial, conferida em 07/12/2026)"
+    url: "https://guiafitnessalphaville.com.br/ferramentas/calculadora-preco-personal-alphaville/"
 vitrine:
   destaque: adriana-nascimento
   intro: "O Montinho também atende em Santana de Parnaíba, e abaixo estão antes e depois de alunos dele. Os resultados são individuais e de emagrecimento; a vitrine não informa onde cada pessoa mora."
 perguntas:
   - p: "Quanto custa 1 mês de personal trainer em Santana de Parnaíba?"
-    r: "Não há tabela oficial nem preço médio confiável para a cidade, e o guia não publica valores que não consegue conferir. O mês costuma ser cobrado por pacote, conforme o número de aulas por semana. Em Santana de Parnaíba, pergunte também se o deslocamento entra no preço, porque as distâncias dentro do município são grandes."
+    r: "A referência do guia para a cidade vai de R$ 440 a R$ 2.750 por mês no pacote de 2 a 3 vezes por semana, e de R$ 160 a R$ 1.000 com uma aula semanal. É estimativa editorial por perfil de cidade, não pesquisa de preços cobrados. Pergunte também se o deslocamento entra no valor, porque as distâncias dentro do município são grandes."
   - p: "Qual o valor médio cobrado por um personal trainer?"
     r: "O guia não usa média porque ela mistura situações muito diferentes: aula em casa ou na academia, profissional iniciante ou experiente, sessão avulsa ou pacote. Compare propostas pelo total do mês e pelo que cada uma inclui."
   - p: "Quanto custa um personal 2 vezes por semana?"
-    r: "Com duas sessões semanais, o pacote mensal soma de oito a nove aulas, e o preço por aula tende a ser um pouco maior que em frequências mais altas. Peça o valor fechado do mês e a regra para remarcar faltas."
+    r: "Com duas sessões semanais, o pacote mensal soma de oito a nove aulas. Pela referência do guia para a cidade, de R$ 40 a R$ 250 por aula, isso dá de R$ 320 a R$ 2.250 por mês. Peça o valor fechado do mês e a regra para remarcar faltas."
   - p: "Onde treinar com personal em Santana de Parnaíba?"
     r: "Em casa, no espaço fitness do condomínio, se o residencial permitir, ou numa academia que aceite profissional de fora. Nenhuma academia de Santana de Parnaíba com ficha no guia publica essa regra; pergunte antes. A maioria das academias de bairro do município não abre no domingo; a Allp Fit, na Fazendinha, abre das 8h às 14h."
   - p: "É vantajoso pagar um personal trainer?"
@@ -40,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-14
-atualizado_em: 2026-11-14
+atualizado_em: 2026-12-27
 ---
 
 > **Transparência.** O Montinho, personal trainer responsável por este guia, atende em Santana de Parnaíba. O bloco com o contato dele é publicidade e aparece identificado no fim da página.
@@ -75,6 +77,17 @@ As distâncias dentro do município são grandes, e o trânsito nas estradas que
 ![Montinho, personal trainer em Santana de Parnaíba, em selfie no espelho da academia depois do treino](../../assets/montinho/montinho-personal-trainer-selfie-academia.jpg)
 
 *Montinho, personal trainer que atende em Santana de Parnaíba.*
+
+## Quanto custa em Santana de Parnaíba
+
+| Frequência | Referência do guia para a cidade |
+| --- | --- |
+| Aula avulsa | R$ 40 a R$ 250 |
+| 1 vez por semana | R$ 160 a R$ 1.000 por mês |
+| 2 ou 3 vezes por semana | R$ 440 a R$ 2.750 por mês |
+| Acompanhamento online | R$ 110 a R$ 500 por mês |
+
+São estimativas editoriais por perfil de cidade, conferidas em 07/12/2026, e não um levantamento do que se cobra no município; o pacote de 2 ou 3 vezes considera 11 aulas no mês. Para outra frequência, use a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/?local=santana-de-parnaiba). Quem procura uma treinadora mulher encontra o caminho em [personal trainer feminino em Santana de Parnaíba](/guias/personal-trainer-feminino-santana-de-parnaiba/).
 
 ## Em casa ou no condomínio
 
