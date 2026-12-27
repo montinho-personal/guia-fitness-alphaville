@@ -1,5 +1,5 @@
 ---
-titulo: "Personal trainer feminino no Tamboré: privacidade e escolha"
+titulo: "Personal trainer mulher no Tamboré: preço e como achar"
 descricao: "Treino com personal para mulheres no Tamboré: casa, academia do residencial, NitroGym e Bluefit, e as perguntas que ajudam a escolher quem vai conduzir."
 h1: "Personal trainer feminino no Tamboré"
 resposta: "No Tamboré há treinadoras que atendem em casa, na sala de ginástica do residencial, em academia e online; elas aparecem em diretórios de personal, em páginas de agendamento e em perfis de rede social. A referência do guia para o bairro vai de R$ 50 a R$ 300 por aula, ou de R$ 550 a R$ 3.300 por mês no pacote de 2 a 3 vezes por semana. Antes de marcar, confira com a administração do condomínio como entra um profissional de fora."
