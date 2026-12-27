@@ -14,6 +14,7 @@ const temas = Object.keys(TEMAS_PT).filter((t) => ORDEM.some((c) => publicados.h
 const itens = [
   ...gs.map((g) => ({ url: `/guias/${g.id}/`, t: g.data.h1, p: g.data.descricao })),
   { url: '/guias/smart-fit-ou-gavioes/', t: 'Smart Fit ou Gaviões em Alphaville: qual escolher', p: 'Horário, preço, modalidades e agregadores das duas academias lado a lado.' },
+  { url: '/guias/panobianco-ou-smart-fit/', t: 'Panobianco ou Smart Fit em Barueri: qual escolher', p: 'Preço com e sem fidelidade, custo em 12 meses, aulas, horário, Wellhub e TotalPass no Centro de Barueri.' },
   { url: '/guias/panobianco-bluefit-ou-gavioes/', t: 'Panobianco, Bluefit ou Gaviões: qual escolher em Barueri e Alphaville', p: 'Preço publicado, horário 24 horas, aulas, Wellhub e TotalPass e a regra para personal das três redes.' },
   { url: '/guias/ironberg-ou-smart-fit/', t: 'Ironberg ou Smart Fit em Alphaville: qual escolher', p: 'Preço, horário 24 horas, diária, TotalPass, estrutura e personal do maior centro de treinamento e da rede mais barata.' },
   { url: '/guias/skyfit-ou-bluefit/', t: 'SkyFit ou Bluefit em Alphaville: qual escolher', p: 'Horário, aulas, plano mínimo no Wellhub e no TotalPass e a regra para personal das duas redes.' },

@@ -25,6 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     ['/guias/skyfit-ou-bluefit/', ultAcad],
     ['/guias/ironberg-ou-smart-fit/', ultAcad],
     ['/guias/panobianco-bluefit-ou-gavioes/', ultAcad],
+    ['/guias/panobianco-ou-smart-fit/', ultAcad],
     ['/guias/gavioes-ou-ironberg/', ultAcad],
     ['/academias/perto-de/', ultAcad],
     ['/academias/smart-fit-barueri/', ultAcad],

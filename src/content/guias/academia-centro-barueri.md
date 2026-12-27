@@ -82,6 +82,8 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 
 **Preço publicado e domingo:** Panobianco e Smart Fit são as únicas que mostram preço no site, e as duas abrem no fim de semana inteiro. A Panobianco anuncia o menor valor (R$ 134,90 no Plano Orange, preço da rede, com fidelidade de 12 meses); a Smart Fit publica o preço da própria unidade (R$ 139,90 no Plano Fit, que só dá acesso a ela). Se você quer treinar também em outras unidades, compare o Platinum da Panobianco (R$ 154,90, sem fidelidade) com o Black da Smart Fit (R$ 139,90 nos primeiros 12 meses e R$ 159,90 depois, com fidelidade).
 
+A conta de 12 meses das duas está em [Panobianco ou Smart Fit](/guias/panobianco-ou-smart-fit/).
+
 **Aulas além do salão:** a Panobianco tem lutas, power bike, aulas de dança e área infantil na lista da página. A Primax tem pilates, zumba, forró, axé e HIIT. A Texfit lista pilates, pole dance, bike e dança. A Smart Fit tem musculação, bike e ginástica.
 
 **Benefício da empresa:** com Wellhub Basic, só a Panobianco entra; com Basic+, também a Primax; a Texfit pede Silver+. No TotalPass, a Smart Fit e a Primax entram pelo TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).

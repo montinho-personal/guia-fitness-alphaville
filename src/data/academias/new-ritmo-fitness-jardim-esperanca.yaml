@@ -1,0 +1,86 @@
+nome: 'New Ritmo Fitness Academia'
+regiao: barueri
+bairro: 'Jardim Esperança'
+tipo: academia
+resumo: 'Academia no 2º andar da Rua Serra da Cantareira, 11, no Jardim Esperança, com musculação e aulas de dança, aberta das 6h às 22h nos dias úteis; Basic no Wellhub.'
+endereco: 'R. Serra da Cantareira, 11, 2º andar - Jardim Esperança, Barueri - SP, 06413-090'
+geo:
+  lat: -23.4923767
+  lng: -46.8786271
+horario:
+  seg:
+  - 06:00-22:00
+  ter:
+  - 06:00-22:00
+  qua:
+  - 06:00-22:00
+  qui:
+  - 06:00-22:00
+  sex:
+  - 06:00-22:00
+  sab:
+  - 07:00-12:00
+  dom: []
+modalidades:
+- musculacao
+- danca
+atividades_listadas:
+- 'Musculação'
+- 'Fisiculturismo'
+- 'Fitness dance'
+- 'Dança'
+- 'Cardio Pilates'
+comodidades:
+- 'Armários'
+- 'Loja de artigos esportivos'
+- 'Nutricionista'
+- 'Personal trainer'
+- 'Vestiário'
+- 'Wi-Fi'
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Fitness dance", "Musculação", "Cardio Pilates", "Dança", "Fisiculturismo"]
+  musculacao: true
+  condicoes: ["Não é necessário fazer reserva para participar das atividades, segundo o Wellhub."]
+  conferido_em: '2026-12-27'
+  plano_minimo: Basic
+  preco_plano: R$ 69,99
+  url: https://wellhub.com/pt-br/search/partners/new-ritmo-fitness-academia-jardim-esperanca/
+mensalidade: null
+site: https://www.instagram.com/newritmofitness/
+telefone: '(11) 94127-4521'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da academia no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/new-ritmo-fitness-academia-jardim-esperanca/
+  conferido_em: '2026-12-27'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a New Ritmo Fitness?
+  r: 'No 2º andar da Rua Serra da Cantareira, 11, no Jardim Esperança, em Barueri, a 220 metros da Estação Cultural Pindorama, segundo o Wellhub.'
+- p: Qual o horário da New Ritmo Fitness?
+  r: 'Das 6h às 22h de segunda a sexta e das 7h às 12h no sábado. Fecha no domingo, segundo o Wellhub (27/12/2026).'
+- p: A New Ritmo Fitness aceita Wellhub?
+  r: 'Aceita, a partir do plano Basic (R$ 69,99 por mês, conferido em 27/12/2026), sem necessidade de reserva.'
+analise:
+- 'Junta musculação com aula de dança, fit dance e fit pilates no mesmo plano do Wellhub, o Basic. Não abre no domingo.'
+- 'Fica no segundo andar, e a lista de comodidades da página não cita elevador nem acesso para cadeirantes. Quem precisa de acesso sem escada deve perguntar antes.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-27'
+atualizado_em: '2026-12-27'
