@@ -20,8 +20,8 @@ achados e o que foi corrigido.
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026, 25/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026, 26/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026, 26/12/2026 |
-| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026 |
-| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026 |
+| 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026, 27/12/2026 |
+| 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026, 27/12/2026 |
 | 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026 |
 | 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15, QA23) | 06/12/2026, 13/12/2026, 21/12/2026 |
 
@@ -780,3 +780,32 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Melhorias, não erros: voltar do navegador no meio do quiz sai da página; marcar um chip fecha os "Ver mais" abertos; "Mudar respostas" abre na última pergunta; só com região, o WhatsApp diz "As que mais combinaram" para 3 em ordem alfabética; `utm_*` e `#hash` somem da URL no resultado; presencial ou online não guarda o resultado ao voltar pelo navegador.
 - A 320 px com texto a 200%: estouro horizontal no bloco "Quem mantém" e na página do presencial ou online (fora do exigido pela norma).
 - Nome da academia no cartão com 27 px de altura (há "Ver ficha" com 44 px).
+
+### Rodada 29 — 27/12/2026: comparador de academias (refeito em 26/12) e checklist de visita
+
+**Funcional (Playwright, build local, Pixel 7 e desktop):** comparador: 98 cargas (73 pares e trios) contra oráculo independente dos 128 YAML, 3.360 células e 120 sinais ✓, 0 divergência; folha do seletor, busca, teclado, histórico, copiar link, 29 URLs adversárias, 12 fichas e 3 percursos do quiz chegando com as academias certas; 44 links internos, todos 200. Checklist: 27 itens, persistência, limpar, compartilhar, duas abas, armazenamento adulterado, cheio e bloqueado. Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13, 320 px, 640×400, axe):** 0 violações do axe em 43 estados; contraste de ✓, selos e cinzas acima de 4,5:1; alvos das ferramentas com 44 px ou mais; tabela com cabeçalhos de linha e coluna; foco e anúncios corretos; impressão sem corte. O checklist passou em tudo.
+
+**Cálculos e fontes:** 335 comparações (304 pares e 31 trios) cobrindo as 128 fichas, 37.185 verificações contra reimplementação; 333 passaram em tudo. Checklist: 27 itens reais, iguais aos "27 pontos" anunciados. Fontes oficiais abertas em 27/12: Smart Fit Sodimac, Bluefit Tamboré e NitroGym Tamboré conferem em preço e horário; Panobianco Barueri Centro confere no preço da rede.
+
+**Corrigido** (testes QA29 em `tests/qa-ferramentas.test.ts`):
+- Comparador: Wellhub e TotalPass não levam mais ✓ nem a frase "Só X aceita": não constar na ficha não é "não aceita" (regra de `docs/beneficios.md`). Acontecia em 228 das 335 comparações da amostra. A frase agora diz "X aceita; Y não consta pela ficha do guia, o que não quer dizer que não aceite".
+- Comparador: preço da rede não confirmado na unidade (Panobianco, Ironberg, BlackSheep) não ganha ✓ de menor mensalidade.
+- Comparador: "Horas abertas por semana" avisa os dias sem horário na ficha que ficaram de fora da soma (86 fichas), como já fazia com dia a confirmar. Função `diasNaoListados`.
+- Comparador: nome com vírgula ("Soul Warriors, Chute Boxe United Barueri") virava três academias na mensagem do WhatsApp e no aviso do leitor de tela.
+- Comparador, 3 colunas em telas de até 378 px: a página ganhava rolagem lateral (379 px em 320) e cortava o aviso de cookies, a barra e a folha do seletor. Causa: texto só para leitor de tela escapando da área de rolagem; `.rolagem{position:relative}`.
+- Comparador, 3 colunas: o nome do critério sumia ao arrastar a tabela para o lado; agora acompanha. Em tela baixa (até 480 px de altura) o cabeçalho não fica mais preso.
+- Comparador: o botão "Mostrar só as diferenças" trocava rótulo e `aria-pressed` juntos (leitor de tela ouvia "Mostrar todas as linhas, pressionado"); rótulo fixo e aviso "Mostrando N de 14 linhas".
+- Seletor (todas as ferramentas): toque duplo no botão escolhia uma academia sem querer (5 de 5 no Pixel 7); cliques nos 400 ms depois de abrir a folha são ignorados. "Nada encontrado" com `role="status"`.
+- Geral: o aviso de cookies cobria "Preferências de cookies" no rodapé; o espaço no fim da página agora cobre barra + aviso.
+- Checklist: "Desmarcar os 1 itens conferidos?" virou "Desmarcar o item conferido?".
+
+**Pendente:**
+- Decisão do Renato: Ironberg R$ 399 (tabela da rede, na ficha) × R$ 399,99 (site da unidade hoje); os planos "6 meses R$ 499" e "recorrência R$ 599" não aparecem mais no site da unidade (já na lista de decisões de preço da Ironberg).
+- Decisão do Renato: NitroGym "a partir de R$ 389" deixa de fora o plano Fim de Semana de R$ 289, que está na lista de planos.
+- Decisão do Renato: ✓ de menor mensalidade entre planos de condições diferentes (fidelidade × sem fidelidade, promocional, CrossFit × musculação).
+- `site` da ficha da Panobianco Barueri Centro responde 404; o horário dela vem do Wellhub. Trocar o link só com o endereço certo conferido.
+- Prosa: "as academias que aparecem primeiro no mapa do Google para Alphaville" (comparador) vem de uma busca de 16/11, sem data no texto; "lotada às 19h, com metade dos professores" (checklist) é ilustrativo.
+- Melhorias, não erros: horas por semana arredondadas (9,5 h vira 10); "Cabem no mesmo plano?" num trio leva só as duas primeiras; "só as diferenças" não vai para a URL; `utm_*` some da URL; checklist com armazenamento bloqueado perde as marcações sem avisar; impressão do checklist leva "Marque no celular…".
+- Com texto a 200%, o comparador ganha rolagem lateral (455 em 412) e a pilha aviso + barra cobre cerca de 60% da tela em 320 px.

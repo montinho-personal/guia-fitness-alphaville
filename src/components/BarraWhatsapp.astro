@@ -56,7 +56,9 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
     // A barra convive com o aviso de cookies: o aviso sobe para cima dela, em vez de a barra esperar a resposta.
     const ajustar = () => {
       const h = barra.hidden ? 0 : barra.offsetHeight;
-      document.body.style.paddingBottom = h ? `${h}px` : '';
+      const hc = consent && !consent.hidden ? consent.offsetHeight + 12 : 0;
+      // O espaço no fim da página cobre a pilha inteira: sem isso o aviso tapa "Preferências de cookies" no rodapé.
+      document.body.style.paddingBottom = h + hc ? `${h + hc}px` : '';
       if (consent) consent.style.bottom = h ? `${h + 12}px` : '';
       // O foco do teclado não pode parar atrás da pilha fixa (barra + aviso de cookies).
       const pilha = h + (consent && !consent.hidden ? consent.offsetHeight + 24 : 0);
@@ -71,6 +73,8 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
     const aoRolar = () => { if (window.scrollY < 400) return; rolou = true; window.removeEventListener('scroll', aoRolar); atualizar(); };
     window.addEventListener('scroll', aoRolar, { passive: true });
     window.addEventListener('resize', ajustar);
+    ajustar();
+    consent?.addEventListener('click', () => setTimeout(ajustar, 0));
     // Com um botão de WhatsApp do próprio conteúdo na tela, a barra sai: dois botões verdes juntos é insistência.
     if ('IntersectionObserver' in window) {
       const visiveis = new Set<Element>();

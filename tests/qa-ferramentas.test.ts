@@ -1133,3 +1133,46 @@ test('QA28: quiz ignora o segundo toque de um toque duplo, some com o aviso de r
   assert.match(q, /nF === 0 \? 'Nenhuma academia pontua'/);
   assert.match(q, /S\.wellhub = ''; resp\.wellhub = false;/);
 });
+
+// Rodada 29 (27/12/2026): comparador e checklist (auditor de dados).
+test('QA29: comparador não dá sinal a agregador nem a preço da rede, e avisa dias sem horário na soma', async () => {
+  const cmp = readFileSync('src/pages/ferramentas/comparador.astro', 'utf8');
+  // Não constar no Wellhub/TotalPass não é "não aceita" (docs/beneficios.md): sem ✓ e sem "Só X aceita".
+  assert.doesNotMatch(cmp, /'Aceita Wellhub'\]|'Aceita TotalPass'\]/);
+  assert.doesNotMatch(cmp, /'Só ' \+ pl\(a\[1\], 'aceita'/);
+  assert.match(cmp, /o que não quer dizer que não aceite/);
+  // Preço da rede, não confirmado na unidade, não ganha "menor valor publicado".
+  assert.match(cmp, /if \(xs\.some\(function \(d\) \{ return d\.mensalidadeRede; \}\)\) return null;/);
+  // Nome com vírgula ("Soul Warriors, Chute Boxe United Barueri") não vira três academias.
+  assert.doesNotMatch(cmp, /\.join\(', '\)\.replace\(\/, \(\[\^,\]\*\)\$\//);
+  const lista = (ns: string[]) => (ns.length < 2 ? ns.join('') : ns.slice(0, -1).join(', ') + ' e ' + ns[ns.length - 1]);
+  assert.equal(lista(['Arena 18', 'Soul Warriors, Chute Boxe United Barueri']), 'Arena 18 e Soul Warriors, Chute Boxe United Barueri');
+  // Dia sem horário na ficha e sem status fica de fora da soma, com aviso.
+  const { diasNaoListados } = await import('../src/lib/fichaPura.ts');
+  const h = { seg: ['06:00-22:00'], ter: ['06:00-22:00'], qua: ['06:00-22:00'], qui: ['06:00-22:00'], sex: ['06:00-22:00'], sab: ['08:00-12:00'] } as any;
+  assert.equal(diasNaoListados(h, undefined), 1);
+  assert.equal(diasNaoListados(h, { dom: 'fechado' }), 0);
+  assert.equal(diasNaoListados(h, { dom: 'a-confirmar' }), 0);
+  assert.match(cmp, /sem horário na ficha/);
+});
+test('QA29: checklist pergunta no singular com 1 item marcado', () => {
+  assert.match(readFileSync('src/pages/ferramentas/checklist.astro', 'utf8'), /n === 1 \? 'Desmarcar o item conferido\?'/);
+});
+test('QA29: comparador sem estouro em 320 px com 3 colunas, critério preso ao rolar, botão de diferenças com rótulo fixo', () => {
+  const cmp = readFileSync('src/pages/ferramentas/comparador.astro', 'utf8');
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  // O texto só para leitor de tela (position:absolute) escapava do recorte da tabela e alargava a página.
+  assert.match(css, /\.rolagem\{position:relative;overflow-x:auto/);
+  assert.match(cmp, /\.cmp-crit-t\{position:sticky;left:12px;display:inline-block\}/);
+  assert.match(cmp, /@media \(max-height:480px\)\{\.rolagem\.cmp-cabe table\.cmp-t thead th\{position:static\}\}/);
+  assert.doesNotMatch(cmp, /'Mostrar todas as linhas'/);
+  assert.match(cmp, /linhas: só as diferenças\./);
+  // O espaço no fim da página cobre barra + aviso de cookies.
+  assert.match(readFileSync('src/components/BarraWhatsapp.astro', 'utf8'), /paddingBottom = h \+ hc \?/);
+  assert.match(readFileSync('src/scripts/seletor.ts', 'utf8'), /class="sel-vazio" role="status"/);
+});
+test('QA29: folha do seletor ignora o segundo toque de um toque duplo', () => {
+  const s = readFileSync('src/scripts/seletor.ts', 'utf8');
+  assert.match(s, /if \(Date\.now\(\) < abertaEm \+ 400\) \{ e\.stopPropagation\(\); e\.preventDefault\(\); \} \}, true\)/);
+  assert.match(s, /abertaEm = Date\.now\(\);\s*d\.showModal\(\)/);
+});

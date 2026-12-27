@@ -94,17 +94,15 @@ const dados = paraFerramentas(todas);
       // ---- Linhas da tabela: [critério, célula(d), vantagem(xs) opcional, texto para leitor de tela] ----
       var LINHAS = [
         ['Mensalidade direta', function (d) { return d.mensalidade ? esc(d.mensalidade) + (d.mensalidadeRede && !/rede/i.test(d.mensalidade) ? ' <span class="incerto">(preço da rede)</span>' : '') : '<span class="incerto">não confirmada</span>'; },
-          function (xs) { var v = xs.map(preco); if (v.some(function (x) { return x === null; })) return null; var min = Math.min.apply(null, v); return v.every(function (x) { return x === min; }) ? null : v.map(function (x) { return x === min; }); }, 'Menor valor publicado entre as comparadas'],
+          function (xs) { if (xs.some(function (d) { return d.mensalidadeRede; })) return null; /* preço da rede não confirmado na unidade não ganha sinal */ var v = xs.map(preco); if (v.some(function (x) { return x === null; })) return null; var min = Math.min.apply(null, v); return v.every(function (x) { return x === min; }) ? null : v.map(function (x) { return x === min; }); }, 'Menor valor publicado entre as comparadas'],
         ['Horário', function (d) { return String(d.horario).split(' · ').map(esc).join('<br>'); }],
         ['Abre aos domingos', function (d) { var e = domingo(d); return d.domingoTxt === 'domingo a confirmar' ? '<span class="incerto">A confirmar</span>' : e === 'sim' ? '<span class="sim">Sim</span>' : e === 'fechado' ? 'Fechado' : '<span class="nao">Não listado</span>'; },
           function (xs) { return vantagem(xs.map(domingo), 'sim', ['fechado']); }, 'Abre aos domingos'],
         ['24 horas', function (d) { return d.h24 ? '<span class="sim">Sim</span>' + (d.h24dias ? ' (' + esc(d.h24dias) + ')' : '') : 'Não'; },
           function (xs) { if (xs.some(function (d) { return d.diasAConfirmar; })) return null; return vantagem(xs.map(function (d) { return d.h24 ? 's' : 'n'; }), 's', ['n']); }, 'Funciona 24 horas'],
-        ['Horas abertas por semana', function (d) { return d.horasSemana + (d.diasAConfirmar ? ' <span class="incerto">(sem ' + (d.diasAConfirmar === 1 ? 'o dia' : 'os ' + d.diasAConfirmar + ' dias') + ' a confirmar)</span>' : ''); }],
-        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) + (d.wellhubTodos ? ' <span class="incerto">(horário restrito; todos os horários a partir do ' + esc(d.wellhubTodos) + ')</span>' : '') : '<span class="nao">Não consta</span>'; },
-          function (xs) { return vantagem(xs.map(function (d) { return d.wellhub ? 's' : 'n'; }), 's', ['n']); }, 'Aceita Wellhub'],
-        ['TotalPass a partir de', function (d) { return d.totalpass ? esc(d.totalpass) : '<span class="nao">Não consta</span>'; },
-          function (xs) { return vantagem(xs.map(function (d) { return d.totalpass ? 's' : 'n'; }), 's', ['n']); }, 'Aceita TotalPass'],
+        ['Horas abertas por semana', function (d) { var fora = []; if (d.diasAConfirmar) fora.push((d.diasAConfirmar === 1 ? 'o dia' : 'os ' + d.diasAConfirmar + ' dias') + ' a confirmar'); if (d.diasNaoListados) fora.push((d.diasNaoListados === 1 ? 'o dia' : 'os ' + d.diasNaoListados + ' dias') + ' sem horário na ficha'); return d.horasSemana + (fora.length ? ' <span class="incerto">(sem ' + fora.join(' e ') + ')</span>' : ''); }],
+        ['Wellhub a partir de', function (d) { return d.wellhub ? esc(d.wellhub) + (d.wellhubTodos ? ' <span class="incerto">(horário restrito; todos os horários a partir do ' + esc(d.wellhubTodos) + ')</span>' : '') : '<span class="nao">Não consta</span>'; }], // sem sinal: não constar na ficha não é "não aceita" (docs/beneficios.md)
+        ['TotalPass a partir de', function (d) { return d.totalpass ? esc(d.totalpass) : '<span class="nao">Não consta</span>'; }],
         ['Estacionamento', function (d) { return sn(d.estacionamento); }],
         ['Itens de acessibilidade', function (d) { return sn(d.acessivel); }],
         ['Estrutura informada', function (d) { return d.comodidades.length ? esc(d.comodidades.join(', ')) : '<span class="nao">Não informada</span>'; }],
@@ -150,7 +148,7 @@ const dados = paraFerramentas(todas);
         else if (!ag[0][1].length && !ag[1][1].length) c.push([nenhuma + ' consta no Wellhub nem no TotalPass.', false]);
         else ag.forEach(function (a) {
           if (a[1].length === n) c.push([todas + ' aceitam ' + a[0] + '.', false]);
-          else if (a[1].length) c.push(['Só ' + pl(a[1], 'aceita', 'aceitam') + ' ' + a[0] + '.', true]);
+          else if (a[1].length) c.push([pl(a[1], 'aceita', 'aceitam') + ' ' + a[0] + '; ' + pl(xs.filter(function (d) { return a[1].indexOf(d) < 0; }), 'não consta', 'não constam') + ' no ' + a[0] + ' pela ficha do guia, o que não quer dizer que não aceite.', true]);
           else c.push([nenhuma + ' consta no ' + a[0] + '.', false]);
         });
         // Diferenças primeiro; completa com o que é igual, na ordem dos critérios, até 3 frases.
@@ -165,10 +163,14 @@ const dados = paraFerramentas(todas);
         var rola = res.scrollWidth > res.clientWidth + 1;
         dica.hidden = !rola; res.classList.toggle('cmp-cabe', !rola);
       }
+      var avisoDif = false; // só anuncia quando a pessoa aperta o botão, não a cada comparação
       function aplicarDif() {
         var t = res.querySelector('table'); if (t) t.classList.toggle('cmp-so-dif', soDif);
         btnDif.setAttribute('aria-pressed', soDif ? 'true' : 'false');
-        btnDif.textContent = soDif ? 'Mostrar todas as linhas' : 'Mostrar só as diferenças';
+        // Rótulo fixo: o estado vai no aria-pressed (antes o leitor de tela ouvia "Mostrar todas as linhas, pressionado").
+        var tot = t ? t.querySelectorAll('tbody').length : 0, ig = t ? t.querySelectorAll('tbody.cmp-igual').length : 0;
+        if (t && avisoDif) document.getElementById('cmp-aviso').textContent = soDif ? 'Mostrando ' + (tot - ig) + ' de ' + tot + ' linhas: só as diferenças.' : 'Mostrando as ' + tot + ' linhas.';
+        avisoDif = true;
       }
       function render() {
         var todos = ['a', 'b', 'c'].map(function (k) { return f.elements[k].value; }).filter(Boolean);
@@ -188,11 +190,11 @@ const dados = paraFerramentas(todas);
         chaveAtual = xs.length < 2 ? '' : ids.join(',');
         if (xs.length < 2) { var cv0 = document.getElementById('cmp-convite'); if (cv0) cv0.hidden = true; res.hidden = true; resumo.hidden = true; acoes.hidden = true; vazio.hidden = false; dica.hidden = true; document.getElementById('cmp-aviso').textContent = ''; return; }
         var n = xs.length, iguais = 0;
-        var h = '<table class="dados cmp-t cmp-n' + n + '"><caption>Dados das fichas do guia. Abra a ficha para ver a fonte de cada um. O sinal ✓ marca só diferença entre dados confirmados: menor mensalidade publicada, abre aos domingos, funciona 24 horas ou aceita o agregador. Onde um dos lados não está confirmado, não há sinal.</caption><thead><tr>' + xs.map(function (d, j) { return '<th scope="col" id="cmp-c' + j + '"><a href="' + d.url + '">' + esc(d.nome) + '</a>' + (d.destaque ? '<br><span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '</th>'; }).join('') + '</tr></thead>';
+        var h = '<table class="dados cmp-t cmp-n' + n + '"><caption>Dados das fichas do guia. Abra a ficha para ver a fonte de cada um. O sinal ✓ marca só diferença entre dados confirmados: menor mensalidade publicada, abre aos domingos ou funciona 24 horas. Onde um dos lados não está confirmado, ou o preço é o da rede, não há sinal. Wellhub e TotalPass não levam sinal: não constar na ficha não quer dizer que a academia não aceita.</caption><thead><tr>' + xs.map(function (d, j) { return '<th scope="col" id="cmp-c' + j + '"><a href="' + d.url + '">' + esc(d.nome) + '</a>' + (d.destaque ? '<br><span class="selo-destaque">Destaque · publicidade da casa</span>' : '') + '</th>'; }).join('') + '</tr></thead>';
         LINHAS.forEach(function (l, i) {
           var cel = xs.map(l[1]), v = l[2] ? l[2](xs) : null;
           var igual = cel.every(function (c) { return c === cel[0]; }); if (igual) iguais++;
-          h += '<tbody class="cmp-g' + (igual ? ' cmp-igual' : '') + '"><tr class="cmp-crit"><th colspan="' + n + '" scope="rowgroup" id="cmp-l' + i + '">' + l[0] + (igual ? ' <span class="cmp-eq">' + (n === 2 ? 'igual nas duas' : 'igual nas três') + '</span>' : '') + '</th></tr><tr>'
+          h += '<tbody class="cmp-g' + (igual ? ' cmp-igual' : '') + '"><tr class="cmp-crit"><th colspan="' + n + '" scope="rowgroup" id="cmp-l' + i + '"><span class="cmp-crit-t">' + l[0] + (igual ? ' <span class="cmp-eq">' + (n === 2 ? 'igual nas duas' : 'igual nas três') + '</span>' : '') + '</span></th></tr><tr>'
             + cel.map(function (c, j) { var ok = v && v[j]; return '<td headers="cmp-l' + i + ' cmp-c' + j + '"' + (ok ? ' class="cmp-vant"' : '') + '>' + (ok ? '<span class="cmp-ok" aria-hidden="true">✓</span><span class="sr-only">' + l[3] + ': </span>' : '') + c + '</td>'; }).join('') + '</tr></tbody>';
         });
         res.innerHTML = h + '</table>'; res.hidden = false; acoes.hidden = false; vazio.hidden = !repetida;
@@ -201,11 +203,11 @@ const dados = paraFerramentas(todas);
         if (!iguais || iguais === LINHAS.length) soDif = false;
         btnDif.hidden = !iguais || iguais === LINHAS.length;
         difN.textContent = iguais === LINHAS.length ? 'Todas as linhas são iguais.' : iguais ? iguais + (iguais === 1 ? ' linha igual' : ' linhas iguais') + ' de ' + LINHAS.length + '.' : 'Nenhuma linha é igual.';
-        aplicarDif();
+        avisoDif = false; aplicarDif();
         var cv = document.getElementById('cmp-convite'), cb = cv && cv.querySelector('.convite-btn'); // convite com as academias comparadas (26/12/2026)
-        if (cb) { cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Estou comparando ' + xs.map(function (x) { return x.nome; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' no Guia Fitness Alphaville. Qual faz mais sentido para o meu objetivo, e você consegue me acompanhar em alguma delas? (ref: comparador:resultado)'); cv.hidden = false; }
+        if (cb) { cb.href = 'https://wa.me/' + cb.getAttribute('data-wa') + '?text=' + encodeURIComponent('Oi, Montinho! Estou comparando ' + nomes(xs) + ' no Guia Fitness Alphaville. Qual faz mais sentido para o meu objetivo, e você consegue me acompanhar em alguma delas? (ref: comparador:resultado)'); cv.hidden = false; }
         // Aviso curto para leitor de tela (a tabela inteira não fica mais dentro do aria-live) e dica quando a tabela rola de lado.
-        document.getElementById('cmp-aviso').textContent = 'Comparando ' + xs.map(function (d) { return d.nome; }).join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
+        document.getElementById('cmp-aviso').textContent = 'Comparando ' + nomes(xs) + '.';
         medir();
         if (window.otaEvento) otaEvento('uso_comparador', { academias: ids.join(',') });
       }
@@ -259,12 +261,15 @@ const dados = paraFerramentas(todas);
     .cmp-ok{display:inline-block;margin-right:6px;color:#14603A;font-weight:800}
     table.dados.cmp-t .cmp-igual td,table.dados.cmp-t .cmp-igual td .sim{color:var(--cinza);font-weight:400}
     table.dados.cmp-t .cmp-igual tr.cmp-crit th{background:#EEEAE0;color:var(--cinza)}
+    /* Com 3 colunas a tabela rola de lado: o nome do critério acompanha. */
+    .cmp-crit-t{position:sticky;left:12px;display:inline-block}
     .cmp-eq{font-weight:600;letter-spacing:.04em;text-transform:none;font-size:12px;white-space:nowrap}
     .cmp-eq::before{content:"· "}
     table.dados.cmp-so-dif .cmp-igual{display:none}
     /* Sem rolagem lateral (2 academias): os nomes ficam presos no alto enquanto a pessoa rola a página. */
     .rolagem.cmp-cabe{overflow:visible}
     .rolagem.cmp-cabe table.cmp-t thead th{position:sticky;top:0;z-index:2}
+    @media (max-height:480px){.rolagem.cmp-cabe table.cmp-t thead th{position:static}}
     .rolagem.cmp-cabe table.cmp-t thead th:first-child{border-top-left-radius:calc(var(--raio) - 1px)}
     .rolagem.cmp-cabe table.cmp-t thead th:last-child{border-top-right-radius:calc(var(--raio) - 1px)}
     @media (max-width:400px){
