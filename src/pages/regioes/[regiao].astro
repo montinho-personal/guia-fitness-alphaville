@@ -43,7 +43,7 @@ const GUIA_BAIRRO: Record<string, [string, string]> = {
   'Bethaville': ['/guias/academia-bethaville-jardim-dos-camargos-barueri/', 'Academia no Bethaville e no Jardim dos Camargos'],
   'Jardim dos Camargos': ['/guias/academia-bethaville-jardim-dos-camargos-barueri/', 'Academia no Bethaville e no Jardim dos Camargos'],
   'Vila Pindorama': ['/guias/academia-cruz-preta-vila-pindorama-barueri/', 'Academia na Cruz Preta e na Vila Pindorama'],
-  'Jardim Regina Alice': ['/guias/academia-cruz-preta-vila-pindorama-barueri/', 'Academia na Cruz Preta e na Vila Pindorama'],
+  'Jardim Regina Alice': ['/guias/academia-jardim-regina-alice-barueri/', 'Academia no Jardim Regina Alice'],
   'Engenho Novo': ['/guias/academia-engenho-novo-barueri/', 'Academia no Engenho Novo'],
   'Vila Engenho Novo': ['/guias/academia-engenho-novo-barueri/', 'Academia no Engenho Novo'],
   'Jardim Belval': ['/guias/academia-jardim-belval-barueri/', 'Academia no Jardim Belval'],
@@ -238,6 +238,7 @@ const __destaqueReg = (await __academias()).filter(__eDestaque);
         {regiao === 'barueri' && <li><a href="/guias/personal-trainer-barueri/">Personal trainer em Barueri</a></li>}
         {regiao === 'barueri' && <li><a href="/guias/academia-gratuita-barueri/">Academia gratuita em Barueri</a></li>}
         {regiao === 'barueri' && <li><a href="/guias/panobianco-bluefit-ou-gavioes/">Panobianco, Bluefit ou Gaviões</a></li>}
+        {regiao === 'barueri' && <li><a href="/guias/panobianco-ou-smart-fit/">Panobianco ou Smart Fit</a></li>}
         {regiao === 'santana-de-parnaiba' && <><li><a href="/guias/personal-trainer-santana-de-parnaiba/">Personal trainer em Santana de Parnaíba</a></li><li><a href="/guias/personal-trainer-aldeia-da-serra/">Personal trainer na Aldeia da Serra</a></li></>}
       </ul>
     </section>

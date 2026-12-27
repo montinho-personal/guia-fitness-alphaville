@@ -12,7 +12,7 @@ cta_titulo: "Quer ajuda para aproveitar a academia do bairro?"
 cta_texto: "O Montinho é personal trainer e atende em Barueri, em casa ou no condomínio. Ele monta o treino e acompanha a execução, para a mensalidade virar resultado."
 cta_destino: /personal-trainer-barueri
 lista_titulo: "Onde treinar perto da Cruz Preta"
-lista_ids: [skyfit-estrada-dos-romeiros, corpus-vila-pindorama, panobianco-capitao-francisco, on-force-regina-alice, bodyup-vila-pindorama, studio-catheo-fight-barueri, rft-barueri, cicero-costha-barueri]
+lista_ids: [skyfit-estrada-dos-romeiros, corpus-vila-pindorama, panobianco-capitao-francisco, new-ritmo-fitness-jardim-esperanca, on-force-regina-alice, bodyup-vila-pindorama, studio-catheo-fight-barueri, rft-barueri, cicero-costha-barueri]
 fontes:
   - titulo: "OpenStreetMap: Trevo da Cruz Preta, Vila Pindorama"
     url: "https://www.openstreetmap.org/search?query=Trevo%20da%20Cruz%20Preta%2C%20Barueri"
@@ -34,7 +34,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-11
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-27
 perguntas:
   - p: "Onde fica a Cruz Preta, em Barueri?"
     r: "O Trevo da Cruz Preta fica na Vila Pindorama, segundo o OpenStreetMap. A SkyFit da Estrada dos Romeiros fica a cerca de 60 metros dele, e a Panobianco da Av. Capitão Francisco César, a pouco mais de 200 metros. Nas buscas, academias da Vila Pindorama e do Jardim Regina Alice aparecem como \"da Cruz Preta\"."
@@ -45,7 +45,7 @@ perguntas:
   - p: "A SkyFit da Cruz Preta aceita TotalPass?"
     r: "Aceita. A SkyFit Estrada dos Romeiros entra pelo TP 2 do TotalPass (R$ 119,90) e pelo Basic+ do Wellhub (R$ 99,99). É a academia mais próxima do trevo, no número 1565 da Estrada dos Romeiros."
   - p: "Quanto custa academia na Cruz Preta?"
-    r: "Nenhuma das academias da região publica a mensalidade da unidade; o preço sai na recepção ou no site de cada rede. Pelo Wellhub, a entrada mais barata é o Basic (R$ 69,99), que inclui Academia Corpus, Panobianco Capitão Francisco, On Force e BodyUp."
+    r: "Nenhuma das três academias do trevo publica a mensalidade da unidade; o preço sai na recepção ou no site de cada rede. No Jardim Regina Alice, a On Force publica: R$ 99,90 por mês com uma modalidade, R$ 169,90 com duas e R$ 199,90 com três (27/12/2026). Pelo Wellhub, a entrada mais barata é o Basic (R$ 69,99), que inclui Academia Corpus, Panobianco Capitão Francisco, New Ritmo, On Force e BodyUp."
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer que atende em Barueri. Ele não tem vínculo com as academias desta página; o bloco dele no rodapé é publicidade.
@@ -72,9 +72,10 @@ O Trevo da Cruz Preta fica na Vila Pindorama, segundo o OpenStreetMap. Pelas coo
 
 **Acessibilidade:** a Corpus lista musculação e HIIT, com chuveiro e banheiro acessíveis. Nas buscas, ela aparece como Academia Corpus Cruz Preta.
 
-## Jardim Regina Alice e Av. Capitão Francisco César
+## Jardim Regina Alice, Jardim Esperança e Av. Capitão Francisco César
 
-- **[On Force Academia](/academias/on-force-regina-alice/)**, na Rua Vereador José Vieira, 367, no Jardim Regina Alice, a cerca de 800 metros do trevo: musculação das 5h30 às 23h nos dias úteis e das 8h às 14h no sábado. Basic do Wellhub.
+- **[On Force Academia](/academias/on-force-regina-alice/)**, na Rua Vereador José Vieira, 367, no Jardim Regina Alice, a cerca de 800 metros do trevo: musculação e lutas, das 5h30 às 23h nos dias úteis e das 8h às 14h no sábado. Planos a partir de R$ 99,90 e Basic do Wellhub. Mais opções do bairro em [academia no Jardim Regina Alice](/guias/academia-jardim-regina-alice-barueri/).
+- **[New Ritmo Fitness](/academias/new-ritmo-fitness-jardim-esperanca/)**, na Rua Serra da Cantareira, 11, no Jardim Esperança, a menos de 500 metros da Panobianco: musculação e dança, das 6h às 22h nos dias úteis e das 7h às 12h no sábado. Basic do Wellhub.
 - **[BodyUp Academia](/academias/bodyup-vila-pindorama/)**, na Av. Capitão Francisco César, 1538, a cerca de 1,5 km: musculação, funcional, pilates, dança e lutas, das 5h às 22h nos dias úteis. Basic do Wellhub.
 
 ## Lutas perto da Cruz Preta

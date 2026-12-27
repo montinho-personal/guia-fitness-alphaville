@@ -84,7 +84,7 @@ perguntas:
 ## Perto dali: Estrada dos Romeiros e Jardim Regina Alice
 
 - A [SkyFit Estrada dos Romeiros](/academias/skyfit-estrada-dos-romeiros/), no número 1565, abre das 5h às 23h nos dias úteis e também no domingo, e entra pelo TP 2 do TotalPass ou pelo Basic+ do Wellhub.
-- A [On Force Academia](/academias/on-force-regina-alice/), na Rua Vereador José Vieira, 367, no Jardim Regina Alice, abre das 5h30 às 23h nos dias úteis, tem bike e entra pelo Basic.
+- A [On Force Academia](/academias/on-force-regina-alice/), na Rua Vereador José Vieira, 367, no [Jardim Regina Alice](/guias/academia-jardim-regina-alice-barueri/), abre das 5h30 às 23h nos dias úteis, tem bike e entra pelo Basic.
 
 ## Antes de fechar
 

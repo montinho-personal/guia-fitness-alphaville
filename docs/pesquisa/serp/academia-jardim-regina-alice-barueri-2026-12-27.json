@@ -1,0 +1,111 @@
+{
+ "busca": "academia jardim regina alice barueri",
+ "data": "2026-12-27",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "academia jardim regina alice",
+  "academia regina alice barueri",
+  "academia regina alice",
+  "academia jardim regina",
+  "academia jardim alice"
+ ],
+ "perguntas": [
+  "Qual o valor da mensalidade de uma academia de bairro?",
+  "Pode usar Gympass 2x no dia?",
+  "Como faço para treinar na Smart Fit de graça?",
+  "Quanto custa 1 mês na Smart Fit?"
+ ],
+ "outras_pesquisas": [
+  "On force academia barueri fotos",
+  "Cícero Costha Barueri",
+  "SkyFit Barueri",
+  "SkyFit Estrada dos Romeiros fotos",
+  "SkyFit Alphaville",
+  "Smart Fit barueri"
+ ],
+ "visao_de_ia": {
+  "texto": "ON FORCE Academia - BARUERI combina musculação, lutas e aulas coletivas em um espaço amplo, enquanto CT Thunderfit foca em cross training e levantamento de peso, e Corpo Perfeito- Academia para mulheres oferece ambiente exclusivo feminino com musculação, ginástica e pilates. Deseja comparar planos e valores, verificar aulas experimentais ou conferir modalidades específicas de alguma dessas academias?",
+  "fontes": [
+   {
+    "titulo": "Centro de Treinamento Cícero Costha Barueri - Jardim Regina Alice",
+    "endereco": "https://wellhub.com/pt-br/search/partners/centro-de-treinamento-cicero-costha-barueri-jardim-regina-alice-barueri/"
+   },
+   {
+    "titulo": "ON FORCE ACADEMIA · Barueri, SP",
+    "endereco": "https://www.instagram.com/onforceacademia/"
+   },
+   {
+    "titulo": "On Force Academia",
+    "endereco": "https://www.onforceacademia.com.br/"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "On Force Academia - Jardim Regina Alice",
+   "endereco": "https://wellhub.com/pt-br/search/partners/on-force-academia/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "ON FORCE ACADEMIA · Barueri, SP",
+   "endereco": "https://www.instagram.com/onforceacademia/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "On Force Academia – #VemPraOnForce | Barueri",
+   "endereco": "https://www.onforceacademia.com.br/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Centro de Treinamento Cícero Costha Barueri - Jardim Regina Alice",
+   "endereco": "https://wellhub.com/pt-br/search/partners/centro-de-treinamento-cicero-costha-barueri-jardim-regina-alice-barueri/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "SP, 06412-100, Brazil: Discover The Opening Hours, Reviews, Directions & Nearby Places of ON FORCE Academia - BARUERI",
+   "endereco": "https://wanderboat.ai/local-businesses/brazil/regi%C3%A3o-imediata-de-s%C3%A3o-paulo/on-force-academia---barueri/SIUzHMpnSCCq-GpIIQ68AQ"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Academia Smart Fit Estrada das Pitas | Barueri - SP",
+   "endereco": "https://www.smartfit.com.br/academias/estrada-das-pitas"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academias - Prefeitura de Barueri",
+   "endereco": "https://portal.barueri.sp.gov.br/secretarias/secretaria-de-esportes/academias"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academias em Barueri, SP",
+   "endereco": "https://www.gurupass.com.br/buscar-academias/sp/barueri/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "SkyFit Academia - Estrada dos Romeiros - Jardim Regina Alice",
+   "endereco": "https://wellhub.com/pt-br/search/partners/skyfit-academia-estrada-dos-romeiros-jardim-regina-alice/"
+  }
+ ],
+ "mapa": [
+  {
+   "nome": "ON FORCE Academia - BARUERI",
+   "nota": 5,
+   "avaliacoes": 21,
+   "endereco": "R. Ver. José Viêira, 367"
+  },
+  {
+   "nome": "CT Thunderfit",
+   "nota": 4.9,
+   "avaliacoes": 34,
+   "endereco": "R. Mar Morto, 125"
+  },
+  {
+   "nome": "Corpo Perfeito- Academia para mulheres",
+   "nota": 4.9,
+   "avaliacoes": 70,
+   "endereco": "R. Canal da Mancha, 225"
+  }
+ ]
+}
