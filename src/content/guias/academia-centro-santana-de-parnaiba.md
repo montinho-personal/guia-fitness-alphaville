@@ -70,9 +70,9 @@ O Centro de Santana de Parnaíba e os bairros em volta têm duas academias de mu
 
 **Horário:** a Forth fecha às 23h59 nos dias úteis, a mais tarde da região; a Meta Fit, às 22h. As duas abrem às 5h.
 
-**Aulas além do salão:** a Meta Fit lista bike, ritmos e lutas, como jiu-jitsu, muay thai e boxe. A Forth tem funcional, mat pilates e power step, e lista estacionamento.
+**Aulas além do salão:** a Meta Fit lista bike, ritmos e lutas, como jiu-jitsu, muay thai e boxe. A Forth tem HIIT, mat pilates e step, e lista estacionamento.
 
-**Benefício da empresa:** a Forth está no Wellhub e a Meta Fit, no TotalPass. Atenção na Forth: o Wellhub tem duas páginas dela no mesmo endereço. Uma pede o Basic+ (R$ 99,99) e lista musculação, HIIT funcional e mat pilates; a outra, com o bairro Jardim Frediani, pede o Silver (R$ 149,99) e lista cross training. Confira no app qual aparece no seu plano. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+**Benefício da empresa:** a Forth está no Wellhub e a Meta Fit, no TotalPass. Atenção na Forth: o Wellhub tem duas páginas dela no mesmo endereço. A da academia pede o Basic+ (R$ 99,99) e lista musculação, HIIT e mat pilates; a da [ForthBox](/academias/forthbox-santana-de-parnaiba/) pede o Silver (R$ 149,99) e é de cross training, em turmas de uma hora. Confira no app qual aparece no seu plano. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ## Pilates perto do Centro
 

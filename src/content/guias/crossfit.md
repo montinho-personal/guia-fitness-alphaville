@@ -2,7 +2,7 @@
 titulo: "CrossFit em Alphaville e Barueri: boxes, horários e preço"
 descricao: "Os boxes de CrossFit e cross training de Alphaville, Barueri e Santana de Parnaíba: endereço, horário de aulas, preço publicado, Wellhub e TotalPass."
 h1: "CrossFit e cross training em Alphaville e Barueri"
-resposta: "Em Alphaville, o guia tem três boxes, todos no Alphaville Industrial: Templo SA e BlackSheep, na Alameda Araguaia, 122, e CrossFit Barueri, que apesar do nome fica na Av. Juruá, 307. Na cidade de Barueri, a Unika CF fica na Rua da Prata, no Jardim dos Camargos; em Santana de Parnaíba, a OdinCross, na Fazendinha. Só o BlackSheep publica preço: R$ 480 por mês no plano ilimitado da rede."
+resposta: "Em Alphaville, o guia tem três boxes, todos no Alphaville Industrial: Templo SA e BlackSheep, na Alameda Araguaia, 122, e CrossFit Barueri, que apesar do nome fica na Av. Juruá, 307. Na cidade de Barueri, a Unika CF fica na Rua da Prata, no Jardim dos Camargos; em Santana de Parnaíba, há dois de cross training: OdinCross, na Fazendinha, e ForthBox, no Jardim Frediani. Só o BlackSheep publica preço: R$ 480 por mês no plano ilimitado da rede."
 cluster: C
 secao: modalidades
 palavra_chave: crossfit alphaville
@@ -23,8 +23,10 @@ perguntas:
     r: "Entre os boxes com ficha, só o BlackSheep publica tabela: R$ 480 por mês no plano ilimitado, em contrato trimestral ou mais longo, mês teste de R$ 400 para novos alunos, pacote de 10 aulas por R$ 500 e aula avulsa por R$ 75. A tabela é da rede, sem preço específico da unidade de Alphaville. Templo SA, CrossFit Barueri, Unika CF e OdinCross não publicam mensalidade."
   - p: "Onde tem CrossFit em Barueri?"
     r: "Na cidade de Barueri, fora de Alphaville, a Unika CF fica na Rua da Prata, 102, no Jardim dos Camargos. A CrossFit Barueri, apesar do nome, fica em Alphaville, na Av. Juruá, 307."
+  - p: "Tem CrossFit em Santana de Parnaíba?"
+    r: "O guia tem dois boxes de cross training na cidade: a OdinCross, na Fazendinha, e a ForthBox, no mesmo endereço da Forth Academia, na Rua Prof. Edgar de Moraes, 528. As páginas dos dois no Wellhub listam cross training, não a marca CrossFit, e pedem o plano Silver. O treino é parecido, mas os boxes afiliados à marca ficam em Alphaville e Barueri."
   - p: "CrossFit aceita Wellhub e TotalPass?"
-    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, BlackSheep do TP 5, Unika CF do TP 3 e OdinCross do TP 2."
+    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross e ForthBox do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, BlackSheep do TP 5, Unika CF do TP 3 e OdinCross do TP 2."
   - p: "Tem CrossFit no domingo em Alphaville?"
     r: "O Templo SA lista domingo das 9h às 10h30, o BlackSheep das 8h às 10h30 (pelo site da rede) e a Unika CF das 9h às 10h. A CrossFit Barueri não lista domingo."
   - p: "Tem CrossFit infantil em Barueri?"
@@ -39,7 +41,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-19
+atualizado_em: 2026-12-28
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não é coach de CrossFit nem tem relação com os boxes citados; o bloco dele no rodapé é publicidade.
@@ -65,6 +67,8 @@ Os horários vêm dos agregadores e mostram a janela de aulas, não porta aberta
 Na cidade de Barueri, a [Unika CF](/academias/unika-cf-barueri/) fica na Rua da Prata, 102, no Jardim dos Camargos. É o box por trás das buscas por "CrossFit Barueri Rua da Prata". O Wellhub lista CrossFit e CrossFit infantil, com aulas das 6h às 22h nos dias úteis e uma janela curta no sábado e no domingo de manhã.
 
 Em Santana de Parnaíba, a [OdinCross](/academias/odin-cross-fazendinha/), na Fazendinha, é um box de cross training com área infantil e nutricionista entre as comodidades listadas. Entra pelo Silver no Wellhub e pelo TP 2 no TotalPass.
+
+Mais perto do Centro da cidade, a [ForthBox](/academias/forthbox-santana-de-parnaiba/) divide o prédio com a Forth Academia. As turmas de cross training vão das 6h às 8h, das 12h15 às 13h15 e das 16h15 às 20h15 nos dias úteis, com uma no sábado, às 10h15. Também pede o Silver no Wellhub (conferido em 28/12/2026).
 
 ## Quanto custa
 
