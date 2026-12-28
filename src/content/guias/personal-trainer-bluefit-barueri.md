@@ -30,14 +30,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-21
+atualizado_em: 2026-12-28
 perguntas:
   - p: "A Bluefit Barueri aceita Gympass (Wellhub)?"
     r: "Aceita. A unidade da Av. Trindade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês (conferido em 10/12/2026), o mesmo patamar da Bluefit Alphaville."
   - p: "A Bluefit Barueri aceita TotalPass?"
     r: "O guia não encontrou a unidade no TotalPass. Quem tem só TotalPass precisa da matrícula direta ou de outra academia da cidade."
   - p: "Qual o valor da Bluefit Barueri?"
-    r: "Na página oficial da unidade, conferida em 10/12/2026: Plano Gold a R$ 169,90 por mês, com fidelidade de 12 meses, e Premium a R$ 194,90, sem fidelidade. Os dois dão acesso a toda a rede, com matrícula e anuidade grátis e 5 diárias por mês para convidados. A rede avisa que os valores valem para novas matrículas e podem mudar sem aviso."
+    r: "Na página oficial da unidade, conferida em 10/12/2026: Plano Gold a R$ 169,90 por mês, com fidelidade de 12 meses, e Premium a R$ 194,90, sem fidelidade. Os dois dão acesso a toda a rede, com matrícula e anuidade grátis. Só o Gold inclui 5 diárias por mês para convidados. A rede avisa que os valores valem para novas matrículas e podem mudar sem aviso."
   - p: "Qual o horário da Bluefit Barueri?"
     r: "Das 5h à meia-noite de segunda a sexta, das 8h às 16h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial da Bluefit (10/12/2026). O Wellhub ainda mostra o domingo das 10h às 16h; vale o da rede."
   - p: "Posso levar meu personal na Bluefit Barueri?"
@@ -77,7 +77,7 @@ Antes da primeira sessão, vale confirmar na recepção:
 
 ## Planos e quanto separar por mês
 
-A página da unidade mostra dois planos, ambos com acesso a toda a rede, matrícula e anuidade grátis e 5 diárias por mês para convidados:
+A página da unidade mostra dois planos, ambos com acesso a toda a rede, matrícula e anuidade grátis. As 5 diárias por mês para convidados são só do Gold:
 
 | Plano | Preço por mês | Fidelidade |
 |---|---|---|

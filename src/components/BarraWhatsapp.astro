@@ -64,10 +64,19 @@ const cta = ctaDaPagina(Astro.url.pathname, nomes);
       const pilha = h + (consent && !consent.hidden ? consent.offsetHeight + 24 : 0);
       document.documentElement.style.scrollPaddingBottom = pilha > 186 ? `${pilha + 24}px` : '';
     };
+    const descobrirFoco = () => {
+      const foco = document.activeElement;
+      if (barra.hidden || !foco || !foco.matches(':focus-visible') || barra.contains(foco) || consent?.contains(foco)) return;
+      const r = foco.getBoundingClientRect();
+      // Só mexe se o elemento focado está na tela e atrás da barra; a rolagem suave pode ainda estar em curso.
+      if (r.top < innerHeight && r.bottom > barra.getBoundingClientRect().top) foco.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    };
     const atualizar = () => {
       const mostrar = rolou && !fechada && !conviteNaTela && !ferramentaNaTela;
       if (barra.hidden === !mostrar) return;
       barra.hidden = !mostrar; ajustar();
+      // Shift+Tab do topo ao rodapé: a barra aparece depois da rolagem e cobria o link focado.
+      if (mostrar) [0, 400, 900, 1600].forEach((ms) => setTimeout(descobrirFoco, ms));
       if (mostrar && !vista) { vista = true; ev('barra_whatsapp_vista', { ref: barra.querySelector<HTMLElement>('[data-ref]')?.dataset.ref || '' }); }
     };
     const aoRolar = () => { if (window.scrollY < 400) return; rolou = true; window.removeEventListener('scroll', aoRolar); atualizar(); };

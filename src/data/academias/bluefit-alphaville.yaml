@@ -84,15 +84,15 @@ mensalidade:
     condicoes: Sem fidelidade. Acesso só a esta unidade. Primeiro mês a R$ 49,90. Matrícula grátis.
   - nome: Plano Gold
     preco: R$ 169,90/mês
-    condicoes: Fidelidade de 12 meses. Acesso a todas as academias da rede. Primeiro mês promocional, segundo a página. Matrícula grátis.
+    condicoes: Fidelidade de 12 meses. Acesso a todas as academias da rede. Primeiro mês a R$ 9,90, segundo a página. Matrícula grátis.
   - nome: Plano Premium
     preco: R$ 194,90/mês
     condicoes: Sem fidelidade. Acesso a todas as academias da rede. Primeiro mês a R$ 49,90. Matrícula grátis.
   abrangencia: unidade
   fonte: Site oficial da Bluefit (página da unidade)
   url: https://www.bluefit.com.br/academia/alphaville
-  conferido_em: '2026-12-09'
-  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os três planos incluem 5 diárias por mês para convidados, Arena Bike e bioimpedância.'
+  conferido_em: '2026-12-28'
+  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os três planos incluem Arena Bike; as 5 diárias por mês para convidados e a bioimpedância grátis são só do Gold.'
 site: https://www.instagram.com/bluefit.alphaville/
 telefone: (11) 94041-1693
 proveniencia:
@@ -135,7 +135,7 @@ perguntas:
 - p: 'Qual o telefone da Bluefit Alphaville?'
   r: '(11) 94041-1693, segundo a ficha do guia.'
 - p: 'Quanto é a mensalidade da Bluefit?'
-  r: 'Na página da unidade, conferida em 09/12/2026: Plano Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso a toda a rede; Premium a R$ 194,90, sem fidelidade e com acesso a toda a rede. A matrícula está grátis e o primeiro mês tem preço promocional. Os valores podem mudar sem aviso.'
+  r: 'Na página da unidade, conferida em 28/12/2026: Plano Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso a toda a rede; Premium a R$ 194,90, sem fidelidade e com acesso a toda a rede. A matrícula está grátis e o primeiro mês tem preço promocional. Os valores podem mudar sem aviso.'
 - p: 'A Bluefit aceita Gympass (Wellhub)?'
   r: 'Sim. Esta unidade entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês.'
 - p: 'A Bluefit aceita TotalPass?'
@@ -144,14 +144,14 @@ perguntas:
   r: 'Pelas perguntas frequentes do atendimento da rede (conferidas em 10/12/2026), o pedido é feito na recepção da unidade de origem; se não der para ir, pelo formulário Fale Conosco, explicando o motivo. O plano recorrente não para sozinho quando a pessoa deixa de ir: sem o pedido, as mensalidades continuam sendo cobradas. O valor da multa no Plano Gold, que tem fidelidade de 12 meses, não aparece nessa página; confira no contrato.'
 analise:
 - Funciona das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados, segundo o site oficial. O Wellhub mostra horário mais curto, das 5h às 23h nos dias úteis e das 8h às 17h no fim de semana.
-- A página da unidade lista áreas separadas de musculação, pesos livres, cardio e funcional, além de bike e aulas como body pump e zumba. Informa também estacionamento e balança de bioimpedância. O plano mais barato do site é o Blue, a R$ 139,90 por mês sem fidelidade e só nesta unidade; no Wellhub, o acesso começa no Silver+ (R$ 199,99). Os três planos da rede dão 5 diárias por mês para convidados.
+- A página da unidade lista áreas separadas de musculação, pesos livres, cardio e funcional, além de bike e aulas como body pump e zumba. Informa também estacionamento e balança de bioimpedância. O plano mais barato do site é o Blue, a R$ 139,90 por mês sem fidelidade e só nesta unidade; no Wellhub, o acesso começa no Silver+ (R$ 199,99). Só o Gold dá 5 diárias por mês para convidados.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-10'
+atualizado_em: '2026-12-28'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

@@ -357,7 +357,7 @@ test('QA8: botão + da frequência trava no teto (14 por semana, 62 por mês)', 
 test('QA8: página de preços calcula a faixa do Wellhub, separa Gold das que publicam preço e usa a data do TotalPass', () => {
   const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
   assert.ok(!src.includes('R$ 39,99 a R$ 439,99'));
-  assert.ok(src.includes('const gold = semPreco.filter'));
+  assert.ok(src.includes('const planosAltos = ') && src.includes('nomes: semPreco.filter')); // QA30: a pista vai do Gold ao plano mais alto
   assert.ok(src.includes('dataLonga(confTP)'));
   assert.ok(!src.includes('nenhuma academia publica preço abaixo da Smart Fit'));
   assert.ok(/eDestaque\(x\) \? -1 : 1/.test(src) && src.includes('selo-destaque'));
@@ -1175,4 +1175,34 @@ test('QA29: folha do seletor ignora o segundo toque de um toque duplo', () => {
   const s = readFileSync('src/scripts/seletor.ts', 'utf8');
   assert.match(s, /if \(Date\.now\(\) < abertaEm \+ 400\) \{ e\.stopPropagation\(\); e\.preventDefault\(\); \} \}, true\)/);
   assert.match(s, /abertaEm = Date\.now\(\);\s*d\.showModal\(\)/);
+});
+test('QA30: Bluefit dá diárias para convidados só no Gold (item riscado no Blue e no Premium no site)', () => {
+  for (const f of ['bluefit-alphaville', 'bluefit-barueri', 'bluefit-tambore']) {
+    const y = readFileSync(`src/data/academias/${f}.yaml`, 'utf8') + readFileSync(`src/content/guias/personal-trainer-${f}.md`, 'utf8');
+    assert.doesNotMatch(y, /(Os (dois|três) planos (da rede )?(incluem|dão)[^.;]*5 diárias|Gold e Premium incluem 5 diárias|gr[áa]tis e 5 diárias)/, f);
+    assert.match(y, /[Ss]ó (o Gold|do Gold)/, f);
+  }
+  assert.match(readFileSync('src/pages/academias/smart-fit-barueri.astro', 'utf8'), /O plano Fit não inclui o convite/);
+});
+test('QA30: primeiro mês da Bluefit Alphaville no Gold entra com o valor do site', () => {
+  const y = readFileSync('src/data/academias/bluefit-alphaville.yaml', 'utf8');
+  const cond = y.match(/nome: Plano Gold\n\s+preco: (.*)\n\s+condicoes: (.*)/)!;
+  const [p] = planosMensais([{ nome: 'Plano Gold', preco: cond[1], condicoes: cond[2] }]);
+  assert.match(cond[2], /Primeiro mês a R\$ 9,90/);
+  assert.ok(p);
+});
+test('QA30: página de preços não cita tabela que virou lista nem diz que toda unidade única é mais barata', () => {
+  const s = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.doesNotMatch(s, /está na tabela|tabela acima|Planos de uma unidade só são mais baratos|não há valores diretos para comparar/);
+  assert.match(s, /empateFitBlack/);
+});
+test('QA30: barra do WhatsApp não cobre o link focado ao aparecer', () => {
+  assert.match(readFileSync('src/components/BarraWhatsapp.astro', 'utf8'), /foco\.scrollIntoView\(\{ block: 'nearest', behavior: 'instant' \}\)/);
+});
+test('QA30: preços aguenta parâmetro e âncora inválidos e a pista do Wellhub vai até o plano mais alto', () => {
+  const s = readFileSync('src/pages/academias/precos.astro', 'utf8');
+  assert.match(s, /Object\.hasOwn\(FAIXAS, /);
+  assert.match(s, /try \{ id = decodeURIComponent/);
+  assert.doesNotMatch(s, /\['Gold', 'Gold\+'\]\.includes/);
+  assert.match(s, /ordemWh\.slice\(ordemWh\.indexOf\('Gold'\)\)/);
 });

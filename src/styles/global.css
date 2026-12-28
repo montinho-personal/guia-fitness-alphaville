@@ -72,6 +72,9 @@ nav.principal .nav-destaque a::before{content:'';display:inline-block;width:8px;
 .tags li,.tag{font-family:var(--display);font-size:13px;font-weight:600;background:var(--musgo);border-radius:99px;padding:3px 10px;line-height:1.5}
 .tags li.forte,.tag.forte{background:var(--tinta);color:var(--papel)}
 
+/* palavra longa quebra em vez de alargar a página (texto a 200%) */
+h1,h2,h3{overflow-wrap:break-word}
+
 /* cabeçalho de página */
 .cab-pag{padding:26px 0 34px}
 .cab-pag h1{font-size:clamp(36px,8vw,64px);font-weight:800;letter-spacing:-.04em;line-height:.98;max-width:16em}
