@@ -22,8 +22,8 @@ achados e o que foi corrigido.
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026, 26/12/2026 |
 | 12 | Comparador de academias | `/ferramentas/comparador/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 12/12/2026, 19/12/2026, 27/12/2026 |
 | 13 | Checklist de visita | `/ferramentas/checklist/` | `tests/qa-ferramentas.test.ts` | 05/12/2026, 12/12/2026, 20/12/2026, 27/12/2026 |
-| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026 |
-| 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15, QA23) | 06/12/2026, 13/12/2026, 21/12/2026 |
+| 14 | Academia perto de... (shoppings e estações) | `/academias/perto-de/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 05/12/2026, 13/12/2026, 20/12/2026, 28/12/2026 |
+| 15 | Preços das academias | `/academias/precos/` | `src/lib/precos.ts`, `tests/qa-ferramentas.test.ts` (QA8, QA15, QA23) | 06/12/2026, 13/12/2026, 21/12/2026, 28/12/2026 |
 
 ## Registro das rodadas
 
@@ -809,3 +809,27 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Prosa: "as academias que aparecem primeiro no mapa do Google para Alphaville" (comparador) vem de uma busca de 16/11, sem data no texto; "lotada às 19h, com metade dos professores" (checklist) é ilustrativo.
 - Melhorias, não erros: horas por semana arredondadas (9,5 h vira 10); "Cabem no mesmo plano?" num trio leva só as duas primeiras; "só as diferenças" não vai para a URL; `utm_*` some da URL; checklist com armazenamento bloqueado perde as marcações sem avisar; impressão do checklist leva "Marque no celular…".
 - Com texto a 200%, o comparador ganha rolagem lateral (455 em 412) e a pilha aviso + barra cobre cerca de 60% da tela em 320 px.
+
+### Rodada 30 — 28/12/2026: academia perto de... (shoppings e estações) e preços das academias
+
+**Funcional (Playwright, build local):** 130 fichas recalculadas contra as duas páginas (62 linhas e 9 contagens da perto-de; 14 com preço e 116 sem na de preços): 0 diferenças; 12 combinações de filtros por clique e por URL, 31 termos na busca, 9 âncoras em 390 e 1280 px, FAQ igual ao JSON-LD, 162 páginas internas (todas 200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado e 320 px):** axe em 60 execuções, 0 violações; sem rolagem lateral; Tab e Shift+Tab pela página inteira; espaçamento 1.4.12 e texto a 200%.
+**Cálculos e fontes:** 1.170 distâncias refeitas em Python e 6 casos no limite do raio por outro método; preços conferidos em 28/12 nos sites da Panobianco, das 6 Smart Fit, das 3 Bluefit, da NitroGym, da BlackSheep e da On Force; planos do Wellhub (10) e do TotalPass (11).
+
+**Corrigido** (testes QA30 em `tests/qa-ferramentas.test.ts`):
+- Bluefit: as 5 diárias por mês para convidados são só do plano Gold; no Blue e no Premium o item aparece riscado no site, e a leitura por texto puro não mostrava isso. Em Alphaville, a bioimpedância grátis também é só do Gold. Três fichas e três guias corrigidos.
+- Smart Fit em Barueri: a pergunta publicada de manhã dizia que o convite de amigos estava "nos planos"; ele é só do Black (no Fit e no outro cartão o item vem marcado como não incluído). Lição: em página de planos, conferir o visual do item, não só o texto.
+- Bluefit Alphaville: 1º mês do Gold passa de "promocional" para R$ 9,90, como no site (entra na calculadora de custo).
+- Preços: a pergunta de jiu-jitsu e luta dizia que não há valores para comparar, com a On Force na mesma resposta; agora cita R$ 99,90 por modalidade mais matrícula de R$ 25.
+- Preços: "planos de uma unidade só são mais baratos" era falso em duas Smart Fit (Fit e Black a R$ 139,90 na promoção); o empate agora sai das fichas.
+- Preços: a pista do Wellhub na pergunta da mais cara parava no Gold+ e misturava casas de fora; agora vai até o plano mais alto, só com Alphaville e Tamboré, uma linha por plano.
+- Preços: o piso de R$ 99,90 é de uma modalidade só; a resposta direta e as perguntas passaram a avisar.
+- Preços: textos que citavam uma tabela que virou lista; `?faixa=__proto__` e `#100%` quebravam o script; filtro sem resultado deixava um traço vazio e contagem confusa; academia sem agregador na ficha agora diz isso; preço desce para a linha de baixo com texto grande; `role="list"` para o VoiceOver.
+- Geral: Shift+Tab do topo ao rodapé deixava "Preferências de cookies" atrás da barra do WhatsApp (WCAG 2.4.11); títulos com palavra longa quebram em vez de alargar a página (texto a 200%).
+
+**Reteste:** 260 testes; navegador nos 3 aparelhos e no desktop, 3 vezes: axe 0, foco visível, sem rolagem lateral, sem erro de JavaScript com endereço inválido.
+
+**Pendente:**
+- Decisão do Renato: Ironberg R$ 399 × R$ 399,99 (a pergunta da Ironberg diz "a tabela vale para todas as unidades" e inclui o Mensal, que veio do site da unidade).
+- Bluefit Barueri, Gold: o site mostra a etiqueta "1º mês grátis" ao lado de "R$ 169,90"; a mesma etiqueta aparece em unidades que cobram o 1º mês. Mantido "promocional" até a rede confirmar.
+- Menores: a busca das academias sem preço não avisa quando a academia está na lista com preço, e perde o termo ao voltar; plano Starter+ do Wellhub (R$ 58,99) ainda não está em `planos-agregadores.json`; os 9 links "Ir para" ocupam cerca de 410 px no celular; desktop com fonte dobrada por script tem rolagem lateral (não testado com o zoom do navegador).

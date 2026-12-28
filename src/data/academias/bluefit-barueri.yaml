@@ -82,7 +82,7 @@ mensalidade:
   fonte: Site oficial da Bluefit (página da unidade)
   url: https://www.bluefit.com.br/unidade/barueri
   conferido_em: '2026-12-10'
-  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Os dois planos incluem 5 diárias por mês para convidados. Diferente da unidade de Alphaville, a de Barueri não mostra o Plano Blue (só a unidade).'
+  aviso: 'A página informa que os valores valem para novas matrículas, podem variar conforme plano e unidade e mudar sem aviso prévio. Só o Gold inclui 5 diárias por mês para convidados. Diferente da unidade de Alphaville, a de Barueri não mostra o Plano Blue (só a unidade).'
 site: https://www.instagram.com/bluefitbarueri/
 proveniencia:
 - campos:
@@ -127,7 +127,7 @@ perguntas:
 - p: 'A Bluefit aceita TotalPass?'
   r: 'O guia não encontrou esta unidade no TotalPass.'
 - p: 'A Bluefit Barueri tem diária?'
-  r: 'A página da unidade, conferida em 10/12/2026, não mostra diária avulsa. O que ela informa é que os planos Gold e Premium incluem 5 diárias por mês para convidados de quem é aluno, válidas só no mês e não cumulativas. Para opções de diária e aula experimental na região, veja a ferramenta do guia.'
+  r: 'A página da unidade, conferida em 28/12/2026, não mostra diária avulsa. O que ela informa é que o plano Gold inclui 5 diárias por mês para convidados de quem é aluno, válidas só no mês e não cumulativas. Para opções de diária e aula experimental na região, veja a ferramenta do guia.'
 - p: 'Como cancelar a mensalidade da Bluefit?'
   r: 'Pelas perguntas frequentes do atendimento da rede (conferidas em 10/12/2026), o pedido é feito na recepção da unidade de origem; se não der para ir, pelo formulário Fale Conosco, explicando o motivo. O plano recorrente não para sozinho quando a pessoa deixa de ir: sem o pedido, as mensalidades continuam sendo cobradas. O valor da multa no Plano Gold, que tem fidelidade de 12 meses, não aparece nessa página; confira no contrato.'
 analise:
@@ -139,7 +139,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-10'
+atualizado_em: '2026-12-28'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

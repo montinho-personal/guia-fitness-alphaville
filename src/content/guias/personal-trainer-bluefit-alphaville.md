@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-28
 perguntas:
   - p: "A Bluefit Alphaville aceita Gympass (Wellhub)?"
     r: "Aceita. A unidade da Alameda Amazonas entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês (conferido em 09/12/2026). É um plano acima do que pede a Bluefit Tamboré, que entra pelo Silver."
@@ -85,7 +85,7 @@ A unidade passou a mostrar os planos na página oficial. Na conferência de 09/1
 | Gold | R$ 169,90 | 12 meses | Todas as academias da rede |
 | Premium | R$ 194,90 | Sem fidelidade | Todas as academias da rede |
 
-A matrícula está grátis e o primeiro mês tem preço promocional. Os três planos incluem bioimpedância, Arena Bike e 5 diárias por mês para convidados. A rede avisa que os valores valem para novas matrículas e podem mudar sem aviso.
+A matrícula está grátis e o primeiro mês tem preço promocional. Os três planos incluem a Arena Bike. As 5 diárias por mês para convidados e a bioimpedância grátis são só do Gold. A rede avisa que os valores valem para novas matrículas e podem mudar sem aviso.
 
 Pelo Wellhub, a unidade pede no mínimo o Silver+ (R$ 199,99 por mês). Para quem só vai treinar nesta Bluefit, o Blue sai mais barato; o Wellhub compensa quando a empresa paga parte do plano ou quando você usa outras academias. A Bluefit Alphaville não aparece no TotalPass. Compare as outras academias em [quanto custa academia](/academias/precos/).
 

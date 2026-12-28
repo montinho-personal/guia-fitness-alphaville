@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-11
+atualizado_em: 2026-12-28
 perguntas:
   - p: "Qual o horário da Bluefit Tamboré?"
     r: "Das 5h às 23h de segunda a sexta, das 8h às 17h no sábado e das 8h às 14h no domingo e nos feriados, segundo a página da unidade no site da Bluefit (11/12/2026). O guia mostrava antes fechamento às 23h59 nos dias úteis; a rede e o Wellhub indicam 23h."
@@ -39,7 +39,7 @@ perguntas:
   - p: "Qual o valor da Bluefit Tamboré?"
     r: "Na página oficial, conferida em 11/12/2026: Plano Blue a R$ 129,90 por mês, sem fidelidade e só para esta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso à rede; Premium a R$ 194,90, sem fidelidade e com acesso à rede. Os três têm matrícula grátis e preço promocional no primeiro mês, e a rede avisa que os valores podem mudar sem aviso."
   - p: "A Bluefit Tamboré tem diária?"
-    r: "A página da unidade não mostra diária avulsa para quem não é aluno. O que existe são 5 diárias por mês para convidados de quem tem plano, válidas só no mês."
+    r: "A página da unidade não mostra diária avulsa para quem não é aluno. O que existe são 5 diárias por mês para convidados de quem tem o plano Gold, válidas só no mês."
   - p: "A Bluefit Tamboré aceita Gympass (Wellhub) ou TotalPass?"
     r: "Aceita Wellhub a partir do plano Silver, de R$ 149,99 por mês (conferido em 11/12/2026). O guia não encontrou a unidade no TotalPass."
   - p: "Posso levar meu personal na Bluefit Tamboré?"
@@ -75,7 +75,7 @@ A Bluefit responde no próprio atendimento que o aluno pode levar o seu personal
 
 ## Planos: o Blue mais barato da rede na região
 
-Até novembro, esta unidade não mostrava preço e o guia só tinha o do Wellhub. Agora a página traz três planos, todos com matrícula grátis e 5 diárias por mês para convidados:
+Até novembro, esta unidade não mostrava preço e o guia só tinha o do Wellhub. Agora a página traz três planos, todos com matrícula grátis. As 5 diárias por mês para convidados são só do Gold:
 
 | Plano | Preço por mês | Fidelidade | Onde vale |
 |---|---|---|---|
