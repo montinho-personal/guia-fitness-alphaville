@@ -1,0 +1,108 @@
+nome: ForthBox
+regiao: santana-de-parnaiba
+bairro: Jardim Frediani
+tipo: box
+resumo: 'Box de cross training no mesmo endereço da Forth Academia, em Santana de Parnaíba, com turmas de manhã, no almoço e à noite; Silver no Wellhub.'
+endereco: 'R. Prof. Edgar de Moraes, 528 - Jardim Frediani, Santana de Parnaíba - SP, 06502-165'
+geo:
+  lat: -23.4426116
+  lng: -46.9245244
+horario:
+  seg:
+  - 06:00-08:00
+  - 12:15-13:15
+  - 16:15-20:15
+  ter:
+  - 06:00-08:00
+  - 12:15-13:15
+  - 16:15-20:15
+  qua:
+  - 06:00-08:00
+  - 12:15-13:15
+  - 16:15-20:15
+  qui:
+  - 06:00-08:00
+  - 12:15-13:15
+  - 16:15-20:15
+  sex:
+  - 06:00-08:00
+  - 12:15-13:15
+  - 16:15-20:15
+  sab:
+  - 10:15-11:15
+  dom: []
+horario_status:
+  dom: fechado
+modalidades:
+- cross-training
+atividades_listadas:
+- Cross training
+- Fisiculturismo
+- Musculação
+comodidades:
+- Área de alongamento
+- Área de cardio
+- Área de musculação
+- Área de pesos livres
+- Área de treino funcional
+- Armários
+- Banheiro acessível
+- Bebedouro
+- Cafeteria
+- Chuveiro
+- Estacionamento
+- Estacionamento acessível
+- Secador de cabelo
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Cross training", "Fisiculturismo", "Musculação"]
+  musculacao: false
+  condicoes: ["Não é necessário agendamento para participar das atividades, segundo o Wellhub."]
+  conferido_em: '2026-12-28'
+  plano_minimo: Silver
+  preco_plano: R$ 149,99
+  url: https://wellhub.com/pt-br/search/partners/forth/
+mensalidade: null
+site: https://www.instagram.com/forthboxoficial/
+telefone: (11) 4154-4028
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página do box no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/forth/
+  conferido_em: '2026-12-28'
+  nivel: fonte-publica
+divergencias:
+- 'Divide endereço e telefone com a Forth Academia, que tem página própria no Wellhub, pelo Basic+, e horário corrido. O guia trata como dois serviços no mesmo prédio.'
+- 'Musculação: a página do box lista musculação e fisiculturismo, mas só em faixas de uma hora. O guia conta o lugar como box; a musculação livre é a da Forth Academia.'
+- 'Horário: o Wellhub lista faixas de aula de uma hora; a ficha junta as faixas seguidas. Fora delas, não há aula listada.'
+pendencias:
+- Mensalidade direta
+- TotalPass
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a ForthBox?
+  r: 'Na Rua Prof. Edgar de Moraes, 528, no mesmo endereço da Forth Academia, em Santana de Parnaíba. O Wellhub dá o bairro como Jardim Frediani, e a página da academia, como Jardim São Luís.'
+- p: Qual o horário das aulas da ForthBox?
+  r: 'De segunda a sexta, das 6h às 8h, das 12h15 às 13h15 e das 16h15 às 20h15; no sábado, das 10h15 às 11h15. Não há aula no domingo, segundo o Wellhub (28/12/2026).'
+- p: A ForthBox aceita Wellhub?
+  r: 'Aceita, a partir do plano Silver (R$ 149,99 por mês, conferido em 28/12/2026). A Forth Academia, no mesmo prédio, pede um plano menor, o Basic+ (R$ 99,99).'
+analise:
+- 'É o cross training da Forth, com nome, página no Wellhub e perfil próprios. As turmas têm uma hora e se concentram no começo da manhã, no almoço e a partir das 16h15.'
+- 'Quem só quer musculação paga menos no Wellhub pela página da academia: Basic+ no lugar do Silver.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-28'
+atualizado_em: '2026-12-28'

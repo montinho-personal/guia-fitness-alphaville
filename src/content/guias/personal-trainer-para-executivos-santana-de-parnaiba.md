@@ -20,7 +20,7 @@ perguntas:
   - p: "Quanto custa um personal trainer em Santana de Parnaíba?"
     r: "Varia com a frequência, o local e a experiência do profissional, e o guia não tem amostra de preços praticados na cidade para publicar uma média. A calculadora de preço de personal mostra faixas de referência por aula e por mês. Se o treino for em academia, some a mensalidade ou o plano do Wellhub ou do TotalPass."
   - p: "Tem academia 24 horas em Santana de Parnaíba?"
-    r: "Nenhum dos 16 lugares de treino da cidade com ficha no guia (academias, estúdios e arenas) funciona 24 horas. As que vão mais longe nos dias úteis são a Mattos Fitness, na Fazendinha, das 4h às 22h, e a Forth, no Jardim São Luís, das 5h à meia-noite. Para madrugada, as opções com ficha ficam do lado de Barueri, em Alphaville: Ironberg e Gaviões 24h."
+    r: "Nenhum dos lugares de treino da cidade com ficha no guia (academias, estúdios e arenas) funciona 24 horas. As que vão mais longe nos dias úteis são a Mattos Fitness, na Fazendinha, das 4h às 22h, e a Forth, no Jardim São Luís, das 5h à meia-noite. Para madrugada, as opções com ficha ficam do lado de Barueri, em Alphaville: Ironberg e Gaviões 24h."
   - p: "Qual academia de Santana de Parnaíba abre no domingo?"
     r: "Entre as fichas do guia, a Allp Fit, na Fazendinha, abre das 8h às 14h, e a Fábrica Premium, na Estrada da Bela Vista, também das 8h às 14h. A Ravenna Beach Tennis, nas Colinas da Anhanguera, abre das 8h às 18h, mas é arena de areia, não academia de musculação."
   - p: "Tem academia no Centro Empresarial Tamboré?"

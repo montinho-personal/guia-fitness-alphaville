@@ -27,10 +27,11 @@ modalidades:
 - pilates
 - hiit
 atividades_listadas:
+- Musculação
 - Fisiculturismo
-- HIIT funcional
+- HIIT
 - Mat Pilates
-- Power Step
+- Step HIIT
 comodidades:
 - Área de cardio
 - Área de musculação
@@ -51,11 +52,10 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Fisiculturismo", "HIIT funcional", "Mat Pilates", "Power Step"]
-  # "Fisiculturismo" no Wellhub conta como musculação (decisão do Renato, 27/11/2026).
+  atividades: ["Fisiculturismo", "Mat Pilates", "Musculação", "Step HIIT", "HIIT"]
   musculacao: true
   condicoes: ["Reserva ou agendamento necessário, segundo o Wellhub."]
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-28'
   plano_minimo: Basic+
   preco_plano: R$ 99,99
   url: https://wellhub.com/pt-br/search/partners/forth-academia-jardim-sao-luis/
@@ -72,14 +72,22 @@ proveniencia:
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/forth-academia-jardim-sao-luis/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-28'
   nivel: fonte-publica
 divergencias:
-- 'O Wellhub tem duas páginas da Forth no mesmo endereço: esta, pelo Basic+, e outra (wellhub.com/pt-br/search/partners/forth/), com bairro Jardim Frediani, que pede o Silver e lista cross training. Conferido em 08/12/2026.'
+- 'O Wellhub tem duas páginas no mesmo endereço: esta, da academia, pelo Basic+, e a da ForthBox, de cross training, pelo Silver, que tem ficha própria no guia (28/12/2026).'
+- 'Horário: o Wellhub dá fechamento às 23h59 nos dias úteis. A descrição do perfil da academia no Instagram, como aparece no resultado do Google em 28/12/2026, diz "Seg a sex 5h–23h". O guia mantém o Wellhub até confirmar com a academia.'
 pendencias:
-- Mensalidade direta da academia
+- Mensalidade direta da academia (a página de venda de planos não abre na rede do guia)
+- Horário de fechamento nos dias úteis (23h ou 23h59)
+- Regras para personal trainer externo
+perguntas:
+- p: Qual o horário da Forth Academia?
+  r: 'Pelo Wellhub, das 5h às 23h59 de segunda a sexta e das 9h às 15h no sábado; domingo fechado. O perfil da academia fala em fechamento às 23h. Se você treina no fim da noite, confirme pelo (11) 4154-4028.'
+- p: A Forth Academia aceita Wellhub?
+  r: 'Aceita, a partir do Basic+ (R$ 99,99 por mês, conferido em 28/12/2026), com agendamento. O cross training da ForthBox, no mesmo endereço, pede o Silver (R$ 149,99).'
 analise:
-- Funciona das 5h às 23h59 de segunda a sexta, o fechamento mais tardio entre as academias de Santana de Parnaíba reunidas aqui. No sábado abre das 9h às 15h. Não há horário listado para domingo.
+- Funciona das 5h às 23h59 de segunda a sexta, o fechamento mais tardio entre as academias de Santana de Parnaíba reunidas aqui. No sábado abre das 9h às 15h. No domingo, não abre. O perfil da academia fala em fechamento às 23h; confirme se você treina no fim da noite.
 - A página lista áreas de musculação, pesos livres, cardio e funcional, além de cafeteria, loja e estacionamento. No Wellhub, o acesso começa no plano Basic+.
 status: publicado
 status_fatos: fonte-publica-conferida
@@ -87,4 +95,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-08'
+atualizado_em: '2026-12-28'
