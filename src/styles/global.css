@@ -344,6 +344,7 @@ article.prosa>table tbody tr:last-child td{border-bottom:0}
 .convite .convite-t{font:800 22px/1.2 var(--display);letter-spacing:-.02em;margin:0}
 .convite .convite-x{margin:0;font-size:16px;line-height:1.5}
 .convite-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:10px;background:#25D366;color:#0B2A17;font:700 17px/1.25 var(--display);text-decoration:none;text-align:center}
+.convite-btn svg{flex:none}
 .convite-btn:hover{background:#1fbd5a}
 .convite-btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 .convite .convite-nota{margin:0;font-size:13.5px;color:var(--cinza)}

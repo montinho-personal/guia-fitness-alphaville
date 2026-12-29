@@ -9,8 +9,8 @@ achados e o que foi corrigido.
 
 | # | Ferramenta | URL | Lógica e testes | Última rodada |
 |---|---|---|---|---|
-| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026 |
-| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026 |
+| 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026, 29/12/2026 |
+| 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026, 29/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
@@ -833,3 +833,29 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - **Resolvido em 29/12/2026 (Renato: usar o site deles):** Global Anual R$ 399,99, Global Mensal R$ 599,99, matrícula de R$ 120 vista na contratação, sem plano de 6 meses, 3 horas de estacionamento grátis. Era: Ironberg R$ 399 × R$ 399,99 (a pergunta da Ironberg diz "a tabela vale para todas as unidades" e inclui o Mensal, que veio do site da unidade).
 - Bluefit Barueri, Gold: o site mostra a etiqueta "1º mês grátis" ao lado de "R$ 169,90"; a mesma etiqueta aparece em unidades que cobram o 1º mês. Mantido "promocional" até a rede confirmar.
 - Menores: a busca das academias sem preço não avisa quando a academia está na lista com preço, e perde o termo ao voltar; plano Starter+ do Wellhub (R$ 58,99) ainda não está em `planos-agregadores.json`; os 9 links "Ir para" ocupam cerca de 410 px no celular; desktop com fonte dobrada por script tem rolagem lateral (não testado com o zoom do navegador).
+
+### Rodada 31 — 29/12/2026: calculadora de custo e calculadora de preço de personal
+
+**Funcional (Playwright, build local):** custo: 130 fichas e 32 planos contra conta independente (409 verificações) e 68 cenários aleatórios contra uma segunda conta, 0 diferenças; limites, busca, comparação, URL inválida ou injetada, localStorage corrompido. Preço: as 100 combinações por clique e por URL (1.504 verificações), 0 falhas. 51 links internos (200).
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado, 320 px, 640×400):** 64 estados, axe 0; cerca de 1.700 focos de teclado.
+**Cálculos e fontes:** 13 casos de custo e 8 de personal à mão, todos iguais; os planos das 14 fichas com preço conferidos nos sites oficiais em 29/12 e 17 páginas do Wellhub e do TotalPass; faixas do Personal por Perto idênticas.
+
+**Corrigido** (testes QA31):
+- Custo: o modo Wellhub/TotalPass ficava preso ao trocar o tipo de local (a Ironberg, sem Wellhub, aparecia como "Acesso pelo wellhub" com a mensalidade direta no campo do benefício).
+- Custo: "Aulas com personal" escondido travava o resultado depois de trocar a taxa por aula para "Não" (R$ 1.100,00 virava "R$ 1.100,00 + ?"). Regra única em `pedeAulas()` de `src/lib/custo.ts`.
+- Custo: a busca cortava em 8 e anunciava 8; agora "Mostrando 8 de 70".
+- Custo: recarregar punha personal ou benefício em opções que não tinham e perdia o plano escolhido. A URL agora guarda em qual opção (`personal=a`, `ben=a`) e o plano (`pa`, `pb`, `pc`); links antigos (`personal=1`) seguem valendo; a mesma academia pode aparecer duas vezes com planos diferentes. Resolve a pendência "plano se perde ao recarregar" da rodada 23.
+- Custo: a data ao lado do preço é a da conferência da mensalidade, não a da proveniência (pendência da rodada 23; 11 de 14 saíam com data errada).
+- Custo: a pergunta da Smart Fit dizia que algumas unidades cobram adesão (nenhuma das 6) e que todo plano tem versão sem fidelidade (só o Fit); a On Force faltava na lista por tipo; o piso de R$ 99,90 agora diz que é de uma modalidade; saiu "outras não aceitam personal externo", sem base nas fichas; no condomínio sumiu o título vazio "Como você paga o acesso?".
+- Custo, visual: a 320 px o "Por treino" e o preço da lista de academias eram cortados; o total parcial saía com 12 px.
+- Geral: com o aviso de cookies aberto, "Preferências de cookies" recebia o foco escondida (WCAG 2.4.11); o ícone do WhatsApp encolhia nos botões.
+- Bluefit Alphaville: o site da rede mudou o horário para 5h às 23h (dias úteis) e 8h às 17h (sábado, domingo e feriados), igual ao Wellhub. Ficha, 6 artigos e SkyFit ou Bluefit atualizados.
+- SkyFit ou Bluefit e Panobianco, Bluefit ou Gaviões diziam que a Bluefit não publica mensalidade; ela publica.
+
+**Reteste:** testes, axe 0 nos 40 estados do custo, os 10 cenários corrigidos no navegador e a conta independente dos planos.
+
+**Pendente:**
+- Descrição do artigo de personal na Bluefit Alphaville cita "horários até 23h59": proposta enviada ao Renato.
+- Ironberg: a tela de contratação (matrícula de R$ 120) caiu no bloqueio de segurança do site hoje; vale a conferência anterior de 29/12.
+- BlackSheep: o site vende o "Blacksheep Fit", R$ 1.500 por mês com personal 3 vezes por semana, fora da ficha: conferir e incluir.
+- Menores: validação no meio da digitação; valor reaproveitado ao trocar o modo; impressão sem estilo próprio; "Somar com a mensalidade da academia" (preço) com pouco contraste de botão.

@@ -16,7 +16,7 @@ import { distKm, distTexto } from '../../lib/caminho';
 
 // Comparativo de três redes pedido pelas buscas "panobianco ou bluefit", "panobianco ou gavioes" e "academia gavioes ou panobianco"
 // (SerpApi, 20/11/2026; docs/pesquisa/serp/panobianco-bluefit-ou-gavioes-2026-11-20.json). Uma página só, em vez de dois comparativos finos.
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-12-16') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-12-29') };
 const todas = await __academias();
 const pb = todas.find((a) => a.id === 'panobianco-barueri-centro')!;
 const pc = todas.find((a) => a.id === 'panobianco-capitao-francisco')!;
@@ -48,7 +48,7 @@ const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Panobianco, Bluefit ou Gaviões em Barueri e Alphaville';
 const descricao = 'Panobianco, Bluefit ou Gaviões: preço, horário, aulas, Wellhub e TotalPass das unidades de Barueri e Alphaville lado a lado, e qual combina com a sua rotina.';
 const perguntas = [
-  { p: 'Qual é melhor, Panobianco ou Bluefit?', r: `Em Barueri, a Panobianco do Centro é a única das duas que publica preço: ${planos.map((x) => `${x.nome} a ${x.preco}`).join(' e ')}, valores da rede. Também entra mais barato no Wellhub, pelo ${wpb.plano_minimo}. A Bluefit do Bethaville fica aberta até a meia-noite também na sexta e tem jiu-jítsu e muay thai na grade. As duas ficam a ${d(pb, bf)} uma da outra, em linha reta.` },
+  { p: 'Qual é melhor, Panobianco ou Bluefit?', r: `Em Barueri, a Panobianco do Centro sai mais barata: ${planos.map((x) => `${x.nome} a ${x.preco}`).join(' e ')}, valores da rede. A Bluefit do Bethaville publica ${bf.data.mensalidade!.planos.map((x) => `${x.nome} a ${x.preco}`).join(' e ')}. A Panobianco também entra mais barato no Wellhub, pelo ${wpb.plano_minimo}. A Bluefit do Bethaville fica aberta até a meia-noite também na sexta e tem jiu-jítsu e muay thai na grade. As duas ficam a ${d(pb, bf)} uma da outra, em linha reta.` },
   { p: 'Qual é melhor, Panobianco ou Gaviões?', r: `Depende de onde e quando você treina. A Gaviões fica em Alphaville, na Av. Juruá, e funciona 24 horas de segunda a sábado; a Panobianco mais próxima fica no centro de Barueri, a ${d(pb, gv)} em linha reta, e fecha à meia-noite. A Panobianco publica o preço e entra pelo ${wpb.plano_minimo} no Wellhub; a Gaviões não publica mensalidade e pede o ${wgv.plano_minimo} no Wellhub ou o ${tgv.plano_minimo} no TotalPass.` },
   { p: 'Quanto custa a Panobianco em Barueri?', r: `O site da rede anuncia ${planos.map((x) => `${x.nome} a ${x.preco} (${x.condicoes.split('.')[0].toLowerCase()})`).join(' e ')}. São preços da rede: confirme na unidade se valem para Barueri.` },
   { p: 'A Panobianco aceita Wellhub e TotalPass?', r: `As duas unidades de Barueri aparecem no Wellhub a partir do ${wpb.plano_minimo} (${wpb.preco_plano}). No catálogo do TotalPass conferido pelo guia, elas não aparecem.` },
@@ -71,7 +71,7 @@ const ferramentas = ferramentasPara({ tipo: 'comparativo', academias: [{ id: pb.
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Se você quer saber o preço antes de ir, a Panobianco é a única das três que publica: a rede anuncia planos a partir de {planos[0]?.preco}, e no Wellhub entra pelo {wpb.plano_minimo}, o mais barato das três. Se você treina tarde ou de madrugada, a Gaviões de Alphaville funciona 24 horas de segunda a sábado e é a única com TotalPass. A Bluefit de Barueri fica no meio: aberta até a meia-noite todos os dias úteis, com jiu-jítsu e muay thai, e regra publicada para quem leva o próprio personal.</p>
+      <p>Se você quer saber o preço antes de ir, a Panobianco e a Bluefit publicam, e a Gaviões não. A Panobianco é a mais barata: a rede anuncia planos a partir de {planos[0]?.preco}, contra {bf.data.mensalidade!.planos[0].preco} na Bluefit, e no Wellhub entra pelo {wpb.plano_minimo}, o mais barato das três. Se você treina tarde ou de madrugada, a Gaviões de Alphaville funciona 24 horas de segunda a sábado e é a única com TotalPass. A Bluefit de Barueri fica no meio: aberta até a meia-noite todos os dias úteis, com jiu-jítsu e muay thai, e regra publicada para quem leva o próprio personal.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -85,7 +85,7 @@ const ferramentas = ferramentasPara({ tipo: 'comparativo', academias: [{ id: pb.
 
     <div class="prosa">
       <h2>Preço: só a Panobianco publica</h2>
-      <p>O site da Panobianco anuncia {planos.map((x) => `o ${x.nome} a ${x.preco}`).join(' e ')}. {planos.map((x) => `${x.nome}: ${x.condicoes}`).join(' ')} São preços da rede; a ficha do guia ainda confere se a unidade de Barueri pratica os mesmos valores. A Bluefit e a Gaviões não publicam a mensalidade das unidades da região: peça o valor na recepção e pergunte sobre matrícula, anuidade e fidelidade.</p>
+      <p>O site da Panobianco anuncia {planos.map((x) => `o ${x.nome} a ${x.preco}`).join(' e ')}. {planos.map((x) => `${x.nome}: ${x.condicoes}`).join(' ')} São preços da rede; a ficha do guia ainda confere se a unidade de Barueri pratica os mesmos valores. A Bluefit Barueri publica, na página da unidade, {bf.data.mensalidade!.planos.map((x) => `o ${x.nome} a ${x.preco}`).join(' e ')}. {bf.data.mensalidade!.planos.map((x) => `${x.nome}: ${x.condicoes}`).join(' ')} A Gaviões não publica a mensalidade: peça o valor na recepção e pergunte sobre matrícula, anuidade e fidelidade.</p>
       <p>Pelos agregadores, a ordem fica clara. A Panobianco entra no Wellhub pelo {wpb.plano_minimo}, de {wpb.preco_plano} por mês. A Bluefit Barueri e a Gaviões pedem o {wbf.plano_minimo}, de {wbf.preco_plano}. No TotalPass, só a Gaviões aparece, a partir do {tgv.plano_minimo}, de {tgv.preco_plano}. Os valores de cada plano estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Horário: a Gaviões não fecha</h2>

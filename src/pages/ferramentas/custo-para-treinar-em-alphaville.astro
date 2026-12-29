@@ -19,7 +19,7 @@ const lista = todas.map((a) => {
     id: a.id, nome: a.data.nome, destaque: !!a.data.montinho_atende, rede: a.data.rede ?? null, bairro: a.data.bairro, regiaoNome: REGIOES[a.data.regiao].nome, url: urlAcademia(a),
     planos: m ? planosMensais(m.planos as { nome: string; preco: string; condicoes: string }[]) : [],
     fonte: m ? m.fonte : null, fonteUrl: m ? m.url : null,
-    conferido: f ? dataCurta(f.conferido_em) : dataCurta(conferidoEm(a)),
+    conferido: dataCurta(m?.conferido_em ?? f?.conferido_em ?? conferidoEm(a)),
     abrangencia: m?.abrangencia ?? null,
     estacionamento: a.data.comodidades.filter((c) => /estacionamento|valet|manobrista/i.test(c)),
     ags: a.data.agregadores.map((g) => ({ nome: g.nome, plano_minimo: g.plano_minimo, preco_plano: g.preco_plano })),
@@ -34,11 +34,16 @@ const faixa = (ids: string[]) => { const ps = comPreco.filter((a) => ids.some((i
 .map((a) => a.rede ?? a.nome))] } : null; };
 const TIPOS = [
   { t: 'Academia de rede, de baixo custo', f: faixa(['smart-fit-', 'panobianco-', 'bluefit-']), obs: 'Musculação e aulas curtas; plano de uma unidade ou da rede toda.' },
+  { t: 'Academia de bairro, por modalidade', f: faixa(['on-force-']), obs: 'O preço muda com o número de modalidades escolhidas (de uma a três).' },
   { t: 'Academia grande ou premium', f: faixa(['ironberg-', 'nitrogym-']), obs: 'Área maior, mais horário e serviços; preço sobe sem fidelidade.' },
   { t: 'Box de CrossFit, com aula e coach', f: faixa(['blacksheep-']), obs: 'Treino em turma; o valor é do plano ilimitado.' },
 ];
 const sf = comPreco.filter((a) => a.id.startsWith('smart-fit-')).flatMap((a) => a.planos.map((p) => p.centavos));
 const sfMin = Math.min(...sf), sfMax = Math.max(...sf);
+const sfSemAdesao = comPreco.filter((a) => a.id.startsWith('smart-fit-')).every((a) => a.planos.every((p) => p.inicial === 0));
+// O menor preço pode ser de um plano restrito (uma modalidade): a frase diz de quem é.
+const donoMenor = comPreco.flatMap((a) => a.planos.map((p) => ({ a, p }))).find((x) => x.p.centavos === menor)!;
+const menorNota = /modalidade/i.test(donoMenor.p.nome) ? ` O menor valor é o plano de uma modalidade da ${donoMenor.a.nome}.` : '';
 
 // Exemplo com valores fictícios, calculado pela mesma lógica da ferramenta.
 const ex: [string, Cenario][] = [
@@ -53,13 +58,13 @@ const descricao = 'Simule quanto custa treinar em Alphaville, Tamboré, Barueri 
 const schema = [{ '@type': 'WebApplication', name: 'Calculadora de custo para treinar em Alphaville', url: new URL(URL_PAG, Astro.site).href, applicationCategory: 'FinanceApplication', operatingSystem: 'Qualquer navegador', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } }];
 
 const perguntas = [
-  { p: 'Quanto custa treinar em Alphaville por mês?', r: `Depende da academia, de quantas vezes você vai e dos custos em volta. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de ${reais(menor)} a ${reais(maior)}. Some estacionamento, deslocamento e, se for o caso, personal; a calculadora faz essa conta e mostra também o custo por treino.` },
+  { p: 'Quanto custa treinar em Alphaville por mês?', r: `Depende da academia, de quantas vezes você vai e dos custos em volta. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de ${reais(menor)} a ${reais(maior)}.${menorNota} Some estacionamento, deslocamento e, se for o caso, personal; a calculadora faz essa conta e mostra também o custo por treino.` },
   { p: 'Como a calculadora trata o plano anual pago à vista?', r: 'O valor inteiro aparece no primeiro mês, porque é o que sai do bolso. No mês típico, ele entra dividido pelos meses do plano, e no primeiro ano entra uma vez só. Plano anual cobrado mês a mês, com fidelidade, deve ser informado como mensalidade.' },
   { p: 'A matrícula entra no custo mensal?', r: 'Não. Matrícula e adesão entram no primeiro mês e no primeiro ano, quando são cobradas. O mês típico e o custo por treino mostram só o que se repete todo mês.' },
   { p: 'Como informar o estacionamento?', r: 'Por ida, informe o total de ida e volta de um treino, incluindo estacionamento, combustível ou aplicativo, se quiser. Por mês, informe o valor fechado. Se o estacionamento for grátis, marque o valor zero; se já estiver no plano, escolha "já incluído".' },
   { p: 'Quanto custa personal trainer no condomínio em Alphaville?', r: 'O valor muda com a frequência, o formato e o profissional. A calculadora de preço de personal do guia traz uma faixa de referência por cidade, que não é pesquisa de preços; aqui, informe a proposta que você recebeu, por mês ou por aula, e compare com treinar sozinho numa academia.' },
-  { p: 'A academia cobra taxa de personal externo?', r: 'Algumas academias cobram uma taxa para o personal de fora atender lá, e outras não aceitam personal externo. Várias fichas do guia já trazem a regra publicada (a Arena 18 e a Ironberg, por exemplo, cobram um valor fixo por mês, pago pelo profissional); nas outras, pergunte na recepção. Quando você escolhe uma academia do guia, a calculadora preenche a regra da ficha. Na calculadora, você informa a taxa e diz se ela já está no valor do personal, para não contar duas vezes.' },
-  { p: 'Quanto custa 1 mês de Smart Fit em Alphaville?', r: `Nas unidades da região com ficha no guia, os planos publicados vão de ${reais(sfMin)} a ${reais(sfMax)} por mês, com fidelidade. Sem fidelidade, a rede informa R$ 20 a mais por mês, e algumas unidades cobram adesão. Escolha a unidade na calculadora para preencher o plano.` },
+  { p: 'A academia cobra taxa de personal externo?', r: 'Algumas cobram uma taxa para o personal de fora atender lá, e a regra muda de uma academia para outra. Várias fichas do guia já trazem a regra publicada (a Arena 18 e a Ironberg, por exemplo, cobram um valor fixo por mês, pago pelo profissional); nas outras, pergunte na recepção. Quando você escolhe uma academia do guia, a calculadora preenche a regra da ficha. Na calculadora, você informa a taxa e diz se ela já está no valor do personal, para não contar duas vezes.' },
+  { p: 'Quanto custa 1 mês de Smart Fit em Alphaville?', r: `Nas unidades da região com ficha no guia, os planos publicados vão de ${reais(sfMin)} a ${reais(sfMax)} por mês, com fidelidade. No Plano Fit, a versão sem fidelidade custa R$ 20 a mais por mês. ${sfSemAdesao ? 'A adesão é grátis nessas unidades.' : 'Algumas unidades cobram adesão.'} Escolha a unidade na calculadora para preencher o plano.` },
   { p: 'A taxa do condomínio entra na conta?', r: 'Não. Se o seu residencial tem academia, o acesso já está pago na taxa condominial, que você paga treinando ou não. Na calculadora, escolha "academia do condomínio" e some só o que muda por treinar: personal, taxa de personal externo, se o condomínio cobrar, e equipamentos.' },
   { p: 'Quantas vezes por semana usar na simulação?', r: 'Use quantas vezes você consegue ir de verdade, não a meta. O custo por treino muda muito com a frequência: a mesma mensalidade dividida por 8 idas custa o dobro por treino do que dividida por 16. Se a rotina varia, simule as duas frequências em cenários separados.' },
   { p: 'Por que olhar o custo por treino?', r: 'Uma academia mais cara pode sair mais barata por treino se você for mais vezes, e uma barata pode sair cara se o estacionamento for pago a cada ida. O custo por treino divide o mês típico pelo número de idas.' },
@@ -107,7 +112,7 @@ const perguntas = [
     </section>
 
     <div class="resposta"><span class="rotulo">Em resumo</span>
-      <p>O custo real de treinar é a mensalidade mais o que vem junto: matrícula, estacionamento ou deslocamento e, se houver, personal. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de {reais(menor)} a {reais(maior)}. Informe sua frequência e veja o primeiro mês, o mês típico, o custo por treino e o primeiro ano de cada opção.</p>
+      <p>O custo real de treinar é a mensalidade mais o que vem junto: matrícula, estacionamento ou deslocamento e, se houver, personal. Entre os planos mensais publicados nas fichas do guia, a mensalidade vai de {reais(menor)} a {reais(maior)}.{menorNota} Informe sua frequência e veja o primeiro mês, o mês típico, o custo por treino e o primeiro ano de cada opção.</p>
     </div>
 
     <div class="prosa">
@@ -183,7 +188,7 @@ const perguntas = [
 
   <script type="application/json" id="calc-dados" set:html={JSON.stringify(lista)}></script>
   <script>
-    import { calcular, cenarioVazio, maisBarato, limitePasso, planoRegular, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
+    import { calcular, cenarioVazio, maisBarato, limitePasso, pedeAulas, planoRegular, reais, CRITERIOS, type Cenario, type Criterio, type Resultado, type Situacao } from '../../lib/custo';
 
     type Plano = { nome: string; centavos: number; inicial: number | null; condicoes: string; mesGratis: boolean; mesPromo?: number | null };
     type Acad = { id: string; nome: string; destaque?: boolean; bairro: string; regiaoNome: string; url: string; planos: Plano[]; fonte: string | null; fonteUrl: string | null; conferido: string; abrangencia: string | null; estacionamento: string[]; ags: { nome: string; plano_minimo: string; preco_plano: string }[]; pe: { status: string; taxaExterno: 'nao' | 'valor' | 'pendente'; taxaExternoModo?: 'mes' | 'aula' | 'ida'; taxaExternoValor?: string; nota: string; conferido: string | null } };
@@ -209,13 +214,13 @@ const perguntas = [
     function escolherTipo(it: Item, tipo: Tipo) {
       // Frequência e personal valem para qualquer lugar: trocar o tipo não apaga (o link ?personal=1 chega antes da escolha).
       const { freqValor, freqPeriodo, personal, personalModo, personalValor, personalAulas, personalAulasPeriodo } = it.c;
-      it.tipo = tipo; it.acad = ''; it.plano = ''; it.busca = '';
+      it.tipo = tipo; it.acad = ''; it.plano = ''; it.busca = ''; it.beneficio = undefined;
       it.c = { ...cenarioVazio(), freqValor, freqPeriodo, personal, personalModo, personalValor, personalAulas, personalAulasPeriodo };
       if (tipo === 'condominio') { it.c.nome = 'Academia do condomínio'; it.c.acessoModo = 'incluido'; }
     }
     function escolherAcad(it: Item, id: string) {
       const a = porId(id); if (!a) return;
-      it.tipo = 'guia'; it.acad = id; it.busca = ''; it.c.nome = a.nome; it.plano = '';
+      it.tipo = 'guia'; it.acad = id; it.busca = ''; it.c.nome = a.nome; it.plano = ''; it.beneficio = undefined;
       it.c.acessoModo = 'mensal'; it.c.acessoValor = ''; it.c.inicial = 'nao'; it.c.inicialValor = '';
       if (a.planos.length) escolherPlano(it, '0');
       if (it.c.personal !== 'nao') aplicarPE(it);
@@ -274,12 +279,15 @@ const perguntas = [
       return tipos;
     }
 
+    const MAX_BUSCA = 8;
+    const buscar = (q: string) => { const t = sem(q.trim()); return t ? ACADS.filter((a) => sem(`${a.nome} ${a.bairro} ${a.regiaoNome}`).includes(t)) : COM_PRECO; };
     function listaAcad(q: string): string {
       const t = sem(q.trim());
-      const xs = t ? ACADS.filter((a) => sem(`${a.nome} ${a.bairro} ${a.regiaoNome}`).includes(t)).slice(0, 8) : COM_PRECO;
+      const todas = buscar(q); const xs = t ? todas.slice(0, MAX_BUSCA) : todas;
+      const resto = todas.length > xs.length ? `<li class="ac-cab">Mostrando ${xs.length} de ${todas.length}. Digite mais do nome ou o bairro para achar a sua.</li>` : '';
       const cab = t ? '' : `<li class="ac-cab">Com preço publicado · digite para ver as ${ACADS.length} academias</li>`;
       if (!xs.length) return `<li class="ac-vazio">Nenhuma academia encontrada. Use "Outra academia".</li>`;
-      return cab + xs.map((a) => `<li><button type="button" data-acad="${a.id}"><strong>${esc(a.nome)}</strong>${a.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : ''}<span>${esc(a.bairro)} · ${esc(a.regiaoNome)}</span>${a.planos.length ? `<em>a partir de ${reais(Math.min(...(a.planos.filter(planoRegular).length ? a.planos.filter(planoRegular) : a.planos).map((p) => p.centavos)))}</em>` : ''}</button></li>`).join('');
+      return cab + xs.map((a) => `<li><button type="button" data-acad="${a.id}"><strong>${esc(a.nome)}</strong>${a.destaque ? '<span class="selo-destaque">Destaque · publicidade da casa</span>' : ''}<span>${esc(a.bairro)} · ${esc(a.regiaoNome)}</span>${a.planos.length ? `<em>a partir de ${reais(Math.min(...(a.planos.filter(planoRegular).length ? a.planos.filter(planoRegular) : a.planos).map((p) => p.centavos)))}</em>` : ''}</button></li>`).join('') + resto;
     }
 
     function peNota(it: Item): string {
@@ -293,7 +301,7 @@ const perguntas = [
       let h = '';
       if (c.transporte !== 'nao') h += caixa('transporte', 'Estacionamento e deslocamento', `${sit('transporte', c.transporte, 'Estacionamento')}${c.transporte === 'valor' ? `${seg('transporteModo', [['ida', 'Por ida'], ['mes', 'Por mês']], c.transporteModo, 'Cobrança', i)}${dinheiro('transporteValor', c.transporteValor, c.transporteModo === 'ida' ? 'Valor por ida (ida e volta)' : 'Valor por mês', i, c.transporteModo === 'ida' ? 'Some estacionamento, combustível ou aplicativo de um treino. Grátis? Digite 0.' : '')}` : ''}`);
       if (c.personal !== 'nao') h += caixa('personal', 'Personal trainer', `${sit('personal', c.personal, 'Personal')}${c.personal === 'valor' ? `${seg('personalModo', [['mes', 'Por mês'], ['aula', 'Por aula']], c.personalModo, 'Cobrança do personal', i)}${dinheiro('personalValor', c.personalValor, c.personalModo === 'aula' ? 'Valor por aula' : 'Valor por mês', i)}` : ''}
-        ${c.personal === 'valor' && c.personalModo === 'aula' || c.taxaExterno !== 'nao' && c.taxaExternoModo === 'aula' ? `<div class="linha2">${numero('personalAulas', c.personalAulas, 'Aulas com personal', i, 'Pode ser menos que o total de idas.')}${seg('personalAulasPeriodo', [['semana', 'por semana'], ['mes', 'por mês']], c.personalAulasPeriodo, 'Período das aulas', i)}</div>` : ''}
+        ${pedeAulas(c) ? `<div class="linha2">${numero('personalAulas', c.personalAulas, 'Aulas com personal', i, 'Pode ser menos que o total de idas.')}${seg('personalAulasPeriodo', [['semana', 'por semana'], ['mes', 'por mês']], c.personalAulasPeriodo, 'Período das aulas', i)}</div>` : ''}
         <p class="rot-q">A academia cobra taxa para personal de fora?</p>
         ${peNota(it)}
         ${seg('taxaExterno', [['nao', 'Não, ou paga o personal'], ['valor', 'Sim, eu pago'], ['incluido', 'Já no valor do personal'], ['pendente', 'Não sei']], c.taxaExterno, 'Taxa de personal externo', i)}
@@ -311,10 +319,10 @@ const perguntas = [
         <header class="cen-cab"><span class="num" aria-hidden="true">${i + 1}</span><h3 id="c${i}-t"><span class="so-leitor">Opção ${i + 1}: </span>${esc(titulo)}</h3>${itens.length > 1 ? `<button type="button" class="fechar" data-remover="${i}" aria-label="Remover opção ${i + 1}">×</button>` : ''}</header>
         <div class="etapa">${blocoLocal(it, i)}</div>
         ${it.tipo && !(it.tipo === 'guia' && !it.acad) ? `
-        <div class="etapa"><p class="rot-q">Como você paga o acesso?</p>
-          ${it.tipo === 'condominio' ? '' : `${seg('acessoModo', [['mensal', 'Mensalidade'], ['avista', 'À vista'], ['incluido', 'Já incluído']], c.acessoModo, 'Forma de pagamento', i)}`}
+        ${it.tipo === 'condominio' ? '' : `<div class="etapa"><p class="rot-q">Como você paga o acesso?</p>
+          ${`${seg('acessoModo', [['mensal', 'Mensalidade'], ['avista', 'À vista'], ['incluido', 'Já incluído']], c.acessoModo, 'Forma de pagamento', i)}`}
           ${c.acessoModo === 'incluido' ? '' : `<div class="linha2">${dinheiro('acessoValor', c.acessoValor, it.beneficio ? 'Quanto você paga pelo benefício, por mês' : c.acessoModo === 'avista' ? 'Valor total pago' : 'Mensalidade', i)}${c.acessoModo === 'avista' ? numero('avistaMeses', c.avistaMeses, 'Meses do plano', i) : ''}</div>`}
-        </div>
+        </div>`}
         <div class="etapa"><p class="rot-q">Quantas vezes você vai treinar de verdade?</p>
           <div class="linha2">${numero('freqValor', c.freqValor, 'Treinos', i)}${seg('freqPeriodo', [['semana', 'por semana'], ['mes', 'por mês']], c.freqPeriodo, 'Período', i)}</div>
         </div>
@@ -374,11 +382,13 @@ const perguntas = [
       if (!carregando && !jaSimulou && rs.some((r, i) => pronto(itens[i]) && r.mensal !== null && r.idasMes)) { jaSimulou = true; ev('calculadora_simulacao', { cenarios: prontos }); }
       (document.getElementById('add') as HTMLButtonElement).hidden = itens.length >= 3;
       document.getElementById('limite')!.hidden = itens.length < 3;
-      const q = new URLSearchParams(); itens.forEach((it, i) => { if (it.acad) q.set('abc'[i], it.acad); });
+      const q = new URLSearchParams(); itens.forEach((it, i) => { if (it.acad) { q.set('abc'[i], it.acad); if (it.plano && it.plano !== '0') q.set(`p${'abc'[i]}`, it.plano); } });
       // Mantém na URL os pedidos de entrada que ainda valem, para recarregar ou compartilhar sem perder o cenário.
       if (exemploIntacto) q.set('exemplo', '1');
-      if (itens.some((it) => it.c.personal !== 'nao')) q.set('personal', '1');
-      const benAtivo = itens.find((it) => it.beneficio)?.beneficio; if (benAtivo) q.set('beneficio', benAtivo);
+      const emQuais = (f: (it: Item) => boolean) => { const l = itens.map((it, i) => (f(it) ? 'abc'[i] : '')).join(''); return itens.every((it) => f(it)) ? '1' : l; };
+      // "1" vale para todas as opções; letras (ex.: "b") dizem só em quais, para recarregar sem mudar as outras.
+      const comPersonal = emQuais((it) => it.c.personal !== 'nao'); if (comPersonal) q.set('personal', comPersonal);
+      const benAtivo = itens.find((it) => it.beneficio)?.beneficio; if (benAtivo) { q.set('beneficio', benAtivo); const l = emQuais((it) => !!it.beneficio); if (l !== '1') q.set('ben', l); }
       history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
       // Grupos de rádio: só a opção marcada entra no Tab; as setas trocam a opção.
       raiz.querySelectorAll('[role="radiogroup"]').forEach((g) => { g.querySelectorAll<HTMLElement>('[role="radio"]').forEach((r) => { r.tabIndex = r.getAttribute('aria-checked') === 'true' ? 0 : -1; }); if (!g.querySelector('[role="radio"][aria-checked="true"]')) { const p = g.querySelector<HTMLElement>('[role="radio"]'); if (p) p.tabIndex = 0; } });
@@ -405,7 +415,7 @@ const perguntas = [
       exemploIntacto = false;
       const t = e.target as HTMLInputElement; const el = t.closest<HTMLElement>('[data-i]'); if (!el) return;
       const i = Number(el.dataset.i), it = itens[i];
-      if (t.hasAttribute('data-busca')) { it.busca = t.value; const ul = el.querySelector('.ac-lista')!; ul.innerHTML = listaAcad(t.value); const n = ul.querySelectorAll('[data-acad]').length; const st = el.querySelector('.busca-ac .so-leitor[aria-live]'); if (st) st.textContent = n ? `${n} ${n === 1 ? 'academia encontrada' : 'academias encontradas'}${t.value.trim() ? '' : ' com preço publicado'}.` : 'Nenhuma academia encontrada. Use "Outra academia".'; return; }
+      if (t.hasAttribute('data-busca')) { it.busca = t.value; const ul = el.querySelector('.ac-lista')!; ul.innerHTML = listaAcad(t.value); const n = buscar(t.value).length, vis = ul.querySelectorAll('[data-acad]').length; const st = el.querySelector('.busca-ac .so-leitor[aria-live]'); if (st) st.textContent = n ? `${n} ${n === 1 ? 'academia encontrada' : 'academias encontradas'}${t.value.trim() ? '' : ' com preço publicado'}${n > vis ? `, mostrando ${vis}` : ''}.` : 'Nenhuma academia encontrada. Use "Outra academia".'; return; }
       if (!t.dataset.k) return;
       (it.c as any)[t.dataset.k] = t.value;
       if (t.dataset.k === 'acessoValor') { it.c.mesGratis = false; it.c.mesPromo = null; }
@@ -466,9 +476,11 @@ const perguntas = [
         mk('condominio', { freqValor: '8', freqPeriodo: 'mes', personal: 'valor', personalModo: 'mes', personalValor: '960' }),
       ];
     } else {
-      const ids = ['a', 'b', 'c'].map((k) => p.get(k)).filter((v, i, arr): v is string => !!v && !!porId(v) && arr.indexOf(v) === i).slice(0, 3);
+      const vale = (k: string, letra: string) => { const v = p.get(k); return v === '1' || (!!v && /^[abc]{1,3}$/.test(v) && v.includes(letra)); };
+      // A mesma academia pode aparecer duas vezes quando os planos são diferentes (ex.: anual × mensal).
+      const ids = ['a', 'b', 'c'].map((letra) => ({ letra, id: p.get(letra) ?? '', plano: /^\d{1,2}$/.test(p.get(`p${letra}`) ?? '') ? p.get(`p${letra}`)! : '0' })).filter((x, i, arr) => !!porId(x.id) && arr.findIndex((y) => y.id === x.id && y.plano === x.plano && (p.has('ben') && vale('ben', y.letra)) === (p.has('ben') && vale('ben', x.letra))) === i);
       const ben = p.get('beneficio'); const benOk = ben === 'wellhub' || ben === 'totalpass' ? ben : '';
-      itens = ids.length ? ids.map((id) => { const it = novo(); escolherAcad(it, id); if (benOk && porId(id)!.ags.some((g) => g.nome.toLowerCase() === benOk)) { it.beneficio = benOk; it.plano = ''; it.c.acessoValor = ''; it.c.inicial = 'nao'; it.c.inicialValor = ''; } if (p.get('personal') === '1') { it.c.personal = 'valor'; aplicarPE(it); } return it; }) : [(() => { const it = novo(); if (p.get('personal') === '1') it.c.personal = 'valor'; return it; })()];
+      itens = ids.length ? ids.map(({ letra, id, plano }) => { const it = novo(); escolherAcad(it, id); if (plano !== '0') escolherPlano(it, plano); if (benOk && (!p.has('ben') || vale('ben', letra)) && porId(id)!.ags.some((g) => g.nome.toLowerCase() === benOk)) { it.beneficio = benOk; it.plano = ''; it.c.acessoValor = ''; it.c.inicial = 'nao'; it.c.inicialValor = ''; it.c.mesGratis = false; it.c.mesPromo = null; } if (vale('personal', letra)) { it.c.personal = 'valor'; aplicarPE(it); } return it; }) : [(() => { const it = novo(); if (p.get('personal') === '1') it.c.personal = 'valor'; return it; })()];
     }
     desenhar(); carregando = false;
     // Qualquer origem curta em minúsculas passa (artigo, preco-personal, hyrox…); o exemplo só conta quando não há origem.
@@ -554,7 +566,7 @@ const perguntas = [
   /* resultado */
   .calc .res{background:var(--tinta);color:#fff;padding:18px}
   .calc .res-topo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .calc .res-hero span,.calc .res-sec span{display:block;font:700 12px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#FFB27A}
+  .calc .res-hero>span,.calc .res-sec div>span{display:block;font:700 12px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#FFB27A}
   .calc .res-hero strong{display:block;margin-top:4px;font:800 28px/1.1 var(--display);letter-spacing:-.02em;color:#fff}
   .calc .res-sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
   .calc .res-sec b{display:block;margin-top:2px;font:700 17px var(--display)}
@@ -601,6 +613,7 @@ const perguntas = [
   .calc .cta-calc .rotulo{color:var(--alameda)}
   .calc .cta-calc p{margin:8px 0 0}
   .calc .cta-botoes{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+  @media(max-width:374px){.calc .res-topo,.calc .res-sec{grid-template-columns:minmax(0,1fr)}.calc .ac-lista button{grid-template-columns:minmax(0,1fr)}.calc .ac-lista em{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
   @media(max-width:380px){.calc .res-hero strong{font-size:24px}.calc .seg-tipo button{font-size:12.5px;padding:6px 4px}}
   /* Auditoria de UX (26/12/2026): a "Resposta direta" foi para depois do resultado e o cabeçalho ficou mais justo no celular, para o primeiro controle aparecer na primeira tela. */
   .pg-custo .resposta { margin: 4px 0 8px; }

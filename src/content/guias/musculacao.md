@@ -63,7 +63,7 @@ Para quem treina musculação a sério, barras, anilhas, halteres e bancos conta
 
 | Academia | Onde fica | Segunda a sexta | Wellhub a partir de |
 |---|---|---|---|
-| [Bluefit Alphaville](/academias/bluefit-alphaville/) | Alameda Amazonas, 388, Alphaville Industrial | 5h à meia-noite | Silver+ |
+| [Bluefit Alphaville](/academias/bluefit-alphaville/) | Alameda Amazonas, 388, Alphaville Industrial | 5h às 23h | Silver+ |
 | [Bluefit Tamboré](/academias/bluefit-tambore/) | Av. Tucunaré, 1498, Tamboré | 5h às 23h | Silver |
 | [Academia 24h Premium](/academias/24h-premium-alphaville/) | Alameda Grajaú, 525, Alphaville Industrial | 5h às 23h | Gold+ |
 | [Bluefit Barueri](/academias/bluefit-barueri/) | Av. Trindade, 344, Bethaville | 5h à meia-noite | Silver+ |

@@ -1218,3 +1218,42 @@ test('Ironberg: preços do site da unidade (decisão do Renato, 28/12/2026), sem
   assert.match(y, /nome: Global Anual\n\s+preco: R\$ 399,99\/mês/);
   assert.match(y, /nome: Global Mensal\n\s+preco: R\$ 599,99\/mês/);
 });
+
+// ---------- Rodada 31 (29/12/2026): custo para treinar e preço de personal ----------
+test('QA31: aulas com personal só travam a conta quando algo é cobrado por aula', async () => {
+  const { calcular, cenarioVazio } = await import('../src/lib/custo.ts');
+  const base = { ...cenarioVazio('t'), acessoValor: '200', freqValor: '3', freqPeriodo: 'semana' as const, personalAulas: '5', personalAulasPeriodo: 'semana' as const };
+  // Taxa por aula escolhida e depois trocada por "não": o campo some e não pode mais travar.
+  const a = calcular({ ...base, personal: 'valor', personalModo: 'mes', personalValor: '900', taxaExterno: 'nao', taxaExternoModo: 'aula' });
+  assert.equal(a.mensal, 110000); assert.deepEqual(a.erros, []);
+  // Personal por aula e depois "já está incluído".
+  assert.deepEqual(calcular({ ...base, personal: 'incluido', personalModo: 'aula', taxaExterno: 'nao' }).erros, []);
+  // Com cobrança por aula de verdade, o limite continua valendo.
+  assert.equal(calcular({ ...base, personal: 'valor', personalModo: 'aula', personalValor: '100', taxaExterno: 'nao' }).erros.length, 1);
+});
+test('QA31: calculadora de custo — benefício, busca, URL, data do preço e tipos', async () => {
+  const s = readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8');
+  assert.ok(s.includes("it.busca = ''; it.beneficio = undefined;"), 'trocar o tipo sai do benefício');
+  assert.ok(s.includes("it.plano = ''; it.beneficio = undefined;"), 'escolher academia sai do benefício');
+  assert.ok(s.includes('Mostrando ${xs.length} de ${todas.length}'), 'a busca avisa quando corta a lista');
+  assert.ok(s.includes('dataCurta(m?.conferido_em ??'), 'a data do preço é a da mensalidade');
+  assert.ok(!s.includes('informa R$ 20 a mais por mês, e algumas unidades cobram adesão'));
+  // Toda ficha com mensalidade entra em algum tipo da lista "por tipo".
+  const prefixos = [...s.matchAll(/f: faixa\(\[([^\]]+)\]\)/g)].flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]));
+  const comPreco = readdirSync('src/data/academias').filter((f) => /^mensalidade:\s*\n/m.test(readFileSync(`src/data/academias/${f}`, 'utf8'))).map((f) => f.replace('.yaml', ''));
+  assert.ok(comPreco.length >= 14);
+  assert.deepEqual(comPreco.filter((id) => !prefixos.some((p) => id.startsWith(p))), []);
+});
+test('QA31: horário novo da Bluefit Alphaville não convive com o antigo', () => {
+  const y = readFileSync('src/data/academias/bluefit-alphaville.yaml', 'utf8');
+  assert.ok(!/23:59|07:00-19:00/.test(y));
+  for (const f of ['src/content/guias/personal-trainer-bluefit-alphaville.md', 'src/content/guias/bike.md', 'src/pages/guias/skyfit-ou-bluefit.astro']) assert.ok(!/7h às 19h/.test(readFileSync(f, 'utf8')), f);
+});
+test('QA31: foco não para atrás do aviso de cookies e ícone do WhatsApp não encolhe', () => {
+  const b = readFileSync('src/components/BarraWhatsapp.astro', 'utf8');
+  assert.ok(b.includes('consent && !consent.hidden ? consent.getBoundingClientRect().top : Infinity') && b.includes('r.bottom > topo'));
+  assert.ok(b.includes('.barra-wa-btn svg { flex: none; }'));
+  assert.ok(readFileSync('src/styles/global.css', 'utf8').includes('.convite-btn svg{flex:none}'));
+  // O total parcial ("R$ 199,90 + ?") não pode herdar o estilo pequeno do rótulo.
+  assert.ok(readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8').includes('.calc .res-hero>span,.calc .res-sec div>span{'));
+});

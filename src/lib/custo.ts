@@ -204,7 +204,7 @@ export function calcular(c: Cenario): Resultado {
 
   // Personal
   let aulasMes: number | null = null;
-  const usaAulas = c.personalModo === 'aula' || c.taxaExternoModo === 'aula';
+  const usaAulas = pedeAulas(c);
   if (c.personal !== 'nao' && usaAulas && String(c.personalAulas ?? '').trim()) {
     const a = numero('personalAulas', c.personalAulas, 'Aulas com personal', limitePasso(c, 'personalAulas'));
     if (a !== null) aulasMes = porMes(a, c.personalAulasPeriodo);
@@ -290,6 +290,9 @@ export function limitePasso(c: { freqPeriodo: string; personalAulasPeriodo: stri
 
 /** Plano de acesso regular: plano só de fim de semana não entra em faixa de preço de mensalidade. */
 export const planoRegular = (p: { nome: string }) => !/fim de semana|fds/i.test(p.nome);
+
+/** O campo "Aulas com personal" só vale (e só aparece) quando algo é cobrado por aula de verdade. */
+export const pedeAulas = (c: Cenario) => c.personal !== 'nao' && ((c.personal === 'valor' && c.personalModo === 'aula') || (c.taxaExterno === 'valor' && c.taxaExternoModo === 'aula'));
 
 /** Lê os planos mensais de uma ficha. Só entram planos cobrados por mês; diária, pacote e aula avulsa ficam de fora. */
 export function planosMensais(planos: { nome: string; preco: string; condicoes: string }[]): PlanoFicha[] {
