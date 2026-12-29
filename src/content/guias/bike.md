@@ -37,7 +37,7 @@ perguntas:
   - p: "Quantas aulas de spinning devo fazer por semana?"
     r: "Não existe um número único. A Organização Mundial da Saúde recomenda a adultos de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 de atividade vigorosa, e treino de força em dois ou mais dias. Uma aula de bike costuma ser vigorosa; quantas cabem na sua semana depende do resto do treino e da recuperação."
   - p: "Tem spinning no domingo em Alphaville?"
-    r: "Entre os lugares com bike, abrem no domingo a Arena 18 (8h às 18h), a Bluefit Alphaville (7h às 19h), a VoiFit (10h às 14h), a 24h Premium e a SIX (8h às 14h). Abrir não garante aula de bike no domingo: a grade muda, confirme antes de ir. Os dois estúdios de bike fecham no domingo."
+    r: "Entre os lugares com bike, abrem no domingo a Arena 18 (8h às 18h), a Bluefit Alphaville (8h às 17h), a VoiFit (10h às 14h), a 24h Premium e a SIX (8h às 14h). Abrir não garante aula de bike no domingo: a grade muda, confirme antes de ir. Os dois estúdios de bike fecham no domingo."
   - p: "Spinning, bike indoor e power bike: qual a diferença?"
     r: "Na prática, são nomes para a mesma aula: pedalar numa bicicleta fixa, em grupo, com um professor conduzindo ritmo e carga. Spinning é o nome mais conhecido; cada academia dá o seu (power bike, bike indoor, estúdio de bike). Vale perguntar se a aula mistura bike com exercícios fora dela, como em algumas aulas de bike com HIIT ou funcional."
 video:
@@ -49,7 +49,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-06
-atualizado_em: 2026-12-21
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de bike nem tem relação com os estúdios citados. A Arena 18 aparece primeiro na lista porque é onde ele atende; o bloco dele no rodapé é publicidade.
@@ -70,7 +70,7 @@ O **Studio Velocity** também aparece nas buscas por spinning em Alphaville, com
 
 ## Academias com aula de bike em Alphaville
 
-Sete academias de Alphaville listam bike na grade. A [Arena 18](/academias/arena-18-alphaville/), no Melville Empresarial, tem bike e power bike, e a parte de esportes de areia lista ainda aulas de bike com HIIT e funcional. A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, tem indoor bike e power bike e abre até meia-noite nos dias úteis.
+Sete academias de Alphaville listam bike na grade. A [Arena 18](/academias/arena-18-alphaville/), no Melville Empresarial, tem bike e power bike, e a parte de esportes de areia lista ainda aulas de bike com HIIT e funcional. A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, tem indoor bike e power bike e abre das 5h às 23h nos dias úteis.
 
 A [Bodytech Iguatemi](/academias/bodytech-iguatemi-alphaville/) tem indoor bike e entra pelo Wellhub a partir do Silver+, só das 10h às 16h nos dias úteis; em qualquer horário, só no Gold. A [Gaviões 24h](/academias/gavioes-24h-alphaville/) e a [24h Premium](/academias/24h-premium-alphaville/) têm bike e horário longo, mas a aula tem hora marcada mesmo na academia que não fecha. No 18 do Forte, a [VoiFit](/academias/voifit-alphaville/) e a [SIX](/academias/six-alphaville/) também listam bike; a SIX chama a aula de spinning.
 

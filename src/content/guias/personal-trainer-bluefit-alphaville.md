@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Bluefit Alphaville: o que saber antes"
 descricao: "Treinar com personal na Bluefit Alphaville, na Alameda Amazonas: o que perguntar sobre profissional de fora, horários até 23h59, Wellhub Silver+ e vizinhas."
 h1: "Personal trainer na Bluefit Alphaville"
-resposta: "A Bluefit Alphaville fica na Alameda Amazonas, 388, no Alphaville Industrial, e aceita personal de fora pela regra da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e compra o uniforme oficial. Segundo o site oficial, a unidade abre das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados. O plano mais barato é o Blue, a R$ 139,90 por mês, sem fidelidade; no Wellhub, ela entra pelo Silver+ (R$ 199,99). O valor do plano para personal não é publicado."
+resposta: "A Bluefit Alphaville fica na Alameda Amazonas, 388, no Alphaville Industrial, e aceita personal de fora pela regra da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e compra o uniforme oficial. Segundo o site oficial, a unidade abre das 5h às 23h de segunda a sexta e das 8h às 17h no sábado, no domingo e nos feriados. O plano mais barato é o Blue, a R$ 139,90 por mês, sem fidelidade; no Wellhub, ela entra pelo Silver+ (R$ 199,99). O valor do plano para personal não é publicado."
 cluster: D
 secao: guias
 palavra_chave: personal trainer bluefit alphaville
@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-28
+atualizado_em: 2026-12-29
 perguntas:
   - p: "A Bluefit Alphaville aceita Gympass (Wellhub)?"
     r: "Aceita. A unidade da Alameda Amazonas entra no Wellhub a partir do plano Silver+, de R$ 199,99 por mês (conferido em 09/12/2026). É um plano acima do que pede a Bluefit Tamboré, que entra pelo Silver."
@@ -39,7 +39,7 @@ perguntas:
   - p: "Qual o valor da Bluefit Alphaville?"
     r: "Na página oficial da unidade, conferida em 09/12/2026: Plano Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso a toda a rede; Premium a R$ 194,90, sem fidelidade e com acesso a toda a rede. A matrícula está grátis e o primeiro mês tem preço promocional. A rede avisa que os valores podem mudar sem aviso."
   - p: "Qual o horário da Bluefit Alphaville?"
-    r: "Das 5h à meia-noite de segunda a sexta e das 7h às 19h no sábado, no domingo e nos feriados, segundo o site oficial da Bluefit. O Wellhub ainda mostra um horário mais curto; vale o da rede."
+    r: "Das 5h às 23h de segunda a sexta e das 8h às 17h no sábado, no domingo e nos feriados, segundo o site oficial da Bluefit, conferido em 29/12/2026. O Wellhub mostra o mesmo horário."
   - p: "Posso levar meu personal na Bluefit Alphaville?"
     r: "Pode, pela regra publicada pela rede: o personal faz cadastro na unidade, contrata o plano da Bluefit para personal e compra o uniforme oficial. Com esse plano ele atende em todas as unidades, sem limite de alunos. O valor não é publicado e é pago pelo profissional."
   - p: "Qual o telefone da Bluefit Alphaville?"
@@ -50,14 +50,14 @@ perguntas:
 
 ## Endereço, horário e contato
 
-A [Bluefit Alphaville](/academias/bluefit-alphaville/) fica na Alameda Amazonas, 388, no Alphaville Industrial, em Barueri. Pelo site oficial da rede, conferido em 09/12/2026, o horário é este:
+A [Bluefit Alphaville](/academias/bluefit-alphaville/) fica na Alameda Amazonas, 388, no Alphaville Industrial, em Barueri. Pelo site oficial da rede, conferido em 29/12/2026, o horário é este:
 
 | Dias | Horário |
 |---|---|
-| Segunda a sexta | 5h à meia-noite |
-| Sábado, domingo e feriados | 7h às 19h |
+| Segunda a sexta | 5h às 23h |
+| Sábado, domingo e feriados | 8h às 17h |
 
-O Wellhub ainda mostra um horário mais curto (até as 23h nos dias úteis e das 8h às 17h no fim de semana); o guia segue o da rede. O telefone é (11) 94041-1693. Não confunda com a [Bluefit Tamboré](/academias/bluefit-tambore/), na Av. Tucunaré, nem com a [Bluefit Barueri](/academias/bluefit-barueri/), em Bethaville.
+O Wellhub mostra o mesmo horário. No começo de dezembro, o site da rede ainda dizia meia-noite e 19h: se você se programava por ele, ajuste a sessão. O telefone é (11) 94041-1693. Não confunda com a [Bluefit Tamboré](/academias/bluefit-tambore/), na Av. Tucunaré, nem com a [Bluefit Barueri](/academias/bluefit-barueri/), em Bethaville.
 
 ## Personal de fora: o que a rede publica
 

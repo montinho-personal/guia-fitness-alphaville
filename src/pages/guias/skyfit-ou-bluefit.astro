@@ -16,7 +16,7 @@ import { distKm, distTexto } from '../../lib/caminho';
 
 // Comparativo pedido pelas buscas "bluefit ou skyfit" e "skyfit ou bluefit" (SerpApi, 19/11/2026). Ver docs/pesquisa/serp/skyfit-ou-bluefit-2026-11-19.json.
 // "Smart Fit ou Bluefit" não entra aqui: o site do Montinho já tem esse comparativo, e o guia linka para ele.
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-19'), atualizado: new Date('2026-12-11') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-19'), atualizado: new Date('2026-12-29') };
 const todas = await academias();
 const sk = todas.find((a) => a.id === 'skyfit-alphaville')!;
 const bf = todas.find((a) => a.id === 'bluefit-alphaville')!;
@@ -49,12 +49,12 @@ const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'SkyFit ou Bluefit em Alphaville: qual escolher';
 const descricao = 'SkyFit Alphaville ou Bluefit Alphaville: horário, aulas, Wellhub e TotalPass lado a lado, a regra para personal e as outras unidades em Barueri e Tamboré.';
 const perguntas = [
-  { p: 'Qual é melhor, SkyFit ou Bluefit?', r: `Depende de como você treina. Em Alphaville, a SkyFit tem grade de aulas com lutas, cross training e pilates e entra mais barato nos agregadores: ${wsk.plano_minimo} no Wellhub e ${tsk.plano_minimo} no TotalPass. A Bluefit fica aberta até a meia-noite de segunda a sexta, abre até as 19h no fim de semana, publica preço a partir de R$ 139,90 e tem aulas de bike e dança. As duas ficam a ${distTexto(dist)} uma da outra, em linha reta, no Alphaville Industrial.` },
+  { p: 'Qual é melhor, SkyFit ou Bluefit?', r: `Depende de como você treina. Em Alphaville, a SkyFit tem grade de aulas com lutas, cross training e pilates e entra mais barato nos agregadores: ${wsk.plano_minimo} no Wellhub e ${tsk.plano_minimo} no TotalPass. A Bluefit fecha às 23h também na sexta, abre no domingo até as 17h, publica preço a partir de R$ 139,90 e tem aulas de bike e dança. As duas ficam a ${distTexto(dist)} uma da outra, em linha reta, no Alphaville Industrial.` },
   { p: 'Qual a mensalidade da SkyFit e da Bluefit em Alphaville?', r: 'A Bluefit Alphaville passou a publicar os planos na página da unidade (conferida em 09/12/2026): Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses; Premium a R$ 194,90, sem fidelidade. A SkyFit mostra o valor da unidade só no fluxo de matrícula; peça na recepção ou compare pelo plano mínimo do Wellhub e do TotalPass.' },
   { p: 'A Bluefit aceita TotalPass?', r: `${tbf && tbf.situacao !== 'nao-aceita' ? `Sim: a Bluefit Alphaville aparece no TotalPass a partir do ${tbf.plano_minimo} e no Wellhub a partir do ${wbf.plano_minimo}.` : `Pelas fichas do guia, a Bluefit Alphaville aparece só no Wellhub, a partir do ${wbf.plano_minimo} (${wbf.preco_plano}). Ela não consta no catálogo do TotalPass conferido pelo guia.`} A SkyFit Alphaville aparece nos dois: ${wsk.plano_minimo} no Wellhub (${wsk.preco_plano}) e ${tsk.plano_minimo} no TotalPass (${tsk.preco_plano}).` },
   { p: 'A SkyFit aceita Gympass (Wellhub)?', r: `Sim. A SkyFit Alphaville entra no Wellhub a partir do ${wsk.plano_minimo}, de ${wsk.preco_plano} por mês. No TotalPass, a partir do ${tsk.plano_minimo}, de ${tsk.preco_plano}.` },
   { p: 'Posso levar meu personal na Bluefit ou na SkyFit?', r: 'Na Bluefit, sim, com as condições da rede: o personal faz cadastro na unidade, contrata o plano da Bluefit para personal e usa o uniforme oficial. Na SkyFit, o guia ainda não confirmou a regra. A ferramenta de personal externo mostra a regra conferida de cada unidade.' },
-  { p: 'Qual abre até mais tarde, SkyFit ou Bluefit?', r: `A Bluefit Alphaville vai até a meia-noite de segunda a sexta, segundo o site da rede. A SkyFit fecha às 23h de segunda a quinta e às 22h na sexta. No sábado, a Bluefit abre das 7h às 19h e a SkyFit das 7h às 17h; no domingo, a Bluefit das 7h às 19h e a SkyFit das 8h às 14h.` },
+  { p: 'Qual abre até mais tarde, SkyFit ou Bluefit?', r: `De segunda a quinta, empatam: as duas fecham às 23h. Na sexta, a Bluefit Alphaville vai até as 23h e a SkyFit até as 22h. No sábado, as duas fecham às 17h, e a SkyFit abre uma hora antes, às 7h. No domingo, a Bluefit fica aberta das 8h às 17h e a SkyFit das 8h às 14h.` },
   { p: 'Smart Fit ou Bluefit?', r: 'É outra comparação frequente. O site do Montinho, que mantém este guia, tem um comparativo próprio entre Smart Fit e Bluefit. Para Smart Fit e SkyFit em Alphaville, veja o guia Smart Fit ou SkyFit.' },
 ];
 const schema = [{ '@type': 'Article', headline: titulo, description: descricao, inLanguage: 'pt-BR', datePublished: dataIso(gov.publicado), dateModified: dataIso(gov.atualizado), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') } }];
@@ -66,13 +66,13 @@ const __todasDestaque = await __academias();
     <header class="cab-pag">
       <span class="rotulo cor-marca">Guias de decisão · comparativo</span>
       <h1>SkyFit ou Bluefit em Alphaville: qual escolher</h1>
-      <p class="linha-fina">As duas são redes de academia com musculação e aulas coletivas no mesmo bairro: a SkyFit na Av. Juruá e a Bluefit na Alameda Amazonas, a {distTexto(dist)} uma da outra no Alphaville Industrial. Nenhuma publica a mensalidade da unidade, então a escolha passa por horário, aulas, agregador e personal.</p>
+      <p class="linha-fina">As duas são redes de academia com musculação e aulas coletivas no mesmo bairro: a SkyFit na Av. Juruá e a Bluefit na Alameda Amazonas, a {distTexto(dist)} uma da outra no Alphaville Industrial. Só a Bluefit publica a mensalidade da unidade, então a escolha passa por horário, aulas, agregador e personal.</p>
       <Assinatura {...gov} />
     </header>
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Escolha a SkyFit se você quer aulas de luta, cross training e pilates, ou se usa TotalPass: ela entra a partir do {tsk.plano_minimo} ({tsk.preco_plano}) e, no Wellhub, do {wsk.plano_minimo}. Escolha a Bluefit se você quer preço publicado (a partir de R$ 139,90 no Plano Blue), se treina tarde da noite, até a meia-noite de segunda a sexta, ou no fim de semana à tarde, até as 19h, ou se quer levar o seu personal: a rede aceita, com cadastro e plano próprio para o profissional. A Bluefit Alphaville não aparece no TotalPass, e no Wellhub pede o {wbf.plano_minimo}.</p>
+      <p>Escolha a SkyFit se você quer aulas de luta, cross training e pilates, ou se usa TotalPass: ela entra a partir do {tsk.plano_minimo} ({tsk.preco_plano}) e, no Wellhub, do {wsk.plano_minimo}. Escolha a Bluefit se você quer preço publicado (a partir de R$ 139,90 no Plano Blue), se treina na sexta até as 23h ou no domingo à tarde, até as 17h, ou se quer levar o seu personal: a rede aceita, com cadastro e plano próprio para o profissional. A Bluefit Alphaville não aparece no TotalPass, e no Wellhub pede o {wbf.plano_minimo}.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -85,7 +85,7 @@ const __todasDestaque = await __academias();
     </div>
 
     <div class="prosa">
-      <h2>Preço: nenhuma das duas publica</h2>
+      <h2>Preço: só a Bluefit publica</h2>
       <p>A SkyFit diz no site que trabalha com planos sem fidelidade, mas o valor da unidade de Alphaville só aparece no fluxo de matrícula. A Bluefit, desde a conferência de 09/12/2026, mostra os planos na página da unidade: Blue a R$ 139,90 por mês, sem fidelidade e só nesta unidade; Gold a R$ 169,90, com fidelidade de 12 meses e acesso à rede; Premium a R$ 194,90, sem fidelidade e com acesso à rede, todos com matrícula grátis. Na SkyFit, peça o valor na recepção e pergunte sobre taxa de matrícula, anuidade e fidelidade.</p>
       <p>Pelos agregadores, a diferença aparece. A SkyFit está no TotalPass a partir do {tsk.plano_minimo}, de {tsk.preco_plano} por mês, e no Wellhub a partir do {wsk.plano_minimo}, de {wsk.preco_plano}. A Bluefit Alphaville está só no Wellhub, a partir do {wbf.plano_minimo}, de {wbf.preco_plano}. Quem paga pelo benefício da empresa gasta menos na SkyFit. Os valores de cada plano estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
@@ -93,8 +93,8 @@ const __todasDestaque = await __academias();
       <p>A SkyFit Alphaville lista {sk.data.atividades_listadas.length} atividades, entre elas {ativ(sk, /Cross|Muay|Zumba|Pilates|Bounce|dance/i)}. A Bluefit Alphaville lista {bf.data.atividades_listadas.length}, com aulas como {ativ(bf, /Body|RPM|Power Bike|Indoor|Zumba/i)}. Na prática: a SkyFit tem mais opção de luta e treino funcional em grupo; a Bluefit, de bike indoor e coreografias.</p>
       <p>Na estrutura informada, a Bluefit lista área de pesos livres, área de treino funcional, balança de bioimpedância, secador de cabelo e estacionamento. A SkyFit lista vestiário com chuveiro, armários, Wi-Fi e estacionamento, grátis e pago segundo o TotalPass. Nenhuma das duas publica a lista de aparelhos; confira na visita os que você mais usa.</p>
 
-      <h2>Horário: a Bluefit fica aberta mais tempo</h2>
-      <p>De segunda a quinta, as duas abrem às 5h; a SkyFit fecha às 23h e a Bluefit à meia-noite. Na sexta, a SkyFit fecha às 22h e a Bluefit segue até a meia-noite. No fim de semana, a diferença cresce: a Bluefit abre das 7h às 19h no sábado e no domingo, e a SkyFit das 7h às 17h no sábado e das 8h às 14h no domingo. Somando a semana, a Bluefit fica aberta {horasSemana(bf.data.horario, bf.data.horario_status)} horas e a SkyFit {horasSemana(sk.data.horario, sk.data.horario_status)}. Para madrugada, nenhuma resolve: use o <a href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:skyfit-ou-bluefit">buscador de academias abertas</a>.</p>
+      <h2>Horário: quase igual, com a Bluefit na frente no domingo</h2>
+      <p>De segunda a quinta, as duas abrem às 5h e fecham às 23h. Na sexta, a SkyFit fecha às 22h e a Bluefit segue até as 23h. No sábado, a SkyFit abre às 7h e a Bluefit às 8h, e as duas fecham às 17h. A maior diferença é o domingo: a Bluefit abre das 8h às 17h, e a SkyFit das 8h às 14h. Somando a semana, a Bluefit fica aberta {horasSemana(bf.data.horario, bf.data.horario_status)} horas e a SkyFit {horasSemana(sk.data.horario, sk.data.horario_status)}. Para madrugada, nenhuma resolve: use o <a href="/ferramentas/academias-abertas-alphaville/" data-evento="clique_ferramenta" data-ref="abertas:skyfit-ou-bluefit">buscador de academias abertas</a>.</p>
 
       <h2>Personal trainer: a Bluefit tem regra publicada</h2>
       <p>A Bluefit aceita personal de fora com as condições da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e usa o uniforme oficial. O valor desse plano não é publicado. Na SkyFit, o guia ainda não conseguiu confirmar se a unidade aceita personal externo. Antes de contratar um profissional, confira na <a href="/ferramentas/academias-que-aceitam-personal-externo/" data-evento="clique_ferramenta" data-ref="personal:skyfit-ou-bluefit">lista de academias que aceitam personal externo</a>.</p>
@@ -107,7 +107,7 @@ const __todasDestaque = await __academias();
       <ul>
         <li><strong>Usa TotalPass:</strong> SkyFit (a Bluefit Alphaville não aparece no TotalPass).</li>
         <li><strong>Usa Wellhub:</strong> as duas; a SkyFit pede o plano mais barato.</li>
-        <li><strong>Treina depois das 23h ou no fim de semana à tarde:</strong> Bluefit.</li>
+        <li><strong>Treina na sexta até as 23h ou no domingo à tarde:</strong> Bluefit.</li>
         <li><strong>Quer luta, cross training ou pilates:</strong> SkyFit. <strong>Quer bike indoor ou coreografia:</strong> Bluefit.</li>
         <li><strong>Vai treinar com personal de fora:</strong> Bluefit, que tem a regra publicada.</li>
       </ul>

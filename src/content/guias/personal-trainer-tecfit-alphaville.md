@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** Você está num guia cujo dono é o Montinho, personal com alunos em Alphaville, e o anúncio dele aparece ao final. As informações da Tecfit estão na [ficha do estúdio](/academias/tecfit-alphaville/), com fonte e data.
@@ -65,4 +65,4 @@ O plano direto não tem valor publicado. Pelo Wellhub, o estúdio exige o Gold+,
 
 ## Para treino individual na mesma região
 
-Na mesma Alameda Araguaia fica a [Smart Fit Sodimac Alphaville](/academias/smart-fit-sodimac-alphaville/), no estacionamento da Sodimac, com preço publicado ([personal na Smart Fit Sodimac](/guias/personal-trainer-smart-fit-sodimac-alphaville/)). A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, fica aberta de segunda a quinta até quase meia-noite ([personal na Bluefit](/guias/personal-trainer-bluefit-alphaville/)). Para o panorama, leia [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).
+Na mesma Alameda Araguaia fica a [Smart Fit Sodimac Alphaville](/academias/smart-fit-sodimac-alphaville/), no estacionamento da Sodimac, com preço publicado ([personal na Smart Fit Sodimac](/guias/personal-trainer-smart-fit-sodimac-alphaville/)). A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, fica aberta das 5h às 23h de segunda a sexta ([personal na Bluefit](/guias/personal-trainer-bluefit-alphaville/)). Para o panorama, leia [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).
