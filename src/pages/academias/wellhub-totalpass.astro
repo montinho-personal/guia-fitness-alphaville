@@ -11,7 +11,7 @@ import { BENEFICIOS, MODS_BEN, cobreModalidade, listaMasNaoConta, planosQueAcess
 import { politicaPE } from '../../lib/personal';
 
 const URL_PAG = '/academias/wellhub-totalpass/';
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-17') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-13'), atualizado: new Date('2026-12-29') };
 const ORDEM: Record<Beneficio, string[]> = { Wellhub: planos.wellhub.planos.map(([p]) => p), TotalPass: planos.totalpass.planos.map(([p]) => p) };
 const PRECO: Record<Beneficio, Record<string, string>> = { Wellhub: Object.fromEntries(planos.wellhub.planos), TotalPass: Object.fromEntries(planos.totalpass.planos) };
 const ORDEM_REG: Record<string, number> = { alphaville: 0, barueri: 1, 'santana-de-parnaiba': 2 };
@@ -53,6 +53,9 @@ const perguntas = [
   { p: 'A Gaviões Alphaville aceita Gympass e TotalPass?', r: `Aceita os dois. A Gaviões 24h Alphaville entra no Wellhub, o antigo Gympass, a partir do ${ents(todas.find((a) => a.id === 'gavioes-24h-alphaville')!).find((x) => x.nome === 'Wellhub')?.plano_minimo} e no TotalPass a partir do ${ents(todas.find((a) => a.id === 'gavioes-24h-alphaville')!).find((x) => x.nome === 'TotalPass')?.plano_minimo}.` },
   { p: 'Quem tem Gympass pode malhar em qualquer academia?', r: 'Não. Cada unidade exige um plano mínimo, e a página dela no Wellhub diz "a partir do plano" tal. Com um plano abaixo desse, a unidade não entra. Algumas unidades também aceitam o benefício só para certas atividades ou horários; o buscador mostra isso por unidade.' },
   { p: 'Qual é mais barato, Gympass ou TotalPass?', r: `Depende da academia. Pelas tabelas das páginas de parceiros, o plano de entrada do TotalPass é o TP GO (R$ ${R(PRECO.TotalPass['TP GO'])}) e o do Wellhub é o Starter (R$ ${R(PRECO.Wellhub['Starter'])}), mas o que importa é o plano mínimo da academia que você quer. A SkyFit Alphaville, por exemplo, entra pelo Silver do Wellhub e pelo TP 1+ do TotalPass. O valor que você paga ainda depende do acordo da sua empresa.` },
+  // Pauta, parte 2 (29/12/2026): termos de uso oficiais lidos em 29/12/2026.
+  { p: 'Pode usar Gympass ou TotalPass duas vezes no mesmo dia?', r: 'No TotalPass, a regra é um serviço por dia: os termos de uso, atualizados em 09/12/2026, só abrem exceção para o Check-in Extra, um segundo acesso pago à parte que nem toda empresa tem. No Wellhub, o antigo Gympass, os termos lidos pelo guia não trazem o número de check-ins por dia; confira no aplicativo antes de contar com dois treinos.' },
+  { p: 'Dá para assinar Wellhub ou TotalPass sem empresa?', r: 'Como titular, não. Os termos do Wellhub pedem acesso por uma organização participante, como o empregador, e os do TotalPass dizem que só usa quem é vinculado à empresa. A exceção é o familiar: o TotalPass aceita dependentes de colaboradores, e o Wellhub permite incluir familiares quando o contrato da empresa prevê. Termos conferidos em 29/12/2026.' },
   { p: 'Um plano superior dá acesso às academias de planos inferiores?', r: 'Na unidade, sim, conforme a própria página: o Wellhub informa o acesso "a partir do plano" mínimo, e o TotalPass lista os planos que dão acesso, que vão do mínimo para cima. O guia usa essas páginas, unidade por unidade, e não uma regra geral.' },
   { p: 'Qual plano cobre a academia perto de casa e a perto do trabalho?', r: 'Use o modo "Qual plano cobre as duas?" desta página: escolha as duas unidades e a modalidade, e o buscador mostra, no Wellhub e no TotalPass, o menor plano que dá acesso às duas. Se uma delas não estiver no benefício ou não listar a modalidade, o resultado explica o motivo.' },
   { p: 'Quem tem Wellhub ou TotalPass pode treinar com personal?', r: 'O benefício dá acesso à academia; o personal é um serviço à parte. Mesmo quando a academia aceita personal externo, o guia ainda não confirmou se a regra vale igual para quem entra pelo benefício. Pergunte na unidade e veja a regra geral no guia de personal externo.' },
@@ -174,7 +177,7 @@ const urlPE = (nome: string) => `/ferramentas/academias-que-aceitam-personal-ext
     <VideoMontinho id="RvapDDClRXY" titulo="O melhor exercício é o que você mantém" pagina="wellhub-totalpass" />
     <Perguntas itens={perguntas} titulo="Perguntas sobre Wellhub (Gympass) e TotalPass" />
     <LeiaTambem url={URL_PAG} />
-    <div style="margin-top:28px"><Fontes fontes={[{ titulo: planos.wellhub.fonte, url: planos.wellhub.url, data: dataLonga(conf) }, { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(confTP) }, { titulo: 'Página de cada unidade nos dois benefícios, com link em cada resultado' }]} /></div>
+    <div style="margin-top:28px"><Fontes fontes={[{ titulo: planos.wellhub.fonte, url: planos.wellhub.url, data: dataLonga(conf) }, { titulo: planos.totalpass.fonte, url: planos.totalpass.url, data: dataLonga(confTP) }, { titulo: 'Termos de uso do Wellhub', url: 'https://wellhub.com/pt-br/terms/', data: '29 de dezembro de 2026' }, { titulo: 'Termos e condições de uso do TotalPass', url: 'https://totalpass.com/br/terms/', data: '29 de dezembro de 2026' }, { titulo: 'Página de cada unidade nos dois benefícios, com link em cada resultado' }]} /></div>
   </div>
 
   <script type="application/json" id="bn-dados" set:html={JSON.stringify({ academias: dadosJS, ordem: ORDEM, mods: Object.fromEntries(Object.entries(MODS_BEN).map(([k, m]) => [k, m.rotulo])) })}></script>

@@ -63,7 +63,7 @@ agregadores:
   situacao: confirmada
   atividades: ["Caiaque", "Fight", "Fisiculturismo", "Funcional infantil", "Musculação", "Personal dance", "Treino Híbrido"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-29'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/academia-gavioes-24h-alphaville-alphaville-industrial/
@@ -72,7 +72,7 @@ agregadores:
   planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Musculação", "Funcional", "Yoga", "Pilates", "Bike Indoor", "Muay Thai", "Gap", "Boxe"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-29'
   plano_minimo: TP 3
   preco_plano: R$ 199,90
   url: https://totalpass.com/br/academias/academia-gavioes-alphaville/
@@ -118,14 +118,22 @@ proveniencia:
   url: https://totalpass.com/br/academias/academia-gavioes-alphaville/
   conferido_em: '2026-11-16'
   nivel: fonte-publica
+- campos:
+  - perguntas
+  fonte: Regulamento da Black Gaviões 2026 (nomes dos planos)
+  url: https://www.academiagavioes.com.br/images/documentos/Regulamento_Black_Gavioes_2026.pdf
+  conferido_em: '2026-12-29'
+  nivel: fonte-publica
 divergencias:
-- 'Endereço: o site oficial da rede diz Rua Juruá, 253; o Wellhub e o TotalPass dizem Av. Juruá, 253 (conferido em 12/12/2026). A ficha segue o site oficial.'
+- 'Endereço: o site oficial da rede diz Rua Juruá, 253; o Wellhub e o TotalPass dizem Av. Juruá, 253 (conferido em 29/12/2026). A ficha segue o site oficial.'
 - 'Domingo: o Wellhub mostra a unidade aberta 24 horas também no domingo; o TotalPass informa que ela não abre aos domingos. Confirme com a academia antes de contar com o domingo.'
 pendencias:
 - Mensalidade e diária
 - Confirmar se o funcionamento 24 horas vale para feriados
 - Equipe disponível de madrugada
 perguntas:
+- p: A Gaviões Alphaville tem personal trainer?
+  r: 'A rede oferece personal próprio, o "personal Gaviões", mas a página dele não lista as unidades, e a de Alphaville não cita o serviço (conferido em 29/12/2026). Também não há regra publicada para levar personal de fora. Pergunte pelo telefone (11) 94074-7584.'
 - p: Quais aulas tem na Gaviões Alphaville?
   r: 'Além da musculação, as fontes conferidas listam funcional, lutas (muay thai, boxe e fight), dança, bike indoor, pilates, yoga, treino híbrido e funcional infantil. Os dias e horários de cada aula não são publicados; peça a grade na recepção.'
 - p: A Gaviões Alphaville tem aula experimental?
@@ -135,7 +143,7 @@ perguntas:
 - p: Qual o telefone da Gaviões Alphaville?
   r: '(11) 94074-7584, segundo a página da unidade no Wellhub (conferida em 12/12/2026). A unidade fica na Rua Juruá, 253, no Alphaville Industrial.'
 - p: Quanto custa a mensalidade da Academia Gaviões 24h Alphaville?
-  r: A Gaviões não publica mensalidade no site; a página da unidade leva a uma plataforma de matrícula. Pelos agregadores, a unidade entra a partir do plano Silver+ do Wellhub (R$ 199,99 por mês) e do TP 3 do TotalPass (R$ 199,90 por mês). Para o valor do plano direto, consulte a recepção.
+  r: A Gaviões não publica mensalidade no site; a página da unidade leva a uma plataforma de matrícula. Os planos da rede se chamam Start, Start Premium, Plus e Plus Premium, em versão mensal ou anual, segundo o regulamento da promoção de novembro de 2026, que incluiu Alphaville e cita também taxa de matrícula e anuidade, sem valores. Pelos agregadores, a unidade entra a partir do plano Silver+ do Wellhub (R$ 199,99 por mês) e do TP 3 do TotalPass (R$ 199,90 por mês). Para o valor do plano direto, consulte a recepção.
 - p: Qual é a diária da Academia Gaviões Alphaville?
   r: A diária e a aula avulsa não são divulgadas nas fontes que o guia consulta. Se a ideia é conhecer a academia antes de assinar, pergunte na unidade se há diária, aula experimental ou passe de visitante.
 - p: A Gaviões Alphaville aceita Gympass (Wellhub)?
@@ -162,7 +170,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-17'
+atualizado_em: '2026-12-29'
 personal_externo:
   status: a-confirmar
   condicoes: []
@@ -171,7 +179,7 @@ personal_externo:
   abrangencia: unidade
   fonte: Site oficial da Gaviões (unidade e página de personal da casa), sem regra para personal externo
   url: https://www.academiagavioes.com.br/unidades/item/spalphaville
-  conferido_em: 2026-11-17
+  conferido_em: 2026-12-29
   nota: O site trata só do personal da própria Gaviões.
 horario_status:
   dom: a-confirmar

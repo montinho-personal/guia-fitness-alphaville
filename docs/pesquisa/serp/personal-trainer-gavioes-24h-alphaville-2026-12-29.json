@@ -1,0 +1,103 @@
+{
+ "busca": "personal trainer gaviões 24h alphaville",
+ "data": "2026-12-29",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "personal trainer gavioes",
+  "personal trainer academia gavioes",
+  "personal trainer academia gaviões",
+  "personal gavioes paulista",
+  "personal gym alphaville"
+ ],
+ "perguntas": [
+  "Quanto custa a Academia Gaviões em Alphaville?",
+  "Quanto custa um personal trainer em Alphaville?",
+  "Quanto é a diária para treinar na Gaviões?",
+  "Qual o valor de 1 hora de um personal trainer?"
+ ],
+ "outras_pesquisas": [
+  "Academia gaviões 24h alphaville",
+  "Personal trainer academia Gaviões",
+  "Academia Gaviões Alphaville",
+  "Gaviões Alphaville totalpass",
+  "Academia Gaviões valor mensalidade",
+  "Academia Gaviões Alphaville preço"
+ ],
+ "visao_de_ia": null,
+ "mapa": [
+  {
+   "nome": "Academia Gaviões 24h - Alphaville",
+   "nota": 3.9,
+   "avaliacoes": 299
+  },
+  {
+   "nome": "[personal trainer particular]",
+   "nota": 5,
+   "avaliacoes": 17
+  },
+  {
+   "nome": "Fight & Fitness Personal 24h",
+   "nota": null,
+   "avaliacoes": null
+  }
+ ],
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Alphaville",
+   "endereco": "https://www.academiagavioes.com.br/unidades/item/spalphaville"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Academia Gaviões: Muito mais tempo para você",
+   "endereco": "https://www.academiagavioes.com.br/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Academia Gaviões 24h Alphaville ([perfil]) · Barueri, SP",
+   "endereco": "https://www.instagram.com/academiagavioes24h_alphaville/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Academia Gaviões 24h - Alphaville",
+   "endereco": "https://wellhub.com/pt-br/search/partners/academia-gavioes-24h-alphaville-alphaville-industrial/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Gaviões Alphaville: Mensalidade, Gympass, TotalPass e 24h",
+   "endereco": "https://www.montinhopersonal.com.br/blog/academia-gavioes-alphaville"
+  },
+  {
+   "posicao": 6,
+   "titulo": "[página de personal trainer particular]"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Academia Gaviões - Alphaville",
+   "endereco": "https://totalpass.com/br/academias/academia-gavioes-alphaville/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Academia Gaviões ([perfil]) • Instagram photos and videos",
+   "endereco": "https://www.instagram.com/academiagavioes/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Guia Fitness Alphaville: academias com fonte e data",
+   "endereco": "https://guiafitnessalphaville.com.br/"
+  },
+  {
+   "posicao": 10,
+   "titulo": "Personal Trainer e Fight",
+   "endereco": "https://www.academiagavioes.com.br/modalidades/personal-trainer-e-fight"
+  }
+ ],
+ "formato": "página da unidade, agregadores e artigos; mapa com a própria Gaviões em 1º. Sem visão de IA. Texto com tabela de custo.",
+ "concorrentes": "site da rede (1, 2, 10), Instagram (3, 8), Wellhub (4), TotalPass (7), site do Montinho (5), personal particular (6). O guia aparece em 9º, pela página inicial.",
+ "o_que_mudou_no_texto": {
+  "autocompletar": "\"personal trainer academia gavioes\": separação entre personal da casa e de fora, com a página oficial da rede",
+  "perguntas": "as quatro respondidas (hora e preço do personal na mesma tabela)",
+  "outras_pesquisas": "mensalidade e preço: nomes dos planos pelo regulamento da rede; TotalPass na tabela de custo"
+ }
+}
