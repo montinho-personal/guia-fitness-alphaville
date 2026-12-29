@@ -1206,3 +1206,15 @@ test('QA30: preços aguenta parâmetro e âncora inválidos e a pista do Wellhub
   assert.doesNotMatch(s, /\['Gold', 'Gold\+'\]\.includes/);
   assert.match(s, /ordemWh\.slice\(ordemWh\.indexOf\('Gold'\)\)/);
 });
+test('Ironberg: preços do site da unidade (decisão do Renato, 28/12/2026), sem a tabela antiga da rede', async () => {
+  const { readdirSync } = await import('node:fs');
+  const arquivos = ['src/content/guias', 'src/pages/guias', 'src/pages/academias', 'src/data/academias'].flatMap((d) => readdirSync(d).map((f) => `${d}/${f}`)).filter((f) => /\.(md|astro|yaml)$/.test(f));
+  for (const f of arquivos) {
+    // A anotação de divergência da ficha guarda a tabela antiga como histórico.
+    const s = readFileSync(f, 'utf8').split('\n').filter((l) => !l.startsWith("- 'Planos: até novembro")).join('\n');
+    assert.doesNotMatch(s, /R\$ (399|499|599)(,00)?(?![\d,])/, f);
+  }
+  const y = readFileSync('src/data/academias/ironberg-alphaville.yaml', 'utf8');
+  assert.match(y, /nome: Global Anual\n\s+preco: R\$ 399,99\/mês/);
+  assert.match(y, /nome: Global Mensal\n\s+preco: R\$ 599,99\/mês/);
+});

@@ -33,7 +33,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** Responsável por este guia, o Montinho trabalha como personal na Aldeia da Serra. A apresentação do serviço dele, no rodapé, tem fim publicitário.
@@ -83,6 +83,6 @@ Nem todo residencial tem uma academia completa. Quando o equipamento é curto, o
 
 O bairro tem academias. No mapa do Google aparecem Area Fitness e WFIT, na Av. dos Patos, e The One, na Av. da Barra, entre outras. Nenhuma tem ficha no guia: não estão no Wellhub nem no TotalPass, e os sites não abriram para conferência. A única ficha dentro do bairro é a do [Studio Corpore Aldeia](/academias/studio-corpore-aldeia-da-serra/), de pilates, na Av. Mirim, aberto das 7h às 21h nos dias úteis; no Wellhub, só a partir do Diamond+ (R$ 779,99). Antes de levar um personal a uma delas, pergunte na recepção se o profissional de fora é aceito e se paga taxa.
 
-Quem procura academia perto da Aldeia da Serra também esbarra na [Ironberg](/academias/ironberg-alphaville/), na Estrada da Aldeinha. O nome engana: ela fica na Aldeinha, em Barueri, perto de Alphaville, e não na Aldeia da Serra. Abre 24 horas, tem estacionamento gratuito com mais de 1.000 vagas e aceita personal externo com cadastro, cobrando do profissional uma taxa fixa de R$ 1.000 por mês. Serve para somar alguns treinos mais pesados à rotina do condomínio. O [mapa](/mapa/) mostra quanto ela fica do seu portão.
+Quem procura academia perto da Aldeia da Serra também esbarra na [Ironberg](/academias/ironberg-alphaville/), na Estrada da Aldeinha. O nome engana: ela fica na Aldeinha, em Barueri, perto de Alphaville, e não na Aldeia da Serra. Abre 24 horas, tem 3 horas de estacionamento grátis e aceita personal externo com cadastro, cobrando do profissional uma taxa fixa de R$ 1.000 por mês. Serve para somar alguns treinos mais pesados à rotina do condomínio. O [mapa](/mapa/) mostra quanto ela fica do seu portão.
 
 Os outros formatos de atendimento no bairro estão em [personal trainer na Aldeia da Serra](/guias/personal-trainer-aldeia-da-serra/) e [personal trainer a domicílio na Aldeia da Serra](/guias/personal-trainer-a-domicilio-aldeia-da-serra/). Antes de contratar, vale passar por [academia ou personal trainer](/guias/academia-ou-personal/).

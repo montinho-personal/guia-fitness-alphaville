@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Ironberg Alphaville: regra, horário e custo"
 descricao: "A Ironberg Alphaville publica a regra para personal de fora: o profissional paga um valor fixo à academia. Veja horário 24h, planos, TotalPass e o que perguntar."
 h1: "Personal trainer na Ironberg Alphaville"
-resposta: "Sim, dá para levar personal de fora. A Ironberg publica a regra: o profissional externo paga um valor fixo à academia, e não por aula ou por aluno. O profissional se cadastra e paga R$ 1.000 por mês, segundo informação do Montinho, que mantém este guia. A unidade da Estrada da Aldeinha abre 24 horas e tem planos a partir de R$ 399 por mês."
+resposta: "Sim, dá para levar personal de fora. A Ironberg publica a regra: o profissional externo paga um valor fixo à academia, e não por aula ou por aluno. O profissional se cadastra e paga R$ 1.000 por mês, segundo informação do Montinho, que mantém este guia. A unidade da Estrada da Aldeinha abre 24 horas e tem planos a partir de R$ 399,99 por mês."
 cluster: D
 secao: guias
 palavra_chave: personal trainer ironberg alphaville
@@ -30,7 +30,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-18
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** O Montinho, personal com atendimento em Alphaville, é o dono deste guia, e o anúncio que fecha a página é dele. Tudo o que se afirma sobre a Ironberg foi conferido na [ficha da academia](/academias/ironberg-alphaville/), com fonte e data.
@@ -66,13 +66,12 @@ Pelo site oficial, a academia funciona 24 horas todos os dias, feriados incluíd
 
 ## Somando tudo
 
-Os preços valem para todas as unidades da rede e sempre têm matrícula única de R$ 120:
+O site da unidade, conferido em 29/12/2026, tem dois planos, com acesso a todas as unidades da rede e matrícula única de R$ 120:
 
-- fidelidade de 12 meses: R$ 399 por mês;
-- fidelidade de 6 meses: R$ 499 por mês;
-- recorrência de 12 meses: R$ 599 por mês.
+- Global Anual, com fidelidade de 12 meses: R$ 399,99 por mês;
+- Global Mensal, sem fidelidade: R$ 599,99 por mês.
 
-Quem usa TotalPass precisa do TP 6, de R$ 599,90. O Day Pass, para um dia de treino, sai por R$ 120 no site da unidade. Ao orçamento somam-se o valor do profissional e a taxa fixa que ele paga à Ironberg; pergunte se ela já está embutida no preço dele. O estacionamento não pesa: é gratuito, com mais de mil vagas. Fica na Estrada da Aldeinha, fora dos bairros residenciais, com acesso pela rodovia. Compare em [preços das academias](/academias/precos/) e [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+Quem usa TotalPass precisa do TP 6, de R$ 599,90. O Day Pass, para um dia de treino, sai por R$ 120 no site da unidade. Ao orçamento somam-se o valor do profissional e a taxa fixa que ele paga à Ironberg; pergunte se ela já está embutida no preço dele. O estacionamento é grátis por 3 horas. Fica na Estrada da Aldeinha, fora dos bairros residenciais, com acesso pela rodovia. Compare em [preços das academias](/academias/precos/) e [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ![Montinho, personal trainer em Alphaville, fazendo elevação de pernas no aparelho de paralelas da Ironberg](../../assets/montinho/montinho-ironberg-abdominal-paralelas.jpg)
 

@@ -2,7 +2,7 @@
 titulo: "Academias premium em Alphaville: o que o preço maior compra"
 descricao: "SIX, Ironberg, NitroGym, Arena 18 e Fábrica Premium: o que cada academia de alto padrão de Alphaville oferece e quanto custa quando o preço é público."
 h1: "Academias premium em Alphaville: o que o preço maior compra"
-resposta: "As academias de padrão mais alto do guia são SIX, Ironberg, NitroGym, Arena 18 e Fábrica Premium. Só Ironberg (a partir de R$ 399) e NitroGym (a partir de R$ 389) publicam preço; a SIX teve valores citados à imprensa, muito acima das demais. O que diferencia cada uma é menos o aparelho e mais o pacote: espaço, serviços, estacionamento e horário."
+resposta: "As academias de padrão mais alto do guia são SIX, Ironberg, NitroGym, Arena 18 e Fábrica Premium. Só Ironberg (a partir de R$ 399,99) e NitroGym (a partir de R$ 389) publicam preço; a SIX teve valores citados à imprensa, muito acima das demais. O que diferencia cada uma é menos o aparelho e mais o pacote: espaço, serviços, estacionamento e horário."
 cluster: B
 secao: guias
 palavra_chave: academia premium alphaville
@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-24
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer que atende alunos na Arena 18, uma das academias desta lista. As outras quatro não têm relação comercial com ele.
@@ -57,7 +57,7 @@ A [SIX](/academias/six-alphaville/) ocupa o rooftop do 23º andar do Empresarial
 
 ## Ironberg: escala e 24 horas
 
-A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: o site da rede fala em 32 mil m² de musculação e mais de mil vagas de estacionamento gratuito, na Estrada da Aldeinha. Funciona 24 horas, inclusive em feriados. Publica preço: R$ 399 por mês no plano de 12 meses, mais matrícula de R$ 120. É também a única do guia que publica regra para personal de fora.
+A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: o site da rede fala em 32 mil m² de musculação e mais de mil vagas de estacionamento, com 3 horas grátis, na Estrada da Aldeinha. Funciona 24 horas, inclusive em feriados. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. É também a única do guia que publica regra para personal de fora.
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: adolescente acima do peso e, anos depois, com o físico de quem treina musculação](../../assets/montinho/montinho-antes-depois-adolescencia.jpg)
 
