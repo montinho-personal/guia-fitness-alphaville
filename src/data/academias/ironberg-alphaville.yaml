@@ -4,7 +4,7 @@ regiao: alphaville
 bairro: Aldeinha
 tipo: academia
 rede: Ironberg
-resumo: Centro de treinamento de musculação com 32 mil m² na Estrada da Aldeinha, aberto 24 horas, com estacionamento gratuito e preço publicado.
+resumo: Centro de treinamento de musculação com 32 mil m² na Estrada da Aldeinha, aberto 24 horas, com 3 horas de estacionamento grátis e preço publicado.
 endereco: Estr. Aldeinha, 181 - Jardim Santa Cecília, Barueri - SP, 06465-100
 geo:
   lat: -23.508584
@@ -29,7 +29,7 @@ modalidades:
 atividades_listadas:
 - Musculação
 comodidades:
-- Estacionamento gratuito (mais de 1.000 vagas)
+- Estacionamento grátis por 3 horas
 - Climatização
 - Vestiários
 - Lounge
@@ -46,26 +46,20 @@ agregadores:
   preco_plano: R$ 599,90
   url: https://totalpass.com/br/academias/ironberg-alphaville/
 mensalidade:
-  valor: a partir de R$ 399
-  resumo: Plano de fidelidade de 12 meses a R$ 399 por mês, com matrícula de R$ 120.
+  valor: a partir de R$ 399,99
+  resumo: Plano Global Anual a R$ 399,99 por mês, com fidelidade de 12 meses e matrícula de R$ 120.
   planos:
-  - nome: Fidelidade 12 meses
-    preco: R$ 399,00/mês
-    condicoes: Matrícula única de R$ 120.
-  - nome: Fidelidade 6 meses
-    preco: R$ 499,00/mês
-    condicoes: Matrícula única de R$ 120.
-  - nome: Recorrência 12 meses
-    preco: R$ 599,00/mês
-    condicoes: Matrícula única de R$ 120.
-  - nome: Global Mensal sem fidelidade
+  - nome: Global Anual
+    preco: R$ 399,99/mês
+    condicoes: Fidelidade de 12 meses. Matrícula única de R$ 120. Acesso a todas as unidades da rede.
+  - nome: Global Mensal
     preco: R$ 599,99/mês
-    condicoes: Valor do site da unidade (alphaville.ironberg.com.br), sem fidelidade; matrícula de R$ 120 pela tabela da rede, confirmada pelo Montinho Personal Trainer em 10/12/2026.
-  abrangencia: rede
-  fonte: Site oficial da Ironberg (página de planos da rede, conferida em 16/11/2026) e confirmação do Montinho Personal Trainer em 10/12/2026
+    condicoes: Sem fidelidade. Matrícula única de R$ 120. Acesso a todas as unidades da rede.
+  abrangencia: unidade
+  fonte: Site oficial da unidade (planos e tela de contratação)
   url: https://alphaville.ironberg.com.br/
-  conferido_em: '2026-12-10'
-  aviso: 'Desde dezembro de 2026, a antiga página de planos da rede (ironberg.com.br/planos.html) leva para a lista de unidades; a tabela com matrícula de R$ 120 foi confirmada pelo Montinho, que mantém este guia. A rede informava que os valores valem para todas as unidades. O site da unidade vende Day Pass a R$ 120.'
+  conferido_em: '2026-12-29'
+  aviso: 'A matrícula de R$ 120 aparece na tela de contratação do plano anual e é cobrada junto com a primeira mensalidade; para o mensal, vale a confirmação do Montinho, que mantém este guia (10/12/2026). Os planos incluem 3 horas de estacionamento grátis. O site da unidade vende Day Pass a R$ 120.'
 site: https://www.ironberg.com.br/alphaville.html
 proveniencia:
 - campos:
@@ -93,10 +87,11 @@ proveniencia:
 divergencias:
 - 'Endereço: o site oficial informa Estrada da Aldeinha, 181, no Jardim Santa Cecília; o TotalPass usa o mesmo número, mas indica o bairro Alphaville Empresarial.'
 - 'Horário: o site oficial diz 24 horas, inclusive em feriados; o TotalPass mostra uma janela das 0h às 0h30, que parece erro de cadastro.'
-- 'Planos: o site da unidade (alphaville.ironberg.com.br) mostra Global Anual a R$ 399,99/mês e Global Mensal a R$ 599,99/mês sem fidelidade; o site da rede mostra fidelidade 12 meses R$ 399, 6 meses R$ 499 e recorrência R$ 599, com matrícula de R$ 120. Em conferência do Guia em 09/12/2026, o plano anual sai a R$ 399 por mês, como no site da rede.'
+- 'Planos: até novembro de 2026, o site da rede mostrava R$ 399 (12 meses), R$ 499 (6 meses) e R$ 599 (recorrência). Em 29/12/2026, o site da unidade e a página dela no site da rede mostram só o Global Anual, a R$ 399,99, e o Global Mensal, a R$ 599,99. O guia usa os valores do site da unidade.'
+- 'Estacionamento: o site da unidade fala em 3 horas grátis; o da rede, em estacionamento gratuito para mais de mil carros. O guia usa as 3 horas.'
 perguntas:
 - p: Qual o valor da mensalidade da Ironberg Alphaville?
-  r: No site oficial da rede, conferido em 16/11/2026, os planos são de R$ 399 por mês no plano de fidelidade de 12 meses, R$ 499 no de 6 meses e R$ 599 no plano de recorrência de 12 meses, todos com matrícula única de R$ 120. A rede informa que os valores valem para todas as unidades. Vídeos e posts antigos podem mostrar outros preços.
+  r: 'No site da unidade, conferido em 29/12/2026, são dois planos: Global Anual a R$ 399,99 por mês, com fidelidade de 12 meses, e Global Mensal a R$ 599,99 por mês, sem fidelidade. Os dois dão acesso a todas as unidades da rede. A matrícula é de R$ 120, cobrada uma vez. Vídeos e posts antigos podem mostrar outros preços.'
 - p: Quanto custa a diária da Ironberg Alphaville?
   r: A diária, que a Ironberg chama de Day Pass, custa R$ 120 no site da unidade. Vale até 23h59 do dia de uso, com musculação e, onde houver, aulas de Hyrox e Ironbike. Dá para usar em até 7 dias, contando o dia da compra. O site da rede ainda diz que o valor é informado na unidade.
 - p: Qual o tamanho da Ironberg Alphaville?
@@ -110,14 +105,14 @@ perguntas:
 - p: A Ironberg Alphaville abre 24 horas?
   r: Sim. O site oficial informa funcionamento 24 horas, inclusive em feriados.
 - p: Onde fica a Ironberg Alphaville?
-  r: Na Estrada da Aldeinha, 181, no Jardim Santa Cecília, em Barueri, com estacionamento gratuito para mais de mil carros, segundo o site da rede.
+  r: Na Estrada da Aldeinha, 181, no Jardim Santa Cecília, em Barueri. O site da unidade informa 3 horas de estacionamento grátis.
 - p: Quais lugares tem Ironberg?
   r: 'Segundo o site da rede, conferido em 21/11/2026, a Ironberg tem unidades em Alphaville (Barueri), Brasília, Florianópolis, Maringá, São Caetano do Sul, São Paulo (Rua Robert Bosch e Tatuapé), Santos, Fortaleza, Sorocaba, São Bernardo do Campo e Rio de Janeiro, e anuncia Campinas e Piracicaba como em breve.'
 - p: Posso levar personal trainer de fora na Ironberg Alphaville?
   r: Pode, com cadastro do profissional na unidade. O personal externo paga à academia uma taxa fixa de R$ 1.000 por mês, segundo informação do Montinho Personal Trainer, que mantém este guia; informação confirmada por ele em 10/12/2026.
 analise:
-- 'É, de longe, a maior academia do guia em área declarada: o site da rede fala em 32 mil m², com estacionamento gratuito para mais de mil carros, e a apresenta como o maior centro de treinamento de musculação do mundo. Fica na Estrada da Aldeinha, já fora dos bairros residenciais de Alphaville, com acesso pela rodovia.'
-- 'Funciona 24 horas, inclusive em feriados, segundo o site oficial. O foco é só musculação, sem grade de aulas coletivas. Os preços são os mesmos em todas as unidades da rede: R$ 399 por mês no plano de 12 meses, R$ 499 no de 6 meses e R$ 599 no recorrente, sempre com matrícula de R$ 120.'
+- 'É, de longe, a maior academia do guia em área declarada: o site da rede fala em 32 mil m², e a apresenta como o maior centro de treinamento de musculação do mundo. Fica na Estrada da Aldeinha, já fora dos bairros residenciais de Alphaville, com acesso pela rodovia.'
+- 'Funciona 24 horas, inclusive em feriados, segundo o site oficial. O foco é só musculação, sem grade de aulas coletivas. São dois planos, os dois com acesso a todas as unidades: R$ 399,99 por mês com fidelidade de 12 meses ou R$ 599,99 sem fidelidade, mais matrícula de R$ 120. O estacionamento é grátis por 3 horas.'
 - 'Para quem treina com personal, a Ironberg está entre as academias da região que publicam a regra: personal externo pode atender no espaço pagando um valor fixo à academia, e não por aula ou por aluno: R$ 1.000 por mês, segundo o Montinho, que mantém este guia (confirmado em 10/12/2026).'
 status: publicado
 status_fatos: fonte-publica-conferida
@@ -125,7 +120,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-14'
-atualizado_em: '2026-12-16'
+atualizado_em: '2026-12-29'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

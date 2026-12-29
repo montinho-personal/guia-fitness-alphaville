@@ -36,7 +36,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-16
+atualizado_em: 2026-12-29
 ---
 
 > **Transparência.** Por trás deste site está o Montinho, personal masculino que dá aulas em Alphaville. O convite com a assinatura dele, no rodapé, funciona como anúncio.
@@ -65,7 +65,7 @@ Treinar às 5h ou às 22h faz o trajeto entre o carro e a porta pesar mais na de
 
 - **SIX Alphaville**: ocupa o 23º andar na Av. Copacabana e dá valet sem custo a quem é membro.
 - **Arena 18**: no Melville Empresarial, informa estacionamento e estacionamento acessível.
-- **Ironberg**: mais de mil vagas de carro, sem cobrança.
+- **Ironberg**: mais de mil vagas de carro, com 3 horas grátis.
 - **Academia 24h Premium**: estacionamento, estacionamento acessível e elevador.
 
 Visite a academia exatamente na hora em que planeja ir. Iluminação, movimento e fila na catraca só aparecem de verdade nessa hora.

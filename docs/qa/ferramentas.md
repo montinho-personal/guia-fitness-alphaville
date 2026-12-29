@@ -830,6 +830,6 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 **Reteste:** 260 testes; navegador nos 3 aparelhos e no desktop, 3 vezes: axe 0, foco visível, sem rolagem lateral, sem erro de JavaScript com endereço inválido.
 
 **Pendente:**
-- Decisão do Renato: Ironberg R$ 399 × R$ 399,99 (a pergunta da Ironberg diz "a tabela vale para todas as unidades" e inclui o Mensal, que veio do site da unidade).
+- **Resolvido em 29/12/2026 (Renato: usar o site deles):** Global Anual R$ 399,99, Global Mensal R$ 599,99, matrícula de R$ 120 vista na contratação, sem plano de 6 meses, 3 horas de estacionamento grátis. Era: Ironberg R$ 399 × R$ 399,99 (a pergunta da Ironberg diz "a tabela vale para todas as unidades" e inclui o Mensal, que veio do site da unidade).
 - Bluefit Barueri, Gold: o site mostra a etiqueta "1º mês grátis" ao lado de "R$ 169,90"; a mesma etiqueta aparece em unidades que cobram o 1º mês. Mantido "promocional" até a rede confirmar.
 - Menores: a busca das academias sem preço não avisa quando a academia está na lista com preço, e perde o termo ao voltar; plano Starter+ do Wellhub (R$ 58,99) ainda não está em `planos-agregadores.json`; os 9 links "Ir para" ocupam cerca de 410 px no celular; desktop com fonte dobrada por script tem rolagem lateral (não testado com o zoom do navegador).

@@ -2,7 +2,7 @@
 titulo: "Musculação em Alphaville: onde treinar"
 descricao: "Quais academias de Alphaville, Barueri e Santana de Parnaíba listam musculação, o que observar na sala de pesos e como comparar as opções da região."
 h1: "Musculação em Alphaville e região: onde treinar e o que observar"
-resposta: "As academias de musculação que aparecem primeiro para quem procura em Alphaville são a Ironberg, na Estrada da Aldeinha, aberta 24 horas e a partir de R$ 399 por mês no plano anual, e duas vizinhas da Av. Juruá, no Alphaville Industrial: a Gaviões 24h e a SkyFit, que abre às 5h. Quase todas as academias do guia têm musculação; a escolha é por horário, lotação, pesos livres e distância. A lista completa está no fim da página."
+resposta: "As academias de musculação que aparecem primeiro para quem procura em Alphaville são a Ironberg, na Estrada da Aldeinha, aberta 24 horas e a partir de R$ 399,99 por mês no plano anual, e duas vizinhas da Av. Juruá, no Alphaville Industrial: a Gaviões 24h e a SkyFit, que abre às 5h. Quase todas as academias do guia têm musculação; a escolha é por horário, lotação, pesos livres e distância. A lista completa está no fim da página."
 cluster: C
 secao: modalidades
 palavra_chave: musculação alphaville
@@ -17,7 +17,7 @@ perguntas:
   - p: "Alphaville tem academia de musculação 24 horas?"
     r: "Tem. A Ironberg, na Estrada da Aldeinha, e a Gaviões 24h, na Av. Juruá, publicam horário de 24 horas todos os dias. Outras abrem às 5h e fecham entre 23h e meia-noite; a lista está na página de academias 24 horas."
   - p: "Qual a academia de musculação mais cara de Alphaville?"
-    r: "Entre as que publicam preço, a Ironberg (R$ 599 por mês sem fidelidade, R$ 399 no plano anual, mais matrícula) e a NitroGym Tamboré (R$ 589 no mensal, R$ 389 no anual) estão no topo. A SIX Alphaville não publica tabela, mas o valor dado à imprensa é bem mais alto. Os detalhes estão na página de preços."
+    r: "Entre as que publicam preço, a Ironberg (R$ 599,99 por mês sem fidelidade, R$ 399,99 no plano anual, mais matrícula) e a NitroGym Tamboré (R$ 589 no mensal, R$ 389 no anual) estão no topo. A SIX Alphaville não publica tabela, mas o valor dado à imprensa é bem mais alto. Os detalhes estão na página de preços."
   - p: "Dá para fazer musculação pelo Wellhub ou pelo TotalPass em Alphaville?"
     r: "Dá. A SkyFit Alphaville entra no Wellhub a partir do Silver e no TotalPass a partir do TP 1+; a Gaviões 24h, a partir do Silver+ e do TP 3. A Ironberg não aparece no Wellhub e, no TotalPass, só a partir do TP 6. O buscador de Wellhub e TotalPass filtra as unidades que liberam musculação em cada plano."
 video:
@@ -32,7 +32,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-11
+atualizado_em: 2026-12-29
 ---
 
 ## O que diferencia uma sala de musculação da outra
@@ -51,7 +51,7 @@ Quando quase toda academia oferece a mesma modalidade, os nomes dos aparelhos di
 
 No mapa do Google para "musculação alphaville", três academias aparecem primeiro. Os dados abaixo são das fichas do guia:
 
-- **[Ironberg Alphaville](/academias/ironberg-alphaville/)**, na Estrada da Aldeinha: centro de treinamento focado em musculação, aberto 24 horas todos os dias, com estacionamento gratuito. Publica preço: R$ 399 por mês no plano de 12 meses, mais matrícula de R$ 120. No TotalPass, a partir do TP 6.
+- **[Ironberg Alphaville](/academias/ironberg-alphaville/)**, na Estrada da Aldeinha: centro de treinamento focado em musculação, aberto 24 horas todos os dias, com 3 horas de estacionamento grátis. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. No TotalPass, a partir do TP 6.
 - **[Academia Gaviões 24h](/academias/gavioes-24h-alphaville/)**, na Rua Juruá, 253: também 24 horas de segunda a sábado; no domingo, as fontes divergem. Não publica mensalidade; no Wellhub entra a partir do Silver+ e no TotalPass a partir do TP 3.
 - **[SkyFit Alphaville](/academias/skyfit-alphaville/)**, na Av. Juruá, 307: abre às 5h nos dias úteis e fecha às 23h (22h na sexta), com horário reduzido no fim de semana. No Wellhub, a partir do Silver; no TotalPass, a partir do TP 1+.
 
