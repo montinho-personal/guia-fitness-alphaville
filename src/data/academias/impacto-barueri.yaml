@@ -2,8 +2,8 @@ nome: Academia Impacto
 regiao: barueri
 bairro: Vila Engenho Novo
 tipo: academia
-resumo: Academia de bairro na Vila Engenho Novo com musculação, lutas e cross training, que abre às 5h em dias úteis.
-endereco: R. Bélgica, 32 - Vila Engenho Novo, Barueri - SP
+resumo: 'Academia de bairro na Vila Engenho Novo com musculação, lutas e cross training, que abre às 5h em dias úteis; Basic+ no Wellhub e TP 1 no TotalPass.'
+endereco: R. Bélgica, 32 - Vila Engenho Novo, Barueri - SP, 06416-200
 geo:
   lat: -23.486356
   lng: -46.893269
@@ -21,35 +21,49 @@ horario:
   sab:
   - 08:00-14:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - lutas
 - cross-training
+- funcional
 - danca
 atividades_listadas:
-- Artes marciais
-- Boxe
-- Cross training
-- Fisiculturismo
-- Funcional infantil
-- Muay Thai
 - Musculação
-- Personal trainer - Dança
+- Cross training
+- Treino funcional
+- Boxe
+- Muay Thai
+- Jiu-jitsu
+- Capoeira
+- Dança
+- Fisiculturismo
 comodidades:
 - Armários
+- Bebedouro
 - Loja de artigos esportivos
 - Vestiário
 - Wi-Fi
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Artes marciais", "Boxe", "Cross training", "Fisiculturismo", "Funcional infantil", "Muay Thai", "Musculação", "Personal trainer - Dança"]
+  atividades: ["Artes marciais", "Boxe", "Cross training", "Dança", "Fisiculturismo", "Muay Thai", "Musculação", "Treino funcional"]
   musculacao: true
   condicoes: ["Reserva ou agendamento necessário, segundo o Wellhub."]
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-30'
   plano_minimo: Basic+
   preco_plano: R$ 99,99
   url: https://wellhub.com/pt-br/search/partners/academia-impacto-barueri/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 1", "TP 1+", "TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Funcional", "Musculação", "Cross Training", "Boxe", "Jiu Jitsu", "Muay Thai", "Capoeira"]
+  musculacao: true
+  conferido_em: '2026-12-30'
+  plano_minimo: TP 1
+  preco_plano: R$ 59,90
+  url: https://totalpass.com/br/academias/academia-impacto-87a581a0-6d12-45f5-880f-9a3d24f86a48/
 mensalidade: null
 site: https://instagram.com/academia_i
 telefone: (11) 98470-5464
@@ -63,18 +77,39 @@ proveniencia:
   - agregadores
   fonte: Página da unidade no Wellhub
   url: https://wellhub.com/pt-br/search/partners/academia-impacto-barueri/
-  conferido_em: '2026-11-13'
+  conferido_em: '2026-12-30'
   nivel: fonte-publica
+- campos:
+  - endereco
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/academia-impacto-87a581a0-6d12-45f5-880f-9a3d24f86a48/
+  conferido_em: '2026-12-30'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: Wellhub e TotalPass dão abertura às 5h nos dias úteis; o painel do Google mostra 6h. O guia usa as duas páginas que concordam; confirme antes de marcar treino às 5h.'
+- 'Capoeira aparece só no TotalPass, e dança, só no Wellhub.'
 pendencias:
 - Mensalidade
 - 'Estacionamento: não consta na fonte'
+- Regras para personal trainer externo
+perguntas:
+- p: Quanto custa a Academia Impacto em Barueri?
+  r: 'A mensalidade direta não está nas páginas que o guia conferiu. Pelos benefícios, a entrada é o TP 1 do TotalPass (R$ 59,90 por mês) ou o Basic+ do Wellhub (R$ 99,99), conferidos em 30/12/2026.'
+- p: Qual o horário da Academia Impacto?
+  r: 'De segunda a sexta, das 5h às 22h; no sábado, das 8h às 14h. No domingo, fecha. O painel do Google mostra abertura às 6h; confirme antes de ir às 5h.'
+- p: A Academia Impacto tem luta?
+  r: 'Tem boxe, muay thai e jiu-jitsu. O TotalPass lista também capoeira. Os dias e horários das turmas não estão publicados nas páginas conferidas; pergunte pelo telefone (11) 98470-5464.'
 analise:
-- Fica na Rua Bélgica, na Vila Engenho Novo, perto do limite com Santana de Parnaíba. Abre às 5h e fecha às 22h de segunda a sexta; no sábado funciona das 8h às 14h, e não há horário listado para domingo.
-- A grade mistura musculação com boxe, muay thai, artes marciais e cross training. A lista de estrutura é curta — armários, vestiário, loja e Wi-Fi. No Wellhub, entra a partir do plano Basic+, um dos níveis de entrada mais baixos entre as academias do guia.
+- 'Fica na Rua Bélgica, na Vila Engenho Novo, perto do limite com Santana de Parnaíba. Wellhub e TotalPass concordam no horário: 5h às 22h de segunda a sexta, 8h às 14h no sábado e domingo fechado.'
+- 'A grade mistura musculação, cross training e funcional com boxe, muay thai e jiu-jitsu. É uma das entradas mais baratas do guia pelo TotalPass (TP 1, R$ 59,90); no Wellhub, pede o Basic+ (R$ 99,99), e as aulas exigem reserva.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-30'

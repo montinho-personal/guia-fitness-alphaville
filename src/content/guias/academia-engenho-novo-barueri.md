@@ -2,7 +2,7 @@
 titulo: "Academia no Engenho Novo (Barueri): Impacto, BodyUp e mais"
 descricao: "Academias do Engenho Novo e da Av. Capitão Francisco César, em Barueri: Panobianco, Impacto, BodyUp, Stone e lutas, com horário, domingo e plano do Wellhub."
 h1: "Academia no Engenho Novo: onde treinar na Capitão Francisco César"
-resposta: "No Engenho Novo, em Barueri, as academias ficam quase todas na Av. Capitão Francisco César ou perto dela: Panobianco Capitão Francisco (número 225), BodyUp (1538) e o Stone Studio Integrado (1281), além da Academia Impacto, na Rua Bélgica. A Panobianco é a única que abre no domingo (8h às 14h) e entra pelo Basic do Wellhub (R$ 69,99), como a BodyUp; a Impacto pede o Basic+ (R$ 99,99) e o Stone, o Silver (R$ 149,99). Nenhuma publica mensalidade da unidade. Na mesma avenida fica o Studio Cathéo Fight, de lutas."
+resposta: "No Engenho Novo, em Barueri, as academias ficam quase todas na Av. Capitão Francisco César ou perto dela: Panobianco Capitão Francisco (número 225), BodyUp (1538) e o Stone Studio Integrado (1281), além da Academia Impacto, na Rua Bélgica. A Panobianco é a única que abre no domingo (8h às 14h) e entra pelo Basic do Wellhub (R$ 69,99), como a BodyUp; a Impacto pede o Basic+ (R$ 99,99) ou o TP 1 do TotalPass (R$ 59,90), e o Stone, o Silver (R$ 149,99). Nenhuma publica mensalidade da unidade. Na mesma avenida fica o Studio Cathéo Fight, de lutas."
 cluster: B
 secao: guias
 palavra_chave: academia engenho novo barueri
@@ -18,6 +18,8 @@ fontes:
     url: "https://wellhub.com/pt-br/search/partners/panobianco-capitao-francisco/"
   - titulo: "Academia Impacto no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/academia-impacto-barueri/"
+  - titulo: "Academia Impacto no TotalPass"
+    url: "https://totalpass.com/br/academias/academia-impacto-87a581a0-6d12-45f5-880f-9a3d24f86a48/"
   - titulo: "BodyUp Academia no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/bodyup-academia/"
   - titulo: "Stone Studio Integrado no Wellhub"
@@ -40,12 +42,12 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-16
+atualizado_em: 2026-12-30
 perguntas:
   - p: "Qual o horário da Academia Impacto, no Engenho Novo?"
-    r: "Pela ficha do guia, das 5h às 22h de segunda a sexta e das 8h às 14h no sábado; no domingo, fecha. Ela fica na Rua Bélgica, 32."
+    r: "Pelo Wellhub e pelo TotalPass, das 5h às 22h de segunda a sexta e das 8h às 14h no sábado; no domingo, fecha. Ela fica na Rua Bélgica, 32."
   - p: "Quanto custa a Academia Impacto?"
-    r: "O guia não encontrou a mensalidade publicada. No Wellhub, ela entra pelo Basic+ (R$ 99,99 por mês, pela tabela de novembro de 2026). Pergunte o preço do plano na recepção."
+    r: "O guia não encontrou a mensalidade publicada. Ela entra pelo TP 1 do TotalPass (R$ 59,90 por mês) ou pelo Basic+ do Wellhub (R$ 99,99), conferidos em 30/12/2026. Pergunte o preço do plano na recepção."
   - p: "Onde fica a BodyUp Academia em Barueri?"
     r: "Na Av. Capitão Francisco César, 1538, na Vila Pindorama. Abre das 5h às 22h de segunda a sexta e das 9h às 13h no sábado, e entra pelo Basic do Wellhub (R$ 69,99). O Wellhub lista outra BodyUp em Carapicuíba; não é esta."
   - p: "Qual academia do Engenho Novo abre no domingo?"
@@ -71,9 +73,9 @@ perguntas:
 
 **Horário longo e fim de semana:** a Panobianco fica aberta até 23h59 de segunda a quinta e é a única do bairro que abre no domingo. Impacto e BodyUp abrem às 5h.
 
-**Aulas além do salão:** a Impacto soma boxe, muay thai, cross training e funcional infantil. A BodyUp tem pilates, fitness dance, combat e circuito. A Panobianco lista power bike, aeropower e body jam. O Stone é um estúdio menor, com musculação, pilates e levantamento de peso acompanhado por personal.
+**Aulas além do salão:** a Impacto soma boxe, muay thai, jiu-jitsu, cross training e funcional. A BodyUp tem pilates, fitness dance, combat e circuito. A Panobianco lista power bike, aeropower e body jam. O Stone é um estúdio menor, com musculação, pilates e levantamento de peso acompanhado por personal.
 
-**Benefício da empresa:** com Wellhub Basic, entram Panobianco e BodyUp; a Impacto pede Basic+ e o Stone, Silver. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/). Para comparar a Panobianco com outras redes, há o guia [Panobianco, Bluefit ou Gaviões](/guias/panobianco-bluefit-ou-gavioes/).
+**Benefício da empresa:** com Wellhub Basic, entram Panobianco e BodyUp; a Impacto pede Basic+ e o Stone, Silver. Com TotalPass, a Impacto entra já no TP 1. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/). Para comparar a Panobianco com outras redes, há o guia [Panobianco, Bluefit ou Gaviões](/guias/panobianco-bluefit-ou-gavioes/).
 
 ## Estúdios e lutas no bairro
 

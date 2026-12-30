@@ -1,0 +1,108 @@
+nome: BusterFit
+regiao: santana-de-parnaiba
+bairro: Jardim Frediani
+tipo: academia
+resumo: 'Academia na Rua Treze de Maio, no Jardim Frediani, com musculação, dança, pilates e lutas; aparece no TotalPass como Academia Hulkbuster, a partir do TP 4.'
+endereco: 'R. Treze de Maio, 224 - Jardim Frediani, Santana de Parnaíba - SP, 06502-150'
+geo:
+  lat: -23.44347
+  lng: -46.91979
+horario:
+  seg:
+  - 05:30-22:00
+  ter:
+  - 05:30-22:00
+  qua:
+  - 05:30-22:00
+  qui:
+  - 05:30-22:00
+  sex:
+  - 05:30-22:00
+  sab:
+  - 08:00-14:00
+  dom: []
+horario_status:
+  dom: fechado
+modalidades:
+- musculacao
+- lutas
+- danca
+- pilates
+- funcional
+atividades_listadas:
+- Musculação
+- Pilates
+- Zumba
+- Dança livre
+- Dança cigana
+- Kangoo dance
+- Jump
+- Gap
+- Abdominais
+- Alongamento
+- Circuito funcional
+- Crossfit
+- Boxe
+- Jiu-jitsu
+- Muay Thai
+comodidades:
+- Ar-condicionado
+- Armários
+- Banheiro acessível
+- Bebedouro
+- Espaço kids
+- Lanchonete
+- Secador de cabelo
+- Toalhas
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Zumba", "Dança Livre", "Pilates", "Kangoo Dance", "Dança Cigana", "Musculação", "Alongamento", "Abdominais", "Jump", "Crossfit", "Circuito Funcional", "Gap", "Boxe", "Jiu Jitsu", "Muay Thai"]
+  musculacao: true
+  conferido_em: '2026-12-30'
+  plano_minimo: TP 4
+  preco_plano: R$ 299,90
+  url: https://totalpass.com/br/academias/academia-hulkbuster/
+mensalidade: null
+site: https://www.instagram.com/academiabusterfit/
+telefone: (11) 96487-8503
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no TotalPass (Academia Hulkbuster)
+  url: https://totalpass.com/br/academias/academia-hulkbuster/
+  conferido_em: '2026-12-30'
+  nivel: fonte-publica
+divergencias:
+- 'Nome: no mapa do Google e no Instagram, a academia da Rua Treze de Maio, 224, é a BusterFit; no TotalPass, no mesmo endereço, é a Academia Hulkbuster. O guia trata como a mesma academia.'
+- 'Estacionamento: o TotalPass marca grátis, pago e manobrista ao mesmo tempo. A ficha não registra nenhum dos três; pergunte na recepção.'
+pendencias:
+- Mensalidade direta
+- Estacionamento
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a BusterFit em Santana de Parnaíba?
+  r: 'Na Rua Treze de Maio, 224, no Jardim Frediani. No TotalPass, ela aparece com o nome de Academia Hulkbuster, no mesmo endereço.'
+- p: Qual o horário da BusterFit?
+  r: 'De segunda a sexta, das 5h30 às 22h; no sábado, das 8h às 14h. No domingo, não abre, segundo o TotalPass (30/12/2026).'
+- p: A BusterFit aceita TotalPass ou Wellhub?
+  r: 'Aceita o TotalPass, a partir do TP 4 (R$ 299,90 por mês, conferido em 30/12/2026). O guia não encontrou a academia no Wellhub; confirme na recepção.'
+analise:
+- 'Tem a grade mais variada entre as fichas do guia perto do Centro de Santana de Parnaíba: musculação, pilates, danças, funcional e três lutas (boxe, jiu-jitsu e muay thai).'
+- 'O plano do TotalPass é alto para a região: pede o TP 4, enquanto a Meta Fit, no Jardim São Luís, entra pelo TP 2. Para quem vai pagar direto, a mensalidade não está publicada; pergunte na recepção.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-30'
+atualizado_em: '2026-12-30'

@@ -2,7 +2,7 @@
 titulo: "Jiu-jitsu em Barueri: escolas, infantil, gratuito e Wellhub"
 descricao: "Onde treinar jiu-jitsu em Barueri: Team Cruz, CT Guerreiros, CT Fuinha, Studio Cathéo Fight e Bluefit, com bairro, horário de turma e plano de Wellhub e TotalPass."
 h1: "Jiu-jitsu em Barueri: onde treinar"
-resposta: "Barueri tem nove lugares com jiu-jitsu para adultos no guia, todos aceitos no Wellhub: Gracie Barra e Studio RR (Vila Universal), Team Cruz (Parque Viana), CT Guerreiros (Jardim Belval), CT Fuinha (Parque dos Camargos), Studio Cathéo Fight (Engenho Novo), RFT (Jardim Paraíso), Soul Warriors (Vila Boa Vista) e a academia Bluefit Barueri (Bethaville). O mais barato no Wellhub é o CT Guerreiros, no Basic. De graça, a Prefeitura oferece jiu-jítsu nas Escolas de Esportes, com inscrição online."
+resposta: "Barueri tem dez lugares com jiu-jitsu para adultos no guia, todos aceitos no Wellhub: Gracie Barra e Studio RR (Vila Universal), Team Cruz (Parque Viana), CT Guerreiros (Jardim Belval), CT Fuinha (Parque dos Camargos), Studio Cathéo Fight (Engenho Novo), RFT (Jardim Paraíso), Soul Warriors (Vila Boa Vista) e as academias Impacto (Engenho Novo) e Bluefit Barueri (Bethaville). O mais barato no Wellhub é o CT Guerreiros, no Basic. De graça, a Prefeitura oferece jiu-jítsu nas Escolas de Esportes, com inscrição online."
 cluster: B
 secao: guias
 palavra_chave: jiu-jitsu barueri
@@ -12,7 +12,7 @@ cta_titulo: "Preparo físico para quem treina luta em Barueri"
 cta_texto: "O Montinho não é professor de jiu-jitsu. Ele é personal e atende em Barueri, em casa ou no condomínio, com treino de força e condicionamento que complementa o tatame."
 cta_destino: /personal-trainer-barueri
 lista_titulo: "Jiu-jitsu em Barueri com ficha no guia"
-lista_ids: [gracie-barra-vila-universal, studio-rr-lutas-barueri, team-cruz-parque-viana, ct-guerreiros-jardim-belval, ct-fuinha-parque-dos-camargos, studio-catheo-fight-barueri, rft-barueri, soul-warriors-barueri, bluefit-barueri]
+lista_ids: [gracie-barra-vila-universal, studio-rr-lutas-barueri, team-cruz-parque-viana, ct-guerreiros-jardim-belval, ct-fuinha-parque-dos-camargos, studio-catheo-fight-barueri, rft-barueri, soul-warriors-barueri, impacto-barueri, bluefit-barueri]
 fontes:
   - titulo: "Team Cruz Parque Viana no TotalPass"
     url: "https://totalpass.com/br/academias/team-cruz-parque-viana/"
@@ -30,6 +30,8 @@ fontes:
     url: "https://wellhub.com/pt-br/search/partners/studio-rr-lutas-jardim-regina-alice-barueri/"
   - titulo: "Busca de jiu-jitsu do Wellhub em Barueri (lida em 07/12/2026)"
     url: "https://wellhub.com/pt-br/search/sp/barueri/jiu-jitsu/"
+  - titulo: "Academia Impacto no TotalPass"
+    url: "https://totalpass.com/br/academias/academia-impacto-87a581a0-6d12-45f5-880f-9a3d24f86a48/"
   - titulo: "Prefeitura de Barueri: Escolas de Esportes, 23 modalidades gratuitas (12/02/2026)"
     url: "https://portal.barueri.sp.gov.br/Noticia/12-02-2026-aulas-das-escolas-de-esportes-de-barueri-retornam-em-todos-os-polos-da-cidade"
   - titulo: "Prefeitura de Barueri: Portal de Matrícula"
@@ -40,10 +42,10 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-12-10
+atualizado_em: 2026-12-30
 perguntas:
   - p: "Onde tem jiu-jitsu em Barueri?"
-    r: "Com ficha no guia: Gracie Barra, na Rua Maria Eliza, e Studio RR, na Estrada Dr. Cícero Borges de Morais (Vila Universal); Team Cruz, na Estrada dos Pinheiros (Parque Viana); CT Guerreiros, na Rua Tiradentes (Jardim Belval); CT Fuinha, na Av. Zélia (Parque dos Camargos); Studio Cathéo Fight, na Av. Capitão Francisco César (Engenho Novo); RFT, na Av. Sargento José Siqueira (Jardim Paraíso); Soul Warriors, na Rua Campos Sales (Vila Boa Vista); e Bluefit Barueri, na Av. Trindade (Bethaville)."
+    r: "Com ficha no guia: Gracie Barra, na Rua Maria Eliza, e Studio RR, na Estrada Dr. Cícero Borges de Morais (Vila Universal); Team Cruz, na Estrada dos Pinheiros (Parque Viana); CT Guerreiros, na Rua Tiradentes (Jardim Belval); CT Fuinha, na Av. Zélia (Parque dos Camargos); Studio Cathéo Fight, na Av. Capitão Francisco César (Engenho Novo); RFT, na Av. Sargento José Siqueira (Jardim Paraíso); Soul Warriors, na Rua Campos Sales (Vila Boa Vista); Academia Impacto, na Rua Bélgica (Engenho Novo); e Bluefit Barueri, na Av. Trindade (Bethaville)."
   - p: "Tem jiu-jitsu gratuito em Barueri?"
     r: "Tem. Jiu-jítsu e judô estão entre as 23 modalidades gratuitas das Escolas de Esportes da Prefeitura, que atendem crianças, jovens e adultos em polos espalhados pela cidade. A inscrição é pelo portal de matrícula da Prefeitura; novas vagas abrem todo terceiro dia útil do mês."
   - p: "Tem jiu-jitsu infantil em Barueri?"
@@ -70,7 +72,7 @@ O jiu-jitsu de Barueri está espalhado pelos bairros, e isso ajuda a escolher pe
 - **Vila Universal:** a [Gracie Barra](/academias/gracie-barra-vila-universal/), na Rua Maria Eliza, escola só de jiu-jitsu com turma infantil, e o [Studio RR Lutas](/academias/studio-rr-lutas-barueri/), na Estrada Dr. Cícero Borges de Morais, com jiu-jitsu, muay thai e boxe.
 - **Sul da cidade:** a [Team Cruz](/academias/team-cruz-parque-viana/), na Estrada dos Pinheiros, no Parque Viana, e o [CT Fuinha](/academias/ct-fuinha-parque-dos-camargos/), na Av. Zélia, no Parque dos Camargos.
 - **Oeste, perto da Linha 8 da CPTM:** o [CT Guerreiros](/academias/ct-guerreiros-jardim-belval/), na Rua Tiradentes, no Jardim Belval, e a [Academia de Lutas RFT](/academias/rft-barueri/), na Av. Sargento José Siqueira, no Jardim Paraíso.
-- **Centro e norte:** a [Soul Warriors](/academias/soul-warriors-barueri/), no 1º andar do Posto BR da Rua Campos Sales, na Vila Boa Vista, e o [Studio Cathéo Fight](/academias/studio-catheo-fight-barueri/), na Av. Capitão Francisco César, no Engenho Novo.
+- **Centro e norte:** a [Soul Warriors](/academias/soul-warriors-barueri/), no 1º andar do Posto BR da Rua Campos Sales, na Vila Boa Vista, e o [Studio Cathéo Fight](/academias/studio-catheo-fight-barueri/), na Av. Capitão Francisco César, no Engenho Novo. No mesmo bairro, a [Academia Impacto](/academias/impacto-barueri/), na Rua Bélgica, soma jiu-jitsu, boxe e muay thai à musculação.
 - **A caminho de Alphaville:** a [Bluefit Barueri](/academias/bluefit-barueri/), em Bethaville, uma academia completa que inclui jiu-jitsu e muay thai na grade.
 
 ![Montinho, personal trainer que mantém este guia, no elevador a caminho do treino](../../assets/montinho/montinho-personal-trainer-elevador.jpg)
@@ -101,6 +103,7 @@ Quem precisa treinar no fim de semana tem o sábado no CT Guerreiros, no CT Fuin
 | Gracie Barra Vila Universal | Basic+ (R$ 99,99) | não encontrado |
 | Team Cruz | Basic+ (R$ 99,99) | TP 1+ (R$ 89,90) |
 | Studio Cathéo Fight | Basic+ (R$ 99,99) | TP 2+ (R$ 149,90) |
+| Academia Impacto | Basic+ (R$ 99,99) | TP 1 (R$ 59,90) |
 | CT Fuinha | Silver (R$ 149,99) | não encontrado |
 | Studio RR Lutas | Silver (R$ 149,99) | não encontrado |
 | Academia de Lutas RFT | Silver (R$ 149,99) | não encontrado |

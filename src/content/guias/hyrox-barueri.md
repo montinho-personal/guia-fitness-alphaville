@@ -37,7 +37,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-21
+atualizado_em: 2026-12-30
 perguntas:
   - p: "Onde treinar Hyrox em Barueri?"
     r: "Em Alphaville Industrial, que fica em Barueri. A BlackSheep Alphaville, na Alameda Araguaia, 122, lista treino no formato da prova. O CrossFit Barueri, na Av. Juruá, 307, divulga aulas de Hyrox nas redes sociais. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver. Para a corrida e a força, serve a academia perto de casa."
@@ -63,7 +63,7 @@ O formato é simples de descrever e duro de executar: corre-se 1 km, faz-se uma 
 
 Quem procura Hyrox em Barueri acaba em Alphaville Industrial, porque é lá que estão os boxes. O bairro fica dentro do município, a poucos quilômetros do centro.
 
-- **[BlackSheep Alphaville](/academias/blacksheep-alphaville/)**, na Alameda Araguaia, 122. É a única ficha do guia que traz Hyrox na lista de atividades.
+- **[BlackSheep Alphaville](/academias/blacksheep-alphaville/)**, na Alameda Araguaia, 122. É a única ficha de Barueri que traz Hyrox na lista de atividades; do lado de Santana de Parnaíba, há a [OBox](/academias/obox-alphaville/).
 - **[CrossFit Barueri](/academias/crossfit-barueri/)**, na Av. Juruá, 307. O site do box, lido em 22/11/2026, não fala em Hyrox. Já os posts do próprio box no Instagram, que aparecem na busca do Google, anunciam aula de Hyrox na grade, simulado no formato da prova e dizem que ele se tornou Training Club oficial. O guia não conseguiu conferir isso na busca oficial do Hyrox. Pergunte na aula experimental, que o box oferece separada do grupo.
 - **[Ironberg Alphaville](/academias/ironberg-alphaville/)**, na Estrada da Aldeinha. O Day Pass, de R$ 120, inclui aulas de Hyrox onde houver, com check-in no app.
 
