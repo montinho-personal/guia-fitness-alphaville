@@ -1,0 +1,119 @@
+nome: OBox Training Club
+regiao: santana-de-parnaiba
+bairro: Alphaville (AlphaSítio Mall)
+tipo: box
+resumo: 'Box no AlphaSítio Mall, do lado de Alphaville que pertence a Santana de Parnaíba, com aulas de Hyrox, cross training, full body e yoga; Gold no Wellhub e TP 4 no TotalPass.'
+endereco: 'Alameda Pau Brasil, 48, lojas 16 e 17 (AlphaSítio Mall) - Alphaville, Santana de Parnaíba - SP, 06544-480'
+geo:
+  lat: -23.462835
+  lng: -46.867161
+horario:
+  seg:
+  - 06:00-21:00
+  ter:
+  - 06:00-21:00
+  qua:
+  - 06:00-21:00
+  qui:
+  - 06:00-21:00
+  sex:
+  - 06:00-21:00
+  sab:
+  - 09:30-10:30
+  dom:
+  - 09:30-10:30
+modalidades:
+- hyrox
+- cross-training
+- funcional
+- yoga
+atividades_listadas:
+- Hyrox
+- Cross training
+- Full body
+- Yoga
+- Treino funcional
+- Circuito funcional
+- Treino de resistência
+- Treinamento cardio
+comodidades:
+- Acessibilidade para cadeira de rodas
+- Armários
+- Banheiro acessível
+- Bebedouro
+- Estacionamento pago
+- Lanchonete
+- Loja de artigos esportivos
+- Personal trainer
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Cross training", "Hyrox", "Musculação", "Treinamento cardio", "Treino de resistência", "Treino funcional", "Yoga"]
+  musculacao: false
+  condicoes: ["É necessário reservar para participar das aulas, segundo o Wellhub."]
+  conferido_em: '2026-12-30'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/obox-jacarei/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Circuito funcional", "Cross Training", "Crossfit"]
+  musculacao: false
+  conferido_em: '2026-12-30'
+  plano_minimo: TP 4
+  preco_plano: R$ 299,90
+  url: https://totalpass.com/br/academias/obox-training-club-74058863-93c1-4f40-8383-736778c221c5/
+mensalidade: null
+site: https://www.instagram.com/obox.trainingclub/
+telefone: (11) 97078-4786
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/obox-training-club-74058863-93c1-4f40-8383-736778c221c5/
+  conferido_em: '2026-12-30'
+  nivel: fonte-publica
+- campos:
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/obox-jacarei/
+  conferido_em: '2026-12-30'
+  nivel: fonte-publica
+divergencias:
+- 'Endereço: o TotalPass dá a Alameda Pau Brasil, 48, lojas 16 e 17; o Wellhub, a Av. dos Parques, 329. O texto do próprio Wellhub diz que o box fica no AlphaSítio Mall, e o telefone é o mesmo nas duas páginas. O guia usa o endereço do mall.'
+- 'Fim de semana: o Wellhub mostra só das 9h30 às 10h30 no sábado e no domingo; o TotalPass, das 8h às 12h. A ficha usa a faixa menor; confirme antes de ir.'
+- 'Musculação: o Wellhub lista a atividade, mas descreve o lugar como centro de aulas com reserva. O guia conta a OBox como box, não como academia de musculação.'
+pendencias:
+- Mensalidade direta e aula avulsa
+- 'HYROX Training Club oficial: não conferido na busca da organização'
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a OBox em Alphaville?
+  r: 'No AlphaSítio Mall, na Alameda Pau Brasil, 48, lojas 16 e 17, no lado de Alphaville que pertence a Santana de Parnaíba. O Wellhub mostra a Av. dos Parques, 329, mas também cita o AlphaSítio Mall na descrição.'
+- p: A OBox tem aula de Hyrox?
+  r: 'Tem. A página da OBox no Wellhub lista aulas de Hyrox, cross training, full body e yoga, sempre com reserva. O guia ainda não conferiu se ela está na busca oficial de HYROX Training Clubs.'
+- p: A OBox aceita Wellhub e TotalPass?
+  r: 'Aceita os dois: Wellhub a partir do Gold (R$ 319,99 por mês) e TotalPass a partir do TP 4 (R$ 299,90), conferidos em 30/12/2026. O TotalPass não lista Hyrox entre as atividades; confira no aplicativo se a aula aparece no seu plano.'
+- p: A OBox abre no fim de semana?
+  r: 'Abre, mas as fontes não batem: o Wellhub mostra das 9h30 às 10h30 no sábado e no domingo, e o TotalPass, das 8h às 12h. Confirme pelo telefone (11) 97078-4786.'
+analise:
+- 'É a ficha do guia com Hyrox mais perto dos residenciais de Alphaville que ficam em Santana de Parnaíba. O treino é em aula marcada, das 6h às 21h nos dias úteis.'
+- 'Pelo TotalPass, a entrada (TP 4, R$ 299,90) sai um pouco mais barata que pelo Wellhub (Gold, R$ 319,99), mas só o Wellhub cita Hyrox na lista. Pergunte sobre SkiErg, remo e trenó: nenhuma das páginas detalha o equipamento.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-30'
+atualizado_em: '2026-12-30'

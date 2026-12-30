@@ -12,7 +12,7 @@ cta_titulo: "Preparação para Hyrox no Tamboré com o Montinho"
 cta_texto: "O site do Montinho, responsável por este guia, apresenta uma frente de trabalho voltada ao Hyrox. No bairro, ele atende na residência ou na academia do condomínio; também trabalha na Arena 18 e em locais que autorizem profissional de fora."
 cta_destino: /preparacao-para-hyrox
 lista_titulo: "Academias citadas para quem treina no Tamboré"
-lista_ids: [bluefit-tambore, nitrogym-tambore, blacksheep-alphaville, ironberg-alphaville, crossfit-barueri]
+lista_ids: [bluefit-tambore, nitrogym-tambore, obox-alphaville, blacksheep-alphaville, ironberg-alphaville, crossfit-barueri]
 fontes:
   - titulo: "HYROX — The Fitness Race (site oficial)"
     url: "https://hyrox.com/the-fitness-race/"
@@ -22,6 +22,10 @@ fontes:
     url: "https://nitrogymacademia.com.br/unidades/unidade-tambore"
   - titulo: "BlackSheep Alphaville no Wellhub"
     url: "https://wellhub.com/pt-br/search/partners/blacksheep-alphaville-alphaville-industrial-barueri/"
+  - titulo: "OBox Training Club no Wellhub"
+    url: "https://wellhub.com/pt-br/search/partners/obox-jacarei/"
+  - titulo: "OBox Training Club no TotalPass"
+    url: "https://totalpass.com/br/academias/obox-training-club-74058863-93c1-4f40-8383-736778c221c5/"
   - titulo: "Busca de Hyrox do Wellhub em Barueri (lida em 23/11/2026)"
     url: "https://wellhub.com/pt-br/search/sp/barueri/hyrox/?term=hyrox"
 video:
@@ -33,10 +37,10 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-11
+atualizado_em: 2026-12-30
 perguntas:
   - p: "Onde treinar Hyrox perto do Tamboré?"
-    r: "Fora do bairro, a poucos quilômetros. A busca de Hyrox do Wellhub lista a OBox, na Av. dos Parques, 329, do lado de Alphaville em Santana de Parnaíba, a partir do plano Gold, e a BlackSheep Alphaville, na Alameda Araguaia, a partir do Gold+. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, e o CrossFit Barueri divulga aulas da prova nas redes."
+    r: "Fora do bairro, a poucos quilômetros. O Wellhub lista aulas de Hyrox na OBox, no AlphaSítio Mall, do lado de Alphaville em Santana de Parnaíba, a partir do plano Gold, e na BlackSheep Alphaville, na Alameda Araguaia, a partir do Gold+. O Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, e o CrossFit Barueri divulga aulas da prova nas redes."
   - p: "A NitroGym ou a Bluefit Tamboré têm aula de Hyrox?"
     r: "Não pelas fichas do guia. A Bluefit Tamboré lista corrida na esteira, funcional, HIIT e treino de resistência; a NitroGym, no Shopping Tamboré, é voltada à musculação. As duas servem para a base de corrida e de força."
   - p: "Quanto custa treinar Hyrox com Wellhub perto do Tamboré?"
@@ -79,11 +83,11 @@ Para a terceira frente, o caminho é sair do bairro. A busca de Hyrox do Wellhub
 
 | Lugar | Onde fica | Wellhub a partir de |
 |---|---|---|
-| OBox | Av. dos Parques, 329, lado de Alphaville em Santana de Parnaíba | Gold, R$ 319,99 |
+| [OBox](/academias/obox-alphaville/) | AlphaSítio Mall, Alameda Pau Brasil, 48, lado de Alphaville em Santana de Parnaíba | Gold, R$ 319,99 |
 | [BlackSheep Alphaville](/academias/blacksheep-alphaville/) | Alameda Araguaia, 122, Alphaville Industrial | Gold+, R$ 439,99 |
 | Saúde Training Club Granja Viana | Av. São Camilo, 1081, Carapicuíba | Basic+, R$ 99,99 |
 
-A OBox aparece no mapa do Google no AlphaSítio Mall, em outro endereço; o guia ainda não tem ficha dela, então confirme com a academia. Fora do Wellhub, o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes sociais. A BlackSheep é a ficha do guia que inclui Hyrox na grade. Desde dezembro de 2026, o site da rede apresenta a unidade de Alphaville como HYROX Training Club oficial, além da de Moema. Uma combinação possível: musculação e esteira perto de casa durante a semana, com aula avulsa no box para praticar as estações. Se o lado de cross training interessa, leia também sobre [CrossFit](/modalidades/crossfit/).
+A OBox também aceita o TotalPass, a partir do TP 4 (R$ 299,90), mas essa página não cita Hyrox; confirme no aplicativo. Fora dos agregadores, o Day Pass da [Ironberg Alphaville](/academias/ironberg-alphaville/), de R$ 120, inclui aulas de Hyrox onde houver, e o [CrossFit Barueri](/academias/crossfit-barueri/) divulga aulas da prova nas redes sociais. Desde dezembro de 2026, o site da rede BlackSheep apresenta a unidade de Alphaville como HYROX Training Club oficial, além da de Moema. Uma combinação possível: musculação e esteira perto de casa durante a semana, com aula avulsa no box para praticar as estações. Se o lado de cross training interessa, leia também sobre [CrossFit](/modalidades/crossfit/).
 
 ![Montinho, personal trainer que prepara para o Hyrox no Tamboré, de boné em frente ao espelho de uma academia](../../assets/montinho/montinho-personal-trainer-espelho-academia.jpg)
 

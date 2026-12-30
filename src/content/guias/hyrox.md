@@ -2,7 +2,7 @@
 titulo: "Hyrox: o que é, como funciona a prova e onde treinar"
 descricao: "O que é o Hyrox: oito trechos de 1 km de corrida intercalados com oito estações, as categorias da prova e onde treinar em Alphaville e arredores."
 h1: "Hyrox: o que é e como funciona a prova"
-resposta: "Hyrox é uma prova de condicionamento com formato fixo: a pessoa corre 1 km e faz uma estação de exercício, e repete isso oito vezes. As estações vão do SkiErg aos Wall Balls, sempre na mesma ordem, e há categorias individuais, em dupla e em revezamento. Na região, só o BlackSheep Alphaville lista Hyrox entre as atividades na ficha do guia."
+resposta: "Hyrox é uma prova de condicionamento com formato fixo: a pessoa corre 1 km e faz uma estação de exercício, e repete isso oito vezes. As estações vão do SkiErg aos Wall Balls, sempre na mesma ordem, e há categorias individuais, em dupla e em revezamento. Na região, BlackSheep Alphaville e OBox, no AlphaSítio Mall, listam Hyrox entre as atividades na ficha do guia."
 cluster: B
 secao: modalidades
 palavra_chave: hyrox
@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-30
 ---
 
 > **Transparência.** O Montinho, personal da região que também prepara pessoas para o Hyrox, cuida deste guia. O bloco com o serviço dele, embaixo, é publicidade; as informações sobre a prova vêm apenas do site oficial.
@@ -72,7 +72,7 @@ Quem já faz aulas em box costuma se perguntar se vale migrar. A comparação [H
 
 ## Onde treinar na região
 
-Entre as academias com ficha no guia, o [BlackSheep Alphaville](/academias/blacksheep-alphaville/) é a única que lista Hyrox nas atividades. O site da rede, conferido em 8 de dezembro de 2026, apresenta a unidade de Alphaville como HYROX Training Club oficial, ao lado da de Moema. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/) lista "Treino Híbrido" entre as atividades; pergunte o que a aula inclui.
+Entre os lugares com ficha no guia, dois listam Hyrox nas atividades: o [BlackSheep Alphaville](/academias/blacksheep-alphaville/), na Alameda Araguaia, e a [OBox](/academias/obox-alphaville/), no AlphaSítio Mall, com aulas com reserva. O site da rede BlackSheep, conferido em 8 de dezembro de 2026, apresenta a unidade de Alphaville como HYROX Training Club oficial, ao lado da de Moema. A [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/) lista "Treino Híbrido" entre as atividades; pergunte o que a aula inclui.
 
 O site oficial tem uma busca de Training Clubs. O guia não conferiu quais endereços da região aparecem nela, então vale consultar antes de escolher. Nenhuma ficha do guia menciona SkiErg, trenó ou remo: pergunte na academia se esses aparelhos existem.
 

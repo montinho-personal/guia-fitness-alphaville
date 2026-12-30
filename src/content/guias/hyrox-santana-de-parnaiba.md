@@ -2,7 +2,7 @@
 titulo: "Hyrox em Santana de Parnaíba: onde treinar e com qual plano"
 descricao: "Preparação para o Hyrox em Santana de Parnaíba: a pista no rooftop da Fábrica Premium, o funcional dos bairros e onde fica o único box com Hyrox na grade."
 h1: "Hyrox em Santana de Parnaíba: por onde começar"
-resposta: "Em Santana de Parnaíba, o lugar com Hyrox na grade é a OBox, do lado de Alphaville. A busca do Wellhub a lista na Av. dos Parques, 329, com Hyrox e treino híbrido, das 6h às 21h, a partir do plano Gold. No mapa do Google ela aparece como OBox Training Club, no AlphaSítio Mall; confirme o endereço antes de ir. Entre as fichas do guia, a Fábrica Premium tem pista de corrida no rooftop, e a BlackSheep, já em Barueri, lista Hyrox."
+resposta: "Em Santana de Parnaíba, o lugar com Hyrox na grade é a OBox, do lado de Alphaville. Ela fica no AlphaSítio Mall, na Alameda Pau Brasil, 48, com aulas de Hyrox com reserva, das 6h às 21h nos dias úteis, a partir do Gold do Wellhub (R$ 319,99) ou do TP 4 do TotalPass (R$ 299,90). Entre as fichas do guia, a Fábrica Premium tem pista de corrida no rooftop, e a BlackSheep, já em Barueri, lista Hyrox."
 cluster: B
 secao: guias
 palavra_chave: hyrox santana de parnaiba
@@ -12,10 +12,14 @@ cta_titulo: "Montinho: treino para Hyrox em Santana de Parnaíba"
 cta_texto: "De acordo com a página do Montinho, editor do guia, ele oferece preparação para Hyrox. Em Santana de Parnaíba, o atendimento é em casa ou no condomínio, e também na Arena 18 e nas academias que liberem a entrada de personal externo."
 cta_destino: /preparacao-para-hyrox
 lista_titulo: "Academias citadas para Santana de Parnaíba"
-lista_ids: [fabrica-premium-alphaville, forth-academia-jardim-sao-luis, olympia-fitness-polvilho, mattos-fitness-fazendinha, blacksheep-alphaville, ironberg-alphaville]
+lista_ids: [obox-alphaville, fabrica-premium-alphaville, forth-academia-jardim-sao-luis, olympia-fitness-polvilho, mattos-fitness-fazendinha, blacksheep-alphaville, ironberg-alphaville]
 fontes:
   - titulo: "HYROX — The Fitness Race (site oficial)"
     url: "https://hyrox.com/the-fitness-race/"
+  - titulo: "OBox Training Club no Wellhub"
+    url: "https://wellhub.com/pt-br/search/partners/obox-jacarei/"
+  - titulo: "OBox Training Club no TotalPass"
+    url: "https://totalpass.com/br/academias/obox-training-club-74058863-93c1-4f40-8383-736778c221c5/"
   - titulo: "Site oficial da Fábrica Premium Alphaville"
     url: "https://fabricapremiumalphaville.com.br/"
   - titulo: "Forth Academia no Wellhub"
@@ -37,14 +41,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-30
 perguntas:
   - p: "Onde treinar Hyrox em Santana de Parnaíba?"
-    r: "Do lado de Alphaville, na OBox. A busca do Wellhub lista a Obox na Av. dos Parques, 329, Centro de Apoio I, com Hyrox, treino híbrido, cross training e funcional, das 6h às 21h, a partir do plano Gold (R$ 319,99). O mapa do Google mostra a OBox Training Club no AlphaSítio Mall, na Alameda Pau Brasil, 48; confirme o endereço com a academia. Já em Barueri, a BlackSheep Alphaville também lista Hyrox."
+    r: "Do lado de Alphaville, na OBox, no AlphaSítio Mall, Alameda Pau Brasil, 48. A página dela no Wellhub lista aulas de Hyrox, cross training, full body e yoga, com reserva, das 6h às 21h nos dias úteis. Já em Barueri, a BlackSheep Alphaville também lista Hyrox."
   - p: "A OBox é Training Club oficial do Hyrox?"
     r: "Ela se apresenta assim nas redes sociais e organiza simulados no formato da prova, segundo posts que aparecem na busca do Google. O guia não conseguiu abrir a busca oficial de Training Clubs para conferir. Antes de fechar plano por esse motivo, consulte o localizador do próprio Hyrox."
   - p: "Dá para treinar Hyrox com Wellhub em Santana de Parnaíba?"
-    r: "Sim, na OBox, a partir do plano Gold (R$ 319,99), segundo a busca do Wellhub lida em 23/11/2026. A BlackSheep Alphaville, em Barueri, entra a partir do Gold+ (R$ 439,99). Confirme no aplicativo se a aula de Hyrox está liberada no seu plano."
+    r: "Sim, na OBox, a partir do plano Gold (R$ 319,99), conferido em 30/12/2026. Ela também aceita o TotalPass, a partir do TP 4 (R$ 299,90), mas essa página não cita Hyrox. A BlackSheep Alphaville, em Barueri, entra a partir do Gold+ (R$ 439,99). Confirme no aplicativo se a aula de Hyrox está liberada no seu plano."
   - p: "O que significa Hyrox?"
     r: "É o nome de uma prova de condicionamento, chamada pela organização de fitness race: 8 km de corrida em trechos de 1 km, cada um seguido de uma estação de exercício, sempre na mesma ordem. Academias e boxes podem dar aula no formato da prova."
 ---
@@ -61,14 +65,16 @@ No Hyrox, cada uma das oito estações vem precedida de um quilômetro de corrid
 
 ## A OBox, do lado de Alphaville
 
-Quem busca Hyrox em Santana de Parnaíba encontra primeiro a OBox, no mapa e na visão de IA do Google. Duas fontes descrevem o lugar:
+Quem busca Hyrox em Santana de Parnaíba encontra primeiro a [OBox Training Club](/academias/obox-alphaville/). As duas páginas que o guia leu em 30/12/2026 dão estes dados:
 
-- **Wellhub:** a busca de Hyrox da plataforma, lida em 23/11/2026, lista a Obox na Av. dos Parques, 329, Centro de Apoio I, do lado de Alphaville que pertence a Santana de Parnaíba. Atividades: Hyrox, treino híbrido, funcional, cross training, cardio, yoga e funcional infantil. Horário das 6h às 21h, a partir do plano Gold, de R$ 319,99.
-- **Mapa do Google:** mostra a OBox Training Club no AlphaSítio Mall, na Alameda Pau Brasil, 48, loja 16.
+- **Endereço:** AlphaSítio Mall, Alameda Pau Brasil, 48, lojas 16 e 17. O Wellhub mostra a Av. dos Parques, 329, mas a descrição também cita o AlphaSítio Mall, e o telefone é o mesmo.
+- **Aulas:** Hyrox, cross training, full body e yoga, com reserva.
+- **Horário:** 6h às 21h de segunda a sexta. No sábado e no domingo, o Wellhub mostra das 9h30 às 10h30, e o TotalPass, das 8h às 12h; confirme.
+- **Planos:** Gold do Wellhub (R$ 319,99) ou TP 4 do TotalPass (R$ 299,90). A mensalidade direta não é publicada.
 
-Os dois endereços não batem, e o guia ainda não tem ficha da OBox. Confirme com a academia onde é a aula antes de ir. Posts da própria OBox que aparecem na busca falam em simulados no formato da prova.
+Posts da própria OBox que aparecem na busca falam em simulados no formato da prova.
 
-No mesmo mapa aparecem a Academia Box Parnaíba e o Box Vida Saudável, na Rua Padre Luís Alves de Siqueira e Castro, 527. São boxes de cross training e condicionamento; nenhum dos dois tem ficha no guia nem Hyrox conferido.
+No mapa do Google para essa busca aparecem também a Academia Box Parnaíba e o Box Vida Saudável, na Rua Padre Luís Alves de Siqueira e Castro, 527. São boxes de cross training e condicionamento; nenhum dos dois tem ficha no guia nem Hyrox conferido.
 
 ## Município grande, oferta espalhada
 
