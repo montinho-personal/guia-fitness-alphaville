@@ -91,6 +91,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       </fieldset>
     </form>
 
+    <p class="so-leitor" id="hx-anuncio" aria-live="polite"></p>
     <section class="hx-res" id="hx-res" tabindex="-1" aria-labelledby="hx-res-t" hidden>
       <span class="rotulo">Seu plano de prova</span>
       <h2 id="hx-res-t"></h2>
@@ -111,7 +112,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <div class="hx-acoes nao-imprime">
         <button type="button" class="hx-bt" id="hx-copiar">Copiar plano</button>
         <button type="button" class="hx-bt" id="hx-imprimir">Imprimir</button>
-        <span class="hx-ok" id="hx-ok" role="status" hidden>Plano copiado.</span><span id="hx-anuncio" class="so-leitor" aria-live="polite"></span>
+        <span class="hx-ok" id="hx-ok" role="status" hidden>Plano copiado.</span>
       </div>
       <aside class="hx-mt nao-imprime" aria-labelledby="hx-mt-t">
         <span class="rotulo">Atendimento do Montinho Personal Trainer · publicidade da casa</span>
@@ -158,7 +159,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
       <p>O Open é a prova padrão, e a organização descreve o Pro como a categoria de atletas experientes. As cargas sobem bastante: o trenó de empurrar passa de {om.push} para {pm.push} no masculino. A dupla reduz o trabalho nas estações, que são divididas, mas os dois correm os 8 km. O revezamento divide tudo por quatro. Os critérios de escolha estão em <a href="/guias/categorias-do-hyrox/">categorias do Hyrox</a>, e o que cada estação exige em <a href="/guias/estacoes-do-hyrox/">as 8 estações do Hyrox</a>.</p>
 
       <h2>Onde treinar para o Hyrox em Alphaville e região</h2>
-      <p>Treinar para o Hyrox pede três coisas: lugar para correr, sala de força e os aparelhos das estações, como trenó, remo e SkiErg. {boxes.length > 0 && <>No guia, {boxes.length === 1 ? 'tem aula no formato da prova' : 'têm aula no formato da prova'}: {boxes.map((a, i) => <>{i > 0 && ', '}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}. </>}As opções por lugar estão em <a href="/guias/hyrox-alphaville/">Hyrox em Alphaville</a>, <a href="/guias/hyrox-tambore/">no Tamboré</a> e <a href="/guias/hyrox-barueri/">em Barueri</a>. Para testar um box antes de fechar, veja quem tem <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/?modo=teste" data-evento="clique_ferramenta" data-ref="diaria:calculadora-hyrox">diária e aula experimental</a>. Se a dúvida é por onde começar, leia <a href="/guias/como-treinar-para-o-primeiro-hyrox/">como treinar para o primeiro Hyrox</a>.</p>
+      <p>Treinar para o Hyrox pede três coisas: lugar para correr, sala de força e os aparelhos das estações, como trenó, remo e SkiErg. {boxes.length > 0 && <>No guia, {boxes.length === 1 ? 'tem aula de Hyrox' : 'têm aula de Hyrox'}: {boxes.map((a, i) => <>{i > 0 && ', '}<a href={urlAcademia(a)}>{a.data.nome}</a></>)}. </>}As opções por lugar estão em <a href="/guias/hyrox-alphaville/">Hyrox em Alphaville</a>, <a href="/guias/hyrox-tambore/">no Tamboré</a>, <a href="/guias/hyrox-barueri/">em Barueri</a> e <a href="/guias/hyrox-santana-de-parnaiba/">em Santana de Parnaíba</a>. Para testar um box antes de fechar, veja quem tem <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/?modo=teste" data-evento="clique_ferramenta" data-ref="diaria:calculadora-hyrox">diária e aula experimental</a>. Se a dúvida é por onde começar, leia <a href="/guias/como-treinar-para-o-primeiro-hyrox/">como treinar para o primeiro Hyrox</a>.</p>
     </div>
 
     <VideoMontinho id="A-sB4wESQBY" titulo="Hyrox em 1 minuto: qual é a parte mais longa da prova?" pagina="calculadora-hyrox" />
@@ -257,7 +258,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     // Ritmo → km/h da esteira, enquanto a pessoa digita (conta pura: 3600 ÷ segundos por km).
     const mostraKmh = () => { const r = paraSegundos(ritmo.value, 'ritmo'); $('hx-kmh').innerHTML = r && r >= LIMITES.ritmoMin && r <= LIMITES.ritmoMax ? `Na esteira: ${relogio(r)} por km = <b>${kmh(r)} km/h</b>` : 'Na esteira: informe o ritmo para ver a velocidade em km/h'; };
     ritmo.addEventListener('input', mostraKmh);
-    $('hx-limpar').addEventListener('click', () => { ests.forEach((i) => { i.value = ''; }); if (ultimo) f.requestSubmit(); else ests[0].focus(); });
+    $('hx-limpar').addEventListener('click', () => { ests.forEach((i) => { i.value = ''; }); if (ests.some((i) => i.getAttribute('aria-invalid') === 'true')) limpaErro(); if (ultimo) f.requestSubmit(); else ests[0].focus(); });
     f.addEventListener('input', inicio);
     f.querySelectorAll<HTMLInputElement>('input[name="formato"]').forEach((i) => i.addEventListener('change', () => { formato(i.value); ev('hyrox_categoria', { categoria: sel.value }); }));
     sel.addEventListener('change', () => { if (sincronizando) return; inicio(); cargas(); ev('hyrox_categoria', { categoria: sel.value }); });

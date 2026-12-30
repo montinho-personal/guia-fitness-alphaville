@@ -15,13 +15,17 @@ export const carga = (d: Divisao, estacaoId: string): string | null => (d as unk
 /** "1:30:00", "1h30", "90" (minutos) ou "6:15" → segundos. `padrao` diz como ler um número solto ou "a:b". */
 export function paraSegundos(txt: string, padrao: 'prova' | 'ritmo'): number | null {
   // Espaço entre números separa as partes ("1 30" = 1:30), em vez de juntar em "130".
-  const t = txt.trim().toLowerCase().replace(/(\d)\s+(?=\d)/g, '$1:').replace(/\s+/g, '').replace(',', '.');
+  // Aspas curvas (’ ” ′ ″) são as do teclado do celular: valem como as retas.
+  const t = txt.trim().toLowerCase().replace(/[’‘′]/g, "'").replace(/[”“″]/g, '"').replace(/(\d)\s+(?=\d)/g, '$1:').replace(/\s+/g, '').replace(',', '.');
   if (!t) return null;
   // No teclado numérico do celular não há ":"; "6.30" ou "6,30" (dois dígitos depois do separador) vale como 6:30.
   const dec = t.match(/^(\d{1,2})\.(\d{2})$/);
   if (dec && Number(dec[2]) < 60) return paraSegundos(`${dec[1]}:${dec[2]}`, padrao);
-  const h = t.match(/^(\d{1,2})h(\d{1,2})?(?:m(?:in)?)?$/);
-  if (h) return Number(h[1]) * 3600 + Number(h[2] ?? 0) * 60;
+  // "1h30", "1h30min05s" (o formato que a própria página mostra) e "6min30s"; minutos e segundos vão até 59.
+  const h = t.match(/^(\d{1,2})h(?:(\d{1,2})(?:m(?:in)?(?:(\d{1,2})s?)?)?)?$/);
+  if (h) return Number(h[2] ?? 0) < 60 && Number(h[3] ?? 0) < 60 ? Number(h[1]) * 3600 + Number(h[2] ?? 0) * 60 + Number(h[3] ?? 0) : null;
+  const ms = t.match(/^(\d{1,3})m(?:in)?(\d{1,2})s?$/);
+  if (ms) return Number(ms[2]) < 60 ? Number(ms[1]) * 60 + Number(ms[2]) : null;
   // 6'15" (minutos e segundos com aspas): a aspa final não vira uma parte vazia.
   const p = t.replace(/["']+$/, '').replace(/["']/g, ':').replace(/min$|m$/, '').split(':');
   if (p.some((x) => x === '' || !/^\d+(\.\d+)?$/.test(x))) return null;
@@ -96,7 +100,7 @@ export function plano(e: Entrada, estacoes: Estacao[]): Plano {
       ? `Não cabe na meta de ${porExtenso(e.metaSeg)}: a corrida (${porExtenso(corridaTotal)})${trans > 0 ? `, as transições (${porExtenso(trans)})` : ''} e os tempos que você informou (${porExtenso(somaFixos)}) somam ${porExtenso(ocupado)}. ${restante > 0 ? `Sobram ${porExtenso(restante)}` : restante === 0 ? 'Não sobra nada' : `Isso já passa ${porExtenso(-restante)} da meta, e não sobra nada`} para ${brancas} de pelo menos 1 minuto. Aumente a meta em pelo menos ${porExtenso(falta)} ou diminua algum tempo.`
       : trans > 0 && (e.metaSeg - corridaTotal >= livres * LIMITES.estacaoMin || ritmoMaximo < LIMITES.ritmoMin)
         ? `As transições que você reservou (${porExtenso(trans)}) não deixam tempo para as estações. Diminua as transições ou aumente a meta.`
-      : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra tempo para as estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
+      : `Com esse ritmo, a corrida sozinha leva ${porExtenso(corridaTotal)} e não sobra pelo menos 1 minuto para cada uma das 8 estações. Para essa meta, o ritmo teria de ficar em até ${relogio(ritmoMaximo)} por km.` };
   }
   const media = livres > 0 ? restante / livres : 0;
   // Durações inteiras que fecham com o total: o resto do arredondamento vai, segundo a segundo, para as primeiras estações livres.

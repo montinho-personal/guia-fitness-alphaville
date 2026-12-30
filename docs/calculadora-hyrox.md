@@ -5,7 +5,7 @@ Página: `/ferramentas/calculadora-hyrox/` (criada em 18/11/2026, pedido do Rena
 ## O que faz
 
 1. **Pesos por categoria.** Escolha de formato (individual, dupla, revezamento) e divisão; mostra a carga oficial das 8 estações. As três tabelas completas ficam no HTML, para o Google e para quem não usa JavaScript.
-2. **Plano de prova.** Meta de tempo final + ritmo de corrida por km. A conta: corrida = 8 × ritmo; o que sobra da meta (menos as transições, se a pessoa reservar) é dividido por igual entre as 8 estações. Tempos próprios por estação são opcionais: as estações em branco dividem o resto e o total é refeito. Saída: três números (corrida, estações, média por estação) e a tabela trecho a trecho com a carga e a hora do relógio.
+2. **Plano de prova.** Meta de tempo final + ritmo de corrida por km. A conta: corrida = 8 × ritmo; o que sobra da meta (menos as transições, se a pessoa reservar) é dividido por igual entre as 8 estações. Tempos próprios por estação são opcionais: as estações em branco dividem o resto e o total é refeito. Saída: quatro números (corrida, estações, transições, média por estação) e a tabela trecho a trecho com a carga e a hora do relógio.
 3. **Lead.** Depois do plano, cartão do Montinho com WhatsApp e mensagem pronta (categoria, meta e ritmo; nenhum dado de saúde). Há um segundo cartão fixo abaixo do formulário, para quem só veio ver os pesos. Os dois são rotulados como publicidade da casa.
 
 O plano é **conta, não previsão**: a ferramenta não estima o tempo de ninguém nem publica tempo médio de prova (não há fonte oficial conferida). O aviso aparece no resultado.
