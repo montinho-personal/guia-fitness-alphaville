@@ -1,6 +1,6 @@
 ---
 titulo: "Personal trainer na Bluefit Alphaville: o que saber antes"
-descricao: "Treinar com personal na Bluefit Alphaville, na Alameda Amazonas: o que perguntar sobre profissional de fora, horários até 23h59, Wellhub Silver+ e vizinhas."
+descricao: "Personal na Bluefit Alphaville, na Alameda Amazonas: a regra para levar o seu, planos a partir de R$ 139,90, horário das 5h às 23h e Wellhub Silver+."
 h1: "Personal trainer na Bluefit Alphaville"
 resposta: "A Bluefit Alphaville fica na Alameda Amazonas, 388, no Alphaville Industrial, e aceita personal de fora pela regra da rede: o profissional faz cadastro na unidade, contrata o plano da Bluefit para personal e compra o uniforme oficial. Segundo o site oficial, a unidade abre das 5h às 23h de segunda a sexta e das 8h às 17h no sábado, no domingo e nos feriados. O plano mais barato é o Blue, a R$ 139,90 por mês, sem fidelidade; no Wellhub, ela entra pelo Silver+ (R$ 199,99). O valor do plano para personal não é publicado."
 cluster: D
