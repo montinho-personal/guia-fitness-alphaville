@@ -11,8 +11,8 @@ achados e o que foi corrigido.
 |---|---|---|---|---|
 | 1 | Calculadora de custo para treinar | `/ferramentas/custo-para-treinar-em-alphaville/` | `tests/custo.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 06/12/2026, 14/12/2026, 21/12/2026, 29/12/2026 |
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026, 29/12/2026 |
-| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026 |
-| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026 |
+| 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026, 30/12/2026 |
+| 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026, 30/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
@@ -859,3 +859,30 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Ironberg: a tela de contratação (matrícula de R$ 120) caiu no bloqueio de segurança do site hoje; vale a conferência anterior de 29/12.
 - BlackSheep: o site vende o "Blacksheep Fit", R$ 1.500 por mês com personal 3 vezes por semana, fora da ficha: conferir e incluir.
 - Menores: validação no meio da digitação; valor reaproveitado ao trocar o modo; impressão sem estilo próprio; "Somar com a mensalidade da academia" (preço) com pouco contraste de botão.
+
+### Rodada 32 — 30/12/2026: calculadora Hyrox e treino na academia do condomínio
+
+**Funcional (Playwright, build local):** Hyrox com 916 planos no navegador contra conta independente (19.639 verificações, 0 divergências), 68 formatos de digitação, 10 divisões, 13 URLs; condomínio com 262.144 casos de regra e 1.500 combinações no navegador (90.636 verificações, 0 divergências), 16 formatos de peso, 13 URLs; 73 links internos (200). Sem erro de console.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado, 320 px, 640×400 = zoom 200%, axe):** 76 estados, 3.136 focos; axe 0, contraste 0 falhas, nenhum estouro de largura, controles das ferramentas com 44 px ou mais, foco nunca encoberto.
+
+**Cálculos e fontes:** 13 casos do Hyrox e 9 do condomínio refeitos à mão, mais as 65.536 combinações de equipamento: 0 divergências. Código Civil (arts. 1.334, V, e 1.348, IV), OBox e BlackSheep conferidos na fonte.
+
+**Corrigido:**
+- Hyrox: "1h75" virava 2h15 (e "1h99", 2h39); agora dá erro. Passam a valer "1h30min05s" (o formato que a própria página mostra), "6min30s", "6m30" e aspas curvas do celular. Teste QA32.
+- Hyrox: "Limpar os tempos das estações" deixava a mensagem de erro e a borda vermelha no campo vazio.
+- Hyrox: a troca de categoria sem plano na tela não era anunciada (a região ao vivo ficava dentro do resultado escondido); saiu de lá (WCAG 4.1.3).
+- Hyrox: a mensagem de ritmo dizia "não sobra tempo para as estações" quando sobravam minutos; agora diz "não sobra pelo menos 1 minuto para cada uma das 8 estações".
+- Hyrox: "têm aula no formato da prova" incluía a OBox, e o Wellhub só diz "Hyrox"; agora "têm aula de Hyrox". Link para o Hyrox em Santana de Parnaíba.
+- Condomínio: o texto dizia que todo grupo "bem coberto" tem exercício em que dá para aumentar a carga; não vale para o abdômen (peso do corpo) nem para o cardio. Texto e resumo ajustados; a lógica não mudou.
+- Condomínio: na impressão, "Sessão curta." saía branco no branco, e exercícios riscados e links, claros demais.
+- Condomínio: ao voltar para a página, "Halteres" marcado e campo de peso escondido.
+- Condomínio: peso do halter inválido não era anunciado ao leitor de tela, e a dica seguia cinza; agora anuncia e fica vermelha. O anúncio do resultado diz os dias e a sessão.
+- Condomínio: `?eq=halteres,%20banco` perdia o banco por causa do espaço.
+
+**Pendente (decisão do Renato ou dado):**
+- Hyrox: trenós "50 m (2 × 25 m)" na calculadora e em `estacoes-do-hyrox.md` e `hyrox-barueri.md`. O resumo de uma busca na web fala em 4 × 12,5 m, mas nenhuma página pôde ser aberta (hyrox.com, hyroxdach.com, redbull.com e puma.com bloqueados). O total de 50 m não muda. Cargas e regras também seguem sem reconferência.
+- Hyrox: "45:00" na meta vira 45 horas; "6.5" vale 6:30; ao editar um campo, o plano antigo segue na tela até montar de novo; nome acessível das transições com cerca de 200 caracteres.
+- Condomínio: equipamento que só aparece no exercício cortado da sessão curta não é citado em "Marcou e não entrou"; "as pernas são o primeiro limite" segue sem fonte.
+- Aviso de cookies: no iPhone 13, na primeira visita, cobre "Individual" e "Dupla" do Hyrox.
+- Não testado: iPhone e Android reais com leitor de tela, teclado virtual.

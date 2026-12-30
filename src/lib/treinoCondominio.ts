@@ -214,7 +214,7 @@ export function avaliar(equip: EquipId[], dias: number, experiencia: 'comecando'
   const nomes = (ps: PadraoId[]) => lista(ps.map((p) => NOME_PADRAO[p].toLowerCase()));
   const titulo = veredito === 'completo' ? 'Dá para fazer um treino completo aí' : veredito === 'adaptado' ? 'Dá para treinar bem, com adaptações' : `Falta equipamento para ${nomes(faltam)}`;
   const resumo = veredito === 'completo'
-    ? `O que você marcou cobre ${bons} dos 6 grupos de movimento com exercícios em que dá para aumentar a carga com o tempo.`
+    ? `O que você marcou deixa ${bons} dos 6 grupos de movimento bem cobertos.`
     : veredito === 'adaptado'
       ? (() => {
           // O cardio adaptado não tem "teto de carga": a saída é caminhar ou correr na rua.

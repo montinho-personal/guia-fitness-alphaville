@@ -1257,3 +1257,38 @@ test('QA31: foco não para atrás do aviso de cookies e ícone do WhatsApp não 
   // O total parcial ("R$ 199,90 + ?") não pode herdar o estilo pequeno do rótulo.
   assert.ok(readFileSync('src/pages/ferramentas/custo-para-treinar-em-alphaville.astro', 'utf8').includes('.calc .res-hero>span,.calc .res-sec div>span{'));
 });
+test('QA32: textos do Hyrox e do condomínio dizem só o que a fonte e a lógica sustentam', async () => {
+  const { avaliar } = await import('../src/lib/treinoCondominio.ts');
+  // O abdômen conta como bem coberto só com o peso do corpo: o resumo não pode prometer carga em todos os grupos.
+  const r = avaliar(['kettlebell'], 3, 'treina');
+  assert.ok(!/aumentar a carga/.test(r.resumo), r.resumo);
+  assert.ok(readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8').includes('o abdômen conta como bem coberto mesmo sem equipamento'));
+  // A OBox lista aulas de Hyrox, mas nenhuma fonte descreve "formato da prova".
+  assert.ok(!readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8').includes('aula no formato da prova'));
+});
+test('QA32: Hyrox lê "1h30min05s", "6min30s" e aspas curvas, e recusa 1h75', async () => {
+  const { paraSegundos, porExtenso } = await import('../src/lib/hyrox.ts');
+  for (const x of ['1h75', '1h99', '1h30min75s', '6min75s', '1h3075']) assert.equal(paraSegundos(x, 'prova'), null, x);
+  assert.equal(paraSegundos('1h30', 'prova'), 5400);
+  assert.equal(paraSegundos('1h', 'prova'), 3600);
+  assert.equal(paraSegundos('1h 30min 05s', 'prova'), 5405);
+  assert.equal(paraSegundos('6min30s', 'ritmo'), 390);
+  assert.equal(paraSegundos('6m30', 'ritmo'), 390);
+  assert.equal(paraSegundos('90min', 'prova'), 5400);
+  assert.equal(paraSegundos('6’15”', 'ritmo'), 375);
+  // O que a página escreve, a página lê.
+  for (const s of [2400, 4868, 5400, 5405, 14400]) assert.equal(paraSegundos(porExtenso(s), 'prova'), s, porExtenso(s));
+});
+test('QA32: limpar estações apaga o erro delas; peso do halter volta com a página; impressão legível', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8'), tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  assert.ok(/getAttribute\('aria-invalid'\) === 'true'\)\) limpaErro\(\)/.test(hx));
+  assert.ok(tc.includes("addEventListener('pageshow', () => { halterKg(); })"));
+  assert.ok(/@media print \{.*#tc-notas \.tc-av strong.*color: #000/.test(tc));
+});
+test('QA32: anúncios para leitor de tela ficam fora do resultado escondido', () => {
+  const hx = readFileSync('src/pages/ferramentas/calculadora-hyrox.astro', 'utf8'), tc = readFileSync('src/pages/ferramentas/treino-academia-do-condominio.astro', 'utf8');
+  // Dentro da seção hidden, "Cargas: Dupla feminina" nunca era lido.
+  assert.ok(hx.indexOf('id="hx-anuncio"') < hx.indexOf('id="hx-res"'));
+  assert.equal(hx.split('id="hx-anuncio"').length, 2);
+  assert.ok(tc.includes('avisoHalter()') && tc.includes('input[aria-invalid=true] + small { color: #B42318'));
+});
