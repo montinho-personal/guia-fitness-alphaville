@@ -1,6 +1,6 @@
 ---
-titulo: "Personal trainer na Academia Impacto, em Barueri"
-descricao: "Academia Impacto, na Vila Engenho Novo: abre às 5h, mistura musculação, lutas e cross training. O que perguntar sobre personal de fora e quanto custa entrar."
+titulo: "Academia Impacto Barueri: personal, preço e TotalPass"
+descricao: "Academia Impacto, no Engenho Novo, em Barueri: entrada pelo TotalPass e Wellhub, horário, lutas e o que perguntar para treinar com o seu personal."
 h1: "Personal trainer na Academia Impacto"
 resposta: "A Academia Impacto não publica se aceita personal de fora nem quanto cobra dele: pergunte pelo telefone (11) 98470-5464 antes de fechar com alguém. Ela fica na Rua Bélgica, 32, na Vila Engenho Novo, e abre das 5h às 22h de segunda a sexta e das 8h às 14h no sábado. A mensalidade direta também não é publicada; pelos benefícios, entra pelo TP 1 do TotalPass (R$ 59,90) ou pelo Basic+ do Wellhub (R$ 99,99)."
 cluster: D

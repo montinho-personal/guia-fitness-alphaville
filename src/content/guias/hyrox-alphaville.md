@@ -1,6 +1,6 @@
 ---
-titulo: "Hyrox em Alphaville: onde treinar, BlackSheep e Ironberg"
-descricao: "Onde treinar para o Hyrox em Alphaville: o box que lista a prova, os boxes vizinhos, academias com corrida e o que perguntar sobre SkiErg, trenó e remo."
+titulo: "Hyrox em Alphaville: BlackSheep, OBox e Ironberg"
+descricao: "Onde treinar Hyrox em Alphaville: BlackSheep, OBox e Ironberg, com horários, Wellhub, TotalPass e o que perguntar sobre SkiErg, trenó e remo."
 h1: "Onde treinar para o Hyrox em Alphaville"
 resposta: "Em Alphaville, três lugares com ficha no guia têm treino de Hyrox: a BlackSheep, na Alameda Araguaia, com aulas no formato da prova; a OBox, no AlphaSítio Mall, com aulas de Hyrox e reserva; e a Ironberg, na Estrada da Aldeinha, cujo Day Pass inclui aulas de Hyrox com check-in no app. Para corrida e força, as academias do bairro ajudam; SkiErg, trenó e remo, pergunte antes."
 cluster: B
