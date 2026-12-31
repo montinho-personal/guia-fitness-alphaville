@@ -2,7 +2,7 @@ nome: 'S & L Studio Pilates'
 regiao: barueri
 bairro: 'Bethaville'
 tipo: estudio
-resumo: 'Estúdio de pilates na sala 1310 da Av. Anápolis, 100, em Bethaville, com funcional e musculação, aberto das 7h às 21h; Gold+ no Wellhub.'
+resumo: 'Estúdio de pilates na sala 1310 da Av. Anápolis, 100, em Bethaville, com funcional e musculação, aberto das 7h às 21h; Gold+ no Wellhub e TP 5 no TotalPass, onde aparece como Studio Solaris.'
 endereco: 'Av. Anápolis, 100 - Sala 1310 - Bethaville I, Barueri - SP, 06404-250'
 geo:
   lat: -23.5057889
@@ -30,6 +30,8 @@ atividades_listadas:
 - 'Mat Pilates'
 - 'Musculação'
 - 'Pilates'
+- 'RPG'
+- 'Reabilitação'
 comodidades:
 - 'Aquecedor'
 - 'Ar condicionado'
@@ -53,12 +55,22 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Funcional", "Mat Pilates", "Musculação", "Pilates"]
-  musculacao: true
-  conferido_em: '2026-12-08'
+  atividades: ["Mat Pilates", "Pilates", "Treino funcional"]
+  musculacao: false
+  condicoes: ["É preciso agendar, só pelo WhatsApp, segundo o Wellhub."]
+  conferido_em: '2026-12-31'
   plano_minimo: Gold+
   preco_plano: R$ 439,99
   url: https://wellhub.com/pt-br/search/partners/s-l-studio-pilates-bethaville-i/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Pilates", "Pilates Funcional", "Pilates Studio", "RPG", "Reabilitação"]
+  musculacao: false
+  conferido_em: '2026-12-31'
+  plano_minimo: TP 5
+  preco_plano: R$ 399,90
+  url: https://totalpass.com/br/academias/studio-solaris/
 mensalidade: null
 telefone: '(11) 4163-7044'
 proveniencia:
@@ -72,17 +84,36 @@ proveniencia:
   - telefone
   fonte: Página no Wellhub
   url: https://wellhub.com/pt-br/search/partners/s-l-studio-pilates-bethaville-i/
-  conferido_em: '2026-12-08'
+  conferido_em: '2026-12-31'
   nivel: fonte-publica
+- campos:
+  - agregadores
+  fonte: Página no TotalPass (como Studio Solaris)
+  url: https://totalpass.com/br/academias/studio-solaris/
+  conferido_em: '2026-12-31'
+  nivel: fonte-publica
+divergencias:
+- 'Nome: no Wellhub, S & L Studio Pilates; no TotalPass, Studio Solaris. O telefone, o prédio e o horário dos dias úteis são os mesmos, e o link do Wellhub leva ao site do Studio Solaris. O guia trata como um lugar só.'
+- 'Sala: o Wellhub informa a 1310; o TotalPass, a 907. Confirme ao agendar.'
+- 'Sábado: o Wellhub mostra das 7h às 13h; o TotalPass diz que não abre.'
+- 'Musculação: aparece no texto da página do Wellhub, mas saiu da lista de atividades.'
 pendencias:
 - Mensalidade direta
+perguntas:
+- p: O S & L Studio Pilates e o Studio Solaris são o mesmo lugar?
+  r: 'Tudo indica que sim. O telefone, (11) 4163-7044, e o prédio, na Av. Anápolis, 100, são os mesmos, e a página do S & L no Wellhub leva ao site do Studio Solaris. A sala muda: 1310 no Wellhub, 907 no TotalPass. Confirme ao agendar.'
+- p: O estúdio aceita Wellhub e TotalPass?
+  r: 'Aceita os dois: Wellhub a partir do Gold+ (R$ 439,99 por mês) e TotalPass a partir do TP 5 (R$ 399,90), conferidos em 31/12/2026. No TotalPass, procure por Studio Solaris.'
+- p: Precisa agendar?
+  r: 'Precisa. A página no Wellhub diz que o agendamento é feito só pelo WhatsApp.'
 analise:
 - 'Fica na sala 1310 da Av. Anápolis, 100, em Bethaville. Abre das 7h às 21h de segunda a quinta, até as 20h na sexta e das 7h às 13h no sábado, segundo o Wellhub.'
-- 'Lista pilates, mat pilates, funcional e musculação, com fisioterapeuta, nutricionista, estacionamento e itens de acessibilidade. Entre os estúdios de Bethaville conferidos pelo guia, é o que pede o plano mais caro do Wellhub: entra pelo Gold+ (R$ 439,99).'
+- 'No TotalPass, onde se chama Studio Solaris, lista também RPG e reabilitação, e a entrada é um pouco mais barata: TP 5, de R$ 399,90.'
+- 'Lista pilates, mat pilates e funcional, com fisioterapeuta, nutricionista, estacionamento e itens de acessibilidade. Entre os estúdios de Bethaville conferidos pelo guia, é o que pede o plano mais caro do Wellhub: entra pelo Gold+ (R$ 439,99).'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-08'
-atualizado_em: '2026-12-08'
+atualizado_em: '2026-12-31'

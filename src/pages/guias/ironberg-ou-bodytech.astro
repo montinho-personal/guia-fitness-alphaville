@@ -13,19 +13,19 @@ import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, MODALIDADES, agregador, urlAcademia, dataLonga, dataIso } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-23'), atualizado: new Date('2026-12-29') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-23'), atualizado: new Date('2026-12-31') };
 const todas = await academias();
 const ib = todas.find((a) => a.id === 'ironberg-alphaville')!;
 const bt = todas.find((a) => a.id === 'bodytech-iguatemi-alphaville')!;
 const km = (() => { const R = 6371, rad = (x: number) => (x * Math.PI) / 180, a = ib.data.geo, b = bt.data.geo; const dLa = rad(b.lat - a.lat), dLo = rad(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2; return (2 * R * Math.asin(Math.sqrt(h))).toFixed(1).replace('.', ','); })();
-const wBt = agregador(bt, 'Wellhub'), tIb = agregador(ib, 'TotalPass');
+const wBt = agregador(bt, 'Wellhub'), tIb = agregador(ib, 'TotalPass'), wIb = agregador(ib, 'Wellhub');
 const mods = (xs: string[]) => xs.map((m) => MODALIDADES[m as keyof typeof MODALIDADES]).join(', ');
 const linhas: [string, string, string][] = [
   ['Onde fica', 'Estrada da Aldeinha, 181, Jardim Santa Cecília', 'Alameda Rio Negro, 111, junto ao Shopping Iguatemi Alphaville'],
   ['Horário', '24 horas, todos os dias, inclusive feriados (site da rede)', 'Das 6h às 22h de segunda a sexta e das 9h às 15h no sábado; fecha no domingo e no feriado (site da rede)'],
   ['Mensalidade', 'A partir de R$ 399,99/mês no plano de 12 meses + matrícula de R$ 120', 'Não publicada'],
   ['Diária', 'Day Pass de R$ 120 no site da unidade', 'Não publicada'],
-  ['Wellhub', 'Não consta', wBt ? `a partir do ${wBt.plano_minimo} (${wBt.preco_plano}), só das 10h às 16h nos dias úteis; todos os horários no Gold` : 'Não consta'],
+  ['Wellhub', wIb ? `a partir do ${wIb.plano_minimo} (${wIb.preco_plano})` : 'Não consta', wBt ? `a partir do ${wBt.plano_minimo} (${wBt.preco_plano}), só das 10h às 16h nos dias úteis; todos os horários no Gold` : 'Não consta'],
   ['TotalPass', tIb ? `a partir do ${tIb.plano_minimo} (${tIb.preco_plano})` : 'Não consta', 'Não encontrada'],
   ['Modalidades', mods(ib.data.modalidades), mods(bt.data.modalidades)],
   ['Aulas coletivas', 'Não tem grade de aulas; o Day Pass cita Hyrox e Ironbike onde houver', `Mais de 30 atividades listadas no Wellhub (${bt.data.atividades_listadas.length})`],
@@ -37,7 +37,7 @@ const perguntas = [
   { p: 'Qual é melhor, Ironberg ou Bodytech?', r: 'Depende do treino. A Ironberg é só musculação, em 32 mil m² declarados, aberta 24 horas e com preço publicado. A Bodytech Iguatemi tem mais de 30 atividades, como corrida, bike, boxe, muay thai, dança e pilates, mas fecha às 22h, abre só até as 15h no sábado e não publica mensalidade. Para musculação e horário livre, a Ironberg; para aulas variadas perto do Iguatemi, a Bodytech.' },
   { p: 'Quanto custa a diária da Ironberg Alphaville?', r: 'O Day Pass custa R$ 120 no site da unidade, vale até 23h59 do dia de uso e pode ser usado em até 7 dias depois da compra. A Bodytech não publica diária nas fontes conferidas pelo guia.' },
   { p: 'Quanto custa a mensalidade da Bodytech Alphaville?', r: 'A Bodytech não publica a mensalidade da unidade Iguatemi Alphaville nas fontes consultadas pelo guia. Peça o valor na recepção. Para comparar, a Ironberg publica R$ 399,99 por mês no plano de 12 meses, mais R$ 120 de matrícula.' },
-  { p: 'A Ironberg ou a Bodytech aceitam Wellhub e TotalPass?', r: `Cada uma aceita um. A Bodytech Iguatemi entra no Wellhub a partir do ${wBt?.plano_minimo} (${wBt?.preco_plano}), mas, segundo o Wellhub, nesse plano o acesso vale só em horários específicos. A Ironberg entra no TotalPass a partir do ${tIb?.plano_minimo} (${tIb?.preco_plano}) e não aparece no Wellhub.` },
+  { p: 'A Ironberg ou a Bodytech aceitam Wellhub e TotalPass?', r: `As duas aceitam o Wellhub, em planos bem diferentes, e só a Ironberg aparece no TotalPass. A Bodytech Iguatemi entra no Wellhub a partir do ${wBt?.plano_minimo} (${wBt?.preco_plano}), mas, segundo o Wellhub, nesse plano o acesso vale só em horários específicos. A Ironberg pede o ${wIb?.plano_minimo} (${wIb?.preco_plano}) no Wellhub ou o ${tIb?.plano_minimo} (${tIb?.preco_plano}) no TotalPass.` },
   { p: 'A Ironberg vale a pena?', r: 'Vale para quem treina musculação com frequência, quer espaço e aparelho sem fila e precisa de horário livre, inclusive de madrugada e no feriado. Para quem quer aulas coletivas, não: a unidade não tem grade de aulas. O Day Pass de R$ 120 é um jeito de testar antes de assinar.' },
   { p: 'A Bodytech Alphaville abre domingo?', r: 'Não. Segundo o site da Bodytech, a unidade fecha no domingo e no feriado, e no sábado funciona das 9h às 15h. A Ironberg publica 24 horas todos os dias.' },
 ];
@@ -59,7 +59,7 @@ const __todasDestaque = await __academias();
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Escolha a Ironberg se o seu treino é musculação, se você quer saber o preço antes de ir e se precisa de horário livre: ela abre 24 horas todos os dias e tem Day Pass de R$ 120. Escolha a Bodytech Iguatemi se você quer alternar musculação com aulas (corrida, bike, boxe, muay thai, dança, pilates) e treina em horário comercial: ela fecha às 22h, funciona só até as 15h no sábado e não publica mensalidade. Com Wellhub, só a Bodytech entra; com TotalPass, só a Ironberg.</p>
+      <p>Escolha a Ironberg se o seu treino é musculação, se você quer saber o preço antes de ir e se precisa de horário livre: ela abre 24 horas todos os dias e tem Day Pass de R$ 120. Escolha a Bodytech Iguatemi se você quer alternar musculação com aulas (corrida, bike, boxe, muay thai, dança, pilates) e treina em horário comercial: ela fecha às 22h, funciona só até as 15h no sábado e não publica mensalidade. Com Wellhub, a Bodytech pede um plano muito mais barato; com TotalPass, só a Ironberg entra.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -73,7 +73,7 @@ const __todasDestaque = await __academias();
 
     <div class="prosa">
       <h2>Salão de musculação contra grade de aulas</h2>
-      <p>A Ironberg não tem grade de aulas coletivas. O que ela oferece é espaço: o site da rede fala em 32 mil m² e se apresenta como o maior centro de treinamento de musculação do mundo, afirmação da própria rede. Na prática, a promessa é encontrar o aparelho livre e várias opções para o mesmo músculo. A Bodytech Iguatemi vai pelo outro caminho: a página da unidade no Wellhub lista {bt.data.atividades_listadas.length} atividades, de musculação e aula de corrida a indoor bike, boxe, muay thai, zumba, balé e mat pilates. É a grade mais extensa entre as academias deste guia.</p>
+      <p>A Ironberg não tem grade de aulas coletivas. O que ela oferece é espaço: são 32 mil m², segundo a página da unidade no Wellhub. O título de maior academia do mundo que a rede divulga é da unidade de Brasília, não da de Alphaville. Na prática, a promessa é encontrar o aparelho livre e várias opções para o mesmo músculo. A Bodytech Iguatemi vai pelo outro caminho: a página da unidade no Wellhub lista {bt.data.atividades_listadas.length} atividades, de musculação e aula de corrida a indoor bike, boxe, muay thai, zumba, balé e mat pilates. É a grade mais extensa entre as academias deste guia.</p>
       <p>Se você faz só musculação, a variedade da Bodytech não pesa. Se gosta de trocar de atividade ao longo da semana, a Ironberg não supre isso, e você teria de combinar com outro lugar.</p>
 
       <h2>Horário: a maior diferença do dia a dia</h2>
@@ -81,7 +81,7 @@ const __todasDestaque = await __academias();
 
       <h2>Preço: um lado publicado, outro não</h2>
       <p>A Ironberg publica dois planos no site da unidade: R$ 399,99 por mês no plano de 12 meses e R$ 599,99 no mensal sem fidelidade, sempre com matrícula de R$ 120. Também vende o Day Pass a R$ 120 no site da unidade. A Bodytech não publica mensalidade nem diária da unidade Iguatemi Alphaville nas fontes conferidas pelo guia. Para comparar de verdade, peça o valor na recepção. Outras formas de testar sem matrícula estão em <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:ironberg-ou-bodytech">diária e aula experimental</a>.</p>
-      <p>Com agregador, as duas não se cruzam: a Bodytech entra no Wellhub a partir do {wBt?.plano_minimo}, com acesso só em horários específicos nesse plano, e a Ironberg entra no TotalPass a partir do {tIb?.plano_minimo}. Os planos estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
+      <p>Com agregador, a diferença é o plano: a Bodytech entra no Wellhub a partir do {wBt?.plano_minimo}, com acesso só em horários específicos nesse plano, e a Ironberg só entra a partir do {wIb?.plano_minimo}, de {wIb?.preco_plano}. No TotalPass, só a Ironberg aparece, a partir do {tIb?.plano_minimo}. Os planos estão em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Chegar e estacionar</h2>
       <p>A Bodytech fica na Alameda Rio Negro, junto ao Shopping Iguatemi Alphaville, no miolo comercial do bairro: dá para encaixar o treino entre trabalho e compras. A Ironberg fica na Estrada da Aldeinha, fora dos bairros residenciais, com 3 horas de estacionamento grátis. Quem mora na Aldeia da Serra ou em Santana de Parnaíba tende a passar mais perto da Ironberg. A <a href="/ferramentas/academia-perto-de-casa-ou-do-trabalho/" data-evento="clique_ferramenta" data-ref="caminho:ironberg-ou-bodytech">ferramenta de academia perto de casa ou do trabalho</a> mostra qual fica no seu caminho.</p>
@@ -95,7 +95,7 @@ const __todasDestaque = await __academias();
         <li><strong>Quer aulas de corrida, bike, luta, dança ou pilates:</strong> Bodytech.</li>
         <li><strong>Treina depois das 22h, no domingo ou no feriado:</strong> Ironberg.</li>
         <li><strong>Quer saber o preço antes de ir:</strong> Ironberg.</li>
-        <li><strong>Tem Wellhub:</strong> Bodytech, conferindo os horários do plano. <strong>Tem TotalPass:</strong> Ironberg.</li>
+        <li><strong>Tem Wellhub:</strong> Bodytech, conferindo os horários do plano; a Ironberg só a partir do {wIb?.plano_minimo}. <strong>Tem TotalPass:</strong> Ironberg.</li>
         <li><strong>Trabalha perto do Iguatemi:</strong> Bodytech.</li>
       </ul>
       <p>Compare também com <a href="/guias/gavioes-ou-ironberg/">Gaviões ou Ironberg</a>, <a href="/guias/ironberg-ou-smart-fit/">Ironberg ou Smart Fit</a>, <a href="/guias/ironberg-ou-nitrogym/">Ironberg ou NitroGym</a> e o panorama de <a href="/guias/academias-premium-alphaville/">academias premium em Alphaville</a>. O <a href={`/ferramentas/comparador/?a=${ib.id}&b=${bt.id}`} data-evento="clique_ferramenta" data-ref="comparador:ironberg-ou-bodytech">comparador</a> mostra as duas fichas completas lado a lado. O site do Montinho tem ainda um texto sobre a <a href={linkMontinho('/blog/bodytech-alphaville', 'texto', 'ironberg-ou-bodytech')} rel="nofollow" data-evento="clique_montinho" data-ref="ironberg-ou-bodytech">Bodytech Alphaville</a>.</p>

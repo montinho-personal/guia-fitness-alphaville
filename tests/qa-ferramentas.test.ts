@@ -1005,7 +1005,7 @@ test('QA26 buscador: resumo separa "cita musculação mas não conta"; frase das
   const pg = readFileSync('src/pages/academias/wellhub-totalpass.astro', 'utf8');
   assert.match(pg, /data-nc=\{listaMasNaoConta\(l\.e, 'musculacao'\)/);
   assert.match(pg, /naoConta\.length \? `<strong>Aceitam o/);
-  assert.match(pg, /\{smartTxt\} e a Ironberg, só no TotalPass/);
+  assert.match(pg, /\{smartTxt\}, só no TotalPass; a Gaviões 24h e a Ironberg, nos dois/);
   assert.match(pg, /e\.key === 'Home' \|\| e\.key === 'End'/);
   assert.match(pg, /id="par-anuncio" class="sr-only" aria-live="polite"/);
   assert.doesNotMatch(pg, /id="par-res" class="par-res" aria-live/);
@@ -1291,4 +1291,9 @@ test('QA32: anúncios para leitor de tela ficam fora do resultado escondido', ()
   assert.ok(hx.indexOf('id="hx-anuncio"') < hx.indexOf('id="hx-res"'));
   assert.equal(hx.split('id="hx-anuncio"').length, 2);
   assert.ok(tc.includes('avisoHalter()') && tc.includes('input[aria-invalid=true] + small { color: #B42318'));
+});
+test('Ironberg no Wellhub (31/12/2026): nenhuma página diz que ela não está lá', () => {
+  assert.match(readFileSync('src/data/academias/ironberg-alphaville.yaml', 'utf8'), /nome: Wellhub\n\s+situacao: confirmada[\s\S]*?plano_minimo: Platinum/);
+  for (const f of ['src/pages/guias/ironberg-ou-bodytech.astro', 'src/pages/guias/ironberg-ou-nitrogym.astro', 'src/pages/guias/ironberg-ou-smart-fit.astro', 'src/pages/guias/gavioes-ou-ironberg.astro', 'src/content/guias/musculacao.md', 'src/content/guias/hyrox-alphaville.md'])
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /Nenhuma das duas aparece no Wellhub|nenhuma das duas consta|Ironberg (só aparece|aparece só) no TotalPass|Ironberg não aparece no Wellhub|e não (aparece|consta) no Wellhub/, f);
 });

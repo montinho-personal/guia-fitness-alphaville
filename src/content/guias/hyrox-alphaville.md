@@ -41,7 +41,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-30
+atualizado_em: 2026-12-31
 perguntas:
   - p: "Onde treinar Hyrox em Alphaville?"
     r: "Com ficha no guia, a BlackSheep Alphaville, na Alameda Araguaia, lista treino no formato da prova, e o Day Pass da Ironberg Alphaville, de R$ 120, inclui aulas de Hyrox onde houver, com check-in no app e vagas limitadas. A OBox Training Club, no AlphaSítio Mall, do lado de Santana de Parnaíba, tem aulas de Hyrox com reserva, segundo o Wellhub."
@@ -52,7 +52,7 @@ perguntas:
   - p: "Quais são as estações do Hyrox?"
     r: "Oito, sempre nesta ordem, cada uma depois de 1 km de corrida: SkiErg (1.000 m), Sled Push (50 m), Sled Pull (50 m), Burpee Broad Jump (80 m), remo (1.000 m), Farmers Carry (200 m), Sandbag Lunges (100 m) e Wall Balls (100 repetições)."
   - p: "Dá para treinar Hyrox com Wellhub ou TotalPass em Alphaville?"
-    r: "A BlackSheep Alphaville entra no Wellhub, a partir do Gold+, e no TotalPass, a partir do TP 5; a OBox, no Wellhub a partir do Gold e no TotalPass a partir do TP 4; a Ironberg Alphaville, no TotalPass a partir do TP 6. Confira no aplicativo se a aula de Hyrox está liberada no seu plano; o Day Pass da Ironberg é a outra forma de testar sem matrícula."
+    r: "A BlackSheep Alphaville entra no Wellhub, a partir do Gold+, e no TotalPass, a partir do TP 5; a OBox, no Wellhub a partir do Gold e no TotalPass a partir do TP 4; a Ironberg Alphaville, no Wellhub a partir do Platinum e no TotalPass a partir do TP 6, sem Hyrox na lista de nenhum dos dois. Confira no aplicativo se a aula de Hyrox está liberada no seu plano; o Day Pass da Ironberg é a outra forma de testar sem matrícula."
 ---
 
 > **Transparência.** Quem mantém este guia é o Montinho, personal com atendimento em Alphaville e oferece preparação para Hyrox. O quadro dele no fim da página é anúncio próprio.

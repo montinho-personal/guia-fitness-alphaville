@@ -25,7 +25,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Escrevemos isto sob a curadoria do Montinho, que tem agenda de aulas particulares na Aldeia da Serra. O trecho final, com o convite dele para aulas, é publicidade. O conteúdo anterior não depende de quem você contratar.
@@ -58,7 +58,7 @@ As ruas internas permitem caminhada, corrida leve e circuitos com elástico ou p
 
 ## Quando a semana pede academia
 
-Às vezes você quer mais estrutura, ou vai treinar no fim do dia, já fora de casa. Cuidado com a semelhança dos nomes: a [Ironberg](/academias/ironberg-alphaville/), endereço da Estrada da Aldeinha, pertence a outro bairro de Barueri e não se confunde com a Aldeia da Serra. Abre sem interrupção, sete dias por semana, e é a única academia com ficha no guia que divulga como funciona o atendimento por profissional externo: ele deixa com a academia uma quantia fixa, cujo valor só se descobre lá. Quem tem TotalPass corporativo precisa do TP 6 ou acima. Outras opções com horário estendido estão em [academias abertas 24 horas](/ferramentas/academias-abertas-alphaville/), e os níveis de cada agregador em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+Às vezes você quer mais estrutura, ou vai treinar no fim do dia, já fora de casa. Cuidado com a semelhança dos nomes: a [Ironberg](/academias/ironberg-alphaville/), endereço da Estrada da Aldeinha, pertence a outro bairro de Barueri e não se confunde com a Aldeia da Serra. Abre sem interrupção, sete dias por semana, e aceita profissional externo com cadastro: ele paga à academia R$ 1.000 fixos por mês, segundo o Montinho, que mantém este guia. Pelo benefício da empresa, o acesso começa no TP 6 do TotalPass ou no Platinum do Wellhub. Outras opções com horário estendido estão em [academias abertas 24 horas](/ferramentas/academias-abertas-alphaville/), e os níveis de cada agregador em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ![Montinho, personal trainer para executivos na Aldeia da Serra, em selfie no espelho da academia depois do treino](../../assets/montinho/montinho-personal-trainer-selfie-academia.jpg)
 

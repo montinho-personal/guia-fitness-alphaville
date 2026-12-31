@@ -32,7 +32,7 @@ perguntas:
   - p: "A Academia 24h Premium é uma academia premium?"
     r: "O nome não define a categoria. A Academia 24h Premium, na Alameda Grajaú, não publica preço nem funciona 24 horas pelo horário publicado; no Wellhub, entra a partir do Gold+."
   - p: "Como pagar menos numa academia premium?"
-    r: "Três caminhos: o plano anual, que na Ironberg e na NitroGym sai cerca de R$ 200 por mês mais barato que o mensal; o Wellhub ou o TotalPass, quando a unidade entra no seu plano (a Ironberg só a partir do TP 6); e a diária, se você vai poucas vezes por mês. A calculadora de custo compara as opções."
+    r: "Três caminhos: o plano anual, que na Ironberg e na NitroGym sai cerca de R$ 200 por mês mais barato que o mensal; o Wellhub ou o TotalPass, quando a unidade entra no seu plano (a Ironberg só a partir do Platinum ou do TP 6); e a diária, se você vai poucas vezes por mês. A calculadora de custo compara as opções."
 video:
   id: yndKE1GrnUQ
   titulo: "Toda pessoa com shape tem uma coisa em comum"
@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-29
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer que atende alunos na Arena 18, uma das academias desta lista. As outras quatro não têm relação comercial com ele.
@@ -57,7 +57,7 @@ A [SIX](/academias/six-alphaville/) ocupa o rooftop do 23º andar do Empresarial
 
 ## Ironberg: escala e 24 horas
 
-A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: o site da rede fala em 32 mil m² de musculação e mais de mil vagas de estacionamento, com 3 horas grátis, na Estrada da Aldeinha. Funciona 24 horas, inclusive em feriados. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. É também a única do guia que publica regra para personal de fora.
+A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: são 32 mil m² de musculação e mais de mil vagas de estacionamento, com 3 horas grátis, na Estrada da Aldeinha. Funciona 24 horas, inclusive em feriados. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. Aceita personal de fora, com cadastro e uma taxa fixa paga pelo profissional.
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: adolescente acima do peso e, anos depois, com o físico de quem treina musculação](../../assets/montinho/montinho-antes-depois-adolescencia.jpg)
 

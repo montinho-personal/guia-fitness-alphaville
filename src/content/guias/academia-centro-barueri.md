@@ -12,7 +12,7 @@ cta_titulo: "Quer ajuda para aproveitar a academia do bairro?"
 cta_texto: "O Montinho é personal trainer e atende em Barueri, em casa ou no condomínio. Ele monta o treino e acompanha a execução, para a mensalidade virar resultado."
 cta_destino: /personal-trainer-barueri
 lista_titulo: "Onde treinar no Centro de Barueri"
-lista_ids: [panobianco-barueri-centro, smart-fit-barueri-centro, primax-barueri-centro, texfit-barueri-centro, pure-pilates-barueri-centro, pilates-leoene-amorim-barueri-centro, ct-don-combat-barueri, yogar-barueri]
+lista_ids: [panobianco-barueri-centro, smart-fit-barueri-centro, primax-barueri-centro, texfit-barueri-centro, pure-pilates-barueri-centro, pilates-leoene-amorim-barueri-centro, ct-don-combat-barueri, yogar-barueri, academia-para-mulheres-barueri]
 fontes:
   - titulo: "Panobianco: unidade Barueri Centro"
     url: "https://www.panobiancoacademia.com.br/academias/barueri-centro"
@@ -40,7 +40,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-07
-atualizado_em: 2026-12-21
+atualizado_em: 2026-12-31
 perguntas:
   - p: "Qual é o valor da mensalidade da Panobianco em Barueri?"
     r: "No site, a rede anuncia o Plano Orange a R$ 134,90 por mês, com fidelidade de 12 meses e sem adesão, e o Platinum a R$ 154,90, sem fidelidade. A própria Panobianco pede para confirmar a disponibilidade dos planos em cada unidade; o guia não confirmou o valor praticado na Barueri Centro. Conferido em 14/12/2026."
@@ -93,7 +93,7 @@ Para comparar Panobianco com outras redes da cidade, há o guia [Panobianco, Blu
 ## Pilates, luta e yoga perto do Centro
 
 - **Pilates no bairro.** A [Pure Pilates Barueri Centro](/academias/pure-pilates-barueri-centro/), na Av. Vinte e Seis de Março, 1211, abre das 7h às 22h nos dias úteis e das 7h às 18h no sábado, e entra pelo Silver no Wellhub. O [Pilates Leoene Amorim](/academias/pilates-leoene-amorim-barueri-centro/), na Av. Henriqueta Mendes Guerra, 1330, abre às 6h de segunda a sexta e pede o Gold no Wellhub ou o TP 4 no TotalPass. Mais estúdios em [pilates](/modalidades/pilates/).
-- **Luta e yoga na Rua Damião Fernandes.** No número 105, na Vila Sargento José de Paula, ficam o [CT Don Combat](/academias/ct-don-combat-barueri/), com boxe e muay thai, e o [Yogar](/academias/yogar-barueri/), estúdio de hatha yoga. O jiu-jitsu da cidade está em [jiu-jitsu em Barueri](/guias/jiu-jitsu-barueri/).
+- **Luta e yoga na Rua Damião Fernandes.** No número 105, na Vila Sargento José de Paula, ficam o [CT Don Combat](/academias/ct-don-combat-barueri/), com boxe e muay thai, o [Yogar](/academias/yogar-barueri/), estúdio de hatha yoga, e a [Academia Para Mulheres](/academias/academia-para-mulheres-barueri/), com circuito funcional e cross training. O jiu-jitsu da cidade está em [jiu-jitsu em Barueri](/guias/jiu-jitsu-barueri/).
 
 ## Musculação de graça no Ginásio José Corrêa
 

@@ -23,7 +23,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-31
 perguntas:
   - p: "Onde fazer pilates em Alphaville?"
     r: "Estúdios com ficha no guia: Studio Vitalle e Studio Physio Pilates, na Calçada das Violetas; Inspire Pilates, na Praça Flor de Linho; Pilates Gaviões, na Av. Juruá; Clínica Health Body e Spine Movi Pilates, na Alameda Grajaú; e Clínica de Fisioterapia Araguaia, na Alameda Araguaia. Academias como Bodytech Iguatemi, VoiFit, Scelta e SkyFit também listam pilates."
@@ -89,7 +89,7 @@ Fora de Alphaville, os estúdios abaixo já têm ficha no guia, com endereço, h
 | [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Silver+, R$ 199,99 |
 | [Vip Fly](/academias/vip-fly-jardim-dos-camargos/) | Jardim dos Camargos | Gold, R$ 319,99 |
 | [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | Bethaville | Silver, R$ 149,99 |
-| [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) | Bethaville | Gold+, R$ 439,99 |
+| [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) (Studio Solaris no TotalPass) | Bethaville | Gold+, R$ 439,99 |
 | [Pure Pilates Jardim Silveira](/academias/pure-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
 | [Voll Pilates Jardim Silveira](/academias/voll-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
 | [Stone Studio Integrado](/academias/stone-studio-integrado-engenho-novo/) | Vila Engenho Novo | Silver, R$ 149,99 |

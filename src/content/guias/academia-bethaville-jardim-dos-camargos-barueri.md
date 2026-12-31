@@ -46,7 +46,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-10
+atualizado_em: 2026-12-31
 perguntas:
   - p: "Qual o horário da Bluefit Barueri, em Bethaville?"
     r: "Pela ficha do guia, das 5h às 23h59 de segunda a sexta, das 8h às 16h no sábado e das 10h às 16h no domingo. Confirme feriados na unidade."
@@ -96,14 +96,14 @@ Para comparar a Bluefit com outras redes da cidade, há o guia [Panobianco, Blue
 
 | Estúdio | Endereço | Bairro | Destaque no Wellhub | Plano |
 |---|---|---|---|---|
-| [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) | Av. Anápolis, 100, sala 1310 | Bethaville | Pilates, funcional e musculação | Gold+ |
+| [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) | Av. Anápolis, 100, sala 1310 | Bethaville | Pilates e funcional; no TotalPass, é o Studio Solaris (TP 5) | Gold+ |
 | [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | R. Adelino Cardana, 293 | Bethaville | Manhã e noite nos dias úteis | Silver |
 | [Pure Pilates Rua da Prata](/academias/pure-pilates-rua-da-prata/) | R. da Prata, 122 | Jardim dos Camargos | Das 6h às 22h, com pausa à tarde | Silver |
 | [Inspire & Expire](/academias/inspire-expire-pilates-jardim-dos-camargos/) | R. Ametista, 142 | Jardim dos Camargos | Pilates aéreo e pré-natal | Silver+ |
 | [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | R. da Prata, 942 | Jardim dos Camargos | Pilates com personal | Silver+ |
 | [Vip Fly](/academias/vip-fly-jardim-dos-camargos/) | R. da Liberdade, 314 | Jardim dos Camargos | Pilates, acrobacia e circo | Gold |
 
-*Planos mínimos do Wellhub conferidos em 08/12/2026.*
+*Planos mínimos do Wellhub conferidos em 08/12/2026; o do S & L, em 31/12/2026.*
 
 Pela página do Wellhub, a Voll e a Pure abrem às 6h; o S & L e o Inspire & Expire, às 7h. No sábado, só a Voll fecha; os outros abrem de manhã. Mais estúdios da região em [pilates](/modalidades/pilates/).
 

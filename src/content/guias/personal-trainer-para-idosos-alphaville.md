@@ -29,7 +29,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Este guia tem um editor interessado: o Montinho, treinador particular que atende em Alphaville. A caixa assinada por ele, no encerramento, serve para divulgar o trabalho dele.
@@ -51,7 +51,7 @@ Alphaville concentra muitas academias, e nem todas foram pensadas para quem anda
 - [Academia 24h Premium](/academias/24h-premium-alphaville/) (Alphaville Industrial): elevador, banheiro e chuveiro acessíveis, área adaptada a cadeirantes e vaga acessível.
 - [Arena 18](/academias/arena-18-alphaville/) (Melville Empresarial): vagas acessíveis, itens de acessibilidade e atendimento de fisioterapeuta e nutricionista.
 - [Academia Scelta](/academias/scelta-alphaville/) (Alphaville Empresarial): fisioterapeuta e um ambiente pensado para cadeirantes.
-- [Ironberg](/academias/ironberg-alphaville/) (Estrada da Aldeinha): vaga gratuita e acessibilidade. Ao contrário da maioria, divulga como funciona para treinadores de fora: eles repassam um valor fixo ao estabelecimento, revelado apenas presencialmente.
+- [Ironberg](/academias/ironberg-alphaville/) (Estrada da Aldeinha): 3 horas de estacionamento grátis e acessibilidade. Aceita treinador de fora com cadastro; ele paga à academia um valor fixo de R$ 1.000 por mês, segundo o Montinho, que mantém este guia.
 
 Nas outras, antes de matricular, confirme se o seu personal tem permissão para dar aula no local.
 
