@@ -44,7 +44,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-20
-atualizado_em: 2026-11-25
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de luta nem tem relação com os lugares citados; o bloco dele no rodapé é publicidade.
@@ -85,7 +85,7 @@ A busca de muay thai do Wellhub em Barueri, lida em 23/11/2026, mostra mais cent
 | Studio Team Silverio | Jardim Mutinga | Basic, R$ 69,99 |
 | [Imperius Fitness Academia](/academias/imperius-fitness-parque-imperial/) | Parque Imperial | Basic, R$ 69,99 |
 | [Academia Seven Life](/academias/seven-life-barueri/) | Vila Militar | Basic, R$ 69,99 |
-| [The Bravus Academia](/academias/the-bravus-jardim-paulista/) | Jardim Paulista | Basic, R$ 69,99 |
+| [The Bravus Academia](/academias/the-bravus-jardim-paulista/) | Jardim Paulista | Silver, R$ 149,99 |
 | [Soul Warriors, Chute Boxe United Barueri](/academias/soul-warriors-barueri/) | Vila Boa Vista | Gold+, R$ 439,99 |
 
 O plano indicado é o de entrada do lugar no Wellhub; a aula de muay thai pode exigir um plano acima. Confira no aplicativo e, na primeira visita, pergunte a grade de horários e se há turma feminina ou para iniciantes.

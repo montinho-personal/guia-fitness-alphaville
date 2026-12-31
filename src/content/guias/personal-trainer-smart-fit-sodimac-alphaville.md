@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-29
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Quem responde por este guia é o Montinho; ele trabalha como personal em Alphaville. O quadro com o nome dele, no rodapé, é anúncio.
@@ -75,6 +75,6 @@ Na conta do mês, entram a mensalidade, o que você paga ao personal e uma event
 ## Vizinhas em Alphaville Industrial
 
 - [Bluefit Alphaville](/academias/bluefit-alphaville/), unidade da Alameda Amazonas que funciona das 5h às 23h de segunda a sexta ([personal na Bluefit Alphaville](/guias/personal-trainer-bluefit-alphaville/)).
-- [Tecfit Alphaville](/academias/tecfit-alphaville/), estúdio na própria Alameda Araguaia que combina musculação e funcional com eletroestimulação ([personal na Tecfit](/guias/personal-trainer-tecfit-alphaville/)).
+- [Tecfit Alphaville](/academias/tecfit-alphaville/), estúdio na própria Alameda Araguaia de eletroestimulação e treino funcional ([personal na Tecfit](/guias/personal-trainer-tecfit-alphaville/)).
 
 O panorama da região está em [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).

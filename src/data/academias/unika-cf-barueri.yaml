@@ -46,12 +46,12 @@ agregadores:
   nota: 'A página do Wellhub mostra "a partir do Silver", mas as aulas de CrossFit, as únicas da unidade, aparecem a partir do plano Gold; o guia usa o Gold.'
 - nome: TotalPass
   situacao: confirmada
-  planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  planos: ["TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["CrossFit"]
   musculacao: false
-  conferido_em: '2026-11-17'
-  plano_minimo: TP 3
-  preco_plano: R$ 199,90
+  conferido_em: '2026-12-31'
+  plano_minimo: TP 2+
+  preco_plano: R$ 149,90
   url: https://totalpass.com/br/academias/unika-cf/
 mensalidade: null
 site: https://crossfitbethastrong.com
@@ -83,11 +83,11 @@ pendencias:
 - Grade de aulas por horário
 analise:
 - 'É o box por trás das buscas por CrossFit na Rua da Prata, no Jardim dos Camargos, em Barueri. O Wellhub lista CrossFit e CrossFit infantil, com horário das 6h às 22h nos dias úteis e uma janela curta no sábado e no domingo de manhã.'
-- 'Nos agregadores, entra pelo TP 3 no TotalPass; no Wellhub, a página mostra Silver como entrada, mas indica o CrossFit a partir do Gold. Como em todo box, o horário é de aula com turma: confirme a grade antes de ir.'
+- 'Nos agregadores, entra pelo TP 2+ no TotalPass; no Wellhub, a página mostra Silver como entrada, mas indica o CrossFit a partir do Gold. Como em todo box, o horário é de aula com turma: confirme a grade antes de ir.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-12-09'
+atualizado_em: '2026-12-31'

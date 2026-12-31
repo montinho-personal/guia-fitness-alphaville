@@ -61,9 +61,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Caiaque", "Fight", "Fisiculturismo", "Funcional infantil", "Musculação", "Personal dance", "Treino Híbrido"]
+  atividades: ["Musculação", "Fisiculturismo", "Caiaque", "Cycling indoor", "Corrida na esteira", "Dança", "Artes marciais", "Treino funcional"]
   musculacao: true
-  conferido_em: '2026-12-29'
+  conferido_em: '2026-12-31'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/academia-gavioes-24h-alphaville-alphaville-industrial/
@@ -170,7 +170,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-29'
+atualizado_em: '2026-12-31'
 personal_externo:
   status: a-confirmar
   condicoes: []

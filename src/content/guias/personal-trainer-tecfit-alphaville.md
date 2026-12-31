@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Tecfit Alphaville, estúdio na Al. Araguaia"
 descricao: "Tecfit Alphaville une musculação, funcional e eletroestimulação. Entenda como o formato de estúdio conversa com personal, horários, plano Gold+ e alternativas."
 h1: "Personal trainer na Tecfit Alphaville"
-resposta: "A Tecfit Alphaville é um estúdio que combina musculação e funcional com eletroestimulação, e não publica regra para personal de fora. Abre das 6h às 22h em dias úteis e das 8h às 14h no sábado; no Wellhub, pede o plano Gold+."
+resposta: "A Tecfit Alphaville é um estúdio de eletroestimulação e treino funcional, e não publica regra para personal de fora. Abre das 6h às 22h em dias úteis e das 8h às 14h no sábado; no Wellhub, pede o plano Gold+."
 cluster: D
 secao: guias
 palavra_chave: personal trainer tecfit alphaville
@@ -26,14 +26,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-29
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Você está num guia cujo dono é o Montinho, personal com alunos em Alphaville, e o anúncio dele aparece ao final. As informações da Tecfit estão na [ficha do estúdio](/academias/tecfit-alphaville/), com fonte e data.
 
 ## Três ferramentas num endereço só
 
-Na Alameda Araguaia, 762, no Alphaville Industrial, a Tecfit lista três modalidades: musculação, treino funcional e eletroestimulação. A proposta foge da academia convencional justamente por esse terceiro item, que usa estímulo elétrico nos músculos durante o treino. O guia ainda não tem a confirmação de como as sessões são organizadas nem de quanto tempo duram; os dois pontos constam como pendentes.
+Na Alameda Araguaia, 762, no Alphaville Industrial, a Tecfit lista duas atividades no Wellhub: treino funcional e treino EMS, a eletroestimulação. A musculação, que aparecia antes, saiu da lista (conferido em 31/12/2026). A proposta foge da academia convencional justamente pela eletroestimulação, que usa estímulo elétrico nos músculos durante o treino. O guia ainda não tem a confirmação de como as sessões são organizadas nem de quanto tempo duram; os dois pontos constam como pendentes.
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: adolescente acima do peso e, anos depois, com o físico de quem treina musculação](../../assets/montinho/montinho-antes-depois-adolescencia.jpg)
 
@@ -41,7 +41,7 @@ Na Alameda Araguaia, 762, no Alphaville Industrial, a Tecfit lista três modalid
 
 ## Onde fica o personal nesse modelo
 
-Num estúdio, o formato da casa tende a definir a sessão. Por isso, ter um personal particular ali levanta perguntas que não aparecem numa academia aberta, onde o aluno circula livremente entre os aparelhos: o profissional de fora pode usar a área de musculação e funcional com você? Pode acompanhar a parte com eletroestimulação, ou ela fica só com a equipe do estúdio? A fonte não responde a nenhuma delas, e nenhuma norma sobre treinador externo foi divulgada.
+Num estúdio, o formato da casa tende a definir a sessão. Por isso, ter um personal particular ali levanta perguntas que não aparecem numa academia aberta, onde o aluno circula livremente entre os aparelhos: o profissional de fora pode usar a área de funcional com você? Pode acompanhar a parte com eletroestimulação, ou ela fica só com a equipe do estúdio? A fonte não responde a nenhuma delas, e nenhuma norma sobre treinador externo foi divulgada.
 
 Um caminho possível é dividir: algumas sessões no estúdio, no formato dele, e o acompanhamento individual em outro lugar. Só faz sentido depois de saber o que a Tecfit permite. Ligue para (11) 4191-0832 e pergunte se aceita personal externo, em quais áreas, com que custo, quem paga e se há cadastro.
 

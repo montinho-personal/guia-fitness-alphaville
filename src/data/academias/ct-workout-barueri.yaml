@@ -53,9 +53,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Crosstrain", "Queima de gordura", "Glúteos, abdômen e pernas (GAP)", "Aula de pula corda", "Body Jam", "Cycling indoor", "Treino em circuito", "Barre training", "Aeróbica de alto impacto"]
+  atividades: ["Glúteos, abdômen e pernas (GAP)", "Aula de pula corda", "Body Jam", "Cycling indoor", "Treino em circuito", "Barre training", "Aeróbica de alto impacto", "HIIT", "Cross training"]
   musculacao: false
-  conferido_em: '2026-12-15'
+  conferido_em: '2026-12-31'
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/centro-de-treinamento-workout/
@@ -101,4 +101,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-15'
-atualizado_em: '2026-12-15'
+atualizado_em: '2026-12-31'

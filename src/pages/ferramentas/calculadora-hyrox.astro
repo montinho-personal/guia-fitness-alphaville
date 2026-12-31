@@ -266,7 +266,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Calculadora Hyrox: pesos por
     f.addEventListener('submit', (e) => {
       e.preventDefault(); limpaErro();
       const x = ler(); if (!x) return;
-      ultimo = x; render(); res.hidden = false; res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      ultimo = x; render(); res.hidden = false; res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start' });
       salvaUrl();
       ev('hyrox_plano', { categoria: sel.value, meta_min: Math.round(x.meta / 60), ritmo_seg: x.ritmo, personalizado: x.p.personalizado ? 1 : 0 });
     });

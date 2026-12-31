@@ -26,7 +26,7 @@ perguntas:
   - p: "Tem CrossFit em Santana de Parnaíba?"
     r: "O guia tem dois boxes de cross training na cidade: a OdinCross, na Fazendinha, e a ForthBox, no mesmo endereço da Forth Academia, na Rua Prof. Edgar de Moraes, 528. As páginas dos dois no Wellhub listam cross training, não a marca CrossFit, e pedem o plano Silver. O treino é parecido, mas os boxes afiliados à marca ficam em Alphaville e Barueri."
   - p: "CrossFit aceita Wellhub e TotalPass?"
-    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross e ForthBox do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, BlackSheep do TP 5, Unika CF do TP 3 e OdinCross do TP 2."
+    r: "Todos os boxes com ficha aceitam pelo menos um. No Wellhub: Templo SA e CrossFit Barueri a partir do Gold, BlackSheep do Gold+, OdinCross e ForthBox do Silver e Unika CF do Gold (a página dela mostra Silver, mas o CrossFit só aparece a partir do Gold). No TotalPass: Templo SA e CrossFit Barueri a partir do TP 4, BlackSheep do TP 5, Unika CF do TP 2+ e OdinCross do TP 2."
   - p: "Tem CrossFit no domingo em Alphaville?"
     r: "O Templo SA lista domingo das 9h às 10h30, o BlackSheep das 8h às 10h30 (pelo site da rede) e a Unika CF das 9h às 10h. A CrossFit Barueri não lista domingo."
   - p: "Tem CrossFit infantil em Barueri?"
@@ -41,7 +41,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-13
-atualizado_em: 2026-12-30
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** O guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não é coach de CrossFit nem tem relação com os boxes citados; o bloco dele no rodapé é publicidade.

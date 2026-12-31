@@ -37,9 +37,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Condicionamento corporal", "Fisiculturismo", "Musculação", "Queima de gordura", "Ritmos", "Zumba"]
+  atividades: ["Condicionamento corporal", "Musculação", "Zumba", "Fisiculturismo", "Dança", "HIIT"]
   musculacao: true
-  conferido_em: '2026-12-08'
+  conferido_em: '2026-12-31'
   plano_minimo: Basic
   preco_plano: R$ 69,99
   url: https://wellhub.com/pt-br/search/partners/flash-point-academia-jardim-silveira-barueri/
@@ -70,4 +70,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-08'
-atualizado_em: '2026-12-08'
+atualizado_em: '2026-12-31'

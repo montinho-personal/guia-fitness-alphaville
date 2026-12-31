@@ -264,7 +264,7 @@ const dadosJson = JSON.stringify({ U, feriados, pendentesMunicipais: FER.municip
       buscar('atalho:' + v);
     }
     f.querySelectorAll<HTMLButtonElement>('[data-atalho]').forEach((b) => b.addEventListener('click', () => atalho(b.dataset.atalho!)));
-    f.addEventListener('submit', (e) => { e.preventDefault(); f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('formulario'); document.getElementById('ab-res')!.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    f.addEventListener('submit', (e) => { e.preventDefault(); f.querySelectorAll('[data-atalho]').forEach((b) => b.setAttribute('aria-pressed', 'false')); buscar('formulario'); document.getElementById('ab-res')!.scrollIntoView({ block: 'start' }); });
     lista.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-aj]'); if (!b) return;
       const aj = b.dataset.aj;

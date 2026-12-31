@@ -54,9 +54,9 @@ agregadores:
 - nome: TotalPass
   situacao: confirmada
   planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
-  atividades: ["health_and_wellness", "Crossfit", "Treinamento integrado"]
+  atividades: ["Hyrox"]
   musculacao: false
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-31'
   plano_minimo: TP 4
   preco_plano: R$ 299,90
   url: https://totalpass.com/br/academias/templo-sa-crossfit/
@@ -97,4 +97,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2026-12-31'

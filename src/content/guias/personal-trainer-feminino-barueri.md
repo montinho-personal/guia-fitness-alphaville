@@ -77,7 +77,7 @@ Se o treino for cedo ou à noite, teste o caminho entre a estação ou a sua cas
 
 ## Treinar em turma só de mulheres
 
-Nem todo mundo quer aula individual. A [Academia Para Mulheres Barueri](/academias/academia-para-mulheres-barueri/), na Rua Damião Fernandes, 105, perto do Centro, tem circuito funcional, cross training e a aula Ladies Training, das 6h30 às 20h nos dias úteis. Pelo TotalPass, entra a partir do TP 2+, de R$ 149,90 por mês. A página dela não lista musculação nem diz se o espaço atende só mulheres; pergunte.
+Nem todo mundo quer aula individual. A [Academia Para Mulheres Barueri](/academias/academia-para-mulheres-barueri/), na Rua Damião Fernandes, 105, perto do Centro, tem circuito funcional, cross training e a aula Ladies Training, das 6h30 às 20h nos dias úteis. O Wellhub a descreve como uma academia feminina, com professoras e um circuito que mistura força e aeróbico. Entra pelo Silver no Wellhub (R$ 149,99 por mês) ou pelo TP 2+ no TotalPass (R$ 149,90).
 
 O [Centro de Lutas Double Dragon](/academias/double-dragon-barueri/), no Jardim São Pedro, lista no Wellhub uma turma de muay thai feminino, separada da turma geral. Para quem quer começar com outras mulheres e ainda não se sente à vontade num salão de musculação, é um caminho. Confira o horário da turma feminina com o próprio centro, porque a ficha traz o horário da casa, não o de cada aula.
 

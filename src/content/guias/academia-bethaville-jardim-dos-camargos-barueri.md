@@ -53,7 +53,7 @@ perguntas:
   - p: "Quanto custa a Bluefit Barueri?"
     r: "Na página oficial da unidade, conferida em 10/12/2026, o Plano Gold sai a R$ 169,90 por mês, com fidelidade de 12 meses, e o Premium a R$ 194,90, sem fidelidade. No Wellhub, ela entra pelo Silver+ (R$ 199,99 por mês). Para comparar com outras redes da cidade, veja o guia Panobianco, Bluefit ou Gaviões."
   - p: "Quanto custa o Wellhub (Gympass) por mês?"
-    r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. Em Bethaville e no Jardim dos Camargos, a Academia Dekster entra pelo Basic (R$ 69,99), a Voll Pilates pelo Silver (R$ 149,99), a Bluefit pelo Silver+ (R$ 199,99), a Unika CF pelo Gold (R$ 319,99), plano em que aparecem as aulas de CrossFit, e o S & L Studio Pilates pelo Gold+ (R$ 439,99)."
+    r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. Em Bethaville e no Jardim dos Camargos, a Academia Dekster entra pelo Basic (R$ 69,99), a Bluefit pelo Silver+ (R$ 199,99), a Voll Pilates e a Unika CF pelo Gold (R$ 319,99), plano em que aparecem as aulas, e o S & L Studio Pilates pelo Gold+ (R$ 439,99)."
   - p: "Tem academia aberta no domingo em Bethaville?"
     r: "A Bluefit Barueri abre no domingo e nos feriados das 8h às 14h, pelo site oficial da rede. A Unika CF tem aula no domingo das 9h às 10h. Os estúdios de pilates e a Dekster não abrem no domingo."
   - p: "Onde fazer pilates em Bethaville?"
@@ -77,7 +77,7 @@ Bethaville e o Jardim dos Camargos têm três lugares para musculação ou trein
 | Lugar | Dias úteis | Sábado | Domingo | Wellhub | TotalPass |
 |---|---|---|---|---|---|
 | Bluefit Barueri | 5h às 23h59 | 8h às 16h | 8h às 14h | Silver+ | — |
-| Unika CF | 6h às 22h (sexta até 21h) | 9h às 11h | 9h às 10h | Gold | TP 3 |
+| Unika CF | 6h às 22h (sexta até 21h) | 9h às 11h | 9h às 10h | Gold | TP 2+ |
 | Dekster | 15h às 22h | Não informado | Fechada | Basic | — |
 
 *Horários das fichas, conferidos nas páginas do Wellhub e do TotalPass. Planos conferidos em novembro e dezembro de 2026. "—" quer dizer que o guia não encontrou o lugar no agregador. Nenhum dos três publica mensalidade.*
@@ -88,7 +88,7 @@ Bethaville e o Jardim dos Camargos têm três lugares para musculação ou trein
 
 **Treino em turma:** a Unika CF tem aula no domingo de manhã e turma infantil. Quem prefere CrossFit em vez do salão de musculação encontra outros boxes em [crossfit](/modalidades/crossfit/).
 
-**Preço do benefício:** a Dekster é a entrada mais barata no Wellhub, pelo Basic (R$ 69,99), mas abre só a partir das 15h. A Bluefit pede o Silver+ (R$ 199,99). Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+**Preço do benefício:** a Dekster é a entrada mais barata no Wellhub, pelo Basic (R$ 69,99), só com a musculação (o karatê pede o Basic+), e abre só a partir das 15h. A Bluefit pede o Silver+ (R$ 199,99). Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 Para comparar a Bluefit com outras redes da cidade, há o guia [Panobianco, Bluefit ou Gaviões](/guias/panobianco-bluefit-ou-gavioes/). Quem trabalha em Bethaville e pensa em treinar perto do Centro encontra Smart Fit, Panobianco e Texfit em [academia no Centro de Barueri](/guias/academia-centro-barueri/).
 
@@ -97,13 +97,13 @@ Para comparar a Bluefit com outras redes da cidade, há o guia [Panobianco, Blue
 | Estúdio | Endereço | Bairro | Destaque no Wellhub | Plano |
 |---|---|---|---|---|
 | [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) | Av. Anápolis, 100, sala 1310 | Bethaville | Pilates e funcional; no TotalPass, é o Studio Solaris (TP 5) | Gold+ |
-| [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | R. Adelino Cardana, 293 | Bethaville | Manhã e noite nos dias úteis | Silver |
+| [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | R. Adelino Cardana, 293 | Bethaville | Manhã e noite nos dias úteis | Gold |
 | [Pure Pilates Rua da Prata](/academias/pure-pilates-rua-da-prata/) | R. da Prata, 122 | Jardim dos Camargos | Das 6h às 22h, com pausa à tarde | Silver |
 | [Inspire & Expire](/academias/inspire-expire-pilates-jardim-dos-camargos/) | R. Ametista, 142 | Jardim dos Camargos | Pilates aéreo e pré-natal | Silver+ |
-| [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | R. da Prata, 942 | Jardim dos Camargos | Pilates com personal | Silver+ |
+| [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | R. da Prata, 942 | Jardim dos Camargos | Pilates com personal | Gold |
 | [Vip Fly](/academias/vip-fly-jardim-dos-camargos/) | R. da Liberdade, 314 | Jardim dos Camargos | Pilates, acrobacia e circo | Gold |
 
-*Planos mínimos do Wellhub conferidos em 08/12/2026; o do S & L, em 31/12/2026.*
+*Planos mínimos do Wellhub conferidos em 08/12/2026; os do S & L, da Voll e do Quali, em 31/12/2026.*
 
 Pela página do Wellhub, a Voll e a Pure abrem às 6h; o S & L e o Inspire & Expire, às 7h. No sábado, só a Voll fecha; os outros abrem de manhã. Mais estúdios da região em [pilates](/modalidades/pilates/).
 

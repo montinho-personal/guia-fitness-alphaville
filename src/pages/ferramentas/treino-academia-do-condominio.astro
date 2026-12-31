@@ -193,13 +193,13 @@ const schema = [{ '@type': 'WebApplication', name: 'Simulador de treino na acade
       res.hidden = false;
       const q = new URLSearchParams(); if (eq.length) q.set('eq', eq.join(',')); q.set('dias', String(dias)); if (local === 'casa') q.set('local', 'casa'); if (exp === 'treina') q.set('exp', 'treina'); if (regiao) q.set('regiao', regiao); if (curta) q.set('sessao', 'curta'); if (kg) q.set('halter', String(kg));
       history.replaceState(null, '', `${location.pathname}?${q}`);
-      if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' }); ev('treino_condominio_resultado', { resultado: r.veredito, equipamentos: eq.length, dias, local }); }
+      if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start' }); ev('treino_condominio_resultado', { resultado: r.veredito, equipamentos: eq.length, dias, local }); }
     }
     f.addEventListener('submit', (e) => { e.preventDefault(); calcular(true); $('tc-anuncio').textContent = avisoHalter(); });
     f.addEventListener('change', halterKg);
     // Ao voltar, o navegador remarca "Halteres" sem disparar evento: mostra o campo de peso de novo.
     window.addEventListener('pageshow', () => { halterKg(); });
-    $('tc-refazer').addEventListener('click', () => { f.scrollIntoView({ block: 'start', behavior: 'smooth' }); f.querySelector<HTMLInputElement>('input[name="eq"]')?.focus({ preventScroll: true }); ev('treino_condominio_refazer'); });
+    $('tc-refazer').addEventListener('click', () => { f.scrollIntoView({ block: 'start' }); f.querySelector<HTMLInputElement>('input[name="eq"]')?.focus({ preventScroll: true }); ev('treino_condominio_refazer'); });
     $('tc-imprimir').addEventListener('click', () => { ev('treino_condominio_imprimir'); window.print(); });
 
     // Link com estado: ?eq=halteres,banco&dias=3&local=casa (links dos artigos e resultado compartilhado).

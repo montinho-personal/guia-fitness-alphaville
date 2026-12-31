@@ -13,8 +13,8 @@ achados e o que foi corrigido.
 | 2 | Calculadora de preço de personal | `/ferramentas/calculadora-preco-personal-alphaville/` | `src/lib/precoPersonal.ts`, `tests/preco-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 14/12/2026, 22/12/2026, 29/12/2026 |
 | 3 | Calculadora Hyrox | `/ferramentas/calculadora-hyrox/` | `src/lib/hyrox.ts`, `src/data/hyrox.json`, `tests/hyrox.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 07/12/2026, 15/12/2026, 22/12/2026, 30/12/2026 |
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026, 30/12/2026 |
-| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026 |
-| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026 |
+| 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026, 31/12/2026 |
+| 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026, 31/12/2026 |
 | 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
 | 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026, 25/12/2026 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026, 25/12/2026 |
@@ -886,3 +886,32 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - Condomínio: equipamento que só aparece no exercício cortado da sessão curta não é citado em "Marcou e não entrou"; "as pernas são o primeiro limite" segue sem fonte.
 - Aviso de cookies: no iPhone 13, na primeira visita, cobre "Individual" e "Dupla" do Hyrox.
 - Não testado: iPhone e Android reais com leitor de tela, teclado virtual.
+
+### Rodada 33 — 31/12/2026: academia perto de casa ou do trabalho e buscador Wellhub e TotalPass
+
+**Funcional (Playwright, build local):** cerca de 620 mil verificações contra implementação independente: no caminho, 4.748 buscas e 6.888 com horário (12 relógios, virada do ano e feriados de 2027); no buscador, 828 filtros com "Mostrar mais" até o fim e 22.215 duplas. 608 links internos (200). Sem erro de console. Depois das correções, repetido no build novo.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado, 320 px, 640×400 = zoom 200%, axe):** axe 0 em todos os estados, sem estouro de largura, foco sempre visível; "Mostrar mais" e "Limpar filtros" levam o foco ao lugar certo.
+
+**Cálculos e fontes:** 17 casos do caminho e 247 filtros mais 10 duplas refeitos: 0 divergências de conta. As páginas de **todas as 128 unidades com benefício** (162 páginas) foram abertas em 31/12/2026; os 10 planos do Wellhub e os 11 do TotalPass conferem, inclusive Starter, Diamond e Diamond+ (pendentes desde a rodada 26).
+
+**Corrigido:**
+- TotalPass mais barato que o publicado no guia: Primax (TP 2 → TP 1+), Forja (TP 1+ → TP GO), Inspire Pilates (TP 2+ → TP 2), Cathéo Fight (TP 2+ → TP 1+), Unika CF (TP 3 → TP 2+). Fichas e guias.
+- Wellhub: o buscador aplicava o plano mínimo da unidade a todas as aulas, mas a página do Wellhub separa "Incluso no plano X" de "A partir do plano Y". Campo novo `planos_modalidade` na ficha e `minimoDe` em `src/lib/beneficios.ts`: MaxFit, Primax, Dekster, The Bravus, Studio Cardiobike, Arena Soccer Grass e Pure Pilates Rua da Prata. Stone Studio, Quali e Voll Bethaville passam a Gold (nenhuma atividade entra no plano do cabeçalho). Teste QA33.
+- Tecfit, Equilíbrio e Movimento, Liffe e Voll Jardim Silveira: a musculação saiu da lista do Wellhub e das fichas. Wellhub com musculação: 54 → 50.
+- Academia Para Mulheres Barueri está no Wellhub (Silver); a ficha dizia que não tinha sido encontrada.
+- Listas de atividades de 12 fichas atualizadas (HIIT na Bluefit Alphaville e nas Panobianco, bike na Gaviões; "Treino Híbrido" saiu de 4 academias). "Artes marciais", "capoeira" e "wrestling" contam como lutas. "Cross training" passa a contar no CT Workout e na The Bravus: o Wellhub trocou "Crosstrain" por esse nome. Templo SA no TotalPass: só Hyrox na lista.
+- Caminho: o título dizia "Nenhuma academia dentro dessa distância" quando havia, mas fechada no horário. Teste QA33.
+- Caminho: ao buscar sem origem, a mensagem aparecia e o campo com erro ficava fora da tela (duas rolagens brigando).
+- Caminho: "dia útil" podia cair em feriado municipal; a mensagem de localização continuava depois de escolher um ponto da lista.
+- Caminho, condomínio, Hyrox e abertas: a rolagem animada ignorava "reduzir movimento". Teste QA33.
+- Buscador: borda dos botões não selecionados de 1,20:1 para mais de 3:1.
+
+**Pendente (decisão do Renato ou dado):**
+- Academia Para Mulheres: o Wellhub lista musculação, mas descreve um circuito. Hoje não conta como academia de musculação. S & L Studio Pilates: o texto do Wellhub fala em musculação, e a lista de atividades, não.
+- Descrição de `/guias/personal-trainer-tecfit-alphaville/` ainda diz "une musculação" (proposta enviada).
+- Templo SA lista Hyrox no TotalPass: avaliar na próxima revisão de `/modalidades/hyrox/`.
+- Arena Soccer Grass: beach tennis só no Diamond e futevôlei no Gold+; o filtro junta os dois em "areia", e o cartão explica.
+- 24h Premium: as duas fontes mostram quarta das 7h às 15h e quinta e sexta fechadas; parece grade de fim de ano. Reconferir em janeiro.
+- Buscador: ao abrir uma ficha e voltar, "Mostrar mais" pode recomeçar em 12 se o navegador não guardar a página. Conferir em celular real.
+- Não testado: iPhone e Android reais com leitor de tela; página de planos do Wellhub (403).
