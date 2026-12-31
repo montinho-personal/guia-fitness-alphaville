@@ -2,7 +2,7 @@
 titulo: "Personal trainer na Ironberg Alphaville: regra, horário e custo"
 descricao: "A Ironberg Alphaville publica a regra para personal de fora: o profissional paga um valor fixo à academia. Veja horário 24h, planos, TotalPass e o que perguntar."
 h1: "Personal trainer na Ironberg Alphaville"
-resposta: "Sim, dá para levar personal de fora. A Ironberg publica a regra: o profissional externo paga um valor fixo à academia, e não por aula ou por aluno. O profissional se cadastra e paga R$ 1.000 por mês, segundo informação do Montinho, que mantém este guia. A unidade da Estrada da Aldeinha abre 24 horas e tem planos a partir de R$ 399,99 por mês."
+resposta: "Dá para levar o seu personal à Ironberg Alphaville. O profissional se cadastra na unidade e paga à academia uma taxa fixa de R$ 1.000 por mês, segundo o Montinho, que mantém este guia. Para você, o plano custa R$ 399,99 por mês no anual ou R$ 599,99 no mensal, mais matrícula de R$ 120. A academia também entra pelo Wellhub Platinum (R$ 599,99) e pelo TotalPass TP 6 (R$ 599,90), e abre 24 horas."
 cluster: D
 secao: guias
 palavra_chave: personal trainer ironberg alphaville
@@ -14,13 +14,30 @@ cta_texto: "O Montinho Personal Trainer, responsável por este guia, atende em A
 cta_destino: /personal-trainer-alphaville
 lista_titulo: "A ficha da Ironberg Alphaville no guia"
 lista_ids: [ironberg-alphaville]
+perguntas:
+  - p: "Posso levar meu personal trainer na Ironberg Alphaville?"
+    r: "Pode, depois que ele se cadastrar na unidade. A taxa de R$ 1.000 por mês é do profissional, não do aluno, segundo o Montinho, que mantém este guia. Pergunte ao seu personal se ele já inclui esse custo no preço da aula."
+  - p: "Qual o valor da mensalidade na Ironberg Alphaville?"
+    r: "São dois planos no site da unidade, conferido em 31/12/2026: Global Anual, a R$ 399,99 por mês com 12 meses de fidelidade, e Global Mensal, a R$ 599,99 sem fidelidade. A matrícula é de R$ 120. Os dois valem em todas as unidades da rede."
+  - p: "A Ironberg Alphaville aceita Wellhub (Gympass) e TotalPass?"
+    r: "Aceita os dois, nos planos altos: Platinum no Wellhub, de R$ 599,99 por mês, e TP 6 no TotalPass, de R$ 599,90. O benefício paga a sua entrada na academia; o personal é cobrado à parte."
+  - p: "Quanto é a diária da Ironberg Alphaville?"
+    r: "O Day Pass custa R$ 120 e vale até as 23h59 do dia de uso; dá para sair e voltar. Você tem 7 dias para usar, contando o da compra. Antes de marcar uma aula com personal nesse dia, confirme se a unidade libera o profissional."
+  - p: "A Ironberg Alphaville é a maior academia do mundo?"
+    r: "O recorde é de outra unidade. No site da Ironberg, quem aparece reconhecida pelo Guinness World Records como a maior do mundo é a de Brasília. A de Alphaville tem 32 mil m², segundo o Wellhub, e é a maior deste guia."
 fontes:
-  - titulo: "Site oficial da Ironberg (página da unidade e página inicial)"
-    url: "https://www.ironberg.com.br/alphaville.html"
+  - titulo: "Site oficial da Ironberg (página da unidade)"
+    url: "https://ironberg.com.br/unidades/ironberg-alphaville"
+  - titulo: "Site oficial da Ironberg (nossa história: recorde da unidade de Brasília)"
+    url: "https://ironberg.com.br/nossa-historia"
+  - titulo: "Página da unidade no Wellhub"
+    url: "https://wellhub.com/pt-br/search/partners/ironberg-alphaville-jardim-santa-cecilia/"
   - titulo: "Site oficial da Ironberg Alphaville (planos e Day Pass da unidade)"
     url: "https://alphaville.ironberg.com.br/"
   - titulo: "Página da unidade no TotalPass"
     url: "https://totalpass.com/br/academias/ironberg-alphaville/"
+  - titulo: "Personal por Perto (referência editorial de preço de personal)"
+    url: "https://www.personalporperto.com.br/ferramentas/calculadora-preco-personal/"
 video:
   id: CgPDOWBXh8k
   titulo: "Eu pesava 40 kg a mais e achava que ia ser pra sempre"
@@ -30,54 +47,82 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-29
+atualizado_em: 2026-12-31
 ---
 
-> **Transparência.** O Montinho, personal com atendimento em Alphaville, é o dono deste guia, e o anúncio que fecha a página é dele. Tudo o que se afirma sobre a Ironberg foi conferido na [ficha da academia](/academias/ironberg-alphaville/), com fonte e data.
+> **Transparência.** Este guia é do Montinho, personal que atende em Alphaville e já treinou na Ironberg. A taxa do profissional foi informada por ele. Preços e horários vêm do site da unidade, do Wellhub e do TotalPass, conferidos em 31/12/2026. O bloco dele no fim da página é anúncio.
 
-## A regra existe e está escrita
+## Como funciona levar o seu personal
 
-A Ironberg diz em público como funciona o personal externo, como também fazem Smart Fit, Bluefit e Panobianco; a comparação está em [academias que aceitam personal externo](/ferramentas/academias-que-aceitam-personal-externo/). O profissional pode atender no espaço desde que pague um valor fixo à academia. A cobrança não é feita por aula nem por aluno atendido.
+1. **O profissional se cadastra na unidade.** É ele quem resolve isso, não o aluno.
+2. **Ele paga uma taxa fixa de R$ 1.000 por mês à academia.** O valor não muda com o número de alunos ou de aulas.
+3. **Você entra com o seu próprio acesso:** plano da Ironberg, Wellhub, TotalPass ou, por um dia, o Day Pass.
 
-O valor, informado pelo Montinho Personal Trainer, que mantém este guia, é de R$ 1.000 por mês, pago pelo profissional, que também precisa se cadastrar na unidade. Esse custo não é cobrado do aluno, mas pode estar embutido no preço do personal. Para entender como o assunto funciona nas outras academias da região, veja a página de [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).
+O site da rede explicava esse modelo de valor fixo até o começo de dezembro. A página saiu do ar, e o site novo não fala de personal externo. Por isso, **peça a regra atual por escrito** antes de fechar um pacote.
+
+Outras academias da região, com a regra de cada uma, estão em [academias que aceitam personal externo](/ferramentas/academias-que-aceitam-personal-externo/).
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: acima do peso na juventude e, hoje, com o corpo definido pela musculação](../../assets/montinho/montinho-antes-depois-praia-academia.jpg)
 
 *Antes e depois do próprio Montinho, que mantém este guia. É a trajetória dele, não promessa de resultado.*
 
-## Leve estas dúvidas para a recepção
+## Quanto custa: a academia
 
-Como quem paga a taxa é o profissional, o ideal é que ele vá junto ou já chegue com as respostas:
+| Como entrar | Valor | O que saber |
+|---|---|---|
+| Global Anual | R$ 399,99 por mês | 12 meses de fidelidade, mais R$ 120 de matrícula |
+| Global Mensal | R$ 599,99 por mês | Sem fidelidade, mais R$ 120 de matrícula |
+| Wellhub | Platinum, R$ 599,99 por mês | Musculação, levantamento de peso e core |
+| TotalPass | TP 6, R$ 599,90 por mês | Musculação |
+| Day Pass | R$ 120 | Um dia, com 7 dias para usar |
 
-1. Qual é o valor fixo e qual período ele cobre.
-2. Se existe cadastro, contrato ou documento exigido do personal.
-3. Se a autorização vale em qualquer horário, inclusive de madrugada.
-4. Se o aluno precisa ter plano próprio na unidade ou se o acesso pelo TotalPass basta.
+No primeiro ano, o plano anual soma R$ 4.919,88 com a matrícula; doze meses no mensal somam R$ 7.319,88. A diferença é de R$ 2.400.
 
-## Musculação e nada mais
+Se a sua empresa oferece Wellhub ou TotalPass, veja quanto sai do seu bolso: o valor da tabela é o do plano cheio, e muita empresa paga uma parte. Compare com as outras academias em [Wellhub e TotalPass](/academias/wellhub-totalpass/) e em [preços publicados](/academias/precos/).
 
-O site da rede fala em 32 mil m² e chama a unidade de maior centro de treinamento de musculação do mundo. O foco é um só: não há grade de aulas coletivas. Para quem quer sessões de força com acompanhamento, o lugar foi pensado exatamente para isso. Quem procura dança, luta ou piscina vai precisar de outro endereço.
+## Quanto custa: o personal
 
-A ficha registra ainda climatização, vestiários, lounge, itens de acessibilidade e até heliponto.
+A referência editorial para Alphaville vai de R$ 50 a R$ 300 por aula avulsa, ou de R$ 550 a R$ 3.300 por mês no pacote de 2 a 3 vezes por semana. Não é tabela da Ironberg: cada profissional cobra o seu.
 
-## Treinar de madrugada, em feriado ou no domingo
+**Exemplo:** plano anual mais o pacote na ponta de baixo dá R$ 949,99 por mês (R$ 399,99 + R$ 550), fora a matrícula.
 
-Pelo site oficial, a academia funciona 24 horas todos os dias, feriados incluídos. Com isso, a sessão pode cair às 5h, às 23h ou num domingo à tarde, conforme a agenda de aluno e profissional. Uma ressalva: no TotalPass aparece uma janela das 0h às 0h30, que tem cara de erro de cadastro. A lista de [academias abertas 24 horas](/ferramentas/academias-abertas-alphaville/) e a de [academias que abrem no domingo](/ferramentas/academias-abertas-alphaville/) ajudam a comparar.
+A taxa de R$ 1.000 pesa menos para quem atende muitos alunos lá dentro. Um personal com um só aluno na unidade tende a repassar mais. Pergunte: **"o preço já inclui a taxa da Ironberg?"** A [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/) ajuda a montar a sua conta.
 
-## Somando tudo
+## O que você encontra lá
 
-O site da unidade, conferido em 29/12/2026, tem dois planos, com acesso a todas as unidades da rede e matrícula única de R$ 120:
+É um lugar de musculação, sem grade de aulas coletivas publicada. São 32 mil m², segundo o Wellhub, com racks e plataformas, área de força, cardio com esteiras, bikes e elípticos, e uma sala de pose. Tem vestiário, chuveiro, armários e itens de acessibilidade.
 
-- Global Anual, com fidelidade de 12 meses: R$ 399,99 por mês;
-- Global Mensal, sem fidelidade: R$ 599,99 por mês.
+Para treinar com personal, o tamanho ajuda: há mais de uma opção para o mesmo músculo quando o aparelho está ocupado.
 
-Quem usa TotalPass precisa do TP 6, de R$ 599,90. O Day Pass, para um dia de treino, sai por R$ 120 no site da unidade. Ao orçamento somam-se o valor do profissional e a taxa fixa que ele paga à Ironberg; pergunte se ela já está embutida no preço dele. O estacionamento é grátis por 3 horas. Fica na Estrada da Aldeinha, fora dos bairros residenciais, com acesso pela rodovia. Compare em [preços das academias](/academias/precos/) e [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+Hyrox e Ironbike aparecem só na regra do Day Pass, "onde incluídas", com check-in no aplicativo e vagas limitadas. Se for esse o seu interesse, veja [Hyrox em Alphaville](/guias/hyrox-alphaville/).
 
 ![Montinho, personal trainer em Alphaville, fazendo elevação de pernas no aparelho de paralelas da Ironberg](../../assets/montinho/montinho-ironberg-abdominal-paralelas.jpg)
 
 *O Montinho treinando na Ironberg. Foto dele, tirada na academia.*
 
-## Se a Ironberg não encaixar
+## Horário, endereço e estacionamento
 
-- [NitroGym Tamboré](/academias/nitrogym-tambore/): musculação no Shopping Tamboré, com tabela de preços publicada, mas sem regra divulgada para personal de fora. Há um comparativo em [Ironberg ou NitroGym](/guias/ironberg-ou-nitrogym/); sobre treino acompanhado lá, leia [personal trainer na NitroGym](/guias/personal-trainer-nitrogym-tambore/).
-- [Gaviões 24h Alphaville](/academias/gavioes-24h-alphaville/): a outra academia do guia com horário publicado de 24 horas, na Av. Juruá. Detalhes em [personal trainer na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/).
+Abre 24 horas, todos os dias, segundo o site da unidade e o Wellhub. O TotalPass mostra das 0h às 0h30, o que parece erro de cadastro; se você entra por ele, confirme no aplicativo.
+
+Fica na Estrada da Aldeinha, 181, no Jardim Santa Cecília, em Barueri, fora dos residenciais. O estacionamento é grátis por até 3 horas: conte o treino e o banho para não passar do tempo.
+
+## O que perguntar antes de fechar
+
+Na recepção:
+
+1. O meu personal pode entrar em qualquer horário, inclusive de madrugada?
+2. Que documentos ele precisa levar para o cadastro?
+3. Quem entra pelo Wellhub, pelo TotalPass ou com Day Pass também pode treinar com personal de fora?
+
+Ao profissional:
+
+1. Você já tem cadastro na Ironberg de Alphaville?
+2. A taxa está no preço?
+3. O que acontece com as aulas pagas se você deixar de atender lá?
+
+## Se não for a Ironberg
+
+- **Também 24 horas:** a [Gaviões 24h](/academias/gavioes-24h-alphaville/), na Av. Juruá, entra por planos mais baratos do Wellhub e do TotalPass, mas não publica regra para personal de fora. Veja [Gaviões ou Ironberg](/guias/gavioes-ou-ironberg/) e [personal na Gaviões](/guias/personal-trainer-gavioes-24h-alphaville/).
+- **Mesma faixa de preço, dentro de shopping:** a [NitroGym](/academias/nitrogym-tambore/), no Tamboré. Compare em [Ironberg ou NitroGym](/guias/ironberg-ou-nitrogym/).
+- **Mais barata:** a comparação está em [Ironberg ou Smart Fit](/guias/ironberg-ou-smart-fit/).
+- **Sem academia:** em casa ou no condomínio, você não paga mensalidade nem entra na conta a taxa da academia. Veja [personal em condomínio em Alphaville](/guias/personal-trainer-em-condominio-alphaville/).

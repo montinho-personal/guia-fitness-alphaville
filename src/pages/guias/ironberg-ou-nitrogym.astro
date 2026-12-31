@@ -13,7 +13,7 @@ import CartaoAcademia from '../../components/CartaoAcademia.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import { academias, agregador, urlAcademia, dataLonga, dataIso, horasSemana } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-14'), atualizado: new Date('2026-12-29') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-14'), atualizado: new Date('2026-12-31') };
 const todas = await academias();
 const ib = todas.find((a) => a.id === 'ironberg-alphaville')!;
 const ng = todas.find((a) => a.id === 'nitrogym-tambore')!;
@@ -22,7 +22,7 @@ const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', curren
 // Custo do primeiro ano e do primeiro semestre, com os preços publicados (matrícula da Ironberg incluída)
 const ano = { ib: 399.99 * 12 + 120, ng: 389 * 12 };
 const sem = { ib: 599.99 * 6 + 120, ng: 489 * 6 };
-const tpIb = agregador(ib, 'TotalPass')!, tpNg = agregador(ng, 'TotalPass')!;
+const tpIb = agregador(ib, 'TotalPass')!, tpNg = agregador(ng, 'TotalPass')!, whIb = agregador(ib, 'Wellhub')!;
 const linhas: [string, string, string][] = [
   ['Onde fica', 'Estrada da Aldeinha, 181 (Jardim Santa Cecília)', 'Avenida Piracema, 669, no Shopping Tamboré'],
   ['Horário', '24 horas, todos os dias, inclusive feriados', 'Seg a sex, 5h à meia-noite · sáb, dom e feriados, 6h às 22h'],
@@ -34,7 +34,7 @@ const linhas: [string, string, string][] = [
   ['Só fim de semana', 'Não há plano publicado', 'R$ 289/mês'],
   ['Estacionamento', 'Gratuito, mais de 1.000 vagas', 'Do shopping, incluso por até 3 horas'],
   ['TotalPass', `a partir do ${tpIb.plano_minimo} (${tpIb.preco_plano})`, `a partir do ${tpNg.plano_minimo} (${tpNg.preco_plano})`],
-  ['Wellhub', 'Não consta', 'Não consta'],
+  ['Wellhub', `a partir do ${whIb.plano_minimo} (${whIb.preco_plano})`, 'Não consta'],
   ['Personal de fora', 'Aceito, com cadastro e taxa de R$ 1.000 por mês paga pelo profissional', 'Regra não publicada'],
 ];
 const perguntas = [
@@ -61,7 +61,7 @@ const __todasDestaque = await __academias();
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>No preço mensal, as duas quase empatam: R$ 399,99 na Ironberg e R$ 389 na NitroGym no plano de 12 meses. A Ironberg ganha em horário (24 horas, todos os dias) e em espaço, e publica a regra para personal de fora. A NitroGym ganha em flexibilidade: tem diária de R$ 90, plano só de fim de semana, fica dentro do Shopping Tamboré e não menciona matrícula na tabela publicada.</p>
+      <p>No preço mensal, as duas quase empatam: R$ 399,99 na Ironberg e R$ 389 na NitroGym no plano de 12 meses. A Ironberg ganha em horário (24 horas, todos os dias) e em espaço, e tem regra conhecida para personal de fora. A NitroGym ganha em flexibilidade: tem diária de R$ 90, plano só de fim de semana, fica dentro do Shopping Tamboré e não menciona matrícula na tabela publicada.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -96,10 +96,10 @@ const __todasDestaque = await __academias();
       <p>A Ironberg vende Day Pass de R$ 120 no site da unidade, válido até 23h59 do dia de uso, e não tem plano de fim de semana. Em compensação, os dois planos dão acesso a todas as unidades da rede.</p>
 
       <h2>Quem usa TotalPass</h2>
-      <p>Nenhuma das duas aparece no Wellhub. No TotalPass, a NitroGym entra a partir do {tpNg.plano_minimo}, de {tpNg.preco_plano}, e a Ironberg só a partir do {tpIb.plano_minimo}, de {tpIb.preco_plano}. Se o seu plano for o {tpNg.plano_minimo}, só a NitroGym está liberada. Veja todos os planos em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
+      <p>No Wellhub, só a Ironberg aparece, a partir do {whIb.plano_minimo}, de {whIb.preco_plano}. No TotalPass, a NitroGym entra a partir do {tpNg.plano_minimo}, de {tpNg.preco_plano}, e a Ironberg só a partir do {tpIb.plano_minimo}, de {tpIb.preco_plano}. Se o seu plano for o {tpNg.plano_minimo}, só a NitroGym está liberada. Veja todos os planos em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Quem treina com personal</h2>
-      <p>A Ironberg informa que personal de fora pode atender lá pagando um valor fixo à academia, e não por aula ou por aluno; segundo o Montinho, que mantém este guia, são R$ 1.000 por mês, pagos pelo profissional, com cadastro na unidade. A NitroGym não publica regra; pergunte antes de combinar o local com o profissional. A regra de cada academia da região está em <a href="/ferramentas/academias-que-aceitam-personal-externo/">academias que aceitam personal externo</a>; veja também <a href="/guias/personal-trainer-alphaville/">personal trainer em Alphaville</a> e <a href="/guias/personal-trainer-tambore/">no Tamboré</a>.</p>
+      <p>Na Ironberg, personal de fora pode atender pagando um valor fixo à academia, e não por aula ou por aluno; segundo o Montinho, que mantém este guia, são R$ 1.000 por mês, pagos pelo profissional, com cadastro na unidade. A NitroGym não publica regra; pergunte antes de combinar o local com o profissional. A regra de cada academia da região está em <a href="/ferramentas/academias-que-aceitam-personal-externo/">academias que aceitam personal externo</a>; veja também <a href="/guias/personal-trainer-alphaville/">personal trainer em Alphaville</a> e <a href="/guias/personal-trainer-tambore/">no Tamboré</a>.</p>
 
       <h2>Resumo por perfil</h2>
       <ul>
@@ -108,7 +108,7 @@ const __todasDestaque = await __academias();
         <li><strong>Quer testar antes ou treinar só no fim de semana:</strong> NitroGym.</li>
         <li><strong>Mora ou trabalha no Tamboré e já passa pelo shopping:</strong> NitroGym.</li>
         <li><strong>Quer espaço de sobra:</strong> Ironberg.</li>
-        <li><strong>Treina com personal de fora:</strong> Ironberg, que publica a regra.</li>
+        <li><strong>Treina com personal de fora:</strong> Ironberg, que aceita com cadastro do profissional.</li>
         <li><strong>Tem TotalPass {tpNg.plano_minimo}:</strong> NitroGym.</li>
       </ul>
       <p>Visite as duas no horário em que você vai treinar. O <a href="/ferramentas/checklist/">checklist de visita</a> ajuda, e o <a href={`/ferramentas/comparador/?a=${ib.id}&b=${ng.id}`}>comparador</a> mostra as duas fichas completas lado a lado. Para outras opções de padrão parecido, veja a <a href="/academias/precos/">tabela de preços</a>. Para comparar a Ironberg com a rede mais barata, veja <a href="/guias/ironberg-ou-smart-fit/">Ironberg ou Smart Fit</a>.</p>

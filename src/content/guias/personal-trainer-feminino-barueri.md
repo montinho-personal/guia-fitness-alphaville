@@ -12,7 +12,7 @@ cta_titulo: "Treinar com o Montinho em Barueri"
 cta_texto: "O Montinho, treinador homem, acompanha mulheres de Barueri em apartamentos, academias de edifício e na Arena 18. Quem prefere ser acompanhada por uma mulher deve buscar uma profissional."
 cta_destino: /personal-trainer-barueri
 lista_titulo: "Academias de Barueri comparadas nesta página"
-lista_ids: [panobianco-barueri-centro, texfit-barueri-centro, bluefit-barueri, boa-forma-barueri, smart-fit-barueri-centro, double-dragon-barueri]
+lista_ids: [panobianco-barueri-centro, texfit-barueri-centro, bluefit-barueri, boa-forma-barueri, smart-fit-barueri-centro, academia-para-mulheres-barueri, double-dragon-barueri]
 fontes:
   - titulo: "Ficha da Panobianco Barueri Centro no Guia Fitness Alphaville"
     url: "https://guiafitnessalphaville.com.br/academias/panobianco-barueri-centro/"
@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-10
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Quem escreve e mantém este conteúdo é o Montinho, personal homem com atuação em Barueri. O quadro de divulgação dele, no rodapé, é publicidade.
@@ -77,7 +77,9 @@ Se o treino for cedo ou à noite, teste o caminho entre a estação ou a sua cas
 
 ## Treinar em turma só de mulheres
 
-Nem todo mundo quer aula individual. O [Centro de Lutas Double Dragon](/academias/double-dragon-barueri/), no Jardim São Pedro, lista no Wellhub uma turma de muay thai feminino, separada da turma geral. Para quem quer começar com outras mulheres e ainda não se sente à vontade num salão de musculação, é um caminho. Confira o horário da turma feminina com o próprio centro, porque a ficha traz o horário da casa, não o de cada aula.
+Nem todo mundo quer aula individual. A [Academia Para Mulheres Barueri](/academias/academia-para-mulheres-barueri/), na Rua Damião Fernandes, 105, perto do Centro, tem circuito funcional, cross training e a aula Ladies Training, das 6h30 às 20h nos dias úteis. Pelo TotalPass, entra a partir do TP 2+, de R$ 149,90 por mês. A página dela não lista musculação nem diz se o espaço atende só mulheres; pergunte.
+
+O [Centro de Lutas Double Dragon](/academias/double-dragon-barueri/), no Jardim São Pedro, lista no Wellhub uma turma de muay thai feminino, separada da turma geral. Para quem quer começar com outras mulheres e ainda não se sente à vontade num salão de musculação, é um caminho. Confira o horário da turma feminina com o próprio centro, porque a ficha traz o horário da casa, não o de cada aula.
 
 ## O espaço fitness do prédio
 

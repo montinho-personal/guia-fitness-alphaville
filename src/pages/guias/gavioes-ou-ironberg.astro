@@ -13,19 +13,19 @@ import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, MODALIDADES, agregador, urlAcademia, dataLonga, dataIso } from '../../lib/dados';
 
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-15'), atualizado: new Date('2026-12-29') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-15'), atualizado: new Date('2026-12-31') };
 const todas = await academias();
 const gv = todas.find((a) => a.id === 'gavioes-24h-alphaville')!;
 const ib = todas.find((a) => a.id === 'ironberg-alphaville')!;
 const km = (() => { const R = 6371, rad = (x: number) => (x * Math.PI) / 180, a = gv.data.geo, b = ib.data.geo; const dLa = rad(b.lat - a.lat), dLo = rad(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2; return (2 * R * Math.asin(Math.sqrt(h))).toFixed(1).replace('.', ','); })();
-const wGv = agregador(gv, 'Wellhub'), tGv = agregador(gv, 'TotalPass'), tIb = agregador(ib, 'TotalPass');
+const wGv = agregador(gv, 'Wellhub'), tGv = agregador(gv, 'TotalPass'), tIb = agregador(ib, 'TotalPass'), wIb = agregador(ib, 'Wellhub');
 const mods = (xs: string[]) => xs.map((m) => MODALIDADES[m as keyof typeof MODALIDADES]).join(', ');
 const linhas: [string, string, string][] = [
   ['Onde fica', 'Rua Juruá, 253, Alphaville Industrial', 'Estrada da Aldeinha, 181, Jardim Santa Cecília'],
   ['Horário', '24 horas de segunda a sábado; domingo diverge entre as fontes', '24 horas, todos os dias, inclusive feriados (site da rede)'],
   ['Mensalidade', 'Não publicada', 'A partir de R$ 399,99/mês no plano de 12 meses + matrícula de R$ 120'],
   ['Diária', 'Não publicada', 'Day Pass de R$ 120 no site da unidade'],
-  ['Wellhub', wGv ? `a partir do ${wGv.plano_minimo} (${wGv.preco_plano})` : 'Não consta', 'Não consta'],
+  ['Wellhub', wGv ? `a partir do ${wGv.plano_minimo} (${wGv.preco_plano})` : 'Não consta', wIb ? `a partir do ${wIb.plano_minimo} (${wIb.preco_plano})` : 'Não consta'],
   ['TotalPass', tGv ? `a partir do ${tGv.plano_minimo} (${tGv.preco_plano})` : 'Não consta', tIb ? `a partir do ${tIb.plano_minimo} (${tIb.preco_plano})` : 'Não consta'],
   ['Modalidades', mods(gv.data.modalidades), mods(ib.data.modalidades)],
   ['Estrutura destacada', 'Rooftop com máquinas; acessibilidade (banheiro, vaga e portas adaptadas)', '32 mil m² declarados; lounge; acessibilidade; heliponto'],
@@ -33,12 +33,12 @@ const linhas: [string, string, string][] = [
   ['Personal de fora', 'Regra não publicada', 'Aceito, com valor fixo pago pelo profissional (R$ 1.000 por mês, segundo o Montinho)'],
 ];
 const perguntas = [
-  { p: 'Qual é melhor, Gaviões ou Ironberg?', r: 'As duas funcionam 24 horas. A Gaviões 24h Alphaville tem grade de aulas variada (lutas, dança, bike, pilates, yoga) e entra no Wellhub e no TotalPass. A Ironberg é só musculação, em 32 mil m², com preço publicado e 3 horas de estacionamento grátis. Para aulas e agregador, a Gaviões; para musculação e preço conhecido, a Ironberg.' },
-  { p: 'A Gaviões Alphaville aceita Gympass (Wellhub) e TotalPass?', r: `Aceita os dois. Pela ficha do guia, a Gaviões 24h Alphaville entra no Wellhub, o antigo Gympass, a partir do ${wGv?.plano_minimo} (${wGv?.preco_plano}) e no TotalPass a partir do ${tGv?.plano_minimo} (${tGv?.preco_plano}). A Ironberg aparece só no TotalPass, a partir do ${tIb?.plano_minimo} (${tIb?.preco_plano}).` },
+  { p: 'Qual é melhor, Gaviões ou Ironberg?', r: 'As duas funcionam 24 horas. A Gaviões 24h Alphaville tem grade de aulas variada (lutas, dança, bike, pilates, yoga) e entra no Wellhub e no TotalPass por planos bem mais baratos. A Ironberg é só musculação, em 32 mil m², com preço publicado e 3 horas de estacionamento grátis. Para aulas e agregador, a Gaviões; para musculação e preço conhecido, a Ironberg.' },
+  { p: 'A Gaviões Alphaville aceita Gympass (Wellhub) e TotalPass?', r: `Aceita os dois. Pela ficha do guia, a Gaviões 24h Alphaville entra no Wellhub, o antigo Gympass, a partir do ${wGv?.plano_minimo} (${wGv?.preco_plano}) e no TotalPass a partir do ${tGv?.plano_minimo} (${tGv?.preco_plano}). A Ironberg também está nos dois, mas só a partir do ${wIb?.plano_minimo} (${wIb?.preco_plano}) e do ${tIb?.plano_minimo} (${tIb?.preco_plano}).` },
   { p: 'Quanto custa a mensalidade da Gaviões em Alphaville?', r: 'A Gaviões não publica a mensalidade da unidade de Alphaville; o site leva a uma plataforma de matrícula. Peça o valor na recepção. Para comparar, a Ironberg publica R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120.' },
   { p: 'A Gaviões Alphaville tem diária ou aula experimental?', r: 'As fontes conferidas pelo guia não publicam diária nem aula experimental da Gaviões Alphaville. Pergunte na recepção. A Ironberg vende o Day Pass a R$ 120 no site da unidade.' },
   { p: 'Qual o horário da Gaviões Alphaville?', r: 'A Gaviões 24h Alphaville funciona 24 horas de segunda a sábado. No domingo e nos feriados, as fontes divergem: o Wellhub mostra 24 horas e o TotalPass diz que ela não abre. Confirme antes de ir. A Ironberg publica 24 horas todos os dias.' },
-  { p: 'Posso levar meu personal na Gaviões ou na Ironberg?', r: 'Na Ironberg, sim: o site da rede informa que o personal de fora paga um valor fixo à academia, e o Montinho, que mantém este guia, informa que esse valor é de R$ 1.000 por mês na unidade de Alphaville. Na Gaviões Alphaville, a regra não é publicada; pergunte na recepção.' },
+  { p: 'Posso levar meu personal na Gaviões ou na Ironberg?', r: 'Na Ironberg, sim, com cadastro: o personal de fora paga um valor fixo à academia, e o Montinho, que mantém este guia, informa que esse valor é de R$ 1.000 por mês na unidade de Alphaville. Na Gaviões Alphaville, a regra não é publicada; pergunte na recepção.' },
 ];
 const abs = (u: string) => new URL(u, Astro.site).href;
 const titulo = 'Gaviões ou Ironberg em Alphaville: qual academia 24h escolher';
@@ -58,7 +58,7 @@ const __todasDestaque = await __academias();
 
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
-      <p>Se você quer variedade de aulas (lutas, dança, bike, pilates, yoga) e usa Wellhub ou um plano de entrada do TotalPass, a Gaviões 24h tende a servir melhor. Se o foco é só musculação, com muito espaço e preço conhecido antes de ir, a Ironberg é a escolha mais previsível. Para quem treina com personal de fora, a Ironberg é a única das duas que publica a regra.</p>
+      <p>Se você quer variedade de aulas (lutas, dança, bike, pilates, yoga) e usa Wellhub ou um plano de entrada do TotalPass, a Gaviões 24h tende a servir melhor. Se o foco é só musculação, com muito espaço e preço conhecido antes de ir, a Ironberg é a escolha mais previsível. Para quem treina com personal de fora, a Ironberg é a única das duas com regra conhecida.</p>
     </div>
     <FerramentasContexto itens={ferramentas} modo="atalho" />
 
@@ -76,7 +76,7 @@ const __todasDestaque = await __academias();
 
       <h2>Preço: um lado publicado, outro não</h2>
       <p>A Ironberg publica dois planos no site da unidade: R$ 399,99 por mês no plano de 12 meses e R$ 599,99 no mensal sem fidelidade, sempre com matrícula de R$ 120. A Gaviões não publica mensalidade nem diária; a página da unidade leva a uma plataforma de matrícula. Para comparar de verdade, peça o valor na recepção da Gaviões. Para testar antes de assinar, a Ironberg vende o Day Pass a R$ 120 no site da unidade, válido até 23h59 do dia de uso; veja outras opções em <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:gavioes-ou-ironberg">diária e aula experimental</a>.</p>
-      <p>Com agregador, a lógica muda: a Gaviões aparece no Wellhub a partir do {wGv?.plano_minimo} e no TotalPass a partir do {tGv?.plano_minimo}; a Ironberg só aparece no TotalPass, a partir do {tIb?.plano_minimo}. Para quem tem TotalPass, a Gaviões exige um plano mais barato. Veja os planos em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
+      <p>Com agregador, a lógica muda: a Gaviões aparece no Wellhub a partir do {wGv?.plano_minimo} e no TotalPass a partir do {tGv?.plano_minimo}; a Ironberg pede o {wIb?.plano_minimo} ou o {tIb?.plano_minimo}. Nos dois benefícios, a Gaviões exige um plano mais barato. Veja os planos em <a href="/academias/wellhub-totalpass/">Wellhub e TotalPass</a>.</p>
 
       <h2>Aulas contra espaço</h2>
       <p>A Gaviões tem a grade mais variada das duas: além da musculação, lista funcional, lutas, dança, bike e pilates, e o site da rede menciona um rooftop com máquinas. A Ironberg é só musculação, mas em escala: o site da rede fala em 32 mil m². Quem gosta de alternar aulas na semana tende a preferir a primeira; quem quer salão grande e equipamento sem fila, a segunda.</p>
@@ -91,9 +91,9 @@ const __todasDestaque = await __academias();
       <ul>
         <li><strong>Quer aulas variadas além da musculação:</strong> Gaviões 24h.</li>
         <li><strong>Quer saber o preço antes de ir:</strong> Ironberg.</li>
-        <li><strong>Tem Wellhub:</strong> Gaviões. <strong>Tem TotalPass:</strong> as duas, com plano mais barato na Gaviões.</li>
+        <li><strong>Tem Wellhub ou TotalPass:</strong> as duas aceitam, com plano bem mais barato na Gaviões.</li>
         <li><strong>Precisa treinar de madrugada no domingo:</strong> Ironberg, que publica 24 horas todos os dias.</li>
-        <li><strong>Treina com personal de fora:</strong> Ironberg, que publica a regra.</li>
+        <li><strong>Treina com personal de fora:</strong> Ironberg, que aceita com cadastro do profissional.</li>
         <li><strong>Trabalha no Alphaville Industrial:</strong> Gaviões, na Av. Juruá.</li>
       </ul>
       <p>Compare também com <a href="/guias/ironberg-ou-nitrogym/">Ironberg ou NitroGym</a>, <a href="/guias/ironberg-ou-smart-fit/">Ironberg ou Smart Fit</a>, <a href="/guias/smart-fit-ou-gavioes/">Smart Fit ou Gaviões</a> e <a href="/guias/panobianco-bluefit-ou-gavioes/">Panobianco, Bluefit ou Gaviões</a>. O <a href={`/ferramentas/comparador/?a=${gv.id}&b=${ib.id}`}>comparador</a> mostra as duas fichas completas lado a lado.</p>

@@ -16,7 +16,7 @@ import { distKm, distTexto } from '../../lib/caminho';
 
 // Comparativo pedido pelas buscas "ironberg ou smart fit" e "ironberg aceita gympass ou totalpass" (SerpApi, 20/11/2026;
 // docs/pesquisa/serp/ironberg-ou-smart-fit-2026-11-20.json). Os dois extremos da musculação na região: o maior centro de treinamento e a rede mais barata.
-const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-12-29') };
+const gov = { autor: 'Redação do Guia Fitness Alphaville', revisor: null, publicado: new Date('2026-11-20'), atualizado: new Date('2026-12-31') };
 const todas = await __academias();
 const ib = todas.find((a) => a.id === 'ironberg-alphaville')!;
 const sf = todas.find((a) => a.id === 'smart-fit-sodimac-alphaville')!;
@@ -29,7 +29,7 @@ const planos = (a: Academia) => a.data.mensalidade?.planos ?? [];
 const diaria = (a: Academia) => { const o = a.data.acesso_avulso.find((x) => x.tipo === 'diaria'); return o?.preco.valor ? `${o.preco.situacao === 'a-partir-de' ? 'a partir de ' : ''}${o.preco.valor}` : 'não publicada'; };
 const pe = (a: Academia) => { const p = a.data.personal_externo; if (!p) return 'A confirmar'; const t = p.taxa; return t.situacao === 'confirmada' && t.valor ? `Aceita, com valor fixo pago pelo profissional (${t.valor} por ${t.periodicidade === 'mes' ? 'mês' : t.periodicidade}, segundo o Montinho)` : 'Aceita, com contrato do profissional; valor não publicado'; };
 const dist = distTexto(distKm(ib.data.geo as any, sf.data.geo as any));
-const tib = agregador(ib, 'TotalPass')!, tsf = agregador(sf, 'TotalPass')!;
+const tib = agregador(ib, 'TotalPass')!, tsf = agregador(sf, 'TotalPass')!, wib = agregador(ib, 'Wellhub')!;
 const linhas: [string, string, string][] = [
   ['Onde fica', `${ib.data.endereco.split(' - ')[0]}, ${ib.data.bairro}`, 'Alameda Araguaia, 1801, no estacionamento da Sodimac'],
   ['Segunda a sexta', hora(ib, 'seg'), hora(sf, 'seg')],
@@ -50,9 +50,9 @@ const descricao = 'Ironberg Alphaville ou Smart Fit Sodimac: preço, horário 24
 const perguntas = [
   { p: 'Qual é melhor, Ironberg ou Smart Fit?', r: `Depende do quanto a musculação pesa na sua rotina. A Ironberg Alphaville é um centro de treinamento de musculação de 32 mil m², aberto 24 horas, com 3 horas de estacionamento grátis, a partir de ${planos(ib)[0]?.preco}. A Smart Fit Sodimac custa ${planos(sf)[0]?.preco} no plano mais barato, fecha às 23h e tem aulas curtas de alta intensidade. Para quem treina pesado e todo dia, a Ironberg entrega mais; para quem quer o essencial pagando menos, a Smart Fit resolve.` },
   { p: 'Por que a Ironberg é mais cara que a Smart Fit?', r: `São propostas diferentes. A Ironberg Alphaville tem 32 mil m², funciona 24 horas, oferece 3 horas de estacionamento grátis, lounge e heliponto, e é dedicada à musculação. A Smart Fit é uma rede de baixo custo, com unidades menores e padronizadas. A diferença na mensalidade da região passa de R$ 270 por mês no plano mais barato de cada uma.` },
-  { p: 'A Ironberg aceita Gympass (Wellhub) ou TotalPass?', r: `Pela ficha do guia, a Ironberg Alphaville aparece no TotalPass a partir do ${tib.plano_minimo}, de ${tib.preco_plano} por mês, e não consta no Wellhub. A Smart Fit Sodimac aparece no TotalPass a partir do ${tsf.plano_minimo}, de ${tsf.preco_plano}.` },
+  { p: 'A Ironberg aceita Gympass (Wellhub) ou TotalPass?', r: `Pela ficha do guia, a Ironberg Alphaville aparece no TotalPass a partir do ${tib.plano_minimo}, de ${tib.preco_plano} por mês, e no Wellhub a partir do ${wib.plano_minimo}, de ${wib.preco_plano}. A Smart Fit Sodimac aparece no TotalPass a partir do ${tsf.plano_minimo}, de ${tsf.preco_plano}.` },
   { p: 'Quanto custa a diária na Ironberg e na Smart Fit?', r: `A Ironberg Alphaville vende o Day Pass a ${diaria(ib)} no site da unidade, válido até 23h59 do dia de uso. A Smart Fit tem passe diário ${diaria(sf)}, segundo a central de ajuda da rede, comprado no app ou no totem.` },
-  { p: 'Posso levar meu personal na Ironberg?', r: 'Pode. O site da Ironberg informa que o personal de fora paga um valor fixo à academia, não por aula nem por aluno; segundo o Montinho, que mantém este guia, esse valor é de R$ 1.000 por mês na unidade de Alphaville. Na Smart Fit, o personal faz um contrato de uso das instalações; o valor não é publicado.' },
+  { p: 'Posso levar meu personal na Ironberg?', r: 'Pode, com cadastro. O personal de fora paga um valor fixo à academia, não por aula nem por aluno; segundo o Montinho, que mantém este guia, esse valor é de R$ 1.000 por mês na unidade de Alphaville. Na Smart Fit, o personal faz um contrato de uso das instalações; o valor não é publicado.' },
   { p: 'A Smart Fit de Alphaville é 24 horas?', r: 'Não. A Smart Fit Sodimac abre das 6h às 23h nos dias úteis, das 8h às 17h no sábado e das 8h às 14h no domingo. Na região, a Ironberg e a Gaviões 24h funcionam 24 horas.' },
 ];
 const schema = [{ '@type': 'Article', headline: titulo, description: descricao, inLanguage: 'pt-BR', datePublished: dataIso(gov.publicado), dateModified: dataIso(gov.atualizado), author: { '@type': 'Organization', name: 'Guia Fitness Alphaville', url: abs('/sobre/') }, publisher: { '@id': abs('/#org') } }];
@@ -94,10 +94,10 @@ const ferramentas = ferramentasPara({ tipo: 'comparativo', academias: [{ id: ib.
       <p>A Ironberg funciona 24 horas, todos os dias. A Smart Fit Sodimac abre das 6h às 23h nos dias úteis, das 8h às 17h no sábado e das 8h às 14h no domingo. Quem treina de madrugada ou depois das 23h tem só a Ironberg entre as duas; a <a href="/guias/gavioes-ou-ironberg/">Gaviões 24h</a> é a outra opção 24 horas da região.</p>
 
       <h2>Agregadores e diária</h2>
-      <p>No TotalPass, a Smart Fit Sodimac entra pelo {tsf.plano_minimo}, de {tsf.preco_plano} por mês, e a Ironberg pelo {tib.plano_minimo}, de {tib.preco_plano}. No Wellhub, nenhuma das duas consta. Para testar antes, a Ironberg vende o Day Pass a {diaria(ib)}, e a Smart Fit tem passe diário {diaria(sf)}; compare as duas e outras opções em <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:ironberg-ou-smart-fit">diária e aula experimental</a>.</p>
+      <p>No TotalPass, a Smart Fit Sodimac entra pelo {tsf.plano_minimo}, de {tsf.preco_plano} por mês, e a Ironberg pelo {tib.plano_minimo}, de {tib.preco_plano}. No Wellhub, só a Ironberg consta, a partir do {wib.plano_minimo}, de {wib.preco_plano}. Para testar antes, a Ironberg vende o Day Pass a {diaria(ib)}, e a Smart Fit tem passe diário {diaria(sf)}; compare as duas e outras opções em <a href="/ferramentas/academias-diaria-aula-experimental-alphaville/" data-evento="clique_ferramenta" data-ref="diaria:ironberg-ou-smart-fit">diária e aula experimental</a>.</p>
 
       <h2>Personal trainer</h2>
-      <p>A Ironberg tem a regra mais clara da região: aceita personal de fora, e o site da rede informa que o profissional paga um valor fixo à academia, não por aula. Na unidade de Alphaville, segundo o Montinho, que mantém este guia e atende na região, esse valor é de R$ 1.000 por mês. Esse custo costuma estar embutido no preço que o personal cobra. Na Smart Fit, o personal faz um contrato de uso das instalações com a rede, sem valor publicado.</p>
+      <p>A Ironberg tem a regra mais clara da região: aceita personal de fora com cadastro, e o profissional paga um valor fixo à academia, não por aula. Na unidade de Alphaville, segundo o Montinho, que mantém este guia e atende na região, esse valor é de R$ 1.000 por mês. Esse custo costuma estar embutido no preço que o personal cobra. Na Smart Fit, o personal faz um contrato de uso das instalações com a rede, sem valor publicado.</p>
 
       <h2>Resumo por perfil</h2>
       <ul>

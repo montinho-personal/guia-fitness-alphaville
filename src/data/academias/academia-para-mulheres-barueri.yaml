@@ -1,0 +1,88 @@
+nome: Academia Para Mulheres Barueri
+regiao: barueri
+bairro: Vila Sargento José de Paula
+tipo: estudio
+resumo: 'Espaço de treino voltado a mulheres no 1º andar da Rua Damião Fernandes, 105, perto do Centro de Barueri, com circuito funcional e cross training; TP 2+ no TotalPass.'
+endereco: 'R. Damião Fernandes, 105, 1º andar - Vila Sargento José de Paula, Barueri - SP, 06404-000'
+geo:
+  lat: -23.5097701
+  lng: -46.8726462
+horario:
+  seg:
+  - 06:30-20:00
+  ter:
+  - 06:30-20:00
+  qua:
+  - 06:30-20:00
+  qui:
+  - 06:30-20:00
+  sex:
+  - 06:30-20:00
+  sab: []
+  dom: []
+modalidades:
+- funcional
+- cross-training
+atividades_listadas:
+- Ladies Training
+- Circuito funcional
+- Cross training
+- Condicionamento físico
+- Abdominais
+comodidades:
+- Armários
+- Banheiro
+- Bebedouro
+- Chapinha para cabelos
+- Loja
+- Secador de cabelo
+- Ventilador
+- Vestiário
+agregadores:
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Condicionamento Físico", "Abdominais", "Cross Training", "Circuito Funcional", "Ladies Training"]
+  musculacao: false
+  conferido_em: '2026-12-31'
+  plano_minimo: TP 2+
+  preco_plano: R$ 149,90
+  url: https://totalpass.com/br/academias/academia-para-mulheres-barueri/
+mensalidade: null
+telefone: '(11) 99157-9131'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/academia-para-mulheres-barueri/
+  conferido_em: '2026-12-31'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta e aula avulsa
+- Se o espaço atende só mulheres (o nome e a aula Ladies Training indicam o público, mas a página não diz)
+- Regras para personal trainer externo
+perguntas:
+- p: Onde fica a Academia Para Mulheres em Barueri?
+  r: 'Na Rua Damião Fernandes, 105, 1º andar, na Vila Sargento José de Paula, perto do Centro. No mesmo número ficam o CT Don Combat e o Yogar.'
+- p: A Academia Para Mulheres Barueri tem musculação?
+  r: 'A página dela no TotalPass não lista musculação. As atividades são circuito funcional, cross training, condicionamento físico, abdominais e Ladies Training. Se você quer aparelhos de musculação, pergunte antes de ir.'
+- p: Quanto custa a Academia Para Mulheres Barueri?
+  r: 'A mensalidade não é publicada. Pelo TotalPass, a entrada é o TP 2+, de R$ 149,90 por mês, conferido em 31/12/2026. O guia não encontrou a página dela no Wellhub.'
+- p: Abre no sábado?
+  r: 'Não. Segundo o TotalPass, abre de segunda a sexta, das 6h30 às 20h, e fecha no sábado e no domingo.'
+analise:
+- 'É o único lugar com ficha no guia que traz o público feminino no nome e numa aula própria, a Ladies Training. O treino é de circuito e condicionamento, sem musculação na lista.'
+- 'O horário favorece quem treina antes do trabalho ou no fim da tarde: abre às 6h30 e fecha às 20h, só em dias úteis. Tem vestiário com armário, secador e chapinha, útil para quem vai direto para o trabalho.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2026-12-31'
+atualizado_em: '2026-12-31'
