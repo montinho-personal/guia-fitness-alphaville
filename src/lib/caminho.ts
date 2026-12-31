@@ -83,3 +83,9 @@ export function textoMais(escondidas: number, raio: number): string {
     ? `E mais ${escondidas}: use os filtros (musculação, benefício ou preço) para ver só as que servem para você.`
     : `E mais ${escondidas}: diminua a distância para ver só as mais próximas.`;
 }
+
+/** QA 33: título sem resultado. Se há lugar na distância, mas fechado no horário escolhido, o título diz isso (antes contradizia o resumo). */
+export function tituloVazio(foraHorario: number, soMusculacao: boolean): string {
+  const quem = soMusculacao ? 'Nenhuma academia' : 'Nenhum lugar';
+  return foraHorario > 0 ? `${quem} ${soMusculacao ? 'aberta' : 'aberto'} nesse horário dentro dessa distância` : `${quem} dentro dessa distância`;
+}

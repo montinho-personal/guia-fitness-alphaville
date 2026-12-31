@@ -8,7 +8,7 @@ export const BENEFICIOS: Beneficio[] = ['Wellhub', 'TotalPass'];
 
 export interface EntradaBen {
   nome: Beneficio; situacao?: 'confirmada' | 'nao-aceita'; plano_minimo: string; preco_plano?: string; url?: string;
-  nota?: string; planos?: string[]; atividades?: string[]; musculacao?: boolean; condicoes?: string[]; conferido_em?: Date | string;
+  nota?: string; planos?: string[]; atividades?: string[]; musculacao?: boolean; planos_modalidade?: Record<string, string>; condicoes?: string[]; conferido_em?: Date | string;
 }
 
 /** Modalidades do buscador e palavras que as identificam na lista de atividades do benefício. */
@@ -16,7 +16,7 @@ export const MODS_BEN: Record<string, { rotulo: string; re: RegExp }> = {
   // "Fisiculturismo" é o nome que o Wellhub usa para musculação em algumas academias (decisão do Renato, 27/11/2026).
   musculacao: { rotulo: 'Musculação', re: /muscula|fisiculturismo/i },
   funcional: { rotulo: 'Funcional e HIIT', re: /funcional|hiit|\bhit\b|circuito|treino h[íi]brido|cross training/i },
-  lutas: { rotulo: 'Lutas', re: /jiu|muay|boxe|mma|luta|fight|karat|jud[ôo]|kick/i },
+  lutas: { rotulo: 'Lutas', re: /jiu|muay|boxe|mma|luta|fight|karat|jud[ôo]|kick|artes marciais|capoeira|wrestling/i },
   pilates: { rotulo: 'Pilates', re: /pilates/i },
   yoga: { rotulo: 'Yoga', re: /yoga|ioga/i },
   // Só CrossFit e cross training de verdade: "Cross Fight" (luta) e "Cross Funcional" não entram (decisão do Renato, 27/11/2026).
@@ -52,24 +52,29 @@ export function cobertura(entradas: EntradaBen[], ben: Beneficio, mod: string): 
   return { estado: 'confirmada', e };
 }
 
+/** QA 33: menor plano da modalidade na unidade. O Wellhub separa "Incluso no plano X" de "A partir do plano Y"; sem exceção na ficha, vale o mínimo da unidade. */
+export function minimoDe(e: EntradaBen, mod?: string): string {
+  return (mod && e.planos_modalidade?.[mod]) || e.plano_minimo;
+}
+
 /**
- * O plano dá acesso à unidade?
+ * O plano dá acesso à unidade (e à modalidade, se informada)?
  * TotalPass: a página da unidade lista os planos que dão acesso; vale a lista.
  * Wellhub: a página da unidade diz "a partir do plano X"; vale X e os planos acima dele, na ordem oficial.
  * Retorna null quando não dá para afirmar (plano fora da ordem conhecida, sem lista nem mínimo).
  */
-export function acessa(e: EntradaBen, plano: string, ordem: string[]): boolean | null {
+export function acessa(e: EntradaBen, plano: string, ordem: string[], mod?: string): boolean | null {
   if (e.situacao === 'nao-aceita') return false;
   if (e.planos && e.planos.length) return e.planos.includes(plano);
-  const iMin = ordem.indexOf(e.plano_minimo), iP = ordem.indexOf(plano);
+  const iMin = ordem.indexOf(minimoDe(e, mod)), iP = ordem.indexOf(plano);
   if (iMin < 0 || iP < 0) return null;
   return iP >= iMin;
 }
 
 /** Planos da ordem oficial que dão acesso à unidade, do menor para o maior. */
-export function planosQueAcessam(e: EntradaBen, ordem: string[]): string[] | null {
+export function planosQueAcessam(e: EntradaBen, ordem: string[], mod?: string): string[] | null {
   if (e.situacao === 'nao-aceita') return [];
-  const r = ordem.filter((p) => acessa(e, p, ordem) === true);
+  const r = ordem.filter((p) => acessa(e, p, ordem, mod) === true);
   if (!r.length && ordem.indexOf(e.plano_minimo) < 0) return null;
   return r;
 }
@@ -93,7 +98,7 @@ export function planoComum(a: EntradaBen[], b: EntradaBen[], ben: Beneficio, mod
   for (const [c, n] of [[ca, nomes[0]], [cb, nomes[1]]] as const) {
     if (c.estado === 'a-confirmar') return { tipo: 'pendente', motivo: c.e ? `A página do ${ben} de ${n} não detalha as atividades.` : `${n} não aparece no catálogo do ${ben} conferido pelo guia; confirme no aplicativo.` };
   }
-  const pa = planosQueAcessam(ca.e!, ordem), pb = planosQueAcessam(cb.e!, ordem);
+  const pa = planosQueAcessam(ca.e!, ordem, mod), pb = planosQueAcessam(cb.e!, ordem, mod);
   if (!pa || !pb) return { tipo: 'pendente', motivo: `Não foi possível ordenar os planos do ${ben} de uma das unidades.` };
   const comuns = ordem.filter((p) => pa.includes(p) && pb.includes(p));
   if (!comuns.length) return { tipo: 'incompativel', motivo: `As listas de planos do ${ben} das duas unidades não têm plano em comum.` };

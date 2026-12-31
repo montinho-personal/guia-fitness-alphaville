@@ -82,9 +82,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Abdômen e braço", "Aeróbica de baixo impacto (LIA)", "Aeropower", "Barre Training", "Body Jam", "Bounce training", "Condicionamento corporal", "Corrida na esteira", "Fisiculturismo", "Fitness dance", "Glúteos, abdômen e pernas", "Jiu-jitsu infantil", "Muay Thai", "Musculação", "Power Bike", "Pular corda", "Queima de gordura", "Speed Mix", "Treinamento cardio", "Treino de core"]
+  atividades: ["Condicionamento corporal", "Fitness dance", "Body Jam", "Aeróbica de baixo impacto (LIA)", "Barre training", "Fisiculturismo", "Treino de core", "Corrida na esteira", "Treinamento cardio", "Glúteos, abdômen e pernas (GAP)", "Muay Thai", "Bounce training", "Musculação", "Alongamento", "Jiu-jitsu", "Cycling indoor", "Aeróbica de alto impacto", "HIIT", "Aula de pula corda"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-31'
   plano_minimo: Basic
   preco_plano: R$ 69,99
   url: https://wellhub.com/pt-br/search/partners/panobianco-barueri-centro-centro/
@@ -147,7 +147,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-31'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

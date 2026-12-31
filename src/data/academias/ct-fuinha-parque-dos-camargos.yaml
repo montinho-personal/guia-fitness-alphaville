@@ -45,10 +45,11 @@ agregadores:
   atividades: ["Jiu-jitsu", "Muay Thai"]
   musculacao: false
   condicoes: ["Reserva ou agendamento necessário, segundo o Wellhub."]
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-31'
   plano_minimo: Silver
   preco_plano: R$ 149,99
   url: https://wellhub.com/pt-br/search/partners/ct-fuinha-parque-dos-camargos/
+  nota: 'A página do Wellhub mostra "a partir do Basic+", mas as aulas de jiu-jitsu e muay thai aparecem a partir do plano Silver; o guia usa o Silver.'
 mensalidade: null
 site: https://www.instagram.com/ct_fuinha
 telefone: (11) 95118-6490
@@ -81,4 +82,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-31'

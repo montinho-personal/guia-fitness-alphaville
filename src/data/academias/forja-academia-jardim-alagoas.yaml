@@ -45,12 +45,12 @@ agregadores:
   url: https://wellhub.com/pt-br/search/partners/forja-academia-jardim-alagoas/
 - nome: TotalPass
   situacao: confirmada
-  planos: ["TP 1+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7", "TP 2", "TP 2+"]
+  planos: ["TP GO", "TP 1", "TP 1+", "TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Musculação"]
   musculacao: true
-  conferido_em: '2026-11-17'
-  plano_minimo: TP 1+
-  preco_plano: R$ 89,90
+  conferido_em: '2026-12-31'
+  plano_minimo: TP GO
+  preco_plano: R$ 39,90
   url: https://totalpass.com/br/academias/forja-academia/
 mensalidade: null
 site: https://www.instagram.com/forj.academia
@@ -85,11 +85,11 @@ pendencias:
 - Mensalidade direta
 analise:
 - 'É uma academia focada em musculação, no 2º andar de um prédio da Rua Estrela D''Alva, no Jardim Alagoas. Abre das 5h às 22h nos dias úteis e das 8h às 14h no sábado.'
-- 'Tem a entrada mais barata possível no Wellhub, o Starter, e entra no TotalPass pelo TP 1+. As fontes divergem sobre o domingo; confirme antes.'
+- 'Tem a entrada mais barata possível no Wellhub, o Starter, e também no TotalPass, o TP GO, de R$ 39,90 por mês (conferido em 31/12/2026). As fontes divergem sobre o domingo; confirme antes.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-31'

@@ -30,7 +30,7 @@ perguntas:
   - p: "Onde jogar vôlei de praia em Barueri?"
     r: "Entre as arenas com ficha no guia, cinco listam vôlei. Em Barueri: Arena 18 (Rua Mario Quintana, 144, no Melville Empresarial), Estação Alphaville (Alameda Araguaia, 444, com vôlei de praia) e Arena Soccer Grass (Av. Piraíba, 434). Do lado de Santana de Parnaíba: Arena Tamboré (Alameda América, 440) e Ravenna Beach Tennis (Alameda Europa, 1321). Antes de ir, pergunte se há turma com professor ou só aluguel de quadra."
   - p: "Qual arena de beach tennis aceita Wellhub em Alphaville?"
-    r: "Todas as seis com ficha estão no Wellhub. A entrada mais barata é a Prainha Tamboré, pelo Silver+; Ravenna, Arena Tamboré e Arena 18 pedem Gold; a Arena Soccer Grass, Gold+; e a Estação Alphaville, Diamond."
+    r: "Todas as seis com ficha estão no Wellhub. A entrada mais barata é a Prainha Tamboré, pelo Silver+; Ravenna, Arena Tamboré e Arena 18 pedem Gold; a Arena Soccer Grass, Gold+ para o futevôlei e Diamond para o beach tennis; e a Estação Alphaville, Diamond."
   - p: "Qual arena de beach tennis aceita TotalPass?"
     r: "Estação Alphaville, Ravenna e Arena 18, todas a partir do TP 4."
   - p: "Tem beach tennis aberto no domingo em Alphaville?"
@@ -41,7 +41,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-19
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** O Montinho, personal trainer que mantém este guia, atende alunos na Arena 18, a academia em destaque nesta página. É uma relação comercial; os dados abaixo vêm das fontes públicas listadas no fim.
@@ -62,7 +62,7 @@ Entre os lugares com areia do guia, é o único com sala de musculação complet
 - **[Prainha Tamboré](/academias/prainha-tambore/)**, na Alameda Araguaia, 3628: beach tennis até as 23h de segunda a sábado. É a entrada mais barata no Wellhub entre as arenas, pelo Silver+.
 - **[Ravenna Beach Tennis](/academias/ravenna-beach-tennis/)**, na Alameda Europa, 1321, do lado de Santana de Parnaíba: beach tennis, futevôlei e vôlei de praia, todos os dias. Gold no Wellhub e TP 4 no TotalPass.
 - **[Arena Tamboré](/academias/arena-tambore/)**, na Alameda América, 440: beach tennis, futevôlei e vôlei, fechada no domingo. Gold no Wellhub.
-- **[Arena Soccer Grass e Beach Tennis](/academias/arena-soccer-grass-alphaville/)**, na Av. Piraíba, 434: areia e grama, mas com horário curto, só até as 18h nos dias úteis. Gold+ no Wellhub.
+- **[Arena Soccer Grass e Beach Tennis](/academias/arena-soccer-grass-alphaville/)**, na Av. Piraíba, 434: areia e grama, mas com horário curto, só até as 18h nos dias úteis. No Wellhub, Gold+ para futevôlei e futebol; beach tennis e vôlei, só no Diamond.
 
 Nenhuma delas publica preço de aula ou de aluguel de quadra nas fontes que o guia conseguiu ler.
 

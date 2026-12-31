@@ -36,9 +36,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Fisiculturismo", "Musculação", "Treino Híbrido"]
+  atividades: ["Musculação", "Fisiculturismo"]
   musculacao: true
-  conferido_em: '2026-12-08'
+  conferido_em: '2026-12-31'
   plano_minimo: Basic
   preco_plano: R$ 69,99
   url: https://wellhub.com/pt-br/search/partners/red-fitness-unidade-2/
@@ -68,4 +68,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-08'
-atualizado_em: '2026-12-08'
+atualizado_em: '2026-12-31'

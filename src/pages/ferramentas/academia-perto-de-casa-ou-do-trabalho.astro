@@ -145,7 +145,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
 
   <script type="application/json" id="cm-dados" set:html={JSON.stringify({ U, pontos: PONTOS.map(({ id, nome, lat, lng }) => ({ id, nome, lat, lng })), feriados: FER.feriados, whats: WHATSAPP })}></script>
   <script>
-    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, textoMais, RAIOS, type Item, type Lugar } from '../../lib/caminho';
+    import { analisar, distKm, distTexto, dicaSemResultado, mensagemCaminho, textoMais, tituloVazio, RAIOS, type Item, type Lugar } from '../../lib/caminho';
     import { avaliar, diaDaSemana, somaDias, hora, textoMotivo, type Feriado, type UnidadeHorario } from '../../lib/horarios';
     type Un = Lugar & UnidadeHorario & { url: string; tipo: string; preco: string; musc: boolean; bairro: string; lugar: string; e24: boolean; beneficios: string[] };
     const J = JSON.parse(document.getElementById('cm-dados')!.textContent!) as { U: Un[]; pontos: (Lugar)[]; feriados: Feriado[]; whats: string };
@@ -158,7 +158,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
     const ponto = (v: string) => (v === 'geo' && geo ? { id: 'geo', nome: 'a sua localização', ...geo } : J.pontos.find((p) => p.id === v) ?? null);
     const agoraSP = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value])); return { data: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) }; };
 
-    /** Dia e hora da opção "quando": o próximo dia que serve, pulando feriado nos dias úteis. */
+    /** Dia e hora da opção "quando": o próximo dia que serve, pulando feriado (nacional, estadual ou municipal) nos dias úteis. */
     function quando(q: string): { data: string; ini: number; texto: string } | null {
       if (!q) return null;
       const agora = agoraSP();
@@ -166,7 +166,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       const [tipo, h] = q.split('-'), ini = Number(h) * 60;
       let d = agora.data;
       for (let i = 0; i < 14; i++) {
-        const dia = diaDaSemana(d), fer = J.feriados.some((x) => x.data === d && x.abrangencia !== 'municipal');
+        const dia = diaDaSemana(d), fer = J.feriados.some((x) => x.data === d);
         const serve = tipo === 'util' ? !['sab', 'dom'].includes(dia) && !fer : dia === tipo;
         if (serve && (d !== agora.data || ini > agora.min)) break;
         d = somaDias(d, 1);
@@ -186,7 +186,8 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       erro.textContent = msg; erro.hidden = false; res.hidden = true;
       history.replaceState(null, '', location.pathname); // sem resultado na tela, o endereço não guarda a busca anterior
       c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', `${(c.getAttribute('aria-describedby') ?? '').replace(/\s*cm-erro/, '')} cm-erro`.trim());
-      c.focus(); erro.scrollIntoView({ block: 'nearest' });
+      // Uma rolagem só, do campo inteiro (rótulo, seletor e mensagem): a do foco e a da mensagem brigavam, e o campo saía da tela.
+      c.focus({ preventScroll: true }); sel.closest('.campo')!.scrollIntoView({ block: 'center' });
     }
     function buscar(rolar: boolean) {
       limparErro();
@@ -222,7 +223,7 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       // O destaque da casa abre o grupo, mas não tira do corte nenhuma das 8 mais perto.
       const vis = (xs: Item<Un>[]) => [...xs.filter((x) => x.lugar.destaque), ...xs.filter((x) => !x.lugar.destaque).slice(0, 8)];
       const bloco = (t: string, sub: string, xs: Item<Un>[], g: string) => (xs.length ? `<section class="cm-g"><h3>${t} <small>${xs.length}</small></h3><p class="cm-sub">${sub}</p><ol class="cm-lista">${vis(xs).map((x) => cartao(x, g)).join('')}</ol>${xs.length > vis(xs).length ? `<p class="cm-mais">${textoMais(xs.length - vis(xs).length, raio)}</p>` : ''}</section>` : '');
-      $('cm-res-t').textContent = total ? `${total} ${total === 1 ? (musc ? 'academia' : 'lugar') : musc ? 'academias' : 'lugares'} ${B ? 'na sua rota' : 'perto do ponto escolhido'}` : 'Nenhuma academia dentro dessa distância';
+      $('cm-res-t').textContent = total ? `${total} ${total === 1 ? (musc ? 'academia' : 'lugar') : musc ? 'academias' : 'lugares'} ${B ? 'na sua rota' : 'perto do ponto escolhido'}` : tituloVazio(foraHorario, musc);
       const partes = [B ? `Entre ${A.nome} e ${B.nome} são ${distTexto(an.trajeto!)} em linha reta.` : `Ponto: ${A.nome}.`];
       if (q) partes.push(`Horário: ${q.texto}, com 1 hora de treino.${foraHorario ? ` ${foraHorario} ${foraHorario === 1 ? 'ficou' : 'ficaram'} de fora por estar${foraHorario === 1 ? '' : 'em'} fechada${foraHorario === 1 ? '' : 's'} nesse horário.` : ''}`);
       if (ben) partes.push('Só as que informam plano do Wellhub ou do TotalPass.');
@@ -240,9 +241,11 @@ const opcoes = (sel?: string) => GRUPOS.map((g) => ({ g, ps: PONTOS.filter((p) =
       { const p = new URLSearchParams(); if (A.id !== 'geo') { p.set('a', A.id); if (B && B.id !== 'geo') p.set('b', B.id); if (raio !== 1.6) p.set('r', String(raio)); const qv = $<HTMLSelectElement>('cm-q').value; if (qv) p.set('q', qv); if (ben) p.set('ben', '1'); if (!musc) p.set('tudo', '1'); if (soPreco) p.set('preco', '1'); } history.replaceState(null, '', A.id === 'geo' ? location.pathname : `${location.pathname}?${p}`); }
       // Refeita por mudança de campo (sem mover o foco): anuncia só a contagem nova, curta, para o leitor de tela.
       $('cm-anuncio').textContent = rolar ? '' : `Resultado atualizado: ${$('cm-res-t').textContent}.`;
-      if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: 'smooth' }); ev('academia_caminho_busca', { modo: B ? 'dois-pontos' : 'um-ponto', origem: A.id, destino: B ? B.id : '', raio_km: raio, quando: $<HTMLSelectElement>('cm-q').value || 'qualquer', resultados: total }); }
+      if (rolar) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start' }); ev('academia_caminho_busca', { modo: B ? 'dois-pontos' : 'um-ponto', origem: A.id, destino: B ? B.id : '', raio_km: raio, quando: $<HTMLSelectElement>('cm-q').value || 'qualquer', resultados: total }); }
     }
     f.addEventListener('submit', (e) => { e.preventDefault(); buscar(true); });
+    // Trocou a localização por um ponto da lista: a mensagem da localização deixa de valer.
+    for (const s of [selA, selB]) s.addEventListener('change', () => { if (selA.value !== 'geo' && selB.value !== 'geo') geoMsg.textContent = ''; });
     // Resultado na tela acompanha o formulário: mudou um campo, refaz a busca (sem rolar nem mover o foco).
     f.addEventListener('change', () => { if (!res.hidden) buscar(false); else if (!erro.hidden) limparErro(); });
     // Sem resultado na tela, mexer no campo apaga o erro antigo (ele volta no próximo envio, se ainda valer).

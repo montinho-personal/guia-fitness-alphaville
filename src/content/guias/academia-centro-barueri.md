@@ -73,7 +73,7 @@ O Centro de Barueri tem duas academias de rede e duas de bairro com ficha no gui
 |---|---|---|---|---|---|---|
 | Panobianco | 5h às 23h59 (sexta até 23h) | 8h às 17h | 8h às 14h | R$ 134,90 (rede) | Basic | — |
 | Smart Fit | 5h às 23h59 | 8h às 17h | 8h às 14h | R$ 139,90 | — | TP 2 |
-| Primax | 6h às 22h | 7h às 13h | Fechada | Não publica | Basic+ | TP 2 |
+| Primax | 6h às 22h | 7h às 13h | Fechada | Não publica | Basic+ | TP 1+ |
 | Texfit | 5h às 22h | 8h às 16h | 10h às 14h | Não publica | Silver+ | — |
 
 *Horários das fichas, conferidos no site de cada rede ou na página do agregador. Preços com fidelidade, conferidos em 13/11/2026; planos do Wellhub e do TotalPass conferidos em novembro e dezembro de 2026. "—" quer dizer que o guia não encontrou a academia no agregador.*
@@ -86,7 +86,7 @@ A conta de 12 meses das duas está em [Panobianco ou Smart Fit](/guias/panobianc
 
 **Aulas além do salão:** a Panobianco tem lutas, power bike, aulas de dança e área infantil na lista da página. A Primax tem pilates, zumba, forró, axé e HIIT. A Texfit lista pilates, pole dance, bike e dança. A Smart Fit tem musculação, bike e ginástica.
 
-**Benefício da empresa:** com Wellhub Basic, só a Panobianco entra; com Basic+, também a Primax; a Texfit pede Silver+. No TotalPass, a Smart Fit e a Primax entram pelo TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+**Benefício da empresa:** com Wellhub Basic, só a Panobianco entra; com Basic+, também a Primax; a Texfit pede Silver+. No TotalPass, a Primax entra pelo TP 1+ e a Smart Fit, pelo TP 2. O pilates da Primax, no Wellhub, só a partir do Silver+. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 Para comparar Panobianco com outras redes da cidade, há o guia [Panobianco, Bluefit ou Gaviões](/guias/panobianco-bluefit-ou-gavioes/), e os preços de todas as academias estão em [preços das academias](/academias/precos/).
 

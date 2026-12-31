@@ -2,7 +2,7 @@ nome: Inspire Pilates Alphaville
 regiao: alphaville
 bairro: Alphaville Comercial
 tipo: estudio
-resumo: 'Estúdio de pilates na Praça Flor de Linho, no Centro Comercial Alphaville, aceito no Wellhub pelo Silver e no TotalPass pelo TP 2+.'
+resumo: 'Estúdio de pilates na Praça Flor de Linho, no Centro Comercial Alphaville, aceito no Wellhub pelo Silver e no TotalPass pelo TP 2.'
 endereco: 'Praça Flor de Linho, 14 - Alphaville, Barueri - SP, 06453-007'
 geo:
   lat: -23.4973097
@@ -44,12 +44,12 @@ agregadores:
   url: https://wellhub.com/pt-br/search/partners/inspire-pilates-alphaville-alphaville/
 - nome: TotalPass
   situacao: confirmada
-  planos: ["TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7", "TP 2+"]
+  planos: ["TP 2", "TP 2+", "TP 3", "TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Pilates", "Pilates Studio"]
   musculacao: false
-  conferido_em: '2026-11-17'
-  plano_minimo: TP 2+
-  preco_plano: R$ 149,90
+  conferido_em: '2026-12-31'
+  plano_minimo: TP 2
+  preco_plano: R$ 119,90
   url: https://totalpass.com/br/academias/inspire-pilates-alphaville/
 mensalidade: null
 telefone: '(11) 99390-4194'
@@ -82,7 +82,7 @@ pendencias:
 - Mensalidade direta
 - Tamanho das turmas
 analise:
-- 'Fica na Praça Flor de Linho, no Centro Comercial Alphaville. É o único estúdio de pilates conferido pelo guia que aparece nos dois agregadores: Silver no Wellhub e TP 2+ no TotalPass.'
+- 'Fica na Praça Flor de Linho, no Centro Comercial Alphaville. É o único estúdio de pilates conferido pelo guia que aparece nos dois agregadores: Silver no Wellhub e TP 2 no TotalPass.'
 - 'Abre só de segunda a sexta; as fontes divergem sobre o horário exato. O TotalPass lista itens de acessibilidade, como banheiro acessível.'
 status: publicado
 status_fatos: fonte-publica-conferida
@@ -90,4 +90,4 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-31'

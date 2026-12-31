@@ -29,11 +29,11 @@ perguntas:
   - p: "Onde fazer spinning em Barueri?"
     r: "Fora de Alphaville, listam bike as duas Panobianco (Centro e Capitão Francisco), a Smart Fit Barueri Centro, a Texfit, no Centro, a Boa Forma, no Jardim Alberto, e a Xandu, no Jardim Florida. A Texfit apresenta a bike como estúdio dentro da academia."
   - p: "Qual o valor de uma aula de spinning?"
-    r: "Nas academias da lista, a aula de bike entra na mensalidade, sem cobrança à parte: a Panobianco publica planos a partir de R$ 134,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. Os estúdios cobram por aula ou pacote, mas nem a Soul Ride nem o Studio Cardiobike publicam o valor numa fonte que o guia conseguiu conferir; pelo Wellhub, entram a partir do Gold (R$ 319,99) e do Silver (R$ 149,99), respectivamente."
+    r: "Nas academias da lista, a aula de bike entra na mensalidade, sem cobrança à parte: a Panobianco publica planos a partir de R$ 134,90 por mês e a Smart Fit Barueri Centro, a partir de R$ 139,90. Os estúdios cobram por aula ou pacote, mas nem a Soul Ride nem o Studio Cardiobike publicam o valor numa fonte que o guia conseguiu conferir; pelo Wellhub, as aulas de bike dos dois entram a partir do Gold (R$ 319,99)."
   - p: "Quanto custa uma aula no Studio Velocity em Alphaville?"
     r: "O guia não conseguiu conferir. O site do Velocity não abriu na conferência de 06/12/2026, e o estúdio não aparece no Wellhub. Pergunte o valor da aula avulsa e dos pacotes direto ao estúdio."
   - p: "Dá para fazer spinning pelo Wellhub ou TotalPass?"
-    r: "Dá. No Wellhub, a entrada mais barata com bike é a Academia Xandu (Starter, R$ 39,99), seguida das duas Panobianco (Basic, R$ 69,99). Os estúdios pedem planos maiores: Studio Cardiobike no Silver e Soul Ride no Gold. No TotalPass, a Smart Fit Barueri Centro e a Meta Fit, em Santana de Parnaíba, entram pelo TP 2 (R$ 119,90)."
+    r: "Dá. No Wellhub, a entrada mais barata com bike é a Academia Xandu (Starter, R$ 39,99), seguida das duas Panobianco (Basic, R$ 69,99). Os estúdios pedem planos maiores: Studio Cardiobike e Soul Ride, no Gold para a aula de bike. No TotalPass, a Smart Fit Barueri Centro e a Meta Fit, em Santana de Parnaíba, entram pelo TP 2 (R$ 119,90)."
   - p: "Quantas aulas de spinning devo fazer por semana?"
     r: "Não existe um número único. A Organização Mundial da Saúde recomenda a adultos de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 de atividade vigorosa, e treino de força em dois ou mais dias. Uma aula de bike costuma ser vigorosa; quantas cabem na sua semana depende do resto do treino e da recuperação."
   - p: "Tem spinning no domingo em Alphaville?"
@@ -49,7 +49,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-06
-atualizado_em: 2026-12-29
+atualizado_em: 2026-12-31
 ---
 
 > **Transparência.** Este guia é mantido pelo Montinho, personal trainer de Alphaville. Ele não dá aula de bike nem tem relação com os estúdios citados. A Arena 18 aparece primeiro na lista porque é onde ele atende; o bloco dele no rodapé é publicidade.

@@ -30,7 +30,7 @@ perguntas:
   - p: "Quanto custa 1 mês de pilates em Alphaville?"
     r: "Nenhum dos estúdios conferidos publica mensalidade nas fontes que o guia conseguiu ler. Pelos agregadores, a entrada vai do Silver do Wellhub, de R$ 149,99 por mês, no Inspire e no Pilates Gaviões, até o Platinum, de R$ 599,99, no Studio Vitalle."
   - p: "Quanto custa uma aula de pilates em Barueri?"
-    r: "Os estúdios conferidos não publicam o preço da aula nem da mensalidade. Pelo Wellhub, a entrada nos estúdios de Barueri vai do Silver, de R$ 149,99 por mês (Pure Pilates, no centro e na Rua da Prata, e Voll Pilates, no Bethaville), ao Platinum, de R$ 599,99 (Studio Mahêla). Quem não quer pagar tem o pilates gratuito da Prefeitura, explicado na página de academia gratuita em Barueri."
+    r: "Os estúdios conferidos não publicam o preço da aula nem da mensalidade. Pelo Wellhub, a entrada nos estúdios de Barueri vai do Silver, de R$ 149,99 por mês (Pure Pilates, no centro e na Rua da Prata, e Voll Pilates, na Av. Zélia), ao Platinum, de R$ 599,99 (Studio Mahêla). Quem não quer pagar tem o pilates gratuito da Prefeitura, explicado na página de academia gratuita em Barueri."
   - p: "Tem pilates reformer em Alphaville?"
     r: "Entre os estúdios conferidos, o Studio Physio Pilates lista pilates reformer no Wellhub, além de aeropilates e power pilates."
   - p: "Tem pilates no sábado em Alphaville?"
@@ -38,7 +38,7 @@ perguntas:
   - p: "É útil fazer pilates 1 vez por semana?"
     r: "Uma aula por semana já dá contato com a técnica, mas a evolução tende a ser mais lenta do que com duas ou três. Converse com o instrutor sobre seu objetivo e, se houver dor ou lesão, siga a orientação do médico ou do fisioterapeuta."
   - p: "Qual estúdio de pilates aceita TotalPass em Alphaville?"
-    r: "Entre os conferidos, o Inspire Pilates (a partir do TP 2+) e o Pilates Gaviões (a partir do TP 3)."
+    r: "Entre os conferidos, o Inspire Pilates (a partir do TP 2) e o Pilates Gaviões (a partir do TP 3)."
 video:
   id: ILCXLmG2ucQ
   titulo: "Mobilidade de inferiores: quadril, lombar e joelho"
@@ -66,7 +66,7 @@ O pilates de estúdio em Alphaville é um serviço de dia útil. Studio Vitalle,
 
 | Estúdio | Wellhub | TotalPass |
 |---|---|---|
-| Inspire Pilates | Silver | TP 2+ |
+| Inspire Pilates | Silver | TP 2 |
 | Pilates Gaviões | Silver | TP 3 |
 | Studio Physio Pilates | Silver+ | não encontrado |
 | Clínica Health Body | Gold | não encontrado |
@@ -86,13 +86,13 @@ Fora de Alphaville, os estúdios abaixo já têm ficha no guia, com endereço, h
 | [Pilates Leoene Amorim](/academias/pilates-leoene-amorim-barueri-centro/) | Centro (Av. Henriqueta Mendes Guerra) | Gold, R$ 319,99 |
 | [Pure Pilates Rua da Prata](/academias/pure-pilates-rua-da-prata/) | Jardim dos Camargos | Silver, R$ 149,99 |
 | [Inspire & Expire Pilates](/academias/inspire-expire-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Silver+, R$ 199,99 |
-| [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Silver+, R$ 199,99 |
+| [Quali Studio Pilates](/academias/quali-studio-pilates-jardim-dos-camargos/) | Jardim dos Camargos | Gold, R$ 319,99 |
 | [Vip Fly](/academias/vip-fly-jardim-dos-camargos/) | Jardim dos Camargos | Gold, R$ 319,99 |
-| [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | Bethaville | Silver, R$ 149,99 |
+| [Voll Pilates Bethaville](/academias/voll-pilates-bethaville/) | Bethaville | Gold, R$ 319,99 |
 | [S & L Studio Pilates](/academias/s-l-studio-pilates-bethaville/) (Studio Solaris no TotalPass) | Bethaville | Gold+, R$ 439,99 |
 | [Pure Pilates Jardim Silveira](/academias/pure-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
 | [Voll Pilates Jardim Silveira](/academias/voll-pilates-parque-dos-camargos/) | Parque dos Camargos (Av. Zélia) | Silver, R$ 149,99 |
-| [Stone Studio Integrado](/academias/stone-studio-integrado-engenho-novo/) | Vila Engenho Novo | Silver, R$ 149,99 |
+| [Stone Studio Integrado](/academias/stone-studio-integrado-engenho-novo/) | Vila Engenho Novo | Gold, R$ 319,99 |
 | [Studio Mahêla](/academias/studio-mahela-engenho-novo/) | Vila Engenho Novo | Platinum, R$ 599,99 |
 
 A Pilates Leoene Amorim é a única dessa lista que também aparece no TotalPass, a partir do TP 4. Na mesma busca do Wellhub, de 23/11/2026, apareceram ainda a UP Physio Pilates e Acupuntura, no Jardim Silveira, e o Pilates Débora Borborema, na Vila Militar, os dois a partir do Silver+; eles ainda não têm ficha. Academias com pilates na grade, como a [Texfit](/academias/texfit-barueri-centro/) e a [Primax](/academias/primax-barueri-centro/), no Centro, são outra opção para quem quer pilates e musculação no mesmo lugar.
@@ -109,7 +109,7 @@ A Pilates Leoene Amorim é a única dessa lista que também aparece no TotalPass
 | [Pilates Equilíbrio e Movimento](/academias/equilibrio-e-movimento-votuparim/) | Votuparim | Gold, R$ 319,99 |
 | [Studio Pilates Vivian Zansavio](/academias/vivian-zansavio-pilates-votuparim/) | Votuparim | Silver+, R$ 199,99 |
 
-A entrada mais barata nas duas cidades é o Silver (R$ 149,99), nas unidades da Pure Pilates e da Voll e no Stone Studio. Os estúdios por bairro estão também em [academia no Centro de Barueri](/guias/academia-centro-barueri/), [academia na Fazendinha](/guias/academia-fazendinha-santana-de-parnaiba/) e [academia no Centro de Santana de Parnaíba](/guias/academia-centro-santana-de-parnaiba/).
+A entrada mais barata nas duas cidades é o Silver (R$ 149,99), nas unidades da Pure Pilates e na Voll do Jardim Silveira. Os estúdios por bairro estão também em [academia no Centro de Barueri](/guias/academia-centro-barueri/), [academia na Fazendinha](/guias/academia-fazendinha-santana-de-parnaiba/) e [academia no Centro de Santana de Parnaíba](/guias/academia-centro-santana-de-parnaiba/).
 
 ## O que o guia ainda não conferiu
 

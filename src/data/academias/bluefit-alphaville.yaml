@@ -69,9 +69,9 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Body Jam", "Body Pump", "Cardio", "Condicionamento corporal", "Corrida", "Corrida na esteira", "Fisiculturismo", "Fortalecimento", "Indoor bike", "Levantamento de peso", "Mobilidade", "Musculação", "Perda de peso", "Pesos livres", "Power Bike", "Queima de gordura", "Respiração consciente", "RPM", "Tonificação", "Treinamento cardio", "Treino localizado", "Zumba"]
+  atividades: ["Condicionamento corporal", "Fisiculturismo", "Body Jam", "Zumba", "Musculação", "Levantamento de peso", "Treino com pesos livres", "Treinamento cardio", "Corrida na esteira", "Treino localizado", "Respiração consciente", "Mobilidade", "Body Pump", "Cycling indoor", "Corrida ao ar livre", "Body Sculpt", "HIIT"]
   musculacao: true
-  conferido_em: '2026-12-09'
+  conferido_em: '2026-12-31'
   plano_minimo: Silver+
   preco_plano: R$ 199,99
   url: https://wellhub.com/pt-br/search/partners/bluefit-alphaville-alphaville-industrial/
@@ -150,7 +150,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-12-29'
+atualizado_em: '2026-12-31'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

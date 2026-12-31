@@ -45,13 +45,15 @@ comodidades:
 agregadores:
 - nome: Wellhub
   situacao: confirmada
-  atividades: ["Beach tennis", "Futebol", "Futevôlei", "Futevôlei", "Treino funcional", "Vôlei"]
+  atividades: ["Futebol", "Futevôlei", "Beach tennis", "Treino funcional", "Vôlei"]
   musculacao: false
   condicoes: ["Reserva ou agendamento necessário, segundo o Wellhub."]
-  conferido_em: '2026-11-17'
+  conferido_em: '2026-12-31'
   plano_minimo: Gold+
   preco_plano: R$ 439,99
   url: https://wellhub.com/pt-br/search/partners/arena-soccer-grass-e-beach-tennis-centro-comercial-jubran/
+  planos_modalidade: { funcional: Diamond }
+  nota: 'No Gold+, futebol e futevôlei. Beach tennis, vôlei e treino funcional, a partir do Diamond.'
 mensalidade: null
 site: https://www.instagram.com/arenasoccergrassalphaville
 telefone: '(11) 91758-8651'
@@ -71,11 +73,11 @@ pendencias:
 - Mensalidade e preço de aula ou quadra
 analise:
 - 'Fica na Av. Piraíba, no Centro Comercial Jubran, perto do Tamboré. Junta areia e grama: beach tennis, futevôlei e vôlei, além de futebol. A página do Wellhub lista muitos itens de acessibilidade, como piso tátil e elevador.'
-- 'O horário publicado é curto: até as 18h de segunda a quinta, até as 13h na sexta e só a manhã de sábado. No Wellhub, entra pelo Gold+.'
+- 'O horário publicado é curto: até as 18h de segunda a quinta, até as 13h na sexta e só a manhã de sábado. No Wellhub, o futebol e o futevôlei entram pelo Gold+; o beach tennis, só pelo Diamond.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-16'
-atualizado_em: '2026-11-16'
+atualizado_em: '2026-12-31'

@@ -1297,3 +1297,40 @@ test('Ironberg no Wellhub (31/12/2026): nenhuma página diz que ela não está l
   for (const f of ['src/pages/guias/ironberg-ou-bodytech.astro', 'src/pages/guias/ironberg-ou-nitrogym.astro', 'src/pages/guias/ironberg-ou-smart-fit.astro', 'src/pages/guias/gavioes-ou-ironberg.astro', 'src/content/guias/musculacao.md', 'src/content/guias/hyrox-alphaville.md'])
     assert.doesNotMatch(readFileSync(f, 'utf8'), /Nenhuma das duas aparece no Wellhub|nenhuma das duas consta|Ironberg (só aparece|aparece só) no TotalPass|Ironberg não aparece no Wellhub|e não (aparece|consta) no Wellhub/, f);
 });
+test('QA33 caminho: título sem resultado cita o horário; dia útil pula feriado municipal; mensagem de localização some', async () => {
+  const { tituloVazio } = await import('../src/lib/caminho.ts');
+  assert.equal(tituloVazio(1, true), 'Nenhuma academia aberta nesse horário dentro dessa distância');
+  assert.equal(tituloVazio(0, true), 'Nenhuma academia dentro dessa distância');
+  assert.equal(tituloVazio(2, false), 'Nenhum lugar aberto nesse horário dentro dessa distância');
+  assert.equal(tituloVazio(0, false), 'Nenhum lugar dentro dessa distância');
+  const pg = readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8');
+  assert.match(pg, /tituloVazio\(foraHorario, musc\)/);
+  assert.doesNotMatch(pg, /fer = J\.feriados\.some\(\(x\) => x\.data === d && x\.abrangencia/);
+  assert.match(pg, /selA\.value !== 'geo' && selB\.value !== 'geo'\) geoMsg\.textContent = ''/);
+});
+test('QA33 rolagem: nenhuma ferramenta força rolagem suave (o CSS já respeita "reduzir movimento"); erro do caminho rola o campo inteiro', () => {
+  for (const f of ['academia-perto-de-casa-ou-do-trabalho', 'treino-academia-do-condominio', 'calculadora-hyrox', 'academias-abertas-alphaville'])
+    assert.doesNotMatch(readFileSync(`src/pages/ferramentas/${f}.astro`, 'utf8'), /behavior: 'smooth'/, f);
+  assert.match(readFileSync('src/pages/ferramentas/academia-perto-de-casa-ou-do-trabalho.astro', 'utf8'), /c\.focus\(\{ preventScroll: true \}\); sel\.closest\('\.campo'\)!\.scrollIntoView\(\{ block: 'center' \}\)/);
+});
+test('QA33 buscador: plano próprio da modalidade (Wellhub libera a aula acima do mínimo da unidade)', async () => {
+  const { minimoDe, planosQueAcessam, planoComum, cobreModalidade } = await import('../src/lib/beneficios.ts');
+  const W = ['Starter', 'Basic', 'Basic+', 'Silver', 'Silver+', 'Gold'];
+  const max = { nome: 'Wellhub', situacao: 'confirmada', plano_minimo: 'Basic', musculacao: true, atividades: ['Musculação', 'Pilates'], planos_modalidade: { pilates: 'Basic+' } } as any;
+  assert.equal(minimoDe(max, 'pilates'), 'Basic+');
+  assert.equal(minimoDe(max, 'musculacao'), 'Basic');
+  assert.deepEqual(planosQueAcessam(max, W, 'pilates')![0], 'Basic+');
+  assert.deepEqual(planosQueAcessam(max, W)![0], 'Basic');
+  const r = planoComum([max], [{ ...max, planos_modalidade: undefined }], 'Wellhub', 'pilates', W);
+  assert.equal(r.tipo === 'comum' && r.plano, 'Basic+');
+  assert.equal(cobreModalidade({ nome: 'Wellhub', plano_minimo: 'Silver', atividades: ['Capoeira', 'Artes marciais'] } as any, 'lutas'), true);
+  // Toda exceção das fichas usa modalidade e plano conhecidos e fica acima do mínimo da unidade.
+  const { MODS_BEN, ORDEM_W } = { MODS_BEN: (await import('../src/lib/beneficios.ts')).MODS_BEN, ORDEM_W: (await import('../src/lib/fichaPura.ts')).ORDEM_WELLHUB };
+  let n = 0;
+  for (const f of readdirSync('src/data/academias')) {
+    const b = readFileSync(`src/data/academias/${f}`, 'utf8').split(/\n- nome: /).find((x) => x.startsWith('Wellhub') && /planos_modalidade/.test(x)); if (!b) continue;
+    const min = /plano_minimo: (\S+)/.exec(b)![1];
+    for (const [, m, p] of /planos_modalidade: \{(.*)\}/.exec(b)![1].matchAll(/(\w+): ([\w+]+)/g)) { n++; assert.ok(MODS_BEN[m], `${f}: ${m}`); assert.ok(ORDEM_W.indexOf(p) > ORDEM_W.indexOf(min), `${f}: ${m} ${p}`); }
+  }
+  assert.ok(n >= 9);
+});

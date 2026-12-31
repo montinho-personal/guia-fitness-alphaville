@@ -42,7 +42,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-31
 perguntas:
   - p: "Quanto custa a Smart Fit da Av. Zélia?"
     r: "O Plano Fit, que dá acesso só a esta unidade, custa R$ 139,90 por mês com fidelidade, sem adesão; sem fidelidade, são R$ 20 a mais. O Plano Black, que libera todas as unidades da rede, sai por R$ 139,90 nos primeiros 12 meses (promoção de 12%) e R$ 159,90 depois, sem adesão. O site avisa que os valores são promocionais. Conferido em 14/12/2026."
@@ -85,7 +85,7 @@ No Parque dos Camargos, as academias de musculação ficam quase todas na Avenid
 
 **Aulas além do salão:** a Red Fitness da Av. Zélia lista funcional, pilates, zumba e bounce training. A MaxFit tem a grade mais longa no Wellhub: pilates, jump, step, zumba, ritmos e treino localizado. A unidade da Rua Célia é só musculação.
 
-**Benefício da empresa:** com Wellhub Basic (R$ 69,99), entram as duas Red Fitness e a MaxFit. Com TotalPass, a Smart Fit, a partir do TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+**Benefício da empresa:** com Wellhub Basic (R$ 69,99), entram as duas Red Fitness e a musculação da MaxFit; as aulas da MaxFit pedem o Basic+ (R$ 99,99). Com TotalPass, a Smart Fit, a partir do TP 2. Veja os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 Para comparar as unidades da Smart Fit na cidade, há a página da [Smart Fit em Barueri](/academias/smart-fit-barueri/), e os preços de todas as academias estão em [preços das academias](/academias/precos/).
 
