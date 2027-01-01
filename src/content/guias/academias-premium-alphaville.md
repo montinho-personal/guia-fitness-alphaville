@@ -57,7 +57,7 @@ A [SIX](/academias/six-alphaville/) ocupa o rooftop do 23º andar do Empresarial
 
 ## Ironberg: escala e 24 horas
 
-A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: são 32 mil m² de musculação e mais de mil vagas de estacionamento, com 3 horas grátis, na Estrada da Aldeinha. Funciona 24 horas, inclusive em feriados. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. Aceita personal de fora, com cadastro e uma taxa fixa paga pelo profissional.
+A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: são 32 mil m² de musculação e mais de mil vagas de estacionamento, com 3 horas grátis, na Estrada da Aldeinha. Funciona 24 horas, todos os dias. Publica preço: R$ 399,99 por mês no plano de 12 meses, mais matrícula de R$ 120. Aceita personal de fora, com cadastro e uma taxa fixa paga pelo profissional.
 
 ![Antes e depois do Montinho, personal trainer em Alphaville: adolescente acima do peso e, anos depois, com o físico de quem treina musculação](../../assets/montinho/montinho-antes-depois-adolescencia.jpg)
 

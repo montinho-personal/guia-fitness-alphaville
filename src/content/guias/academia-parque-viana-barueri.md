@@ -2,7 +2,7 @@
 titulo: "Academia no Parque Viana (Barueri): onde treinar"
 descricao: "Academias do Parque Viana, em Barueri: Smart Fit Estrada das Pitas, Compact Upper Fitness, Upper Fitness e Team Cruz, com horário, preço e plano do Wellhub."
 h1: "Academia no Parque Viana: onde treinar"
-resposta: "O Parque Viana, no sul de Barueri, tem três lugares com ficha no guia: a Smart Fit Estrada das Pitas (Estrada das Pitas, 899), a Compact Upper Fitness (Rua Jequitibá, 117) e a Academia Team Cruz (Estrada dos Pinheiros, 589), de jiu-jitsu, muay thai e boxe. Só a Smart Fit publica preço: R$ 139,90 por mês no Plano Fit, com fidelidade e adesão grátis. Ela também é a única que abre no domingo, das 8h às 14h. A Compact Upper entra pelo Basic do Wellhub (R$ 69,99). No bairro fica ainda a Upper Fitness Academia, na Rua Igarapava, 16, sem página pública com horário e plano."
+resposta: "O Parque Viana, no sul de Barueri, tem três lugares com ficha no guia: a Smart Fit Estrada das Pitas (Estrada das Pitas, 899), a Compact Upper Fitness (Rua Jequitibá, 117) e a Academia Team Cruz (Estrada dos Pinheiros, 589), de jiu-jitsu, muay thai e boxe. Só a Smart Fit publica preço: R$ 149,90 por mês no Plano Fit, com fidelidade e adesão grátis. Ela também é a única que abre no domingo, das 8h às 14h. A Compact Upper entra pelo Basic do Wellhub (R$ 69,99). No bairro fica ainda a Upper Fitness Academia, na Rua Igarapava, 16, sem página pública com horário e plano."
 cluster: B
 secao: guias
 palavra_chave: academia parque viana barueri
@@ -32,12 +32,12 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-09
-atualizado_em: 2026-12-09
+atualizado_em: 2027-01-01
 perguntas:
   - p: "Qual o preço da academia no Parque Viana?"
-    r: "Só a Smart Fit Estrada das Pitas publica preço: R$ 139,90 por mês no Plano Fit, com fidelidade e só para esta unidade; o Smart e o Black custam R$ 159,90. Sem fidelidade, o Fit e o Smart custam R$ 20 a mais por mês. A adesão estava grátis na conferência de 08/12/2026. Compact Upper, Upper Fitness e Team Cruz não publicam mensalidade."
+    r: "Só a Smart Fit Estrada das Pitas publica preço: R$ 149,90 por mês no Plano Fit, com fidelidade e só para esta unidade; o Black, que vale na rede toda, custa R$ 159,90. Sem fidelidade, o Fit custa R$ 20 a mais por mês. A adesão estava grátis na conferência de 01/01/2027. Compact Upper, Upper Fitness e Team Cruz não publicam mensalidade."
   - p: "Quanto custa 1 mês de Smart Fit no Parque Viana?"
-    r: "Na unidade da Estrada das Pitas, o Plano Fit sai a R$ 139,90 por mês com fidelidade, ou R$ 159,90 sem fidelidade, segundo o site oficial, que avisa que os valores exibidos são promocionais. É o mesmo preço das unidades do Centro, do Parque Shopping e da Av. Zélia."
+    r: "Na unidade da Estrada das Pitas, o Plano Fit sai a R$ 149,90 por mês com fidelidade, ou R$ 169,90 sem fidelidade, segundo o site oficial, que avisa que os valores exibidos são promocionais. É o mesmo preço do Parque Shopping e R$ 10 a mais que no Centro e na Av. Zélia."
   - p: "Qual o horário da Smart Fit Estrada das Pitas?"
     r: "Das 5h30 às 23h de segunda a sexta, das 8h às 17h no sábado e das 8h às 14h no domingo e nos feriados, segundo o site oficial da Smart Fit."
   - p: "A Compact Upper Fitness fica na Rua Limoeiro ou na Rua Jequitibá?"
@@ -54,7 +54,7 @@ No Parque Viana, entre a Estrada das Pitas e a Estrada dos Pinheiros, o guia enc
 
 | Lugar | Endereço | Dias úteis | Sábado | Domingo | Preço ou plano |
 |---|---|---|---|---|---|
-| [Smart Fit Estrada das Pitas](/academias/smart-fit-estrada-das-pitas/) | Estrada das Pitas, 899 | 5h30 às 23h | 8h às 17h | 8h às 14h | R$ 139,90 no Plano Fit |
+| [Smart Fit Estrada das Pitas](/academias/smart-fit-estrada-das-pitas/) | Estrada das Pitas, 899 | 5h30 às 23h | 8h às 17h | 8h às 14h | R$ 149,90 no Plano Fit |
 | [Compact Upper Fitness](/academias/compact-upper-fitness-parque-viana/) | R. Jequitibá, 117 | 6h às 22h | 9h às 13h | Fechada | Basic do Wellhub |
 | [Academia Team Cruz](/academias/team-cruz-parque-viana/) (lutas) | Estrada dos Pinheiros, 589 | Turmas de manhã e das 18h às 22h | Fechada | Fechada | Basic+ do Wellhub ou TP 1+ do TotalPass |
 
@@ -62,7 +62,7 @@ No Parque Viana, entre a Estrada das Pitas e a Estrada dos Pinheiros, o guia enc
 
 ## Qual escolher
 
-**Preço fechado:** a Smart Fit é a única que mostra a mensalidade. O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade; o Black, de R$ 159,90, dá acesso às outras Smart Fit. O guia não encontrou a unidade no Wellhub nem no TotalPass. As seis unidades da cidade estão comparadas em [Smart Fit em Barueri](/academias/smart-fit-barueri/).
+**Preço fechado:** a Smart Fit é a única que mostra a mensalidade. O Plano Fit custa R$ 149,90 por mês com fidelidade e vale só para esta unidade; o Black, de R$ 159,90, dá acesso às outras Smart Fit. O guia não encontrou a unidade no Wellhub nem no TotalPass. As seis unidades da cidade estão comparadas em [Smart Fit em Barueri](/academias/smart-fit-barueri/).
 
 **Wellhub:** a Compact Upper entra pelo Basic (R$ 69,99) e lista musculação, fisiculturismo e treino híbrido. Ela já esteve no TotalPass, mas a página dela no agregador diz que a academia não faz mais parte da rede. Os planos estão em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 

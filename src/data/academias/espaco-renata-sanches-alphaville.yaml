@@ -21,6 +21,8 @@ horario:
   sab:
   - 10:00-12:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - yoga
 atividades_listadas:

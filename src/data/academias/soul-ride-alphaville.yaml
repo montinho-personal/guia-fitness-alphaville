@@ -21,6 +21,8 @@ horario:
   sab:
   - 08:15-11:30
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - bike
 - funcional

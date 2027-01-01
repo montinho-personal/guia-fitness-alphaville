@@ -42,10 +42,10 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-12-08
-atualizado_em: 2026-12-31
+atualizado_em: 2027-01-01
 perguntas:
   - p: "Quanto custa a Smart Fit da Av. Zélia?"
-    r: "O Plano Fit, que dá acesso só a esta unidade, custa R$ 139,90 por mês com fidelidade, sem adesão; sem fidelidade, são R$ 20 a mais. O Plano Black, que libera todas as unidades da rede, sai por R$ 139,90 nos primeiros 12 meses (promoção de 12%) e R$ 159,90 depois, sem adesão. O site avisa que os valores são promocionais. Conferido em 14/12/2026."
+    r: "O Plano Fit, que dá acesso só a esta unidade, custa R$ 139,90 por mês com fidelidade, sem adesão; sem fidelidade, são R$ 20 a mais. O Plano Black, que libera todas as unidades da rede, custa R$ 159,90, também sem adesão. O site avisa que os valores são promocionais. Conferido em 01/01/2027."
   - p: "Quanto custa o Wellhub (Gympass) por mês?"
     r: "Os planos vão do Starter, a R$ 39,99, ao Diamond, a R$ 699,99 por mês, segundo a tabela das páginas de parceiros conferida em novembro de 2026. No Parque dos Camargos, as duas Red Fitness e a MaxFit entram pelo Basic (R$ 69,99); os estúdios de pilates e o CT Fuinha pedem o Silver (R$ 149,99). O valor final depende do acordo da sua empresa."
   - p: "Qual academia da Av. Zélia aceita TotalPass?"

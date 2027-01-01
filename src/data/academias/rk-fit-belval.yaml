@@ -21,6 +21,8 @@ horario:
   sab:
   - 10:00-14:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 atividades_listadas:

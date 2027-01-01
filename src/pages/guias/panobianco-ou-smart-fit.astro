@@ -50,7 +50,7 @@ const descricao = 'Panobianco ou Smart Fit no Centro de Barueri: preço com e se
 const perguntas = [
   { p: 'Panobianco ou Smart Fit: qual é melhor?', r: `Em Barueri, a Panobianco leva vantagem em aulas, em preço sem fidelidade (${preco(platinum)} por mês) e para quem tem Wellhub. A Smart Fit leva vantagem em número de unidades na cidade, no horário da sexta e para quem tem TotalPass. No plano com fidelidade, a diferença entre as duas é pequena: ${brl(reais(fit.preco) - reais(orange.preco))} por mês.` },
   { p: 'Quem é maior, Panobianco ou Smart Fit?', r: 'A Smart Fit. O site dela fala em mais de 2.000 unidades em 17 países; o da Panobianco, em mais de 500 unidades (consulta em 27/12/2026).' },
-  { p: 'Quanto custa um mês na Smart Fit de Barueri?', r: `Na unidade do Centro, o Plano Fit custa ${preco(fit)} por mês com fidelidade e ${fitLivre.preco} sem ela. O Plano Black está em ${preco(black)} por mês nos 12 primeiros meses e depois passa a R$ 159,90. A adesão está grátis nos dois (27/12/2026).` },
+  { p: 'Quanto custa um mês na Smart Fit de Barueri?', r: `Na unidade do Centro, o Plano Fit custa ${preco(fit)} por mês com fidelidade e ${fitLivre.preco} sem ela. O Plano Black custa ${preco(black)} por mês, com fidelidade. A adesão está grátis nos dois (01/01/2027).` },
   { p: 'Qual o diferencial da Panobianco?', r: `Em Barueri, as aulas e o benefício. A unidade do Centro lista ${pb.data.atividades_listadas.length} atividades no Wellhub, entre elas muay thai, power bike e body jam, além de área infantil, e entra já pelo plano ${wpb.plano_minimo}, de ${wpb.preco_plano} por mês.` },
   { p: 'A Panobianco e a Smart Fit aceitam Wellhub e TotalPass?', r: `Cada uma está em um. A Panobianco Barueri Centro entra no Wellhub a partir do ${wpb.plano_minimo}, e a página dela no TotalPass informa que a unidade não faz mais parte da rede. A Smart Fit Barueri Centro entra no TotalPass a partir do ${tsf.plano_minimo} e não consta no Wellhub.` },
   { p: 'Posso treinar em outra unidade da rede?', r: 'Na Panobianco, o Orange dá até 4 acessos por mês a outras unidades e o Platinum libera todas, menos as Select e CT. Na Smart Fit, o Fit vale só na unidade escolhida e o Black vale em toda a rede.' },
@@ -99,7 +99,7 @@ const ferramentas = ferramentasPara({ tipo: 'comparativo', academias: [{ id: pb.
       </table>
     </div>
     <div class="prosa">
-      <p><strong>Com fidelidade,</strong> o Orange custa {difAno} a menos que o Fit em um ano. É pouco para decidir por isso. E há um detalhe a favor da Smart Fit: na unidade do Centro, o Black está pelo mesmo preço do Fit durante 12 meses. Se for assinar com fidelidade, o Black entrega mais; anote que depois ele passa a R$ 159,90.</p>
+      <p><strong>Com fidelidade,</strong> o Orange custa {difAno} a menos que o Fit em um ano. É pouco para decidir por isso. Na Smart Fit, o Black custa R$ 20 a mais por mês que o Fit e libera a rede toda; só vale se você for usar outras unidades.</p>
       <p><strong>Sem fidelidade,</strong> a Panobianco é melhor negócio no papel: o Platinum custa menos que o Fit avulso e ainda vale em outras unidades.</p>
       <p><strong>Confirme antes de assinar:</strong> a Smart Fit publica o preço na página da própria unidade. A Panobianco publica um preço da rede e pede que você verifique os planos na unidade; o valor cobrado em Barueri pode ser outro.</p>
 

@@ -168,9 +168,9 @@ const attrs = (a: (typeof todas)[number], i: number) => ({
       var ord = document.getElementById('ordem'), mais = document.getElementById('mais'), comp = document.getElementById('comparativo');
       var limite = PASSO, pintado = false, ordemAtual = '';
       var p = new URLSearchParams(location.search), veioComFiltro = false;
-      ['regiao', 'modalidade', 'tipo'].forEach(function (k) { if (p.get(k) && f.elements[k].querySelector('option[value="' + p.get(k) + '"]')) { f.elements[k].value = p.get(k); veioComFiltro = true; } });
-      p.getAll('filtro').forEach(function (v) { var c = f.querySelector('input[value="' + v + '"]'); if (c) { c.checked = true; veioComFiltro = true; } });
-      if (p.get('ordem') && ord.querySelector('option[value="' + p.get('ordem') + '"]')) { ord.value = p.get('ordem'); veioComFiltro = true; }
+      ['regiao', 'modalidade', 'tipo'].forEach(function (k) { if (p.get(k) && f.elements[k].querySelector('option[value="' + CSS.escape(p.get(k)) + '"]')) { f.elements[k].value = p.get(k); veioComFiltro = true; } });
+      p.getAll('filtro').forEach(function (v) { var c = f.querySelector('input[value="' + CSS.escape(v) + '"]'); if (c) { c.checked = true; veioComFiltro = true; } });
+      if (p.get('ordem') && ord.querySelector('option[value="' + CSS.escape(p.get('ordem')) + '"]')) { ord.value = p.get('ordem'); veioComFiltro = true; }
 
       function estado(el) { var s = el.querySelector('[data-agora]'); return (s && !s.hidden && s.dataset.estado) || ''; }
       // Ordem: a padrão é a do servidor (destaque da casa e nome). Nas outras, o destaque entra na posição real.

@@ -6,7 +6,7 @@ import VideoMontinho from '../../components/VideoMontinho.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import LeiaTambem from '../../components/LeiaTambem.astro';
 import { academias, REGIOES, urlAcademia, dataLonga, MODALIDADES, WHATSAPP, type Academia } from '../../lib/dados';
-import { TIPO_NOME, precoTexto, rotuloBotao, eGratis, mensagemWhatsapp, linkWhatsappMontinho, destinoOferta, type Oferta } from '../../lib/acesso';
+import { TIPO_NOME, precoTexto, rotuloBotao, eGratis, mensagemWhatsapp, linkWhatsappMontinho, destinoOferta, planoSemFidelidade, type Oferta } from '../../lib/acesso';
 import { paraCentavos } from '../../lib/custo';
 import { link } from '../../lib/ferramentas';
 import FER from '../../data/feriados.json';
@@ -18,8 +18,8 @@ const local = (a: Academia) => (lugar(a) === municipio(a) ? lugar(a) : `${lugar(
 const nomeMod = (m: string) => MODALIDADES[m] ?? m;
 // Plano mensal sem fidelidade (o mesmo período de um mês) e a matrícula, quando publicados.
 const mensalDe = (a: Academia) => {
-  const pl = a.data.mensalidade?.planos ?? [];
-  const p = pl.find((x) => /sem fidelidade/i.test(x.nome)) ?? pl.find((x) => /^mensal$/i.test(x.nome)) ?? pl.find((x) => /recorr/i.test(x.nome)) ?? null;
+  const pl = (a.data.mensalidade?.planos ?? []) as { nome: string; preco: string; condicoes?: string }[];
+  const p = planoSemFidelidade(pl);
   const c = p ? paraCentavos(p.preco.replace(/\/m[eê]s.*/i, '').replace(/[^\d,]/g, '')) : null;
   const tx = a.data.mensalidade?.resumo?.match(/matr[íi]cula de R\$ ?([\d.,]+)/i);
   const t = tx ? paraCentavos(tx[1].replace(/[.,]$/, '')) : 0; // "R$ 120." no fim da frase: o ponto final não é decimal
@@ -38,6 +38,7 @@ const dados = {
   U: Object.fromEntries([...new Set(itens.map((x) => x.a))].map((a) => [a.id, { horario: a.data.horario, horario_status: a.data.horario_status ?? {}, ultima_entrada: a.data.ultima_entrada ?? {}, horario_feriados: a.data.horario_feriados ? { faixas: a.data.horario_feriados.faixas } : null, horario_excecoes: a.data.horario_excecoes.map((e) => ({ ...e, conferido_em: '' })), municipio: municipio(a), regiao: a.data.regiao }])),
   O: Object.fromEntries(itens.map((x) => [x.k, x.o])),
   feriados: FER.feriados,
+  ate: FER.calendario_ate,
   personal: Object.fromEntries(unidades.map((a) => [a.id, { nome: a.data.nome, personal: a.data.personal_externo?.status, atende: !!a.data.montinho_atende }])),
   whats: WHATSAPP,
 };
@@ -77,13 +78,14 @@ const dataBR = (d: Date) => dataLonga(d);
       <form class="av-form nao-imprime" id="av-form" aria-label="Filtrar diárias">
         <div class="av-campos">
           <label class="campo"><span class="rotulo">Região</span><select name="regiao"><option value="">Todas</option>{Object.entries(REGIOES).map(([k, v]) => <option value={k}>{k === 'alphaville' ? 'Alphaville e Tamboré' : v.nome}</option>)}</select></label>
-          <label class="campo"><span class="rotulo">Data</span><input type="date" name="data"></label>
+          <label class="campo"><span class="rotulo">Data</span><input type="date" name="data" max={FER.calendario_ate}></label>
           <label class="campo"><span class="rotulo">Chego às</span><input type="time" name="hora" step="900"></label>
           <label class="campo"><span class="rotulo">Idas no mês</span><select name="idas"><option value="1">1</option><option value="4" selected>4</option><option value="8">8</option><option value="12">12</option></select></label>
         </div>
         <label class="av-check"><input type="checkbox" name="preco"> Só com preço confirmado</label>
       </form>
       <p class="av-resumo" id="av-resumo" aria-live="polite" tabindex="-1">{diariasMusc.length} diárias de musculação. Escolha a data e a hora para conferir se a academia está aberta.</p>
+      <p class="av-vazio" id="av-vazio" hidden>Nenhuma diária com esses filtros. <button type="button" data-aj="limpar">Ver todas</button></p>
     <div class="resposta">
       <span class="rotulo">Resposta direta</span>
       <p>Para musculação com diária, a <a href={urlAcademia(confirmadas.find((x) => x.a.id === 'nitrogym-tambore')!.a)}>NitroGym Tamboré</a> cobra R$ 90 pelo day use, pago no local, e a <a href="/academias/ironberg-alphaville/">Ironberg Alphaville</a> vende Day Pass a R$ 120 no site da unidade. As unidades da Smart Fit têm passe diário a partir de R$ 29,90, comprado no app ou no totem. Para experimentar outras modalidades, o CrossFit Barueri e a G13 publicam aula experimental grátis. Na Arena 18, o Montinho, que mantém este guia, faz aula experimental de musculação grátis, sem diária.</p>
@@ -115,7 +117,6 @@ const dataBR = (d: Date) => dataLonga(d);
           );
         })}
       </ul>
-      <p class="av-vazio" id="av-vazio" hidden>Nenhuma diária com esses filtros. <button type="button" data-aj="limpar">Ver todas</button></p>
       {diariasOutras.length > 0 && <>
         <h3>Diária de outras modalidades</h3>
         <p class="av-nota">Não entram no filtro de musculação.</p>
@@ -215,9 +216,9 @@ const dataBR = (d: Date) => dataLonga(d);
     const itens = [...document.querySelectorAll<HTMLLIElement>('#av-lista-diaria .av-item')];
     const resumo = document.getElementById('av-resumo')!, vazio = document.getElementById('av-vazio')!;
     function aplicar(origem = 'filtro') {
-      if (el('data').value && el('data').value < agoraSP().data) el('data').value = agoraSP().data; // data passada digitada (QA12)
+      if (el('data').value && (el('data').value < agoraSP().data || el('data').value > J.ate)) el('data').value = agoraSP().data; // data passada digitada (QA12)
       const reg = el('regiao').value, data = el('data').value, horaV = el('hora').value, idas = Number(el('idas').value), soPreco = (el('preco') as HTMLInputElement).checked;
-      let n = 0, abertas = 0;
+      let n = 0, abertas = 0, aConf = 0;
       for (const li of itens) {
         const o = J.O[li.dataset.k!], u = J.U[li.dataset.id!];
         const ok = (!reg || li.dataset.reg === reg) && (!soPreco || li.dataset.preco === '1');
@@ -227,7 +228,7 @@ const dataBR = (d: Date) => dataLonga(d);
           const d = disponibilidade(u, o, data, min(horaV), 60, J.feriados);
           const ate = (f2: number) => (f2 >= 2880 ? 'aberta 24 horas' : f2 > 1440 ? `aberta até ${hora(f2)} do dia seguinte` : `aberta até ${hora(f2)}`);
           q.textContent = d.tipo === 'ok' ? `Academia ${ate(d.fecha)}; diária válida nesse horário.` : d.tipo === 'confirme-acesso' ? `Academia ${ate(d.fecha)}. Confirme o acesso com a unidade.` : d.tipo === 'diaria-vence' ? `Academia ${ate(d.fecha)}, mas a diária vale só até ${d.valeAte.replace(':', 'h')} do dia de uso: não cabe 1 hora de treino.` : d.tipo === 'fechada' ? 'Fechada nesse horário ou fecha antes de 1 hora de treino.' : 'Horário desse dia a confirmar com a unidade.';
-          if (d.tipo === 'ok' || d.tipo === 'confirme-acesso') abertas++;
+          if (d.tipo === 'ok' || d.tipo === 'confirme-acesso') abertas++; else if (d.tipo === 'a-confirmar') aConf++;
         } else q.textContent = o.horario_acesso_confirmado && o.horario_acesso ? o.horario_acesso : 'Dentro do horário da academia; confirme o acesso com a unidade.';
         const comp = li.querySelector<HTMLElement>('[data-comp]')!, cent = Number(li.dataset.cent), mensal = Number(li.dataset.mensal), taxa = Number(li.dataset.taxa || 0);
         if (cent && mensal) {
@@ -235,7 +236,9 @@ const dataBR = (d: Date) => dataLonga(d);
           comp.textContent = `Com ${idas} ${idas === 1 ? 'ida' : 'idas'} no mês: ${brl(r.diarias)} em diárias contra ${brl(r.mensal)} no plano ${li.dataset.plano!.toLowerCase()}${taxa ? ` (mais ${brl(taxa)} de matrícula no primeiro mês)` : ''}. ${r.empatam ? 'Diárias e plano mensal custam o mesmo.' : r.compensaDiaria ? 'A diária sai mais em conta.' : 'O plano mensal sai mais em conta.'} A partir de ${r.empatam ? r.idasParaEmpatar + 1 : r.idasParaEmpatar} idas, o plano compensa${taxa ? ' (do segundo mês em diante, sem a matrícula)' : ''}.`;
         } else comp.textContent = '';
       }
-      resumo.textContent = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} ${abertas === 1 ? 'vale' : 'valem'} nesse horário, com a academia aberta.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.`;
+      const fer = (J.feriados as { data: string; nome: string; abrangencia: string }[]).find((x) => x.data === data && x.abrangencia !== 'municipal');
+      const txt = data && horaV ? `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação; ${abertas} ${abertas === 1 ? 'vale' : 'valem'} nesse horário, com a academia aberta${aConf ? `, e ${aConf} ${aConf === 1 ? 'tem' : 'têm'} o horário ${fer ? 'do feriado ' : ''}a confirmar` : ''}.` : `${n} ${n === 1 ? 'diária' : 'diárias'} de musculação.${horaV && !data ? ' Escolha a data para conferir o horário.' : ''}${fer && n ? ` ${fer.nome}: o horário pode mudar; confirme com a academia.` : ''}`;
+      if (resumo.textContent !== txt) resumo.textContent = txt; // QA34: trocar só as idas não repete o anúncio
       vazio.hidden = n > 0;
       // Filtros no endereço, para recarregar ou compartilhar com o mesmo resultado.
       { const q = new URLSearchParams(location.search); const set = (k: string, v: string) => { if (v) q.set(k, v); else q.delete(k); };
@@ -273,7 +276,7 @@ const dataBR = (d: Date) => dataLonga(d);
     // Ao voltar para a aba (ou depois da meia-noite), "hoje" é recalculado.
     el('hora').addEventListener('focus', () => { const h = agoraSP().data; el('data').min = h; if (el('data').value < h) el('data').value = h; });
     if (p.get('regiao') && el('regiao').querySelector(`option[value="${CSS.escape(p.get('regiao')!)}"]`)) el('regiao').value = p.get('regiao')!;
-    { const dv = p.get('data'); if (dataValidaFutura(dv, agoraSP().data)) el('data').value = dv!; }
+    { const dv = p.get('data'); if (dataValidaFutura(dv, agoraSP().data) && dv! <= J.ate) el('data').value = dv!; }
     if (p.get('hora') && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.get('hora')!)) el('hora').value = p.get('hora')!;
     { const iv = p.get('idas'); if (iv && el('idas').querySelector(`option[value="${CSS.escape(iv)}"]`)) el('idas').value = iv; }
     if (p.get('preco') === '1') (el('preco') as HTMLInputElement).checked = true;
@@ -299,6 +302,7 @@ const dataBR = (d: Date) => dataLonga(d);
   .av .av-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; min-height: 32px; font-size: 16px; }
   .av .av-check input { width: 20px; height: 20px; }
   .av .av-resumo { font-size: 16px; }
+  .av .av-resumo:focus-visible { outline: 3px solid #A84300; outline-offset: 2px; }
   .av .av-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .av .av-item { padding: 16px 18px; border: 1px solid var(--linha, #d8dee8); border-radius: 12px; background: #fff; min-width: 0; }
   .av .av-destaque { border: 2px solid #FF6A00 !important; box-shadow: 0 6px 20px rgba(255,106,0,.18); }

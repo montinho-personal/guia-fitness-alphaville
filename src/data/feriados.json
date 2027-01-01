@@ -1,6 +1,7 @@
 {
   "nota": "Feriados usados pelo buscador de academias abertas. Nacionais: Lei 662/1949 (redação da Lei 10.607/2002), Lei 6.802/1980 (12 de outubro) e Lei 14.759/2023 (20 de novembro). Estadual de SP: Lei estadual 9.497/1997 (9 de julho). Carnaval e Corpus Christi são ponto facultativo, não feriado nacional. Feriados municipais (inclusive Sexta-feira Santa, que é feriado religioso definido pelo município) só entram com o calendário oficial da prefeitura.",
   "conferido_em": "2026-11-18",
+  "calendario_ate": "2027-12-31",
   "feriados": [
     {
       "data": "2026-11-20",
@@ -78,6 +79,11 @@
     {
       "data": "2027-12-25",
       "nome": "Natal",
+      "abrangencia": "nacional"
+    },
+    {
+      "data": "2028-01-01",
+      "nome": "Confraternização Universal",
       "abrangencia": "nacional"
     }
   ],

@@ -21,6 +21,8 @@ horario:
   sab:
   - 08:00-13:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - danca
@@ -67,7 +69,7 @@ pendencias:
 - Mensalidade
 - 'Estacionamento: não consta na fonte'
 analise:
-- Fica na Rua Copo de Leite, no Jardim Florida, a poucas quadras da Prefeitura de Barueri. Funciona das 6h às 22h de segunda a sexta e das 8h às 13h no sábado; não há horário listado para domingo.
+- Fica na Rua Copo de Leite, no Jardim Florida, a poucas quadras da Prefeitura de Barueri. Funciona das 6h às 22h de segunda a sexta e das 8h às 13h no sábado; no domingo, não abre.
 - Além da musculação, a grade tem jump, zumba, dança sertaneja e bike. Entra no plano Starter do Wellhub, o mais barato do agregador, a R$ 39,99 por mês.
 status: publicado
 status_fatos: fonte-publica-conferida

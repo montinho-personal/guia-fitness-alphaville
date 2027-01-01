@@ -25,6 +25,9 @@ horario:
   - 13:00-20:00
   sab: []
   dom: []
+horario_status:
+  sab: fechado
+  dom: fechado
 modalidades:
 - pilates
 - funcional

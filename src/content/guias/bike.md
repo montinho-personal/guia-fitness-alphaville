@@ -37,7 +37,7 @@ perguntas:
   - p: "Quantas aulas de spinning devo fazer por semana?"
     r: "Não existe um número único. A Organização Mundial da Saúde recomenda a adultos de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 de atividade vigorosa, e treino de força em dois ou mais dias. Uma aula de bike costuma ser vigorosa; quantas cabem na sua semana depende do resto do treino e da recuperação."
   - p: "Tem spinning no domingo em Alphaville?"
-    r: "Entre os lugares com bike, abrem no domingo a Arena 18 (8h às 18h), a Bluefit Alphaville (8h às 17h), a VoiFit (10h às 14h), a 24h Premium e a SIX (8h às 14h). Abrir não garante aula de bike no domingo: a grade muda, confirme antes de ir. Os dois estúdios de bike fecham no domingo."
+    r: "Entre os lugares com bike, abrem no domingo a Arena 18 (8h às 18h), a Bluefit Alphaville (8h às 17h), a 24h Premium e a SIX (8h às 14h). Na VoiFit, o Wellhub mostra 10h às 14h, mas o site oficial não listava o domingo; confirme. Abrir não garante aula de bike no domingo: a grade muda, confirme antes de ir. Os dois estúdios de bike fecham no domingo."
   - p: "Spinning, bike indoor e power bike: qual a diferença?"
     r: "Na prática, são nomes para a mesma aula: pedalar numa bicicleta fixa, em grupo, com um professor conduzindo ritmo e carga. Spinning é o nome mais conhecido; cada academia dá o seu (power bike, bike indoor, estúdio de bike). Vale perguntar se a aula mistura bike com exercícios fora dela, como em algumas aulas de bike com HIIT ou funcional."
 video:
