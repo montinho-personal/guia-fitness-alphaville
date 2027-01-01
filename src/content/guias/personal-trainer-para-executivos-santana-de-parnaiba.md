@@ -26,7 +26,7 @@ perguntas:
   - p: "Tem academia no Centro Empresarial Tamboré?"
     r: "Tem a Arena Tamboré, na Alameda América, 440, com beach tennis, futevôlei e vôlei, aberta das 7h às 23h nos dias úteis e aceita no Wellhub a partir do Gold. Não é academia de musculação: serve a quem quer trocar o treino da noite por um esporte de areia perto do escritório."
   - p: "O Wellhub cobre as academias dos bairros de Santana de Parnaíba?"
-    r: "Na maioria, sim, e com planos de entrada: a Forja aceita desde o Starter; Mattos Fitness, Olympia e Power Start desde o Basic; Allp Fit e Forth desde o Basic+. A Meta Fit está só no TotalPass, desde o TP 2. O agregador cobre o acesso à academia, não o personal."
+    r: "Na maioria, sim, e com planos de entrada: a Forja aceita desde o Starter; Mattos Fitness, Olympia e Power Start desde o Basic; Allp Fit e Forth desde o Basic+. A Mattos também aceita TotalPass, desde o TP 1. A Meta Fit está só no TotalPass, desde o TP 2. O agregador cobre o acesso à academia, não o personal."
 video:
   id: izMrrSoJGBw
   titulo: "Raiva e sangue no olho"
@@ -36,7 +36,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-06
+atualizado_em: 2027-01-01
 ---
 
 > **Transparência.** A curadoria deste site é do Montinho, que também aceita alunos em Santana de Parnaíba. A caixa de contato no rodapé foi colocada ali como publicidade; as orientações valem para qualquer profissional.

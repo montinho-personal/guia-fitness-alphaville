@@ -2,7 +2,7 @@
 titulo: "Lutas em Alphaville e Barueri: jiu-jitsu, muay thai e boxe"
 descricao: "Onde treinar jiu-jitsu, muay thai, boxe, judô e krav magá em Alphaville, Tamboré, Barueri e Santana de Parnaíba, com horário e plano de Wellhub e TotalPass."
 h1: "Lutas em Alphaville e região: onde treinar"
-resposta: "O guia tem 24 lugares com aula de luta na região. O jiu-jitsu aparece em escolas próprias, como a Templo e o Jacó Fight Club no Tamboré, a G13 no Tamboré III e a Team Cruz no Parque Viana, e em academias completas, como VoiFit, Bluefit Barueri e Mattos Fitness. Muay thai e boxe estão em quase todas. Para judô, só o Studio Cathéo Fight lista; krav magá e hapkido, só o CT Guerreiros."
+resposta: "O guia tem 24 lugares com aula de luta na região. O jiu-jitsu aparece em escolas próprias, como a Templo e o Jacó Fight Club no Tamboré, a G13 no Tamboré III e a Team Cruz no Parque Viana, e em academias completas, como VoiFit, Bluefit Barueri e Mattos Fitness. Muay thai e boxe estão em quase todas. Para judô, só o Studio Cathéo Fight lista; hapkido, só o CT Guerreiros; krav magá, o CT Guerreiros e a Mattos Fitness."
 cluster: B
 secao: modalidades
 palavra_chave: lutas alphaville
@@ -21,14 +21,14 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-11-18
+atualizado_em: 2027-01-01
 perguntas:
   - p: "Onde treinar jiu-jitsu em Alphaville?"
     r: "No lado de Alphaville e do Tamboré, as opções com ficha no guia são a Templo Jiu Jitsu Culture, no Mackenzie Mall da Av. Tucunaré; o Jacó Fight Club, na Av. Tucunaré, 955; a VoiFit, no Empresarial 18 do Forte; a 24h Premium, no Alphaville Industrial; e a Academia Scelta, na Av. Andrômeda, cujo jiu-jitsu aparece no TotalPass."
   - p: "Onde treinar jiu-jitsu em Barueri?"
     r: "Na cidade de Barueri: Team Cruz (Parque Viana), CT Guerreiros (Jardim Belval), CT Fuinha (Parque dos Camargos), Studio Cathéo Fight (Engenho Novo) e Bluefit Barueri (Bethaville). A Panobianco do centro e o Double Dragon citam jiu-jitsu só para crianças."
   - p: "Academia de luta aceita Wellhub ou TotalPass?"
-    r: "Quase todas as escolas de luta do guia aceitam ao menos um dos dois. As entradas mais baratas são o Basic do Wellhub (CT Guerreiros, Mattos Fitness) e o TP 1+ do TotalPass (Team Cruz). A Templo pede Gold no Wellhub e TP 4 no TotalPass."
+    r: "Quase todas as escolas de luta do guia aceitam ao menos um dos dois. As entradas mais baratas são o Basic do Wellhub (CT Guerreiros, Mattos Fitness) e o TP 1 do TotalPass (Mattos Fitness, Nova Fitness e Academia Impacto). A Templo pede Gold no Wellhub e TP 4 no TotalPass."
   - p: "Tem aula de luta no domingo?"
     r: "Nenhuma escola de luta com ficha no guia abre no domingo. As academias completas que abrem no domingo listam lutas na grade, mas o guia não sabe se há aula de luta nesse dia; confirme a grade."
   - p: "Onde treinar muay thai em Alphaville?"
@@ -36,7 +36,7 @@ perguntas:
   - p: "Onde treinar MMA em Alphaville e Barueri?"
     r: "Entre os lugares com ficha no guia, o Studio Cathéo Fight, no Engenho Novo, em Barueri, e o Jacó Fight Club, na Av. Tucunaré, no Tamboré, listam MMA."
   - p: "Onde tem judô e krav magá na região?"
-    r: "Judô, só no Studio Cathéo Fight, no Engenho Novo, em Barueri. Krav magá e hapkido, só no CT Guerreiros Fight Team, no Jardim Belval."
+    r: "Judô, só no Studio Cathéo Fight, no Engenho Novo, em Barueri. Krav magá, no CT Guerreiros Fight Team, no Jardim Belval, e na Mattos Fitness, na Fazendinha, em Santana de Parnaíba, segundo o TotalPass. Hapkido, só no CT Guerreiros."
 video:
   id: GPuqJs_DRoY
   titulo: "O poder da disciplina: a sensação de dever feito"
@@ -66,7 +66,7 @@ São as lutas mais espalhadas da região. Aparecem em redes como Gaviões 24h, S
 
 ## Modalidades menos comuns
 
-O [Studio Cathéo Fight](/academias/studio-catheo-fight-barueri/) é o único da lista com judô, e divide o MMA com o Jacó Fight Club. O [CT Guerreiros](/academias/ct-guerreiros-jardim-belval/) oferece krav magá e hapkido, voltados à defesa pessoal. A Team Cruz inclui capoeira, segundo o TotalPass.
+O [Studio Cathéo Fight](/academias/studio-catheo-fight-barueri/) é o único da lista com judô, e divide o MMA com o Jacó Fight Club. O [CT Guerreiros](/academias/ct-guerreiros-jardim-belval/) oferece krav magá e hapkido, voltados à defesa pessoal. A [Mattos Fitness](/academias/mattos-fitness-fazendinha/), na Fazendinha, também lista krav magá, no TotalPass. A Team Cruz inclui capoeira, segundo o TotalPass.
 
 ## O que o guia ainda não conferiu
 

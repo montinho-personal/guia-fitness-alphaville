@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-31
+atualizado_em: 2027-01-01
 ---
 
 > **Transparência.** Você está num guia cujo dono é o Montinho, personal com alunos em Alphaville, e o anúncio dele aparece ao final. As informações da Tecfit estão na [ficha do estúdio](/academias/tecfit-alphaville/), com fonte e data.
@@ -57,12 +57,14 @@ A página informa estacionamento, área adaptada a cadeirantes, vestiário com c
 
 ## Valores conhecidos e desconhecidos
 
-O plano direto não tem valor publicado. Pelo Wellhub, o estúdio exige o Gold+, plano de R$ 439,99, igual ao exigido pela [Academia 24h Premium](/academias/24h-premium-alphaville/). Se houver personal externo, entram também o honorário dele e uma eventual taxa do estúdio. Os valores das outras academias estão em [preços](/academias/precos/); os planos de agregador, em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+O plano direto não tem valor publicado. Pelo TotalPass, a entrada é o TP 5, de R$ 399,90 por mês, só para eletroestimulação (01/01/2027). Pelo Wellhub, o estúdio exige o Gold+, plano de R$ 439,99, igual ao exigido pela [Academia 24h Premium](/academias/24h-premium-alphaville/). Se houver personal externo, entram também o honorário dele e uma eventual taxa do estúdio. Os valores das outras academias estão em [preços](/academias/precos/); os planos de agregador, em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
 ![Montinho, personal trainer em Alphaville, de regata e óculos escuros em selfie no elevador](../../assets/montinho/montinho-personal-trainer-elevador.jpg)
 
 *Montinho, personal trainer que mantém este guia e atende em Alphaville.*
 
 ## Para treino individual na mesma região
+
+No mesmo endereço, na loja 61, fica a [Action 360](/academias/action-360-alphaville/), outro estúdio de eletroestimulação, que tem horário listado também no domingo. A [Muscle Up](/academias/muscle-up-alphaville/), no Centro Comercial, trabalha com a mesma técnica, mas pede o TP 7 do TotalPass.
 
 Na mesma Alameda Araguaia fica a [Smart Fit Sodimac Alphaville](/academias/smart-fit-sodimac-alphaville/), no estacionamento da Sodimac, com preço publicado ([personal na Smart Fit Sodimac](/guias/personal-trainer-smart-fit-sodimac-alphaville/)). A [Bluefit Alphaville](/academias/bluefit-alphaville/), na Alameda Amazonas, fica aberta das 5h às 23h de segunda a sexta ([personal na Bluefit](/guias/personal-trainer-bluefit-alphaville/)). Para o panorama, leia [personal trainer em Alphaville](/guias/personal-trainer-alphaville/).

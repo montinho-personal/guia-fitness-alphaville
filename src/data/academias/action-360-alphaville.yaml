@@ -1,0 +1,112 @@
+nome: Action 360 Alphaville
+regiao: alphaville
+bairro: Alphaville Industrial
+tipo: estudio
+rede: Action 360
+resumo: 'Estúdio compacto de eletroestimulação na Alameda Araguaia, 762, com pilates e massagem; Gold no Wellhub e TP 5 no TotalPass.'
+endereco: 'Alameda Araguaia, 762, loja 61 (piso superior) - Alphaville Industrial, Barueri - SP, 06455-000'
+geo:
+  lat: -23.4990905
+  lng: -46.854087
+horario:
+  seg:
+  - 06:30-21:00
+  ter:
+  - 06:30-21:00
+  qua:
+  - 06:30-21:00
+  qui:
+  - 06:30-21:00
+  sex:
+  - 06:30-21:00
+  sab:
+  - 08:00-14:00
+  dom:
+  - 08:00-14:00
+modalidades:
+- eletroestimulacao
+- pilates
+atividades_listadas:
+- Eletroestimulação
+- Pilates
+- Treino em circuito
+- Massagem
+comodidades:
+- Ar condicionado
+- Área de treino funcional
+- Armários
+- Bebedouro
+- Chuveiro
+- Estacionamento conveniado
+- Secador de cabelo
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: Wellhub
+  situacao: confirmada
+  atividades: ["Pilates", "Treino em circuito", "Massagem", "Treino EMS"]
+  musculacao: false
+  condicoes: ["Pilates e treino em circuito entram no Gold; eletroestimulação e massagem pedem o Gold+."]
+  conferido_em: '2027-01-01'
+  plano_minimo: Gold
+  preco_plano: R$ 319,99
+  url: https://wellhub.com/pt-br/search/partners/action360-alphaville-alphaville-industrial/
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Eletroestimulação", "Massagem Relaxante"]
+  musculacao: false
+  conferido_em: '2027-01-01'
+  plano_minimo: TP 5
+  preco_plano: R$ 399,90
+  url: https://totalpass.com/br/academias/action-360-alphaville/
+mensalidade: null
+site: https://action360.com.br/unidades/alphaville/
+telefone: '(11) 99203-9239'
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/action-360-alphaville/
+  conferido_em: '2027-01-01'
+  nivel: fonte-publica
+- campos:
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  - site
+  fonte: Página da unidade no Wellhub
+  url: https://wellhub.com/pt-br/search/partners/action360-alphaville-alphaville-industrial/
+  conferido_em: '2027-01-01'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o Wellhub mostra das 5h30 às 22h30 todos os dias; o TotalPass, das 6h30 às 21h nos dias úteis e das 8h às 14h no sábado e no domingo. A ficha usa o mais curto.'
+pendencias:
+- Mensalidade direta e sessão avulsa
+- Duração da sessão
+- Horário real no fim de semana
+perguntas:
+- p: Onde fica a Action 360 em Alphaville?
+  r: 'Na Alameda Araguaia, 762, loja 61, no piso superior, em Alphaville Industrial. A Tecfit, que também é de eletroestimulação, fica na loja 3 do mesmo endereço.'
+- p: Quanto custa a Action 360 Alphaville?
+  r: 'A mensalidade não está nas páginas que o guia conferiu. Para eletroestimulação, a entrada é o TP 5 do TotalPass, de R$ 399,90 por mês, ou o Gold+ do Wellhub, de R$ 439,99. Pilates e circuito entram no Gold, de R$ 319,99 (01/01/2027).'
+- p: A Action 360 Alphaville abre no domingo?
+  r: 'As duas páginas mostram horário no domingo, mas não o mesmo: das 8h às 14h no TotalPass e das 5h30 às 22h30 no Wellhub. Confirme pelo (11) 99203-9239 antes de ir.'
+- p: A Action 360 tem musculação?
+  r: 'Nem o Wellhub nem o TotalPass listam musculação. O Wellhub apresenta a unidade como uma versão mais compacta da rede.'
+analise:
+- 'O treino principal é a eletroestimulação, em que um equipamento manda estímulos elétricos aos músculos durante os exercícios. Quem está grávida ou trata alguma doença, principalmente do coração, deve falar com o médico antes de agendar.'
+- 'O plano muda conforme a atividade: no Wellhub, o Gold dá acesso a pilates e circuito, e a eletroestimulação só entra no Gold+. No TotalPass, o TP 5 já inclui a eletroestimulação e sai R$ 40,09 mais barato que o Gold+.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2027-01-01'
+atualizado_em: '2027-01-01'

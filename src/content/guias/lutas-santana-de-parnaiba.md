@@ -20,13 +20,15 @@ fontes:
     url: "https://wellhub.com/pt-br/search/partners/alemao-boxing-club-fazendinha/"
   - titulo: "BusterFit no TotalPass (Academia Hulkbuster)"
     url: "https://totalpass.com/br/academias/academia-hulkbuster/"
+  - titulo: "Mattos Fitness no TotalPass"
+    url: "https://totalpass.com/br/academias/mattos-fitness-93f2c465-2864-4e0c-93e0-3e80fc1f085d/"
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2026-12-30
+atualizado_em: 2027-01-01
 perguntas:
   - p: "Onde treinar jiu-jitsu em Santana de Parnaíba?"
     r: "Com ficha no guia: Mattos Fitness, na Estrada Tenente Marques, na Fazendinha; Meta Fit, na Rua Porto Rico, no Jardim São Luís; BusterFit, na Rua Treze de Maio, no Jardim Frediani; e Nova Fitness, na Av. das Conchas, na Cidade São Pedro. As quatro listam jiu-jitsu e muay thai. Do lado de Alphaville, as opções mais próximas ficam em Barueri, como a Templo Jiu Jitsu Culture, no Tamboré."
@@ -45,7 +47,7 @@ video:
 
 ## Duas opções na Fazendinha
 
-A [Mattos Fitness](/academias/mattos-fitness-fazendinha/) é uma academia completa na Estrada Tenente Marques. Além da musculação, a grade tem jiu-jitsu e muay thai. Abre às 4h nos dias úteis, o que é raro na região, e vai até as 22h; no sábado, das 8h às 14h. No Wellhub, entra pelo Basic.
+A [Mattos Fitness](/academias/mattos-fitness-fazendinha/) é uma academia completa na Estrada Tenente Marques. Além da musculação, a grade tem jiu-jitsu e muay thai, e o TotalPass lista também krav magá. Abre às 4h nos dias úteis, o que é raro na região, e vai até as 22h; no sábado, das 8h às 14h. Entra pelo Basic do Wellhub ou pelo TP 1 do TotalPass.
 
 Poucos números adiante, na mesma via, fica o [Alemão Boxing Club](/academias/alemao-boxing-fazendinha/). É só boxe, em duas turmas de uma hora: às 7h e às 20h, de segunda a sexta. O Wellhub pede agendamento e libera a partir do Basic+.
 
