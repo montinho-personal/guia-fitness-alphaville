@@ -23,7 +23,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-17
-atualizado_em: 2026-11-18
+atualizado_em: 2027-01-01
 perguntas:
   - p: "Onde fazer treino funcional em Alphaville?"
     r: "Estúdio dedicado, a 4Perform, na Av. Copacabana, 325, no Empresarial 18 do Forte. Academias com aula de funcional: SkyFit e Gaviões 24h na Av. Juruá, VoiFit no 18 do Forte, Tecfit e BlackSheep na Alameda Araguaia, Jacó Fight Club no Tamboré e Arena 18 no Melville Empresarial."
@@ -72,4 +72,4 @@ Fora de Alphaville, a [Academia Boa Forma](/academias/boa-forma-barueri/), no Ja
 
 ## O que o guia ainda não conferiu
 
-Na busca por treino funcional em Alphaville aparecem também o Go Now Studio e a Action 360°. O site do Go Now não pôde ser lido daqui, e o estúdio não foi encontrado nos agregadores. A Action 360° Alphaville aparece no TotalPass como estúdio de eletroestimulação, não de funcional. Se você treina em um deles, [envie a informação com a fonte](/correcoes/).
+Na busca por treino funcional em Alphaville aparecem também o Go Now Studio e a Action 360°. O Go Now está no Wellhub, na Alameda Amazonas, 696, a partir do Gold+: a apresentação cita funcional, mas a lista de atividades só traz pilates e eletroestimulação. A [Action 360](/academias/action-360-alphaville/) é um estúdio de eletroestimulação que lista também treino em circuito no Wellhub, pelo Gold. Se você treina em um deles, [envie a informação com a fonte](/correcoes/).
