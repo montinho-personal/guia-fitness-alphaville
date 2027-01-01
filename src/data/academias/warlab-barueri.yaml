@@ -20,6 +20,9 @@ horario:
   - 19:00-22:30
   sab: []
   dom: []
+horario_status:
+  sab: fechado
+  dom: fechado
 modalidades:
 - lutas
 atividades_listadas:

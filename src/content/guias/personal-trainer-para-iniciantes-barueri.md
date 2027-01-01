@@ -36,7 +36,7 @@ atualizado_em: 2026-12-21
 
 Quem vai estrear na academia em Barueri costuma fazer duas perguntas juntas: qual academia e se precisa de personal. Vale separar as duas, porque são gastos diferentes.
 
-Começando pelo Centro: a **Panobianco** anuncia o Plano Orange por R$ 134,90 mensais, num contrato de um ano. As três unidades da **Smart Fit** da cidade, no Centro, na Avenida Zélia e no Parque Shopping, cobram R$ 139,90 no Plano Fit, também com fidelidade e sem taxa de adesão. Com uma base tão barata, sobra espaço no orçamento para pagar acompanhamento por um tempo.
+Começando pelo Centro: a **Panobianco** anuncia o Plano Orange por R$ 134,90 mensais, num contrato de um ano. A **Smart Fit** cobra R$ 139,90 no Plano Fit no Centro e na Avenida Zélia e R$ 149,90 no Parque Shopping e na Estrada das Pitas, também com fidelidade e sem taxa de adesão. Com uma base tão barata, sobra espaço no orçamento para pagar acompanhamento por um tempo.
 
 Some também qualquer taxa que a academia cobre quando o aluno traz o próprio personal. Este guia não divulga preço de personal; peça propostas e compare o que cada uma inclui. Os valores de mensalidade estão lado a lado na [tabela de preços](/academias/precos/).
 

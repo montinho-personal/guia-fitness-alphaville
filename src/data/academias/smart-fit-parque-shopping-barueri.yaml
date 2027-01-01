@@ -36,11 +36,11 @@ comodidades:
 - Smart Fit Energy
 agregadores: []
 mensalidade:
-  valor: a partir de R$ 139,90
-  resumo: Plano Fit a R$ 139,90 por mês com fidelidade, sem taxa de adesão.
+  valor: a partir de R$ 149,90
+  resumo: Plano Fit a R$ 149,90 por mês com fidelidade, sem taxa de adesão.
   planos:
   - nome: Plano Fit
-    preco: R$ 139,90/mês
+    preco: R$ 149,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
   - nome: Plano Black
     preco: R$ 159,90/mês
@@ -48,7 +48,7 @@ mensalidade:
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/parque-shopping-barueri
-  conferido_em: '2026-12-14'
+  conferido_em: '2027-01-01'
   aviso: O site informa que os valores exibidos são promocionais e remete às condições no próprio site.
 proveniencia:
 - campos:
@@ -68,14 +68,14 @@ pendencias:
 - Aceitação de Wellhub e TotalPass
 analise:
 - Fica dentro do Parque Shopping Barueri, no bairro Nova Aldeinha, entre o centro de Barueri e Alphaville. Abre às 5h e fecha à meia-noite de segunda a sexta; no sábado funciona das 8h às 17h e no domingo e em feriados, das 8h às 14h.
-- O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade; o Black, a R$ 159,90 e sem adesão (site em 14/12/2026), dá acesso a toda a rede. Estar num shopping tende a facilitar o estacionamento, mas a página da unidade não informa se há convênio para alunos.
+- O Plano Fit custa R$ 149,90 por mês com fidelidade e vale só para esta unidade; o Black, a R$ 159,90 e sem adesão (site em 01/01/2027), dá acesso a toda a rede. Estar num shopping tende a facilitar o estacionamento, mas a página da unidade não informa se há convênio para alunos.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-13'
-atualizado_em: '2026-11-13'
+atualizado_em: '2027-01-01'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

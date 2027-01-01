@@ -21,6 +21,8 @@ horario:
   sab:
   - 09:00-14:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - lutas
@@ -77,7 +79,7 @@ pendencias:
 - Mensalidade direta
 analise:
 - 'Fica no Jardim São Luís, o mesmo bairro da Forth. A grade é ampla para uma academia de bairro: musculação, bike, ritmos e três lutas, jiu-jitsu, muay thai e boxe.'
-- 'Abre às 5h nos dias úteis e até as 14h no sábado; o domingo não aparece no horário. Está no TotalPass a partir do TP 2; o guia não a encontrou no Wellhub.'
+- 'Abre às 5h nos dias úteis e até as 14h no sábado; no domingo, não abre. Está no TotalPass a partir do TP 2; o guia não a encontrou no Wellhub.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa

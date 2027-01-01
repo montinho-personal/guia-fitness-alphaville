@@ -39,11 +39,11 @@ comodidades:
 - Cadeira de massagem
 agregadores: []
 mensalidade:
-  valor: a partir de R$ 139,90
-  resumo: Plano Fit a R$ 139,90 por mês com fidelidade, sem taxa de adesão.
+  valor: a partir de R$ 149,90
+  resumo: Plano Fit a R$ 149,90 por mês com fidelidade, sem taxa de adesão.
   planos:
   - nome: Plano Fit
-    preco: R$ 139,90/mês
+    preco: R$ 149,90/mês
     condicoes: Com fidelidade; sem fidelidade, mais R$ 20 por mês. Adesão grátis. Acesso só a esta unidade.
   - nome: Plano Black
     preco: R$ 159,90/mês
@@ -51,7 +51,7 @@ mensalidade:
   abrangencia: unidade
   fonte: Site oficial da Smart Fit (página da unidade)
   url: https://www.smartfit.com.br/academias/estrada-das-pitas
-  conferido_em: '2026-12-21'
+  conferido_em: '2027-01-01'
   aviso: O site informa que os valores exibidos são promocionais.
 proveniencia:
 - campos:
@@ -71,14 +71,14 @@ pendencias:
 - 'Wellhub e TotalPass: o guia não encontrou página da unidade em nenhum dos dois (conferido em 8/12/2026)'
 analise:
 - Fica na Estrada das Pitas, no Parque Viana, na região sul de Barueri. A própria Smart Fit coloca a unidade da Av. Zélia como a mais próxima, a cerca de 2 km. Abre às 5h30 nos dias úteis, meia hora depois das outras unidades de Barueri, e fecha às 23h; no sábado funciona das 8h às 17h e no domingo e em feriados, das 8h às 14h.
-- O Plano Fit custa R$ 139,90 por mês com fidelidade e vale só para esta unidade, o mesmo preço das unidades do Centro, do Parque Shopping e da Av. Zélia. Na conferência de 8 de dezembro de 2026, a página informava adesão grátis também no Plano Black, a R$ 159,90. A página lista estacionamento entre as comodidades, como a da Sodimac Alphaville; nas fichas do Centro, do Parque Shopping e da Av. Zélia o item não aparece.
+- O Plano Fit custa R$ 149,90 por mês com fidelidade e vale só para esta unidade, o mesmo preço do Parque Shopping e R$ 10 acima do Centro e da Av. Zélia. O Plano Black custa R$ 159,90. Os dois estão sem adesão (site em 01/01/2027). A página lista estacionamento entre as comodidades, como a da Sodimac Alphaville; nas fichas do Centro, do Parque Shopping e da Av. Zélia o item não aparece.
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-12-08'
-atualizado_em: '2026-12-08'
+atualizado_em: '2027-01-01'
 personal_externo:
   status: aceita-com-condicoes
   condicoes:

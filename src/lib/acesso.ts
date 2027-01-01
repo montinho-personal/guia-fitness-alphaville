@@ -102,3 +102,11 @@ export function destinoOferta(o: Oferta, unidade: string, numeroMontinho: string
   if (o.responsavel === 'montinho') return { href: linkWhatsappMontinho(numeroMontinho, mensagemWhatsapp({ nome: unidade, personal: 'aceita', atende: true })), evento: 'clique_whatsapp' };
   return { href: o.destino.url, evento: 'clique_acesso_academia' };
 }
+
+/**
+ * Plano mensal sem fidelidade, para comparar com a diária: pelo nome e, se a rede mudar o nome (Ironberg, "Global Mensal"),
+ * pelas condições que começam com "Sem fidelidade". "Com fidelidade; sem fidelidade, mais R$ 20" não conta (QA34).
+ */
+export function planoSemFidelidade<T extends { nome?: string; condicoes?: string }>(pl: T[]): T | null {
+  return pl.find((x) => /sem fidelidade/i.test(x.nome ?? '')) ?? pl.find((x) => /^mensal$/i.test(x.nome ?? '')) ?? pl.find((x) => /^sem fidelidade/i.test(x.condicoes ?? '')) ?? pl.find((x) => /recorr/i.test(x.nome ?? '')) ?? null;
+}

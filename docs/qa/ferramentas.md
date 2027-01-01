@@ -15,8 +15,8 @@ achados e o que foi corrigido.
 | 4 | Treino na academia do condomínio | `/ferramentas/treino-academia-do-condominio/` | `src/lib/treinoCondominio.ts`, `tests/treino-condominio.test.ts`, `tests/qa-ferramentas.test.ts` | 26/11/2026, 08/12/2026, 15/12/2026, 23/12/2026, 30/12/2026 |
 | 5 | Academia perto de casa ou do trabalho | `/ferramentas/academia-perto-de-casa-ou-do-trabalho/` | `src/lib/caminho.ts`, `tests/caminho.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 08/12/2026, 16/12/2026, 23/12/2026, 31/12/2026 |
 | 6 | Buscador Wellhub e TotalPass | `/academias/wellhub-totalpass/` | `tests/beneficios.test.ts`, `tests/qa-ferramentas.test.ts` | 27/11/2026, 09/12/2026, 16/12/2026, 24/12/2026, 31/12/2026 |
-| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026 |
-| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026, 25/12/2026 |
+| 7 | Academias abertas (domingo e 24h) | `/ferramentas/academias-abertas-alphaville/` | `tests/horarios.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 09/12/2026, 17/12/2026, 24/12/2026, 01/01/2027 |
+| 8 | Diária e aula experimental | `/ferramentas/academias-diaria-aula-experimental-alphaville/` | `tests/acesso.test.ts`, `tests/qa-ferramentas.test.ts` | 28/11/2026, 10/12/2026, 17/12/2026, 25/12/2026, 01/01/2027 |
 | 9 | Academias que aceitam personal externo | `/ferramentas/academias-que-aceitam-personal-externo/` | `src/lib/personal.ts`, `tests/personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 10/12/2026, 18/12/2026, 25/12/2026 |
 | 10 | Personal presencial ou online | `/ferramentas/personal-presencial-ou-online/` | `src/lib/formatoPersonal.ts`, `tests/formato-personal.test.ts`, `tests/qa-ferramentas.test.ts` | 03/12/2026, 11/12/2026, 18/12/2026, 26/12/2026 |
 | 11 | Qual academia combina com você | `/ferramentas/qual-academia/` | `src/lib/fichaPura.ts`, `tests/qa-ferramentas.test.ts` | 04/12/2026, 11/12/2026, 19/12/2026, 26/12/2026 |
@@ -915,3 +915,31 @@ Especialistas: QA funcional (Playwright, desktop: chips, busca, URL, 35 cartões
 - 24h Premium: as duas fontes mostram quarta das 7h às 15h e quinta e sexta fechadas; parece grade de fim de ano. Reconferir em janeiro.
 - Buscador: ao abrir uma ficha e voltar, "Mostrar mais" pode recomeçar em 12 se o navegador não guardar a página. Conferir em celular real.
 - Não testado: iPhone e Android reais com leitor de tela; página de planos do Wellhub (403).
+
+### Rodada 34 — 01/01/2027: academias abertas (domingo e 24h) e diária e aula experimental
+
+**Funcional (Playwright, build local):** abertas com 8.760 buscas e 129.803 verificações contra implementação independente (janeiro, Carnaval, todos os feriados de 2027 e vésperas), 0 divergências; diária com 2.783 verificações; relógio simulado em 11 instantes e 4 fusos; 230 links internos (200). Repetido no build novo depois das correções.
+
+**Mobile e acessibilidade (Pixel 7, iPhone 13 emulado, 320 px, 640×400 = zoom 200%, axe):** axe 0, sem estouro, foco sempre visível, contraste acima de 4,5:1.
+
+**Cálculos e fontes:** 25 buscas e 14 telas refeitas. 78 páginas do Wellhub e do TotalPass e 17 sites oficiais abertos em 01/01/2027. Feriados de 2027 conferidos no decreto de Barueri.
+
+**Corrigido:**
+- Diária: a comparação com a mensalidade da Ironberg tinha sumido desde 29/12 (o plano virou "Global Mensal" e o código procurava "Sem fidelidade" só no nome). `planoSemFidelidade` em `src/lib/acesso.ts`. Teste QA34.
+- Dia fechado aparecia como "a confirmar": 80 fichas tinham o domingo (e, em parte delas, o sábado ou outro dia) vazio, mas todas as fontes da ficha dizem "Fechado" ou "Não abre". Agora `horario_status: fechado`. No domingo, a lista "a confirmar" caiu de 33 para 3 (Gaviões, VoiFit e Forja). Teste QA34. Textos de cinco fichas acertados.
+- Preços da Smart Fit mudaram no site (página renderizada, 01/01/2027): Black a R$ 159,90 em todas (acabou a promoção de R$ 139,90); Fit a R$ 149,90 no Parque Shopping e na Estrada das Pitas; Carrefour e Sodimac com primeiro mês grátis e adesão de R$ 9,90. Seis fichas, guias, preços e comparativos. O Plano Smart continua fora da tela (só existe oculto no código da página).
+- Calendário: o campo aceitava datas depois de 2027 e tratava 01/01/2028 como dia comum. Limite em 31/12/2027 e feriado incluído. Teste QA34.
+- Abertas: página aberta na virada da meia-noite aceitava o dia anterior; texto falava de feriado de 2026; "próximo feriado" vencia entre builds.
+- Abertas: em 26/3 e 27/5, avisa que o guia não conferiu o feriado em Santana de Parnaíba.
+- Abertas: atalho rola até o resultado; feriado com hora oferece "Dia seguinte"; erro de data deixa o campo inteiro na tela (320 px).
+- Diária: "Ver todas" fica logo abaixo do resumo (a 320 px, de 679 px para 227 px); no feriado, diz quantas têm o horário a confirmar; hora sem data pede a data; trocar as idas não repete o anúncio.
+- Lista de academias: aspas no endereço do filtro quebravam o script. Teste QA34.
+- Ironberg: a citação "inclusive nos feriados" saiu do site da rede; trocada por "24 horas, todos os dias", do site da unidade. SkyFit Romeiros: o cartão passa a citar o Wellhub, fonte do horário usado.
+
+**Pendente (decisão do Renato ou dado):**
+- VoiFit: a página da unidade no site da rede dá 404 e ela não aparece nos cartões da home; Wellhub e TotalPass seguem listando. Confirmar se continua na rede.
+- 24h Premium: as fontes seguem com grade que parece de fim de ano (qui e sex fechadas). Reconferir depois de 04/01.
+- Carnaval (08 e 09/02): é ponto facultativo; a ferramenta trata como dia comum. Avisar que pode haver horário especial?
+- Calendário municipal de Santana de Parnaíba: site da prefeitura bloqueado.
+- Day Pass da Ironberg (R$ 120) e passe diário da Smart Fit (R$ 29,90): páginas bloquearam a leitura hoje; valem as conferências anteriores.
+- Não testado: iPhone e Android reais com leitor de tela.

@@ -607,23 +607,23 @@ import { precoPlanoRede, adesaoPlanoRede, empatadasNoMenor, adesao } from '../sr
 import { parse as parseYaml } from 'yaml';
 const fichaSF = (id: string) => { const d = parseYaml(readFileSync(`src/data/academias/${id}.yaml`, 'utf8')); return { nome: d.nome as string, planos: d.mensalidade.planos }; };
 const SF = ['smart-fit-barueri-av-zelia', 'smart-fit-barueri-centro', 'smart-fit-carrefour-tambore', 'smart-fit-estrada-das-pitas', 'smart-fit-parque-shopping-barueri', 'smart-fit-sodimac-alphaville'].map(fichaSF);
-test('QA15: Plano Black da Smart Fit sai das fichas (promoção a R$ 139,90; atualizado na QA16 com os preços de 14/12)', () => {
+test('QA15: Plano Black da Smart Fit sai das fichas (R$ 159,90 em todas desde 01/01/2027, QA34; promoção continua descrita quando existir)', () => {
   const b = precoPlanoRede(SF, 'Plano Black');
-  assert.equal(b.todasIguais, false);
-  assert.ok(b.texto.startsWith('custa R$ 139,90 na Smart Fit Barueri Av. Zélia, Smart Fit Barueri Centro, Smart Fit Carrefour Hiper Tamboré e Smart Fit Sodimac Alphaville (promoção; depois, R$ 159,90)'), b.texto); // Carrefour entrou na promoção em 21/12 (QA23)
-  const src = readFileSync('src/pages/academias/precos.astro', 'utf8');
-  assert.ok(!src.includes('Em todas, o Plano Black custa R$ 159,90'));
+  assert.equal(b.texto, 'custa R$ 159,90 em todas');
+  const promo = precoPlanoRede([{ nome: 'A', planos: [{ nome: 'Plano Black', preco: 'R$ 139,90/mês', condicoes: 'Promoção; depois, R$ 159,90 por mês.' }] }, { nome: 'B', planos: [{ nome: 'Plano Black', preco: 'R$ 159,90/mês', condicoes: '' }] }], 'Plano Black');
+  assert.ok(promo.texto.startsWith('custa R$ 139,90 na A (promoção; depois, R$ 159,90)'), promo.texto);
+  assert.ok(!readFileSync('src/pages/academias/precos.astro', 'utf8').includes('Em todas, o Plano Black custa R$ 159,90'));
 });
-test('QA15: adesão do Plano Black agrupada pelas fichas (grátis na Sodimac e na Estrada das Pitas; sem R$ 9,90)', () => {
+test('QA15: adesão do Plano Black agrupada pelas fichas', () => {
   assert.equal(adesao('Com fidelidade. Adesão grátis.'), 'grátis');
   assert.equal(adesao('Adesão de R$ 29,90. Primeiro mês'), 'R$ 29,90');
   assert.equal(adesao('Com fidelidade.'), null);
   const a = adesaoPlanoRede(SF, 'Plano Black');
   const gratis = a.grupos.find(([k]) => k === 'grátis')![1];
-  // Desde 21/12/2026 (QA23) o Carrefour também tem adesão grátis.
-  assert.deepEqual([...gratis].sort(), ['Smart Fit Barueri Av. Zélia', 'Smart Fit Barueri Centro', 'Smart Fit Carrefour Hiper Tamboré', 'Smart Fit Estrada das Pitas', 'Smart Fit Parque Shopping Barueri', 'Smart Fit Sodimac Alphaville']);
+  // Conferido em 01/01/2027 (QA34): Carrefour e Sodimac voltaram a cobrar adesão, de R$ 9,90.
+  assert.deepEqual([...gratis].sort(), ['Smart Fit Barueri Av. Zélia', 'Smart Fit Barueri Centro', 'Smart Fit Estrada das Pitas', 'Smart Fit Parque Shopping Barueri']);
+  assert.deepEqual([...a.grupos.find(([k]) => k === 'R$ 9,90')![1]].sort(), ['Smart Fit Carrefour Hiper Tamboré', 'Smart Fit Sodimac Alphaville']);
   assert.equal(a.grupos.find(([k]) => k === 'R$ 29,90'), undefined);
-  assert.ok(!readFileSync('src/pages/academias/precos.astro', 'utf8').includes('R$ 9,90'));
 });
 test('QA15: empate no menor preço cita todas, e a faixa de Alphaville não afirma fidelidade para todas', () => {
   const xs = [{ n: 'Bluefit Tamboré', v: 129.9 }, { n: 'Smart Fit Carrefour', v: 129.9 }, { n: 'Smart Fit Sodimac', v: 129.9 }, { n: 'Ironberg', v: 399 }];
@@ -1333,4 +1333,32 @@ test('QA33 buscador: plano próprio da modalidade (Wellhub libera a aula acima d
     for (const [, m, p] of /planos_modalidade: \{(.*)\}/.exec(b)![1].matchAll(/(\w+): ([\w+]+)/g)) { n++; assert.ok(MODS_BEN[m], `${f}: ${m}`); assert.ok(ORDEM_W.indexOf(p) > ORDEM_W.indexOf(min), `${f}: ${m} ${p}`); }
   }
   assert.ok(n >= 9);
+});
+
+// QA rodada 34 (01/01/2027): academias abertas e diária.
+test('QA34 diária: a comparação com o plano mensal volta na Ironberg real (plano "Global Mensal")', async () => {
+  const { planoSemFidelidade } = await import('../src/lib/acesso.ts');
+  const ib = parseYaml(readFileSync('src/data/academias/ironberg-alphaville.yaml', 'utf8'));
+  const p = planoSemFidelidade(ib.mensalidade.planos as { nome: string; preco: string; condicoes: string }[]);
+  assert.equal(p?.nome, 'Global Mensal'); assert.equal(p?.preco, 'R$ 599,99/mês');
+  const r = compararDiaria(12000, 4, 59999, 12000); assert.equal(r.compensaDiaria, true); assert.equal(r.idasParaEmpatar, 5);
+  const sf = parseYaml(readFileSync('src/data/academias/smart-fit-barueri-centro.yaml', 'utf8'));
+  assert.equal(planoSemFidelidade(sf.mensalidade.planos), null); // "Com fidelidade; sem fidelidade, mais R$ 20" não é plano sem fidelidade
+  assert.match(readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8'), /planoSemFidelidade\(pl\)/);
+});
+test('QA34 horário: dia que as duas fontes dão como fechado não fica "a confirmar"', () => {
+  const ler = (id: string) => parseYaml(readFileSync(`src/data/academias/${id}.yaml`, 'utf8'));
+  for (const id of ['xandu-barueri', 'fast-treino-alphaville', 'on-force-regina-alice', 'mattos-fitness-fazendinha', 'z3-fitness-jardim-silveira']) assert.equal(situacaoNoDia(ler(id), '2027-01-03', FER.feriados).tipo, 'fechada', id);
+  for (const id of ['forja-academia-jardim-alagoas', 'voifit-alphaville']) assert.equal(situacaoNoDia(ler(id), '2027-01-03', FER.feriados).tipo, 'a-confirmar', id); // as fontes divergem
+});
+test('QA34 calendário: 01/01/2028 é feriado, a data não passa do calendário e a página avisa Santana na Paixão e no Corpus Christi', () => {
+  assert.ok(FER.feriados.some((f: Feriado) => f.data === '2028-01-01')); assert.equal(FER.calendario_ate, '2027-12-31');
+  const ab = readFileSync('src/pages/ferramentas/academias-abertas-alphaville.astro', 'utf8'), di = readFileSync('src/pages/ferramentas/academias-diaria-aula-experimental-alphaville.astro', 'utf8');
+  for (const s of [ab, di]) { assert.match(s, /max=\{FER\.calendario_ate\}/); assert.match(s, /<= J\.ate/); }
+  assert.doesNotMatch(ab, /não há mais feriado municipal em 2026/); assert.match(ab, /semCalendario/);
+  assert.ok(di.indexOf('id="av-vazio"') < di.indexOf('<div class="resposta">')); // "Ver todas" perto do resumo
+});
+test('QA34 lista de academias: filtro com aspas no endereço não quebra o script', () => {
+  const s = readFileSync('src/pages/academias/index.astro', 'utf8');
+  assert.doesNotMatch(s, /\[value="' \+ (?!CSS\.escape)/); assert.equal((s.match(/\[value="' \+ CSS\.escape/g) ?? []).length, 3);
 });

@@ -20,6 +20,9 @@ horario:
   - 07:00-21:00
   sab: []
   dom: []
+horario_status:
+  sab: fechado
+  dom: fechado
 modalidades:
 - pilates
 atividades_listadas:

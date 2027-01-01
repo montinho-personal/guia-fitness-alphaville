@@ -21,6 +21,8 @@ horario:
   sab:
   - 08:00-14:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - lutas
@@ -90,7 +92,7 @@ pendencias:
 - Regras para personal trainer externo
 - Dias e horários das turmas de luta e dança
 analise:
-- Abre às 4h de segunda a sexta, o horário de abertura mais cedo entre as academias deste guia que não funcionam 24 horas, e fecha às 22h. No sábado funciona das 8h às 14h. Não há horário listado para domingo.
+- Abre às 4h de segunda a sexta, o horário de abertura mais cedo entre as academias deste guia que não funcionam 24 horas, e fecha às 22h. No sábado funciona das 8h às 14h. No domingo, não abre.
 - Além da musculação, a grade inclui muay thai, jiu-jitsu e dança; o TotalPass lista também krav magá. No Wellhub, o acesso começa no plano Basic; no TotalPass, no TP 1, mas a página não mostra o TP 2 nem o TP 2+. Endereço e horário são os mesmos nas duas páginas.
 status: publicado
 status_fatos: fonte-publica-conferida

@@ -20,6 +20,8 @@ horario:
   - 15:00-22:00
   sab: []
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - lutas

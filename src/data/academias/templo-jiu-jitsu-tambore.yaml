@@ -21,6 +21,8 @@ horario:
   sab:
   - 09:00-12:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - lutas
 - funcional

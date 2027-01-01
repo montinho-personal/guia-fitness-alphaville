@@ -28,7 +28,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-31
+atualizado_em: 2027-01-01
 ---
 
 > **Transparência.** Quem responde por este guia é o Montinho; ele trabalha como personal em Alphaville. O quadro com o nome dele, no rodapé, é anúncio.
@@ -64,7 +64,7 @@ Entre segunda e sexta, as portas ficam abertas das 6h às 23h. No sábado e em f
 
 ## Plano Fit, Plano Black ou TotalPass
 
-Desde dezembro de 2026, a unidade tem o Plano Fit, o mais barato da rede: R$ 129,90 por mês com fidelidade, R$ 20 a mais sem ela, adesão grátis, com acesso só a esta academia. O Plano Smart, que aparecia antes, não estava mais na página da unidade em 21/12/2026. O Plano Black, que libera todas as unidades da marca, está em promoção a R$ 139,90 por 12 meses, depois R$ 159,90, com adesão grátis. Pelo TotalPass, o plano mínimo é o TP 2, de R$ 119,90. A Smart Fit avisa que os valores exibidos são promocionais.
+Desde dezembro de 2026, a unidade tem o Plano Fit, o mais barato da rede na região: R$ 129,90 por mês com fidelidade, R$ 20 a mais sem ela, com acesso só a esta academia. O Plano Smart, que aparecia antes, não estava mais na página da unidade em 21/12/2026. O Plano Black, que libera todas as unidades da marca, custa R$ 159,90. Nos dois, o primeiro mês sai grátis e a adesão é de R$ 9,90 (site em 01/01/2027). Pelo TotalPass, o plano mínimo é o TP 2, de R$ 119,90. A Smart Fit avisa que os valores exibidos são promocionais.
 
 Na conta do mês, entram a mensalidade, o que você paga ao personal e uma eventual taxa de profissional externo, se a unidade cobrar. Os números lado a lado estão na [tabela de preços](/academias/precos/); para os agregadores, veja [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 

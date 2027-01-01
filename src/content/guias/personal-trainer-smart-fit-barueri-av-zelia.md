@@ -26,7 +26,7 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-12-14
+atualizado_em: 2027-01-01
 ---
 
 > **Transparência.** Este conteúdo sai do guia mantido pelo Montinho, personal que trabalha em Barueri. O espaço dele ao final da página tem caráter publicitário.
@@ -61,7 +61,7 @@ De segunda a sexta, as portas abrem às 5h e fecham às 23h. Dá para marcar a s
 
 ## Plano Fit: mais barato, mas só aqui
 
-Pelo Plano Fit, a mensalidade é de R$ 139,90 com fidelidade, sem adesão, e o acesso se limita a esta academia. Sem fidelidade, soma R$ 20. O Black, que funciona em qualquer unidade da marca, aparecia em 14/12/2026 a R$ 139,90 por mês, com 12% de desconto nos primeiros 12 meses (depois, R$ 159,90), também sem adesão. O Plano Smart não aparece mais na página da unidade. Se o seu personal atende em outra Smart Fit e você quer alternar, o Fit não resolve.
+Pelo Plano Fit, a mensalidade é de R$ 139,90 com fidelidade, sem adesão, e o acesso se limita a esta academia. Sem fidelidade, soma R$ 20. O Black, que funciona em qualquer unidade da marca, custa R$ 159,90 por mês, também sem adesão (site em 01/01/2027). O Plano Smart não aparece mais na página da unidade. Se o seu personal atende em outra Smart Fit e você quer alternar, o Fit não resolve.
 
 Duas dúvidas ficam para a visita: se o Wellhub é aceito e se há estacionamento, porque nenhuma das duas informações consta na fonte. O TotalPass aceita a unidade a partir do TP 2 (R$ 119,90), segundo a página dela no agregador, conferida em 08/12/2026. Os valores da mensalidade são promocionais, segundo a própria rede. Faça as contas com a [tabela de preços](/academias/precos/), sem esquecer o pagamento do profissional e qualquer taxa que a unidade venha a cobrar dele.
 

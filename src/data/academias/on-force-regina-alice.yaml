@@ -21,6 +21,8 @@ horario:
   sab:
   - 08:00-14:00
   dom: []
+horario_status:
+  dom: fechado
 modalidades:
 - musculacao
 - bike
