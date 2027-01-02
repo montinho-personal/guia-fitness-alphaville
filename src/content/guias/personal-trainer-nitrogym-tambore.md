@@ -2,7 +2,7 @@
 titulo: "Personal trainer na NitroGym Tamboré: horários, planos e regra"
 descricao: "NitroGym Tamboré, no Shopping Tamboré: o que se sabe sobre personal de fora, horários, cinco planos com preço publicado, diária e estacionamento incluso."
 h1: "Personal trainer na NitroGym Tamboré"
-resposta: "A NitroGym Tamboré não publica regra para personal externo, então é preciso perguntar na unidade, dentro do Shopping Tamboré. A academia é focada em musculação e cardio, abre das 5h à meia-noite em dias úteis e tem planos a partir de R$ 389 por mês, com estacionamento do shopping incluso por até 3 horas."
+resposta: "A NitroGym Tamboré não publica regra para personal de fora: confirme na recepção ou pelo WhatsApp (11) 98643-0468 antes de combinar a aula. A academia fica no Shopping Tamboré, abre das 5h à meia-noite de segunda a sexta e das 6h às 22h no fim de semana. Os planos custam de R$ 389 a R$ 589 por mês, e a diária, R$ 90. O personal é pago à parte."
 cluster: D
 secao: guias
 palavra_chave: personal trainer nitrogym tamboré
@@ -17,8 +17,23 @@ lista_ids: [nitrogym-tambore]
 fontes:
   - titulo: "Site oficial da NitroGym (página da unidade)"
     url: "https://nitrogymacademia.com.br/unidades/unidade-tambore"
+  - titulo: "Site oficial da NitroGym (planos do Shopping Tamboré, com matrícula e fidelidade)"
+    url: "https://nitrogymacademia.com.br/planos"
   - titulo: "Página da unidade no TotalPass"
     url: "https://totalpass.com/br/academias/nitrogym-tambore/"
+  - titulo: "Calculadora de preço de personal: faixas de referência por cidade (estimativa editorial)"
+    url: "https://guiafitnessalphaville.com.br/ferramentas/calculadora-preco-personal-alphaville/"
+perguntas:
+  - p: "Posso levar meu personal para a NitroGym Tamboré?"
+    r: "O site da academia não diz se aceita profissional de fora nem se cobra taxa. Pergunte pelo WhatsApp (11) 98643-0468 e peça a resposta por escrito antes de fechar o pacote com o personal."
+  - p: "Quanto custa treinar na NitroGym Tamboré?"
+    r: "Pelo site oficial, em 02/01/2027: R$ 389 por mês no anual, R$ 489 no semestral e R$ 589 no mensal. O semestral e o mensal têm matrícula de R$ 120. O plano de fim de semana custa R$ 289 por mês, e a diária, R$ 90."
+  - p: "A NitroGym Tamboré aceita Gympass (Wellhub)?"
+    r: "O guia não encontrou a unidade no Wellhub, o antigo Gympass, em 02/01/2027. No TotalPass ela aparece, a partir do TP 5, de R$ 399,90 por mês. Confirme no aplicativo antes de ir."
+  - p: "Existe alguma academia no Shopping Tamboré?"
+    r: "Sim, a NitroGym, na Avenida Piracema, 669. Todos os planos da academia incluem até 3 horas do estacionamento do shopping."
+  - p: "Quem é o dono da NitroGym?"
+    r: "O site oficial apresenta a NitroGym como a rede de academias de musculação criada por Sérgio Arnaut, mas não informa o quadro de sócios. São duas unidades: Shopping Tamboré, em Barueri, e Granja Viana, em Cotia."
 video:
   id: izMrrSoJGBw
   titulo: "Raiva e sangue no olho"
@@ -28,50 +43,80 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-15
-atualizado_em: 2026-11-15
+atualizado_em: 2027-01-02
 ---
 
-> **Transparência.** Escrevemos este guia sob a responsabilidade do Montinho, que trabalha como personal no Tamboré. O anúncio dele aparece no final, separado do conteúdo. Os dados da NitroGym saem da [ficha da academia](/academias/nitrogym-tambore/).
+> **Transparência.** Escrevemos este guia sob a responsabilidade do Montinho, que trabalha como personal no Tamboré. O anúncio dele aparece no final, separado do conteúdo. Os dados saem do site dela e do TotalPass, conferidos em 02/01/2027, e estão na [ficha da academia](/academias/nitrogym-tambore/).
 
-## Academia de shopping, com estacionamento junto
+## Dá para ir com o seu personal?
 
-A NitroGym fica na Avenida Piracema, dentro do Shopping Tamboré. Para quem treina com hora marcada, o detalhe prático é o estacionamento: todos os planos incluem até 3 horas no estacionamento do shopping. Se o seu personal vem de fora, pergunte se ele tem algum benefício parecido ou se paga a vaga à parte.
+O site da NitroGym não responde. Ele lista "Professores" entre as vantagens da unidade, e isso é a equipe da casa no salão, não uma aula individual. Sobre o profissional de fora, não há uma linha: nem se entra, nem quanto paga.
+
+Na busca do Google aparecem publicações do Instagram em que personal trainers anunciam horário na unidade, e um vídeo que convida profissionais a conhecer o espaço. É sinal de que existe treino com personal ali, mas não diz as condições. Por isso, mande estas perguntas para o WhatsApp da unidade, (11) 98643-0468:
+
+1. **Meu personal pode me atender aí?** Ele precisa de cadastro ou de contrato?
+2. **Existe taxa?** Por aula ou por mês, e quem paga: eu ou ele.
+3. **Ele entra em qualquer horário?** Pergunte também se a vaga dele no shopping está incluída.
+4. **Quem entra por TotalPass ou diária pode treinar com personal?**
+5. **A casa tem personal próprio?** Peça o preço por aula e por mês.
+
+A regra de outras academias está em [quem aceita personal externo](/ferramentas/academias-que-aceitam-personal-externo/).
+
+## Quanto custa treinar na NitroGym com personal
+
+| O que você paga | Valor | De onde vem |
+| --- | --- | --- |
+| Academia, plano anual | R$ 389 por mês | site oficial |
+| Academia pelo TotalPass | TP 5, R$ 399,90 por mês | página da unidade no TotalPass |
+| Personal, aula avulsa | R$ 50 a R$ 300 | referência editorial para o Tamboré |
+| Personal, 2 ou 3 vezes por semana | R$ 550 a R$ 3.300 por mês | a mesma referência |
+| Taxa para personal de fora | não publicada | pergunte na unidade |
+
+Somando o menor valor de cada lado, o plano anual e o pacote de R$ 550, a conta começa em R$ 939 por mês, sem uma possível taxa. A faixa do personal é uma estimativa do guia por perfil de bairro, não uma pesquisa de preços. Para a sua frequência, use a [calculadora de preço de personal](/ferramentas/calculadora-preco-personal-alphaville/?local=tambore).
 
 ![Antes e depois do Montinho, personal trainer no Tamboré: acima do peso na juventude e, hoje, com o corpo definido pela musculação](../../assets/montinho/montinho-antes-depois-praia-academia.jpg)
 
 *A transformação do Montinho, responsável por este guia. Cada corpo responde no próprio ritmo.*
 
-## Professores na sala não respondem a dúvida
+## Planos da NitroGym Tamboré: preço, matrícula e fidelidade
 
-A ficha registra professores na sala de treino. Isso indica orientação da equipe da casa no salão, que é diferente de um acompanhamento individual com sessão planejada para você. E não esclarece o principal: se um profissional de fora pode atender ali. Regras para personal externo constam entre as pendências do guia. Na unidade, pergunte:
+| Plano | Preço | Matrícula | Fidelidade |
+| --- | --- | --- | --- |
+| Anual, duas unidades | R$ 389/mês | não tem | 12 meses |
+| Semestral | R$ 489/mês | R$ 120 | 6 meses |
+| Mensal | R$ 589/mês | R$ 120 | não tem |
+| Fim de semana | R$ 289/mês | não tem | 12 meses |
+| Diária (day use) | R$ 90 | não tem | não tem |
 
-- se aceitam personal que não é da academia;
-- qual é a taxa, se houver, e quem paga;
-- se é preciso cadastro e se há horários vetados.
+Três detalhes que pesam na escolha:
 
-O cenário no bairro como um todo está em [personal trainer no Tamboré](/guias/personal-trainer-tambore/).
+- **Troque a unidade na página de planos.** Ela pode abrir na Granja Viana, onde o fim de semana custa R$ 259. No Tamboré, são R$ 289.
+- **O anual vale nas duas unidades**, Tamboré e Granja Viana. Os outros planos não citam esse acesso.
+- **Até 6 idas no mês, a diária sai por menos que o mensal.** São R$ 540, contra R$ 589. A partir da sétima, o mensal compensa.
 
-## Cinco formas de pagar
+A diária também serve de teste: dá para conhecer os aparelhos com o seu personal antes de assinar, se a academia liberar a entrada dele. O pagamento é feito no local. Compare com as outras em [quanto custa academia](/academias/precos/).
 
-| Plano | Preço | Condição |
+## Horário: o que muda para quem usa TotalPass
+
+| Dia | Site da NitroGym | TotalPass |
 | --- | --- | --- |
-| Anual | R$ 389/mês | Recorrente; acesso a duas unidades da rede |
-| Semestral | R$ 489/mês | Recorrente |
-| Mensal | R$ 589/mês | Recorrente, mês a mês |
-| Fim de semana | R$ 289/mês | Só sábado e domingo |
-| Diária | R$ 90 | Paga no local; acesso a todas as áreas |
+| Segunda a sexta | 5h à meia-noite | 6h às 23h40 |
+| Sábado e domingo | 6h às 22h | 6h às 22h |
+| Feriados | 6h às 22h | não informa |
 
-A segunda unidade do plano anual ainda não foi identificada pelo guia. Pelo TotalPass, a entrada é o TP 5, de R$ 399,90. É a única academia de musculação do guia com diária de preço publicado, o que permite ao aluno conhecer o espaço antes de fechar um plano. Por fora da tabela ficam o honorário do profissional e qualquer cobrança que a NitroGym venha a fazer de quem vem de fora. Compare em [preços](/academias/precos/) e [Wellhub e TotalPass](/academias/wellhub-totalpass/).
+Se você treina às 5h e entra pelo TotalPass, confirme antes: a página do benefício só mostra horário a partir das 6h. Outro ponto é o carro. O site da academia inclui 3 horas de estacionamento nos planos dela, e o TotalPass marca "estacionamento pago". Pergunte qual regra vale para você.
 
-## Cedo, tarde e no fim de semana
-
-Pelo site oficial, a academia funciona das 5h até a meia-noite nos dias úteis. Nos fins de semana e feriados, funciona das 6h às 22h. O TotalPass mostra outra janela nos dias úteis, das 6h às 23h40, talvez só a válida para quem entra pelo agregador. Para as sessões no limite do horário, confirme qual vale no seu caso. O plano de fim de semana pode fazer sentido para quem só treina acompanhado no sábado e no domingo; veja também as [academias abertas no domingo](/ferramentas/academias-abertas-alphaville/).
+O TotalPass ainda lista armários, toalhas, secador de cabelo, bebedouro e banheiro acessível. Isso ajuda quem treina antes do trabalho.
 
 ![Montinho, personal trainer no Tamboré, de costas, em pose de duplo bíceps diante do espelho](../../assets/montinho/montinho-personal-trainer-costas.jpg)
 
 *Montinho, personal trainer que mantém este guia e atende no Tamboré.*
 
-## Comparando com a vizinhança
+## Se a NitroGym não servir para você
 
-- [Bluefit Tamboré](/academias/bluefit-tambore/), na Av. Tucunaré: musculação, pesos livres e cardio, com personal trainer listado entre os serviços e entrada pelo plano Silver do Wellhub. Mais em [personal trainer na Bluefit Tamboré](/guias/personal-trainer-bluefit-tambore/).
-- [Ironberg Alphaville](/academias/ironberg-alphaville/), acessada pela rodovia: tem regra publicada para personal externo (o profissional paga um valor fixo à academia). Leia o duelo [Ironberg ou NitroGym](/guias/ironberg-ou-nitrogym/) e a página de [personal trainer na Ironberg](/guias/personal-trainer-ironberg-alphaville/).
+- **Quer uma regra clara para o personal:** na [Bluefit Tamboré](/academias/bluefit-tambore/), o profissional de fora se cadastra, contrata o plano da rede e usa o uniforme oficial. Veja [como funciona lá](/guias/personal-trainer-bluefit-tambore/).
+- **Quer pagar menos:** a mesma Bluefit tem plano a partir de R$ 129,90 por mês.
+- **Treina de madrugada:** a [Ironberg](/academias/ironberg-alphaville/) fica aberta 24 horas e aceita personal com taxa paga pelo profissional. O comparativo está em [Ironberg ou NitroGym](/guias/ironberg-ou-nitrogym/).
+- **Prefere treinar em casa ou no prédio:** leia [personal em condomínio no Tamboré](/guias/personal-trainer-em-condominio-tambore/).
+
+O panorama do bairro está em [personal trainer no Tamboré](/guias/personal-trainer-tambore/).

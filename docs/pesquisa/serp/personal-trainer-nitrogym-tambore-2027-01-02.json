@@ -1,0 +1,133 @@
+{
+ "busca": "personal trainer nitrogym tamboré",
+ "data": "2027-01-02",
+ "aparelho": "mobile",
+ "local": "Barueri,State of Sao Paulo,Brazil",
+ "pagina": "/guias/personal-trainer-nitrogym-tambore/",
+ "autocompletar_busca": "nitrogym tamboré",
+ "autocompletar": [
+  "nitrogym tambore mensalidade",
+  "nitrogym tambore inauguração",
+  "nitrogym tambore valores",
+  "nitrogym academia tamboré fotos",
+  "nitrogym academia tamboré barueri",
+  "nitrogym academia",
+  "nitro gym lages",
+  "nitro gym academia lages"
+ ],
+ "perguntas": [
+  "Quanto custa treinar na Nitrogym?",
+  "Quem é o dono da Nitrogym Academia?",
+  "Existe alguma academia no Shopping Tamboré Alphaville?",
+  "Quem é a personal trainer mais famosa do Brasil?"
+ ],
+ "outras_pesquisas": [
+  "Nitrogym Alphaville",
+  "Nitrogym academia mensalidade",
+  "Nitrogym tambore aceita gympass",
+  "Avaliações sobre NITROGYM academia Tamboré, Barueri",
+  "Nitrogym academia Tamboré fotos",
+  "Nitrogym Granja Viana"
+ ],
+ "painel_google": {
+  "nome": "NitroGym Academia Tamboré",
+  "categoria": "Academia em Barueri, São Paulo"
+ },
+ "mapa": null,
+ "visao_de_ia": {
+  "resumo": [
+   "Diz que a NitroGym não divulga tabela de personal nem lista de profissionais; o combinado é com o treinador ou na recepção.",
+   "Traz endereço, horário, estacionamento de 3 horas e os cinco planos com fidelidade e matrícula.",
+   "Erro: dá R$ 259 no plano de fim de semana, que é o preço da Granja Viana; no Tamboré são R$ 289.",
+   "Cita três perfis de personal no Instagram (nomes omitidos) e fala de convite da academia a profissionais, sem regra nem taxa."
+  ],
+  "formato": "parágrafo curto, três listas (dados, planos, como encontrar) e oferta de roteiro de perguntas",
+  "fontes": [
+   {
+    "titulo": "Nitrogym Shopping Tamboré Barueri",
+    "url": "https://nitrogymacademia.com.br/unidades/unidade-tambore"
+   },
+   {
+    "titulo": "Planos Nitrogym | Academia Premium de Alta Performanc",
+    "url": "https://nitrogymacademia.com.br/planos"
+   },
+   {
+    "titulo": "Publicação no Instagram",
+    "url": "https://www.instagram.com/p/DcHaEYTp1oj/"
+   },
+   {
+    "titulo": "Publicação no Instagram",
+    "url": "https://www.instagram.com/reel/Deeo3sSlGp0/"
+   },
+   {
+    "titulo": "Publicação no Instagram",
+    "url": "https://www.instagram.com/reel/DfXTYgjj4N2/"
+   },
+   {
+    "titulo": "Publicação no Instagram",
+    "url": "https://www.instagram.com/reel/Dd4B-_PAQQz/"
+   },
+   {
+    "titulo": "Publicação no Instagram",
+    "url": "https://www.instagram.com/reel/Df5eLJTTPZ7/"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Nitrogym | Academia de Musculação by Sérgio Arnaut",
+   "url": "https://nitrogymacademia.com.br/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Nitrogym Shopping Tamboré Barueri - SP | Academia Premium",
+   "url": "https://nitrogymacademia.com.br/unidades/unidade-tambore"
+  },
+  {
+   "posicao": 3,
+   "titulo": "NitroGym Tamboré: mensalidade, diária, horário e TotalPass - Guia Fitness Alphaville",
+   "url": "https://guiafitnessalphaville.com.br/academias/nitrogym-tambore/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Publicação de personal no Instagram sobre a NitroGym Tamboré",
+   "url": "https://www.instagram.com/p/DcHaEYTp1oj/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "NITRO GYM",
+   "url": "https://shoppingtambore.com.br/lojas/nitro-gym.htm"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Vagas de Emprego na NITROGYM GRANJA VIANA ACADEMIA DE GINASTICA LTDA",
+   "url": "https://nitrogymct.vagas.solides.com.br/"
+  },
+  {
+   "posicao": 7,
+   "titulo": "nitrogym tamboré",
+   "url": "https://totalpass.com/br/academias/nitrogym-tambore/"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Planos Nitrogym | Academia Premium de Alta Performanc",
+   "url": "https://nitrogymacademia.com.br/planos"
+  }
+ ],
+ "decisao": {
+  "formato": "Página de lugar: site oficial em 1º e 2º, ficha do guia em 3º; o artigo ainda não aparece. Sem calculadora e sem mapa. A visão de IA não cita o guia.",
+  "concorrentes_fracos": [
+   "Instagram (4º)",
+   "página do shopping (5º)",
+   "vagas de emprego (6º)"
+  ],
+  "mudou_no_texto": [
+   "resposta direta com WhatsApp, horário e faixa de preço",
+   "tabela de planos com matrícula e fidelidade (página de planos, unidade Tamboré)",
+   "aviso de que a página de planos abre na Granja Viana, origem do erro da visão de IA",
+   "cinco perguntas, com Gympass, dono e Shopping Tamboré",
+   "divergência de horário e de estacionamento entre o site e o TotalPass"
+  ]
+ }
+}

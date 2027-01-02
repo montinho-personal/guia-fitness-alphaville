@@ -33,39 +33,45 @@ comodidades:
 - Climatização
 - Estacionamento incluso por até 3 horas
 - Professores na sala
+- Armários
+- Toalhas
+- Secador de cabelo
+- Banheiro acessível
+- Bebedouro
+- Wi-Fi
 agregadores:
 - nome: TotalPass
   situacao: confirmada
   planos: ["TP 5", "TP 5+", "TP 6", "TP 7"]
   atividades: ["Musculação"]
   musculacao: true
-  conferido_em: '2026-11-17'
+  conferido_em: '2027-01-02'
   plano_minimo: TP 5
   preco_plano: R$ 399,90
   url: https://totalpass.com/br/academias/nitrogym-tambore/
 mensalidade:
   valor: a partir de R$ 389
-  resumo: Plano anual a R$ 389 por mês, com acesso a duas unidades da rede e estacionamento incluso.
+  resumo: Plano anual a R$ 389 por mês, com fidelidade de 12 meses, acesso às duas unidades da rede e estacionamento incluso. O semestral e o mensal têm matrícula de R$ 120.
   planos:
   - nome: Anual (duas unidades)
     preco: R$ 389,00/mês
-    condicoes: Cobrança recorrente; acesso a duas unidades; estacionamento incluso por até 3 horas.
+    condicoes: Fidelidade de 12 meses; matrícula grátis; acesso às unidades Tamboré e Granja Viana; estacionamento incluso por até 3 horas.
   - nome: Semestral
     preco: R$ 489,00/mês
-    condicoes: Cobrança recorrente; estacionamento incluso por até 3 horas.
+    condicoes: Fidelidade de 6 meses; matrícula de R$ 120; estacionamento incluso por até 3 horas.
   - nome: Mensal
     preco: R$ 589,00/mês
-    condicoes: Cobrança recorrente mês a mês; estacionamento incluso por até 3 horas.
+    condicoes: Sem fidelidade; matrícula de R$ 120; estacionamento incluso por até 3 horas.
   - nome: Fim de semana
     preco: R$ 289,00/mês
-    condicoes: Treino só aos sábados e domingos.
+    condicoes: Treino só aos sábados e domingos; fidelidade de 12 meses; matrícula grátis; estacionamento incluso por até 3 horas.
   - nome: Day use (diária)
     preco: R$ 90,00
     condicoes: Pagamento no local; acesso a todas as áreas.
   abrangencia: unidade
-  fonte: Site oficial da NitroGym (página da unidade)
-  url: https://nitrogymacademia.com.br/unidades/unidade-tambore
-  conferido_em: '2026-12-14'
+  fonte: Site oficial da NitroGym (página da unidade e página de planos, com a unidade Shopping Tamboré escolhida)
+  url: https://nitrogymacademia.com.br/planos
+  conferido_em: '2027-01-02'
 telefone: (11) 98643-0468
 site: https://nitrogymacademia.com.br/unidades/unidade-tambore
 proveniencia:
@@ -94,7 +100,7 @@ proveniencia:
   nivel: fonte-publica
 perguntas:
 - p: Quanto custa treinar na NitroGym Tamboré?
-  r: 'Segundo o site oficial, R$ 389 por mês no plano anual, R$ 489 no semestral e R$ 589 no mensal, todos com cobrança recorrente. Há também plano só de fim de semana, a R$ 289 por mês, e diária de R$ 90, paga no local.'
+  r: 'Segundo o site oficial, R$ 389 por mês no plano anual, R$ 489 no semestral e R$ 589 no mensal, o semestral e o mensal com matrícula de R$ 120. Há também plano só de fim de semana, a R$ 289 por mês, e diária de R$ 90, paga no local.'
 - p: Tem academia no Shopping Tamboré?
   r: 'Sim. A NitroGym fica dentro do Shopping Tamboré, na Avenida Piracema, 669. Os planos incluem o estacionamento do shopping por até 3 horas.'
 - p: A NitroGym aceita TotalPass?
@@ -106,22 +112,22 @@ perguntas:
 - p: Quem é o dono da NitroGym?
   r: 'O site oficial apresenta a NitroGym como a rede de academias de musculação criada por Sérgio Arnaut.'
 - p: A NitroGym tem outras unidades?
-  r: 'O site oficial lista duas: a do Shopping Tamboré, em Barueri, e a da Granja Viana, na Rodovia Raposo Tavares, km 22, em Cotia, aberta 24 horas. O plano anual dá acesso a duas unidades.'
+  r: 'O site oficial lista duas: a do Shopping Tamboré, em Barueri, e a da Granja Viana, na Rodovia Raposo Tavares, km 22, em Cotia, com o mesmo horário da de Tamboré. O plano anual dá acesso às duas.'
 divergencias:
+- 'Estacionamento: o site da academia inclui até 3 horas em todos os planos; o TotalPass marca "estacionamento pago" (02/01/2027).'
 - 'Horário de segunda a sexta: das 5h à meia-noite no site oficial; das 6h às 23h40 no TotalPass, que pode mostrar só a janela válida para usuários do agregador.'
 pendencias:
-- Qual é a segunda unidade incluída no plano anual
 - Regras para personal trainer externo
 analise:
 - Fica dentro do Shopping Tamboré. Abre às 5h e fecha à meia-noite de segunda a sexta; nos fins de semana e feriados, das 6h às 22h. O estacionamento do shopping está incluso por até 3 horas em todos os planos.
-- 'A tabela publicada é das mais completas da região: R$ 389 por mês no plano anual, R$ 489 no semestral, R$ 589 no mensal, R$ 289 num plano só de fim de semana e diária de R$ 90. É a única academia de musculação do guia com diária de preço publicado. Pelo TotalPass, o acesso começa no plano TP 5.'
+- 'A tabela publicada é das mais completas da região: R$ 389 por mês no plano anual, R$ 489 no semestral, R$ 589 no mensal, R$ 289 num plano só de fim de semana e diária de R$ 90. O semestral e o mensal cobram matrícula de R$ 120; o anual e o de fim de semana não cobram, mas têm fidelidade de 12 meses. Pelo TotalPass, o acesso começa no plano TP 5.'
 status: publicado
 status_fatos: fonte-publica-conferida
 status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: '2026-11-14'
-atualizado_em: '2026-11-16'
+atualizado_em: '2027-01-02'
 personal_externo:
   status: a-confirmar
   condicoes: []
@@ -130,17 +136,17 @@ personal_externo:
   abrangencia: unidade
   fonte: Site oficial da NitroGym (unidade, planos e contato), sem regra publicada
   url: https://www.nitrogymacademia.com.br/unidades/unidade-tambore
-  conferido_em: 2026-11-17
+  conferido_em: 2027-01-02
   canal: (11) 98643-0468
 horario_fonte:
   fonte: 'Site oficial da NitroGym (página da unidade)'
   url: https://nitrogymacademia.com.br/unidades/unidade-tambore
-  conferido_em: '2026-11-18'
+  conferido_em: '2027-01-02'
 horario_feriados:
   faixas: ['06:00-22:00']
   fonte: 'Site oficial da NitroGym (página da unidade) — "Sábado, Domingo e Feriados: das 06h às 22h"'
   url: https://nitrogymacademia.com.br/unidades/unidade-tambore
-  conferido_em: '2026-11-18'
+  conferido_em: '2027-01-02'
 acesso_avulso:
 - tipo: diaria
   nome: Day use (diária)
@@ -152,5 +158,5 @@ acesso_avulso:
   situacao: confirmada
   fonte: Site oficial da NitroGym (página da unidade Tamboré)
   url: https://nitrogymacademia.com.br/unidades/unidade-tambore
-  conferido_em: '2026-11-18'
+  conferido_em: '2027-01-02'
   pendencias: ['Horário de entrada da diária (o site não diz se vale em todo o horário de funcionamento).']

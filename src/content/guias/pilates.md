@@ -23,10 +23,10 @@ status_originalidade: original-sem-verificacao-externa
 autor: Redação do Guia Fitness Alphaville
 revisor: null
 publicado_em: 2026-11-16
-atualizado_em: 2027-01-01
+atualizado_em: 2027-01-02
 perguntas:
   - p: "Onde fazer pilates em Alphaville?"
-    r: "Estúdios com ficha no guia: Studio Vitalle e Studio Physio Pilates, na Calçada das Violetas; Inspire Pilates, na Praça Flor de Linho; Pilates Gaviões, na Av. Juruá; Clínica Health Body e Spine Movi Pilates, na Alameda Grajaú; e Clínica de Fisioterapia Araguaia, na Alameda Araguaia. Academias como Bodytech Iguatemi, VoiFit, Scelta e SkyFit também listam pilates."
+    r: "Estúdios com ficha no guia: Studio Vitalle e Studio Physio Pilates, na Calçada das Violetas; Inspire Pilates, na Praça Flor de Linho; Pilates Gaviões, na Av. Juruá; Clínica Health Body e Spine Movi Pilates, na Alameda Grajaú; e Clínica de Fisioterapia Araguaia, na Alameda Araguaia. No Tamboré, o Studio Mormaii, na Av. Mackenzie. Academias como Bodytech Iguatemi, VoiFit, Scelta e SkyFit também listam pilates."
   - p: "Quanto custa 1 mês de pilates em Alphaville?"
     r: "Nenhum dos estúdios conferidos publica mensalidade nas fontes que o guia conseguiu ler. Pelos agregadores, a entrada vai do Silver do Wellhub, de R$ 149,99 por mês, no Inspire e no Pilates Gaviões, até o Platinum, de R$ 599,99, no Studio Vitalle."
   - p: "Quanto custa uma aula de pilates em Barueri?"
@@ -38,7 +38,7 @@ perguntas:
   - p: "É útil fazer pilates 1 vez por semana?"
     r: "Uma aula por semana já dá contato com a técnica, mas a evolução tende a ser mais lenta do que com duas ou três. Converse com o instrutor sobre seu objetivo e, se houver dor ou lesão, siga a orientação do médico ou do fisioterapeuta."
   - p: "Qual estúdio de pilates aceita TotalPass em Alphaville?"
-    r: "Entre os conferidos, o Inspire Pilates (a partir do TP 2) e o Pilates Gaviões (a partir do TP 3)."
+    r: "Entre os conferidos, o Inspire Pilates (a partir do TP 2), o Pilates Gaviões (a partir do TP 3) e, no Tamboré, o Studio Mormaii (só no TP 7)."
 video:
   id: ILCXLmG2ucQ
   titulo: "Mobilidade de inferiores: quadril, lombar e joelho"
@@ -49,6 +49,8 @@ video:
 ## Dois polos: Centro Comercial e Alphaville Industrial
 
 Os estúdios se concentram em dois pontos. No **Centro Comercial**, perto do Iguatemi, ficam o [Studio Vitalle](/academias/studio-vitalle-pilates-alphaville/) e o [Studio Physio Pilates](/academias/studio-physio-pilates-alphaville/), ambos na Calçada das Violetas, e o [Inspire Pilates](/academias/inspire-pilates-alphaville/), na Praça Flor de Linho. No **Alphaville Industrial**, o [Pilates Gaviões](/academias/pilates-gavioes-alphaville/) funciona no mesmo número da Gaviões 24h, na Av. Juruá, a [Clínica Health Body](/academias/health-body-pilates-alphaville/) e o [Spine Movi Pilates](/academias/spine-movi-pilates-alphaville/) dividem o endereço na Alameda Grajaú, e a [Clínica de Fisioterapia Araguaia](/academias/fisio-araguaia-pilates-alphaville/) fica na Alameda Araguaia. No Wellhub, a Araguaia e a Health Body entram a partir do Gold; o Spine Movi, só a partir do Platinum.
+
+No **Tamboré**, o [Studio Mormaii](/academias/studio-mormaii-tambore/) fica na Av. Mackenzie, 502, no Centro Empresarial. Junta pilates e treinamento integrado, abre das 7h às 20h de segunda a sexta e fecha no fim de semana. Pelo TotalPass, só entra no TP 7, de R$ 699,90 por mês.
 
 ![Montinho, personal trainer que mantém este guia, de boné em frente ao espelho da academia](../../assets/montinho/montinho-personal-trainer-espelho-academia.jpg)
 
@@ -71,6 +73,7 @@ O pilates de estúdio em Alphaville é um serviço de dia útil. Studio Vitalle,
 | Studio Physio Pilates | Silver+ | não encontrado |
 | Clínica Health Body | Gold | não encontrado |
 | Studio Vitalle | Platinum | não encontrado |
+| Studio Mormaii (Tamboré) | não encontrado | TP 7 |
 
 A diferença entre o Silver e o Platinum é grande, e costuma refletir o preço da aula direta no estúdio. Compare com os planos em [Wellhub e TotalPass](/academias/wellhub-totalpass/).
 
