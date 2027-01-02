@@ -1,0 +1,92 @@
+nome: Khora Alphaville
+regiao: alphaville
+bairro: Alphaville Industrial
+tipo: estudio
+resumo: 'Estúdio de yoga e power yoga no 1º andar do número 164 da Alameda Amazonas, com estacionamento grátis e entrada pelo TP 4 do TotalPass; horário a confirmar.'
+endereco: 'Alameda Amazonas, 164, 1º andar - Alphaville Industrial, Barueri - SP, 06454-070'
+geo:
+  lat: -23.4987542
+  lng: -46.8450247
+horario:
+  seg: []
+  ter: []
+  qua: []
+  qui: []
+  sex: []
+  sab: []
+  dom: []
+horario_status:
+  seg: a-confirmar
+  ter: a-confirmar
+  qua: a-confirmar
+  qui: a-confirmar
+  sex: a-confirmar
+  sab: a-confirmar
+  dom: a-confirmar
+modalidades:
+- yoga
+atividades_listadas:
+- Yoga
+- Power yoga
+comodidades:
+- Ar condicionado
+- Armários
+- Bebedouro
+- Estacionamento grátis
+- Manobrista
+- Secador de cabelo
+- Toalhas
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 4", "TP 5", "TP 5+", "TP 6", "TP 7"]
+  atividades: ["Yoga", "Power Yoga"]
+  musculacao: false
+  conferido_em: '2027-01-02'
+  plano_minimo: TP 4
+  preco_plano: R$ 299,90
+  url: https://totalpass.com/br/academias/khora-alphaville/
+mensalidade: null
+telefone: (11) 95055-8547
+site: https://khoraalphaville.com
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  - site
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/khora-alphaville/
+  conferido_em: '2027-01-02'
+  nivel: fonte-publica
+divergencias:
+- 'Horário: o TotalPass marca "Não abre" nos sete dias, o que parece falta de cadastro, já que a página vende acesso às aulas. O guia trata o horário como a confirmar.'
+pendencias:
+- Horário das aulas
+- Mensalidade direta, aula avulsa e aula experimental
+- Presença no Wellhub (página não encontrada em 02/01/2027)
+perguntas:
+- p: Onde fica o Khora Alphaville?
+  r: 'Na Alameda Amazonas, 164, 1º andar, em Alphaville Industrial, Barueri. O TotalPass informa estacionamento grátis e manobrista.'
+- p: Qual o horário das aulas de yoga do Khora?
+  r: 'O guia não conseguiu confirmar. A página do TotalPass não traz horário de nenhum dia. Peça a grade pelo telefone e WhatsApp (11) 95055-8547 antes de ir.'
+- p: Quanto custa o Khora Alphaville?
+  r: 'A mensalidade não está na página que o guia conferiu. Pelo TotalPass, a entrada é o TP 4, de R$ 299,90 por mês (02/01/2027).'
+- p: O que é power yoga?
+  r: 'É uma aula de yoga mais intensa, com posturas seguidas e mais exigência de força. Se você está começando, pergunte qual turma é indicada.'
+analise:
+- 'É o único estúdio de yoga com ficha no guia que informa manobrista e estacionamento grátis. Há também vestiário, toalhas e secador, o que ajuda quem pratica antes ou depois do trabalho.'
+- 'No TotalPass, pede o TP 4, um degrau acima do Essência Prem, que entra pelo TP 3. Sem horário publicado, só vale a comparação depois de ver a grade.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2027-01-02'
+atualizado_em: '2027-01-02'

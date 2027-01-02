@@ -65,7 +65,7 @@ A [Ironberg](/academias/ironberg-alphaville/) aposta em tamanho: são 32 mil m²
 
 ## NitroGym: dentro do Shopping Tamboré
 
-A [NitroGym](/academias/nitrogym-tambore/) fica no Shopping Tamboré, com o estacionamento do shopping incluso por até 3 horas em todos os planos. Publica a tabela completa: R$ 389 por mês no plano anual, R$ 489 no semestral, R$ 589 no mensal, R$ 289 no plano de fim de semana e diária de R$ 90. Abre das 5h à meia-noite nos dias úteis.
+A [NitroGym](/academias/nitrogym-tambore/) fica no Shopping Tamboré, com o estacionamento do shopping incluso por até 3 horas em todos os planos. Publica a tabela completa: R$ 389 por mês no plano anual, R$ 489 no semestral e R$ 589 no mensal (os dois com matrícula de R$ 120), R$ 289 no plano de fim de semana e diária de R$ 90. Abre das 5h à meia-noite nos dias úteis.
 
 ## Arena 18: academia, areia e serviços
 

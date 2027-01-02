@@ -1,0 +1,86 @@
+nome: Studio Mormaii Alphaville Tamboré
+regiao: alphaville
+bairro: Tamboré
+tipo: estudio
+rede: Studio Mormaii
+resumo: 'Estúdio de pilates e treinamento integrado na Av. Mackenzie, no Centro Empresarial Tamboré, aberto só em dias úteis, com entrada pelo TP 7 do TotalPass.'
+endereco: 'Av. Mackenzie, 502, loja 4 - Centro Empresarial Tamboré, Barueri - SP, 06460-130'
+geo:
+  lat: -23.4887415
+  lng: -46.8329705
+horario:
+  seg:
+  - 07:00-20:00
+  ter:
+  - 07:00-20:00
+  qua:
+  - 07:00-20:00
+  qui:
+  - 07:00-20:00
+  sex:
+  - 07:00-20:00
+  sab: []
+  dom: []
+horario_status:
+  sab: fechado
+  dom: fechado
+modalidades:
+- pilates
+atividades_listadas:
+- Pilates
+- Treinamento integrado
+comodidades:
+- Ar condicionado
+- Armários
+- Banheiro acessível
+- Bebedouro
+- Vestiário
+- Wi-Fi
+agregadores:
+- nome: TotalPass
+  situacao: confirmada
+  planos: ["TP 7"]
+  atividades: ["Pilates", "Treinamento integrado"]
+  musculacao: false
+  conferido_em: '2027-01-02'
+  plano_minimo: TP 7
+  preco_plano: R$ 699,90
+  url: https://totalpass.com/br/academias/studio-mormaii-sp-alphaville/
+mensalidade: null
+telefone: (11) 96384-7091
+proveniencia:
+- campos:
+  - endereco
+  - geo
+  - horario
+  - modalidades
+  - comodidades
+  - agregadores
+  - telefone
+  fonte: Página da unidade no TotalPass
+  url: https://totalpass.com/br/academias/studio-mormaii-sp-alphaville/
+  conferido_em: '2027-01-02'
+  nivel: fonte-publica
+pendencias:
+- Mensalidade direta, aula avulsa e aula experimental
+- O que entra no treinamento integrado desta unidade
+- Presença no Wellhub (página não encontrada em 02/01/2027)
+perguntas:
+- p: Onde fica o Studio Mormaii no Tamboré?
+  r: 'Na Av. Mackenzie, 502, loja 4, no Centro Empresarial Tamboré, em Barueri. O telefone e WhatsApp na página do TotalPass é (11) 96384-7091.'
+- p: Quanto custa o Studio Mormaii Alphaville Tamboré?
+  r: 'A mensalidade não está na página que o guia conferiu. Pelo TotalPass, só entra no TP 7, de R$ 699,90 por mês (02/01/2027).'
+- p: O Studio Mormaii do Tamboré abre no sábado?
+  r: 'Não. Segundo o TotalPass, abre das 7h às 20h de segunda a sexta e fecha no sábado e no domingo.'
+- p: O Studio Mormaii tem musculação?
+  r: 'A página da unidade lista pilates e treinamento integrado, não musculação. Pergunte quais aparelhos e pesos entram na aula.'
+analise:
+- 'Fica entre os prédios de escritório do Centro Empresarial Tamboré e só abre em dia útil: serve mais a quem trabalha por perto do que a quem quer treinar no fim de semana.'
+- 'O TotalPass pede o TP 7, o mesmo nível da Muscle Up, no Centro Comercial. Para pilates em Alphaville com plano mais barato, o Inspire entra pelo TP 2 e o Pilates Gaviões, pelo TP 3.'
+status: publicado
+status_fatos: fonte-publica-conferida
+status_originalidade: original-sem-verificacao-externa
+autor: Redação do Guia Fitness Alphaville
+revisor: null
+publicado_em: '2027-01-02'
+atualizado_em: '2027-01-02'
